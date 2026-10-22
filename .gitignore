@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+data/
+models/
+adapters/
+outputs/
+*.safetensors
+*.docx
+*.pdf
+*.log
+docs/alternatives/
