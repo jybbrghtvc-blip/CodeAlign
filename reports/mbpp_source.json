@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repo_id": "google-research-datasets/mbpp",
+    "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "filename": "full/train-00000-of-00001.parquet",
+    "sha256": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae",
+    "upstream_config": "full",
+    "upstream_split": "train",
+    "source_url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+    "license": "cc-by-4.0",
+    "attribution": "MBPP dataset, Google Research contributors",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source_sha256": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae",
+  "runtime": {
+    "python": "3.13.15",
+    "pyarrow": "26.0.0",
+    "huggingface_hub": "2.2.0"
+  },
+  "source_rows": 374,
+  "accepted_rows": 374,
+  "rejected_rows": 0,
+  "split_counts": {
+    "train": 300,
+    "dev": 74
+  },
+  "grouping": {
+    "seed": 42,
+    "dev_group_fraction": 0.2,
+    "group_count": 362,
+    "multi_task_groups": 12,
+    "similarity_method": "identifier_normalized_token_trigram_jaccard",
+    "similarity_threshold": 0.85,
+    "similar_pairs": [
+      [
+        "mbpp/full/train/670",
+        "mbpp/full/train/680",
+        1.0
+      ],
+      [
+        "mbpp/full/train/758",
+        "mbpp/full/train/779",
+        1.0
+      ],
+      [
+        "mbpp/full/train/736",
+        "mbpp/full/train/786",
+        1.0
+      ],
+      [
+        "mbpp/full/train/775",
+        "mbpp/full/train/790",
+        1.0
+      ],
+      [
+        "mbpp/full/train/768",
+        "mbpp/full/train/855",
+        0.878049
+      ],
+      [
+        "mbpp/full/train/693",
+        "mbpp/full/train/892",
+        1.0
+      ],
+      [
+        "mbpp/full/train/715",
+        "mbpp/full/train/894",
+        1.0
+      ],
+      [
+        "mbpp/full/train/808",
+        "mbpp/full/train/942",
+        0.851852
+      ],
+      [
+        "mbpp/full/train/723",
+        "mbpp/full/train/943",
+        0.947368
+      ],
+      [
+        "mbpp/full/train/647",
+        "mbpp/full/train/956",
+        1.0
+      ],
+      [
+        "mbpp/full/train/609",
+        "mbpp/full/train/968",
+        1.0
+      ]
+    ],
+    "limitations": "Heuristic grouping; not proof of semantic deduplication or absence of pretraining contamination."
+  },
+  "file_sha256": {
+    "train.jsonl": "e3e81c369e1eb9e292e71d81f302a20d1c2adb1046ba3c3144fd7425de796f50",
+    "dev.jsonl": "37c632260c3da6c18d9fd2917ebbeeb6113e218b6b9e692c51265d044ce29f3b",
+    "rejected.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "execution_status": "not_run",
+  "test_count_histogram": {
+    "3": 374
+  },
+  "records_with_syntax_warnings": 10,
+  "official_validation_and_test": "not_downloaded",
+  "ready_for_training": false
+}

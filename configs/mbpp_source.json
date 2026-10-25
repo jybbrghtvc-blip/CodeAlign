@@ -1,0 +1,12 @@
+{
+  "repo_id": "google-research-datasets/mbpp",
+  "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+  "filename": "full/train-00000-of-00001.parquet",
+  "sha256": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae",
+  "upstream_config": "full",
+  "upstream_split": "train",
+  "source_url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+  "license": "cc-by-4.0",
+  "attribution": "MBPP dataset, Google Research contributors",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+}

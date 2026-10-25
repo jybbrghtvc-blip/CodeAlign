@@ -6,7 +6,11 @@
 
 已实现 completion log probability、SFT 和 DPO 损失原语。8 项数学/梯度检查通过：手算概率、prompt/padding 梯度屏蔽、SFT token 权重、初始 DPO loss 为 log(2)、偏好梯度方向、参考策略冻结、极端 margin 数值稳定、非法形状/参数拒绝。
 
-下一阶段：数据 schema、原问题级划分、执行隔离和小批次数据验证；随后做一个真实训练 step。
+已完成 MBPP 固定版本原问题的下载与静态检查：374 条原问题，按相似簇划分为 300 条 train、74 条 dev。语法和字段通过不代表参考答案正确，所有代码尚未执行。
+
+已新增 6 项数据检查，覆盖输入字段、语法、只解析不执行、重复 ID、顺序无关的确定性划分、重复/相似簇不跨划分。
+
+现在阅读 [第一课](docs/lessons/01-data.md) 和本地 `data/mbpp_source/review_samples.md`，复核第 605 题。下一阶段配置执行隔离、验证标签，再完成一个真实训练 step。
 
 尚未下载模型、训练、生成 benchmark 分数或执行 git push。当前损失原语不构成完整训练器。
 

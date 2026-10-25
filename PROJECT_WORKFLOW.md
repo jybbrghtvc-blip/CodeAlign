@@ -83,6 +83,7 @@
 
 - MLX 依赖已安装，Metal 小张量运算已通过。
 - 已实现 SFT/DPO 损失原语，检查结果见 START_HERE.md。
-- 尚未下载模型、构建公开训练数据、训练模型或复现 benchmark。
+- 已下载固定版本 MBPP 原始训练部分并做静态检查与相似簇划分：374 条，train 300、dev 74；未读取官方 validation/test，尚未验证参考代码或构造修复标签。
+- 尚未下载模型权重、训练模型或复现 benchmark。
 - 目标远端为 https://github.com/jybbrghtvc-blip/intern.git；GitHub 连接已切换为 jybbrghtvc-blip，已确认仓库写权限。
 - 远端检查时为空仓库，首版通过已授权的 GitHub 连接提交；本机 Git HTTPS 认证仍需配置。后续变更保留历史，不强制覆盖远端。
