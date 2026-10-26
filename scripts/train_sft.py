@@ -15,6 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from codealign.evaluation import assert_disjoint, file_sha256, fingerprint
 from codealign.training_data import encode_completion, format_completion, learning_rate_at, training_plan
+from codealign.repair_focus import focus_mask
+from codealign.repair_weighting import repair_weights
 
 
 def read_jsonl(path):
@@ -54,6 +56,9 @@ def main():
         raise RuntimeError('Base model checksum mismatch')
     rows, dev_rows = read_jsonl(data / 'train.jsonl'), read_jsonl(dev / 'valid.jsonl')
     completion_format = config.get('completion_format', 'raw_python')
+    repair_weight = config.get('repair_token_weight', 1)
+    if repair_weight != 1 and completion_format != 'raw_python':
+        raise ValueError('Repair weighting currently requires raw Python targets')
     formatted = [format_completion(row['completion'], completion_format) for row in rows]
     if len({row['example_id'] for row in rows}) != len(rows):
         raise RuntimeError('Duplicate training example IDs')
@@ -78,8 +83,10 @@ def main():
         'formatted_training_targets_sha256': fingerprint([
             {'example_id': row['example_id'], 'completion': target} for row, target in zip(rows, formatted)]),
         'development_loss_completion_format': 'raw_python',
+        'repair_token_weight': repair_weight,
         'implementation_sha256': {name: file_sha256(name) for name in (
-            'scripts/train_sft.py', 'codealign/sft.py', 'codealign/training_data.py', 'codealign/objectives.py')},
+            'scripts/train_sft.py', 'codealign/sft.py', 'codealign/training_data.py', 'codealign/objectives.py',
+            'codealign/repair_focus.py', 'codealign/repair_weighting.py')},
         'versions': {name: importlib.metadata.version(name) for name in ('mlx', 'mlx-lm', 'transformers')},
     }
     protocol_hash = fingerprint(protocol)
@@ -123,6 +130,10 @@ def main():
     model, tokenizer = load(str(model_path), tokenizer_config={'trust_remote_code': False, 'local_files_only': True})
     encoded = [encode_completion(tokenizer, row['prompt'], target, config['max_seq_length'])
                for row, target in zip(rows, formatted)]
+    if repair_weight != 1:
+        for row, example in zip(rows, encoded):
+            focused = focus_mask(tokenizer, row['prompt'], row['completion'], row['mutation']['code'], example)
+            example['weights'] = repair_weights(example['mask'], focused, repair_weight)
     raw_encoded = encoded if completion_format == 'raw_python' else [
         encode_completion(tokenizer, row['prompt'], row['completion'], config['max_seq_length']) for row in rows]
     encoded_dev = [encode_completion(tokenizer, row['prompt'], row['reference_code'], config['max_seq_length']) for row in dev_rows]
@@ -144,7 +155,7 @@ def main():
         model.eval()
         numerator, denominator = 0.0, 0
         for example in examples:
-            count = sum(example['mask'])
+            count = sum(example.get('weights', example['mask']))
             numerator += completion_loss(model, example).item() * count
             denominator += count
         return numerator / denominator
@@ -220,7 +231,7 @@ def main():
         batch = [encoded[i] for i in plan[index]['indices']]
         rate = learning_rate_at(index, len(plan), config['warmup_steps'], config['learning_rate'], config['end_learning_rate_ratio'])
         optimizer.learning_rate = rate
-        loss, grads, token_count = accumulate_gradients(model, batch, grad_fn)
+        loss, grads, weight_sum = accumulate_gradients(model, batch, grad_fn)
         grads, norm = optim.clip_grad_norm(grads, config['max_gradient_norm'])
         mx.eval(loss, norm, grads)
         loss_value, norm_value = loss.item(), norm.item()
@@ -231,7 +242,9 @@ def main():
         row = {
             'step': index + 1, 'epoch': plan[index]['epoch'], 'train_loss': loss_value,
             'learning_rate': rate, 'gradient_l2_norm_before_clip': norm_value,
-            'completion_tokens': token_count, 'examples': len(batch),
+            'completion_tokens': sum(sum(example['mask']) for example in batch), 'examples': len(batch),
+            'actual_completion_tokens': sum(sum(example['mask']) for example in batch),
+            'supervision_weight_sum': weight_sum,
             'example_ids': [rows[i]['example_id'] for i in plan[index]['indices']],
             'step_seconds': round(time.monotonic() - started, 4),
             'peak_mlx_memory_bytes': mx.get_peak_memory(),
@@ -260,8 +273,12 @@ def main():
         'trainable_lora_parameters': parameter_count, 'initial_metrics': initial_metrics, 'final_metrics': final_metrics,
         'total_examples_seen': sum(row['examples'] for row in history),
         'total_completion_tokens': sum(row['completion_tokens'] for row in history),
+        'total_actual_completion_tokens': sum(row['actual_completion_tokens'] for row in history),
+        'total_supervision_weight': sum(row['supervision_weight_sum'] for row in history),
         'maximum_sequence_tokens': max(len(example['tokens']) for example in encoded + encoded_dev),
-        'truncated_examples': 0, 'gradient_weighting': 'completion-token-weighted across microbatches',
+        'truncated_examples': 0, 'gradient_weighting': 'supervision-weight-sum across microbatches',
+        'repair_token_weight': repair_weight,
+        'loss_note': 'train_loss uses optional repair weights; dev_loss is ordinary raw-reference completion CE',
         'training_completion_format': completion_format,
         'development_loss_completion_format': 'raw_python',
         'raw_completion_tokens_per_epoch': sum(sum(example['mask']) for example in raw_encoded),

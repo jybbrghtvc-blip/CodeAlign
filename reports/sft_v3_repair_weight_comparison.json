@@ -1,0 +1,132 @@
+{
+  "purpose": "paired development comparison of a fixed-budget SFT checkpoint; not an independent final test",
+  "tasks": 20,
+  "baseline_passed": 14,
+  "sft_passed": 13,
+  "baseline_success_rate": 0.7,
+  "sft_success_rate": 0.65,
+  "difference_percentage_points": -5.0,
+  "transition_counts": {
+    "improved": 3,
+    "regressed": 4,
+    "both_passed": 10,
+    "both_failed": 3
+  },
+  "transitions": {
+    "improved": [
+      {
+        "task_id": "mbpp/full/train/706",
+        "before": "test_failure",
+        "after": "pass"
+      },
+      {
+        "task_id": "mbpp/full/train/707",
+        "before": "test_failure",
+        "after": "pass"
+      },
+      {
+        "task_id": "mbpp/full/train/760",
+        "before": "test_failure",
+        "after": "pass"
+      }
+    ],
+    "regressed": [
+      {
+        "task_id": "mbpp/full/train/606",
+        "before": "pass",
+        "after": "runtime_error"
+      },
+      {
+        "task_id": "mbpp/full/train/691",
+        "before": "pass",
+        "after": "runtime_error"
+      },
+      {
+        "task_id": "mbpp/full/train/711",
+        "before": "pass",
+        "after": "test_failure"
+      },
+      {
+        "task_id": "mbpp/full/train/772",
+        "before": "pass",
+        "after": "test_failure"
+      }
+    ],
+    "both_passed": [
+      {
+        "task_id": "mbpp/full/train/618",
+        "before": "pass",
+        "after": "pass"
+      },
+      {
+        "task_id": "mbpp/full/train/621",
+        "before": "pass",
+        "after": "pass"
+      },
+      {
+        "task_id": "mbpp/full/train/645",
+        "before": "pass",
+        "after": "pass"
+      },
+      {
+        "task_id": "mbpp/full/train/649",
+        "before": "pass",
+        "after": "pass"
+      },
+      {
+        "task_id": "mbpp/full/train/666",
+        "before": "pass",
+        "after": "pass"
+      },
+      {
+        "task_id": "mbpp/full/train/817",
+        "before": "pass",
+        "after": "pass"
+      },
+      {
+        "task_id": "mbpp/full/train/682",
+        "before": "pass",
+        "after": "pass"
+      },
+      {
+        "task_id": "mbpp/full/train/690",
+        "before": "pass",
+        "after": "pass"
+      },
+      {
+        "task_id": "mbpp/full/train/729",
+        "before": "pass",
+        "after": "pass"
+      },
+      {
+        "task_id": "mbpp/full/train/782",
+        "before": "pass",
+        "after": "pass"
+      }
+    ],
+    "both_failed": [
+      {
+        "task_id": "mbpp/full/train/644",
+        "before": "test_failure",
+        "after": "test_failure"
+      },
+      {
+        "task_id": "mbpp/full/train/741",
+        "before": "runtime_error",
+        "after": "test_failure"
+      },
+      {
+        "task_id": "mbpp/full/train/780",
+        "before": "test_failure",
+        "after": "runtime_error"
+      }
+    ]
+  },
+  "baseline_protocol_sha256": "46b09c2ef382ef658e3da69fc9dde764b323f9133e5cbaa0eba25b3ac14565ae",
+  "sft_protocol_sha256": "d6ff0301982c1ba2184ae078a90ea71211fb18e7f263bd3e5a8b5638d443669c",
+  "verified_equal_except_adapter": true,
+  "limitations": [
+    "20 manually selected development problems, one seed and one greedy candidate each.",
+    "No statistical/general benchmark improvement claim; independent final testing remains pending."
+  ]
+}

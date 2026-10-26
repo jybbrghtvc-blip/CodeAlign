@@ -11,7 +11,7 @@ from codealign.objectives import sft_loss
 def completion_loss(model, example):
     tokens = mx.array(example['tokens'])
     inputs, targets = tokens[:-1][None, :], tokens[1:][None, :]
-    mask = mx.array(example['mask'], dtype=mx.float32)[None, :]
+    mask = mx.array(example.get('weights', example['mask']), dtype=mx.float32)[None, :]
     return sft_loss(model(inputs).astype(mx.float32), targets, mask)
 
 
@@ -20,7 +20,7 @@ def accumulate_gradients(model, examples, loss_and_grad):
         raise ValueError('At least one microbatch is required')
     total_tokens, loss_sum, accumulated = 0, mx.array(0.0), None
     for example in examples:
-        count = sum(example['mask'])
+        count = sum(example.get('weights', example['mask']))
         if count <= 0:
             raise ValueError('Empty completion microbatch')
         loss, grads = loss_and_grad(model, example)

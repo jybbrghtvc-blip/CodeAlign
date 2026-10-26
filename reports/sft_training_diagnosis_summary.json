@@ -1,0 +1,195 @@
+{
+  "base": {
+    "summary": {
+      "completed": 60,
+      "statuses": {
+        "test_failure": 30,
+        "pass": 29,
+        "runtime_error": 1
+      },
+      "unchanged_buggy_ast": 24,
+      "unique_tasks": 34,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 3446,
+          "repair_tokens": 60,
+          "repair_top1_correct": 30,
+          "completion_ce": 0.5720241793490258,
+          "repair_ce": 1.4660656929016114,
+          "other_ce": 0.556181742605625,
+          "repair_top1_accuracy": 0.5
+        },
+        "canonical": {
+          "tokens": 3333,
+          "repair_tokens": 60,
+          "repair_top1_correct": 32,
+          "completion_ce": 0.2215714659234478,
+          "repair_ce": 1.3247825622558593,
+          "other_ce": 0.20134761447830737,
+          "repair_top1_accuracy": 0.5333333333333333
+        }
+      }
+    },
+    "runtime_errors": [
+      {
+        "example_id": "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce",
+        "errors": [
+          "",
+          "Index out of range"
+        ]
+      }
+    ]
+  },
+  "v1": {
+    "summary": {
+      "completed": 60,
+      "statuses": {
+        "test_failure": 8,
+        "pass": 46,
+        "runtime_error": 6
+      },
+      "unchanged_buggy_ast": 7,
+      "unique_tasks": 34,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 3446,
+          "repair_tokens": 60,
+          "repair_top1_correct": 47,
+          "completion_ce": 0.0851385854941361,
+          "repair_ce": 0.5724056243896485,
+          "other_ce": 0.07650420205239636,
+          "repair_top1_accuracy": 0.7833333333333333
+        },
+        "canonical": {
+          "tokens": 3333,
+          "repair_tokens": 60,
+          "repair_top1_correct": 43,
+          "completion_ce": 0.13783956968923822,
+          "repair_ce": 0.6298048019409179,
+          "other_ce": 0.12882095864887744,
+          "repair_top1_accuracy": 0.7166666666666667
+        }
+      }
+    },
+    "runtime_errors": [
+      {
+        "example_id": "mbpp/full/train/663/fa9a6df10c412e97107d0a68bbb001615bad68826e713656a0d07322ab4370b7",
+        "errors": [
+          "name 'sys' is not defined"
+        ]
+      },
+      {
+        "example_id": "mbpp/full/train/663/46a3fcee72a4f791fe02e9f9caf3c5af239174f3830b82be502938e30c68b1cd",
+        "errors": [
+          "name 'sys' is not defined"
+        ]
+      },
+      {
+        "example_id": "mbpp/full/train/686/1036ad941156c9681e1e3c242b5b9bc97ccff4591b41fc0646518d94117ccbff",
+        "errors": [
+          "name 'defaultdict' is not defined"
+        ]
+      },
+      {
+        "example_id": "mbpp/full/train/709/0a5ab0fbecf82a985ed75dc1bf20ea53ef99825ec7e270c8bb44f6bd92319fd3",
+        "errors": [
+          "name 'defaultdict' is not defined"
+        ]
+      },
+      {
+        "example_id": "mbpp/full/train/717/9d75d689bcca9242304a20056a40d6ed31175a569eae19bfeece359193f31c0a",
+        "errors": [
+          "name 'math' is not defined"
+        ]
+      },
+      {
+        "example_id": "mbpp/full/train/717/cd7f1e271be0845cdbfc9a8465a67a11fac3715d97494fbf4650c9ecc5bcd731",
+        "errors": [
+          "name 'math' is not defined"
+        ]
+      }
+    ]
+  },
+  "v3": {
+    "summary": {
+      "completed": 60,
+      "statuses": {
+        "pass": 46,
+        "runtime_error": 8,
+        "test_failure": 6
+      },
+      "unchanged_buggy_ast": 4,
+      "unique_tasks": 34,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 3446,
+          "repair_tokens": 60,
+          "repair_top1_correct": 55,
+          "completion_ce": 0.1604247508322992,
+          "repair_ce": 0.24162158966064454,
+          "other_ce": 0.15898594092984772,
+          "repair_top1_accuracy": 0.9166666666666666
+        },
+        "canonical": {
+          "tokens": 3333,
+          "repair_tokens": 60,
+          "repair_top1_correct": 54,
+          "completion_ce": 0.10063114074697875,
+          "repair_ce": 0.2180758794148763,
+          "other_ce": 0.0984781666192446,
+          "repair_top1_accuracy": 0.9
+        }
+      }
+    },
+    "runtime_errors": [
+      {
+        "example_id": "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519",
+        "errors": [
+          "maximum recursion depth exceeded"
+        ]
+      },
+      {
+        "example_id": "mbpp/full/train/627/1e11f6b608577c0e0ec6437668909ded67000fa9ea2a848e659f954063f132fa",
+        "errors": [
+          "maximum recursion depth exceeded"
+        ]
+      },
+      {
+        "example_id": "mbpp/full/train/663/fa9a6df10c412e97107d0a68bbb001615bad68826e713656a0d07322ab4370b7",
+        "errors": [
+          "name 'sys' is not defined"
+        ]
+      },
+      {
+        "example_id": "mbpp/full/train/663/46a3fcee72a4f791fe02e9f9caf3c5af239174f3830b82be502938e30c68b1cd",
+        "errors": [
+          "name 'sys' is not defined"
+        ]
+      },
+      {
+        "example_id": "mbpp/full/train/686/1036ad941156c9681e1e3c242b5b9bc97ccff4591b41fc0646518d94117ccbff",
+        "errors": [
+          "name 'defaultdict' is not defined"
+        ]
+      },
+      {
+        "example_id": "mbpp/full/train/709/0a5ab0fbecf82a985ed75dc1bf20ea53ef99825ec7e270c8bb44f6bd92319fd3",
+        "errors": [
+          "name 'defaultdict' is not defined"
+        ]
+      },
+      {
+        "example_id": "mbpp/full/train/717/9d75d689bcca9242304a20056a40d6ed31175a569eae19bfeece359193f31c0a",
+        "errors": [
+          "name 'math' is not defined"
+        ]
+      },
+      {
+        "example_id": "mbpp/full/train/717/cd7f1e271be0845cdbfc9a8465a67a11fac3715d97494fbf4650c9ecc5bcd731",
+        "errors": [
+          "name 'math' is not defined"
+        ]
+      }
+    ]
+  }
+}

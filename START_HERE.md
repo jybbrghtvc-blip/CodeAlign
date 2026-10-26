@@ -42,6 +42,8 @@ Docker 执行隔离已通过 7 项集成检查，加入评测、训练、导入�
 
 阅读 [偏好数据说明与真实样本](docs/lessons/07-preference-pilot.md)，记录在 `reports/preference_pilot.json` 和 `reports/preference_pilot_analysis.json`。完整候选与冻结对保存在本地 `outputs/preference_pilot_v1/`，本轮无参数更新，53 项检查通过。
 
-下一阶段按 [扩容计划](docs/experiments/preference-expansion-plan.md)，扩大到 60 个修复输入并加入原模型候选，提高正负样本覆盖。两套标签仍使用同一候选池，DPO 参考策略保持 SFT v1；开发题与独立最终测试继续分开。
+此前计划（当前暂缓）按 [扩容计划](docs/experiments/preference-expansion-plan.md)，扩大到 60 个修复输入并加入原模型候选，提高正负样本覆盖。两套标签仍使用同一候选池，DPO 参考策略保持 SFT v1；开发题与独立最终测试继续分开。
 
 目标仓库现名为 jybbrghtvc-blip/CodeAlign（由 intern 改名，GitHub 仓库 ID 未变），已确认写权限。提交继续使用已授权的 GitHub 连接；本机 HTTPS Git 尚无可用凭据。浏览器登录、GitHub 连接与本机 Git 登录分别管理。
+
+当前优先任务：先把 SFT 做好，暂停 DPO 扩容。完整训练集诊断为原模型 29/60、v1 46/60；关键位置加权 v3 仍为 46/60，开发题仍为 13/20。关键位置预测改善不能替代整题执行通过。60 项检查通过，阅读 [本次诊断](docs/lessons/08-sft-training-diagnosis.md)。

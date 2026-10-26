@@ -72,6 +72,26 @@ class TrainingTests(unittest.TestCase):
             for key, value in tree_flatten(restored.parameters()):
                 self.assertLess(mx.max(mx.abs(value - expected[key])).item(), 1e-7)
 
+    def test_weighted_accumulation_matches_joint_weighted_ce(self):
+        from codealign.objectives import sft_loss
+        mx.random.seed(7)
+        model = TinyModel()
+        examples = [{'tokens': [0, 1, 2], 'mask': [0, 1], 'weights': [0, 20]},
+                    {'tokens': [3, 4, 5, 6], 'mask': [1, 1, 1], 'weights': [1, 1, 1]}]
+        loss, grads, count = accumulate_gradients(model, examples, nn.value_and_grad(model, completion_loss))
+
+        def joint(current):
+            logits = mx.concatenate([current(mx.array(e['tokens'][:-1])[None, :]) for e in examples], axis=1)
+            targets = mx.array([[1, 2, 4, 5, 6]])
+            weights = mx.array([[0, 20, 1, 1, 1]], dtype=mx.float32)
+            return sft_loss(logits, targets, weights)
+
+        expected, reference = nn.value_and_grad(model, joint)(model)
+        self.assertEqual(count, 23)
+        self.assertAlmostEqual(loss.item(), expected.item(), places=6)
+        for (_, left), (_, right) in zip(tree_flatten(grads), tree_flatten(reference)):
+            self.assertLess(mx.max(mx.abs(left - right)).item(), 1e-6)
+
     def test_metal_accumulation_with_float_matmul_tolerance(self):
         if not mx.metal.is_available():
             self.skipTest('Metal is unavailable')
