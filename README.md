@@ -2,7 +2,7 @@
 
 执行反馈驱动的小模型代码修复后训练实验。研究单元测试的质量如何影响偏好标签，以及 SFT + DPO 是否能提高未见问题上的修复成功率。
 
-已完成基础模型与两轮小规模 LoRA-SFT 对照：同一份 34 道训练问题、60 条修复样本，每轮 2 个 epoch、60 次更新。固定 20 道开发题上，原模型 14/20（70%），裸代码目标 SFT v1 为 13/20（65%），仅增加目标代码块包装的 v2 为 12/20（60%）。v2 的导入错误由 3 题降至 0，仍未取得总体成功率收益。首批偏好候选审计已完成。当前优先解决 SFT，暂缓 DPO 扩容；完整训练集诊断及关键位置加权对照见第八步，60 项检查通过。
+已完成原模型基线、目标包装与关键位置权重的四格对照，以及固定 8-epoch SFT 拟合检查。最新 v5 在 34 道原题派生的全部 60 条训练输入上通过 60/60，但同一开发集仍为 13/20，原模型为 14/20。训练拟合已跑通，尚未取得泛化净收益。62 项检查通过；已筛选另 40 道训练候选，待语义审核和新增边界检查。当前优先扩充可靠 SFT 数据，DPO 暂缓，独立最终测试尚未进行。
 
 ## 本地环境
 
@@ -127,7 +127,22 @@ v2 保留为格式消融，不替换原 SFT 主线。
 
 已完成仅提高关键 token 权重的 v3 对照：关键位置教师强制 top-1 从 47/60 提至 55/60，但训练输入和开发题通过数仍分别为 46/60、13/20。局部 loss 改善没有变成完整修复收益。
 
-详见 [完整训练集诊断](docs/lessons/08-sft-training-diagnosis.md) 与 [v3 事前计划](docs/experiments/sft-v3-repair-weight-plan.md)。下一项补齐目标包装与关键权重的对照；暂缓 DPO，仍以完整执行通过率验收 SFT。
+详见 [完整训练集诊断](docs/lessons/08-sft-training-diagnosis.md) 与 [v3 事前计划](docs/experiments/sft-v3-repair-weight-plan.md)。后续四格对照和拟合检查已完成，结果见第九步；继续暂缓 DPO。
+
+## 第九步 区分训练拟合与泛化
+
+代码块与关键权重组合 v4 在训练输入通过 51/60，开发仍为 13/20。固定将训练延长至 8 遍、240 次更新的 v5，训练输入通过 60/60，开发仍为 13/20。不能把训练集满分写成模型效果提升。
+
+```sh
+.venv/bin/python scripts/train_sft.py --config configs/sft_v5_fit_budget.json --output adapters/sft_v5_fit_budget_new
+.venv/bin/python scripts/prepare_sft_expansion_review.py
+```
+
+另 40 道候选只使用原训练划分、按稳定哈希选取，16 道含导入。它们已通过原有检查，仍需需求核对及独立边界测试，尚未进入训练。
+
+详见 [本轮结果与下一步](docs/lessons/09-sft-fit-and-generalization.md)、`reports/sft_controls_summary.json` 和 `reports/sft_controls_verification.json`。普通 SFT 路径另外重放前 4 步，损失、LoRA、优化器和随机状态精确复现；62 项检查通过。
+
+![训练拟合与开发成绩](reports/figures/sft_controls.svg)
 
 ## 项目路线
 

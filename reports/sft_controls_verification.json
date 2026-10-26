@@ -1,0 +1,26 @@
+{
+  "checks_passed": 62,
+  "container_tests_enabled": true,
+  "test_command": "CODEALIGN_RUN_CONTAINER_TESTS=1 .venv/bin/python -m unittest discover -s tests",
+  "completed_train_eval_diagnostic_resumes_no_repeated_work": true,
+  "changed_adapter_diagnostic_resume_rejected": true,
+  "rejected_resume_changed_no_protocol_results_or_report_files": true,
+  "ordinary_raw_path_four_updates_exact_match": {
+    "purpose": "engineering parity check, separate from the planned 60-step format experiment",
+    "validation_optimizer_updates": 4,
+    "initial_metrics_exact_match": true,
+    "first_four_update_losses_gradients_and_order_exact_match": true,
+    "lora_parameter_max_error": 0.0,
+    "optimizer_and_rng_array_values_exact_match": true,
+    "checkpoint_adapter_file_sha256_equal": true,
+    "raw_validation_protocol_sha256": "a20c521f9a1807f75c80bb31bcc81fc6f598ff4656d079eacca4c1877c11ef64",
+    "historical_v1_protocol_sha256": "ab0e334712b48e8af35d26878d2fcd24b81c47a5257af19ab0cc9a6c78b579d9"
+  },
+  "v4_v5_training_adapter_hashes_equal_evaluation": true,
+  "fenced_targets_equal_v2_v4_v5": true,
+  "v5_actual_completion_exposure_four_times_v4": true,
+  "new_candidates_source_check_passed": 40,
+  "new_candidates_semantic_review_complete": 0,
+  "dpo_training_performed": false,
+  "independent_final_test_performed": false
+}

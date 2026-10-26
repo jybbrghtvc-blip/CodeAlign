@@ -1,5 +1,9 @@
 # 当前进度
 
+当前重点：**先把 SFT 做好，DPO 暂缓**。最新固定 8 遍训练在已见输入通过 60/60，但开发仍为 13/20，低于原模型 14/20；训练拟合已验证，泛化尚未取得净收益。已筛选另 40 道待审核训练候选，62 项检查通过。先读 [本轮结果](docs/lessons/09-sft-fit-and-generalization.md)。
+
+以下保留各阶段的实验记录。
+
 当前主线为 CodeAlign：执行反馈驱动的代码修复小模型后训练。见 [完整工作流](PROJECT_WORKFLOW.md)。
 
 已完成独立虚拟环境，安装 MLX-LM 0.31.3 和 MLX 0.32.4。Metal 可用性为 true，三元素张量平方和为 14.0。完整依赖见 requirements-lock.txt。
@@ -46,4 +50,4 @@ Docker 执行隔离已通过 7 项集成检查，加入评测、训练、导入�
 
 目标仓库现名为 jybbrghtvc-blip/CodeAlign（由 intern 改名，GitHub 仓库 ID 未变），已确认写权限。提交继续使用已授权的 GitHub 连接；本机 HTTPS Git 尚无可用凭据。浏览器登录、GitHub 连接与本机 Git 登录分别管理。
 
-当前优先任务：先把 SFT 做好，暂停 DPO 扩容。完整训练集诊断为原模型 29/60、v1 46/60；关键位置加权 v3 仍为 46/60，开发题仍为 13/20。关键位置预测改善不能替代整题执行通过。60 项检查通过，阅读 [本次诊断](docs/lessons/08-sft-training-diagnosis.md)。
+v3 阶段的完整训练集诊断见 [第八步](docs/lessons/08-sft-training-diagnosis.md)；后续 v4/v5 及 40 道候选筛选见 [第九步](docs/lessons/09-sft-fit-and-generalization.md)。

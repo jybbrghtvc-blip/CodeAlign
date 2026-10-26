@@ -75,10 +75,10 @@ def edit_spans(correct, buggy):
     return edits
 
 
-def focus_mask(tokenizer, prompt, correct, buggy, encoded, completion_prefix=''):
+def focus_mask(tokenizer, prompt, correct, buggy, encoded, completion_prefix='', completion_suffix=''):
     """Align semantic edit spans to the exact chat-template token positions."""
     full_text = tokenizer.apply_chat_template([{'role': 'user', 'content': prompt},
-                    {'role': 'assistant', 'content': completion_prefix + correct}], tokenize=False)
+                    {'role': 'assistant', 'content': completion_prefix + correct + completion_suffix}], tokenize=False)
     prefix_text = tokenizer.apply_chat_template([{'role': 'user', 'content': prompt}],
                                                 tokenize=False, add_generation_prompt=True)
     body_start = len(prefix_text) + len(completion_prefix)

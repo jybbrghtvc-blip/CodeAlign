@@ -100,4 +100,4 @@
 - 目标仓库已从 intern 改名为 CodeAlign，仓库 ID 未变；当前远端为 https://github.com/jybbrghtvc-blip/CodeAlign.git，已确认同一账号下的写权限。
 - 首版及后续里程碑通过已授权的 GitHub 连接提交；本机 Git HTTPS 尚无可用凭据。后续变更继续保留历史，不强制覆盖远端。
 
-当前用户优先级为先改进 SFT，暂停 DPO 扩容。新增完整训练集生成诊断与关键 token 加权对照；v3 局部预测提高，完整修复尚无净收益，见 `docs/lessons/08-sft-training-diagnosis.md`。60 项检查通过。
+当前用户优先级为先改进 SFT，暂停 DPO 扩容。已完成完整训练集诊断、包装与关键权重四格对照、固定 8 遍拟合检查。v5 训练输入通过 60/60，开发仍为 13/20；尚无开发净收益。另 40 道新训练候选已通过源检查，待语义审核与新增边界测试，尚未加入训练。62 项检查通过，见 `docs/lessons/09-sft-fit-and-generalization.md`。

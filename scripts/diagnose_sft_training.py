@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from codealign.evaluation import extract_candidate, file_sha256, fingerprint
 from codealign.repair_focus import focus_mask
 from codealign.runner import load_execution_config, run_code
-from codealign.training_data import encode_completion
+from codealign.training_data import encode_completion, format_completion
 
 
 def write_json(path, value):
@@ -54,6 +54,8 @@ def main():
     parser.add_argument('--adapter', help='Omit for the original model')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--completion-format', choices=('raw_python', 'python_fence'), default='raw_python',
+                        help='Teacher-forced target wrapper only; generation prompt and scoring stay fixed')
     args = parser.parse_args()
     data = Path('data/sft_curated_v1')
     manifest = json.loads((data / 'manifest.json').read_text())
@@ -80,6 +82,7 @@ def main():
         'generation': {'temperature': 0, 'seed': 42, 'max_tokens': 512, 'timeout_seconds': 60,
                        'extra_eos_tokens': ['<|im_end|>'], 'attempts': 1},
         'teacher_forcing': 'raw reference and AST-equivalent ast.unparse reference; same prompt',
+        'teacher_forcing_completion_format': args.completion_format,
         'repair_mask': 'token offsets overlapping the single changed AST operator or integer in the gold module',
         'execution': execution,
         'implementation_sha256': {p: file_sha256(p) for p in (
@@ -125,8 +128,9 @@ def main():
     model.eval()
 
     def teacher_metrics(row, correct):
-        encoded = encode_completion(tokenizer, row['prompt'], correct, 1024)
-        focus = focus_mask(tokenizer, row['prompt'], correct, row['mutation']['code'], encoded)
+        encoded = encode_completion(tokenizer, row['prompt'], format_completion(correct, args.completion_format), 1024)
+        prefix, suffix = ('```python\n', '\n```') if args.completion_format == 'python_fence' else ('', '')
+        focus = focus_mask(tokenizer, row['prompt'], correct, row['mutation']['code'], encoded, prefix, suffix)
         tokens = mx.array(encoded['tokens'])
         logits = model(tokens[:-1][None, :]).astype(mx.float32)[0]
         gold_logit = mx.take_along_axis(logits, tokens[1:, None], axis=-1)[:, 0]

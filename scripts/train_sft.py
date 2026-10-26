@@ -57,8 +57,6 @@ def main():
     rows, dev_rows = read_jsonl(data / 'train.jsonl'), read_jsonl(dev / 'valid.jsonl')
     completion_format = config.get('completion_format', 'raw_python')
     repair_weight = config.get('repair_token_weight', 1)
-    if repair_weight != 1 and completion_format != 'raw_python':
-        raise ValueError('Repair weighting currently requires raw Python targets')
     formatted = [format_completion(row['completion'], completion_format) for row in rows]
     if len({row['example_id'] for row in rows}) != len(rows):
         raise RuntimeError('Duplicate training example IDs')
@@ -132,7 +130,9 @@ def main():
                for row, target in zip(rows, formatted)]
     if repair_weight != 1:
         for row, example in zip(rows, encoded):
-            focused = focus_mask(tokenizer, row['prompt'], row['completion'], row['mutation']['code'], example)
+            prefix, suffix = ('```python\n', '\n```') if completion_format == 'python_fence' else ('', '')
+            focused = focus_mask(tokenizer, row['prompt'], row['completion'], row['mutation']['code'],
+                                 example, prefix, suffix)
             example['weights'] = repair_weights(example['mask'], focused, repair_weight)
     raw_encoded = encoded if completion_format == 'raw_python' else [
         encode_completion(tokenizer, row['prompt'], row['completion'], config['max_seq_length']) for row in rows]

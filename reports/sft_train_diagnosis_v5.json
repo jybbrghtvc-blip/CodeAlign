@@ -1,0 +1,2337 @@
+{
+  "protocol_sha256": "d969f3cfa31ee266eefd1902da489c1d726c07a30e81106a997929c90c72ff9b",
+  "protocol": {
+    "scope": "seen training diagnostic; not a held-out score",
+    "dataset_sha256": "cd83a4f4cb47d09377e8a3403bc7e146de1f1c49fd121b9e6f6001897cc1fafb",
+    "example_ids": [
+      "mbpp/full/train/602/2436ec870b4bd21ac7ba56d38fbdfaecd1382f4de4f34336e778c16c056e0d67",
+      "mbpp/full/train/602/ae0ac38a227a2d6274cc6f1547d767542a758b501e4b5efcb9ed51ddb04b7521",
+      "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61",
+      "mbpp/full/train/608/532ac53779a830fb948f7c3dd3d944001f48b9ef25a42d8786f1bbc2890ec144",
+      "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce",
+      "mbpp/full/train/610/8eddb93b40918e33d09626c9f8400b8bd0f3cd84c403b36697923ea4e7a5d3dd",
+      "mbpp/full/train/615/2508dc50aa18c7c9ceab94077178501eec0cbe4f75dd51576d07027fdb089288",
+      "mbpp/full/train/616/ccfb587a504d21b5f24f0fb8f3ba6bf40984f409d2c75c7a93851fe55b71eb73",
+      "mbpp/full/train/625/87493cfd3ff83e7578c09f13e342bee1260898b5d95fe49846346b939abf195b",
+      "mbpp/full/train/625/32dd2dbe1b43906184ad51d7127b11c2386e0eab93124033c912e7759e09c90c",
+      "mbpp/full/train/626/650dfbc7ffbc5d6b52c2f0fcbbaf0ee5d51f0373816235d070271080b4bfade4",
+      "mbpp/full/train/626/322b0158e762c10f9c68ef823e109ff1ba0b94df3fe1d16fe61764e3949a6c7d",
+      "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519",
+      "mbpp/full/train/627/1e11f6b608577c0e0ec6437668909ded67000fa9ea2a848e659f954063f132fa",
+      "mbpp/full/train/629/758cf40d28c4923ee871f339384da09a48109f9a5e8c487f3503c08f4c93f968",
+      "mbpp/full/train/629/6c3cb73956e773236f3d2b4b4c2aeeeb331712b01441bae5289ed2ba8d216550",
+      "mbpp/full/train/630/5f5a1bc48a33dfcfb1ebdf2801cd21de294a613f38b18f84f431b5b35d904dae",
+      "mbpp/full/train/630/af20a23ecce28fc33284f63c749de7b70f10858ef75a078d1220d645cb0924ad",
+      "mbpp/full/train/632/e87b935d2a906ec27a6bf176083b654a51e7bcd21e9a352ab44c11958e2ca6a1",
+      "mbpp/full/train/632/c2ca15dc8a2fa74984158b65ae13f21016da9c972fd6370a4e9b5746e84cee5d",
+      "mbpp/full/train/633/f5d69b29e194be125f14bf7a0b12afd1325d74904052602070785e4dc11fa5b6",
+      "mbpp/full/train/633/07719636b8a4fe3d2bf97590c7f02b3f40b7877bf604aaca122e64a64f46910f",
+      "mbpp/full/train/634/4b371dc137c4b2192db90346528f2bd2199e33003c8fdeebec4db0058c34df6b",
+      "mbpp/full/train/634/22f90bfea321c201029e053d5b08c38e05a143cf1b0cbce0663136b372c60584",
+      "mbpp/full/train/636/0f15db9717ee214f75ccbd1b86ffb8ca4c129c603f6c8434d4338963150da663",
+      "mbpp/full/train/637/73d650d1b41f47826ddb117fd491a19a027aac5338564750897eb1b2e4e8a3ef",
+      "mbpp/full/train/641/004612cd48b5446719033419ef08ef6bbfc0c450b8b40d7d694a574aafaec824",
+      "mbpp/full/train/641/82d75044b22abc0f111bea3a880590ded847803555e6256a31b567e938218f80",
+      "mbpp/full/train/654/b38ba850cb94325cd1cb9f8e5f26ce7fb499bd3606ce75f85ec6dbb7cae39f71",
+      "mbpp/full/train/654/aba3b5f15109709905fd314df7abf9e3b59309389921d505fb9d4855a23d1000",
+      "mbpp/full/train/655/3a859c11b33a9cf2f1180a769da093507093ed567f565e76bf57c7c9d3f4b3c8",
+      "mbpp/full/train/655/0e93e14933262aeea25cb8ce2cdc1c4c6254a2f61cd2342c1850bacd7aa344a6",
+      "mbpp/full/train/656/13eb84131137e7dcfb56e9352024bbb68839b53ac73ad0519f44bc0119ed3be8",
+      "mbpp/full/train/656/15fdd3e6177d4ceda50764b86fffd2eab242651d0ce021814892692b70b2be95",
+      "mbpp/full/train/659/244914f9f5b7029bc99660acbebabdaff9b2d568b2e863f0eb2d1c9859481c6c",
+      "mbpp/full/train/659/d9774f7d2ac283249b4d55c0ac1027d5f044de43c5813a661eddcd05be05aebd",
+      "mbpp/full/train/663/fa9a6df10c412e97107d0a68bbb001615bad68826e713656a0d07322ab4370b7",
+      "mbpp/full/train/663/46a3fcee72a4f791fe02e9f9caf3c5af239174f3830b82be502938e30c68b1cd",
+      "mbpp/full/train/664/73a4db5b60f0e1e108985a29ea37b49c8afa3609e2378c96c13ab58c4604cd1a",
+      "mbpp/full/train/664/695f4d97fb3a6c6e996f94720203c6b7bb7ab6c9e052d57b4e077955ceb77ce4",
+      "mbpp/full/train/681/347e092af20aea5b8cb11f162fe553bf26047be58593555623870e3955327c85",
+      "mbpp/full/train/681/683e73c9b7774db26677999a4dc8f43f41bdc916ef859a4427e13628424b17f5",
+      "mbpp/full/train/685/b73956d3d3f3d85f13818583f79149e6225204f2fa71185911da3a72fb220c56",
+      "mbpp/full/train/685/abd8b7598989dd5156366985d58d4e18886158dfa6931fcf9951331f0a10560b",
+      "mbpp/full/train/686/1036ad941156c9681e1e3c242b5b9bc97ccff4591b41fc0646518d94117ccbff",
+      "mbpp/full/train/687/d14537985a1b2f21dc4eac79c4b9cf971fe5f9ecfe292d0a1a9e80b7ec980342",
+      "mbpp/full/train/687/71b24e57cf0f15de3e30640b2ab23bafdc3f78b712d93dcc8157cb254a485d8d",
+      "mbpp/full/train/695/a7b97068518f8787be2b7749a698bd68964665cac21495dd633144ecc5d16ef3",
+      "mbpp/full/train/697/e5aa7bf9f4646848018095c3633b3f88bb4126781f29663023faa98d28a83c13",
+      "mbpp/full/train/697/395a83bc4f94d36d789d241670a4536d277daef44ba610907c8b0c130d81ca4b",
+      "mbpp/full/train/700/f6896a489a1b01ad06bf34fc6a32ab3c865e7a0c495b05e8072c64ec7fd099b1",
+      "mbpp/full/train/700/2c327181c66aecf86a8976fbe57bd2e9191a014f582de3bf43d55d377ec91a1c",
+      "mbpp/full/train/701/80a7a1dcbd657b5ae679130037c98d2f583c158952b7f08c5483a40a3062ec1b",
+      "mbpp/full/train/701/2d50a52cb420662e15c4bde7808d415400e7320782b6c56b336d804f507951ea",
+      "mbpp/full/train/709/0a5ab0fbecf82a985ed75dc1bf20ea53ef99825ec7e270c8bb44f6bd92319fd3",
+      "mbpp/full/train/716/963da05e6af4a27225ef5cb6a5a694a529db9727c4be6f08cd14fdda90508a12",
+      "mbpp/full/train/716/878f638e856d41e2787c8bb8f1bddb84ea3b4212667e88fa4b9eea7fc101267c",
+      "mbpp/full/train/717/9d75d689bcca9242304a20056a40d6ed31175a569eae19bfeece359193f31c0a",
+      "mbpp/full/train/717/cd7f1e271be0845cdbfc9a8465a67a11fac3715d97494fbf4650c9ecc5bcd731",
+      "mbpp/full/train/718/c40c34e044a55b51dcca54b687f4f3608071e41024cf0ba74a18442ad437f368"
+    ],
+    "model_source": {
+      "repo_id": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+      "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+      "local_dir": "models/qwen2.5-coder-1.5b-instruct-4bit",
+      "upstream_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "weight_file": "model.safetensors",
+      "weight_bytes": 868628559,
+      "weight_sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+      "purpose": "one-step training smoke test, not performance evaluation",
+      "allow_patterns": [
+        "*.json",
+        "*.safetensors",
+        "*.txt",
+        "README.md"
+      ]
+    },
+    "model_files_sha256": {
+      "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+      "config.json": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+      "model.safetensors.index.json": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+      "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+      "tokenizer_config.json": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "model.safetensors": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58"
+    },
+    "adapter": "adapters/sft_v5_fit_budget",
+    "adapter_files_sha256": {
+      "adapters.safetensors": "bff3bef47b672ed4f583f28921fb3b8e794413ce2b6fc61b02007d3e85656d1b",
+      "adapter_config.json": "9ead15558ec087cbd19d4b5f3115c12ab9429599e0009a4e488f59b35328bc62"
+    },
+    "generation": {
+      "temperature": 0,
+      "seed": 42,
+      "max_tokens": 512,
+      "timeout_seconds": 60,
+      "extra_eos_tokens": [
+        "<|im_end|>"
+      ],
+      "attempts": 1
+    },
+    "teacher_forcing": "raw reference and AST-equivalent ast.unparse reference; same prompt",
+    "teacher_forcing_completion_format": "python_fence",
+    "repair_mask": "token offsets overlapping the single changed AST operator or integer in the gold module",
+    "execution": {
+      "image": "python@sha256:d98cc29d3266e535dd9da1099688d9cb3ca4753813571e071763d17725460962",
+      "wall_timeout_seconds": 8,
+      "cpu_seconds": 3,
+      "memory_mb": 256,
+      "output_limit_bytes": 65536,
+      "network": "none",
+      "read_only_rootfs": true,
+      "uid": "65534:65534",
+      "host_mounts": [],
+      "exclude_reference_task_ids": [
+        "mbpp/full/train/605"
+      ]
+    },
+    "implementation_sha256": {
+      "scripts/diagnose_sft_training.py": "19f90457a9e456d9f1a57e4f6304418fc0cdf341a3731e94357aec496bb59946",
+      "codealign/repair_focus.py": "585418df59e2264ff6ccb52cd479b72edbbbd759bf98510d2e0db830235612cd",
+      "codealign/training_data.py": "669f280127bbeb2c96bf4b8c0c6a10225b35a1dcab9834f91c6f37cb925cee37",
+      "codealign/evaluation.py": "3f585d4358bb15f4320507ea730f230d19b7b72ae92bc449de611a8539db1885",
+      "codealign/runner.py": "b39194d3cfd58cf6840c29bf4d6a6964e8595db9c74d445f0a59a94e7e8e43b9"
+    },
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.31.3",
+      "transformers": "5.20.2"
+    }
+  },
+  "summary": {
+    "completed": 60,
+    "statuses": {
+      "pass": 60
+    },
+    "unchanged_buggy_ast": 0,
+    "unique_tasks": 34,
+    "teacher_forcing": {
+      "raw": {
+        "tokens": 3719,
+        "repair_tokens": 60,
+        "repair_top1_correct": 60,
+        "completion_ce": 0.0013793910437612388,
+        "repair_ce": 0.00012788772583007812,
+        "other_ce": 0.0013999130987150156,
+        "repair_top1_accuracy": 1.0
+      },
+      "canonical": {
+        "tokens": 3618,
+        "repair_tokens": 60,
+        "repair_top1_correct": 57,
+        "completion_ce": 0.282771337223422,
+        "repair_ce": 0.37109025319417316,
+        "other_ce": 0.28128197944988487,
+        "repair_top1_accuracy": 0.95
+      }
+    }
+  },
+  "complete": true,
+  "results_sha256": "b627610f749de09fb4075156c727477788d3c83007b969af6a21c2b7f6de4f98",
+  "per_example": [
+    {
+      "example_id": "mbpp/full/train/602/2436ec870b4bd21ac7ba56d38fbdfaecd1382f4de4f34336e778c16c056e0d67",
+      "task_id": "mbpp/full/train/602",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 48,
+          "repair_tokens": 1,
+          "nll_sum": 0.02672576904296875,
+          "repair_nll_sum": 6.866455078125e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " >",
+              "top1": " >",
+              "nll": 6.866455078125e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 50,
+          "repair_tokens": 1,
+          "nll_sum": 22.165943145751953,
+          "repair_nll_sum": 0.00032806396484375,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " >",
+              "top1": " >",
+              "nll": 0.00032806396484375
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/602/ae0ac38a227a2d6274cc6f1547d767542a758b501e4b5efcb9ed51ddb04b7521",
+      "task_id": "mbpp/full/train/602",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 48,
+          "repair_tokens": 1,
+          "nll_sum": 0.03989601135253906,
+          "repair_nll_sum": 3.814697265625e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 3.814697265625e-06
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 50,
+          "repair_tokens": 1,
+          "nll_sum": 22.953807830810547,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61",
+      "task_id": "mbpp/full/train/608",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 118,
+          "repair_tokens": 1,
+          "nll_sum": 0.22310829162597656,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 0.0
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 123,
+          "repair_tokens": 1,
+          "nll_sum": 13.207246780395508,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/608/532ac53779a830fb948f7c3dd3d944001f48b9ef25a42d8786f1bbc2890ec144",
+      "task_id": "mbpp/full/train/608",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 118,
+          "repair_tokens": 1,
+          "nll_sum": 0.21590423583984375,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 0.0
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 123,
+          "repair_tokens": 1,
+          "nll_sum": 13.330772399902344,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce",
+      "task_id": "mbpp/full/train/610",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 31,
+          "repair_tokens": 1,
+          "nll_sum": 0.023588180541992188,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "-",
+              "top1": "-",
+              "nll": 0.0
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 31,
+          "repair_tokens": 1,
+          "nll_sum": 23.549503326416016,
+          "repair_nll_sum": 16.859375,
+          "repair_top1_correct": 0,
+          "repair_predictions": [
+            {
+              "gold": " -",
+              "top1": "-",
+              "nll": 16.859375
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/610/8eddb93b40918e33d09626c9f8400b8bd0f3cd84c403b36697923ea4e7a5d3dd",
+      "task_id": "mbpp/full/train/610",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 31,
+          "repair_tokens": 1,
+          "nll_sum": 0.020029067993164062,
+          "repair_nll_sum": 3.814697265625e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 3.814697265625e-06
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 31,
+          "repair_tokens": 1,
+          "nll_sum": 16.5482120513916,
+          "repair_nll_sum": 3.814697265625e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 3.814697265625e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/615/2508dc50aa18c7c9ceab94077178501eec0cbe4f75dd51576d07027fdb089288",
+      "task_id": "mbpp/full/train/615",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 33,
+          "repair_tokens": 1,
+          "nll_sum": 0.02922821044921875,
+          "repair_nll_sum": 2.288818359375e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " /",
+              "top1": " /",
+              "nll": 2.288818359375e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 33,
+          "repair_tokens": 1,
+          "nll_sum": 0.02922821044921875,
+          "repair_nll_sum": 2.288818359375e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " /",
+              "top1": " /",
+              "nll": 2.288818359375e-05
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/616/ccfb587a504d21b5f24f0fb8f3ba6bf40984f409d2c75c7a93851fe55b71eb73",
+      "task_id": "mbpp/full/train/616",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 53,
+          "repair_tokens": 1,
+          "nll_sum": 0.05348396301269531,
+          "repair_nll_sum": 7.62939453125e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " %",
+              "top1": " %",
+              "nll": 7.62939453125e-06
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 52,
+          "repair_tokens": 1,
+          "nll_sum": 25.945995330810547,
+          "repair_nll_sum": 3.814697265625e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " %",
+              "top1": " %",
+              "nll": 3.814697265625e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/625/87493cfd3ff83e7578c09f13e342bee1260898b5d95fe49846346b939abf195b",
+      "task_id": "mbpp/full/train/625",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 56,
+          "repair_tokens": 1,
+          "nll_sum": 0.011228561401367188,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 0.0
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 52,
+          "repair_tokens": 1,
+          "nll_sum": 7.125211715698242,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/625/32dd2dbe1b43906184ad51d7127b11c2386e0eab93124033c912e7759e09c90c",
+      "task_id": "mbpp/full/train/625",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 56,
+          "repair_tokens": 1,
+          "nll_sum": 0.009464263916015625,
+          "repair_nll_sum": 7.62939453125e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 7.62939453125e-06
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 52,
+          "repair_tokens": 1,
+          "nll_sum": 7.155862808227539,
+          "repair_nll_sum": 3.0517578125e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 3.0517578125e-05
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/626/650dfbc7ffbc5d6b52c2f0fcbbaf0ee5d51f0373816235d070271080b4bfade4",
+      "task_id": "mbpp/full/train/626",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 32,
+          "repair_tokens": 1,
+          "nll_sum": 0.038753509521484375,
+          "repair_nll_sum": 0.000194549560546875,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " <",
+              "top1": " <",
+              "nll": 0.000194549560546875
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 29,
+          "repair_tokens": 1,
+          "nll_sum": 10.007085800170898,
+          "repair_nll_sum": 0.000934600830078125,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " <",
+              "top1": " <",
+              "nll": 0.000934600830078125
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/626/322b0158e762c10f9c68ef823e109ff1ba0b94df3fe1d16fe61764e3949a6c7d",
+      "task_id": "mbpp/full/train/626",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 32,
+          "repair_tokens": 1,
+          "nll_sum": 0.03135871887207031,
+          "repair_nll_sum": 5.7220458984375e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " *",
+              "top1": " *",
+              "nll": 5.7220458984375e-06
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 29,
+          "repair_tokens": 1,
+          "nll_sum": 10.69386100769043,
+          "repair_nll_sum": 4.57763671875e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " *",
+              "top1": " *",
+              "nll": 4.57763671875e-05
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519",
+      "task_id": "mbpp/full/train/627",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 92,
+          "repair_tokens": 1,
+          "nll_sum": 0.06992912292480469,
+          "repair_nll_sum": 4.1961669921875e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " >",
+              "top1": " >",
+              "nll": 4.1961669921875e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 89,
+          "repair_tokens": 1,
+          "nll_sum": 17.088687896728516,
+          "repair_nll_sum": 0.001922607421875,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " >",
+              "top1": " >",
+              "nll": 0.001922607421875
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/627/1e11f6b608577c0e0ec6437668909ded67000fa9ea2a848e659f954063f132fa",
+      "task_id": "mbpp/full/train/627",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 92,
+          "repair_tokens": 1,
+          "nll_sum": 0.0508880615234375,
+          "repair_nll_sum": 0.000324249267578125,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " +",
+              "top1": " +",
+              "nll": 0.000324249267578125
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 89,
+          "repair_tokens": 1,
+          "nll_sum": 19.36090850830078,
+          "repair_nll_sum": 0.00437164306640625,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " +",
+              "top1": " +",
+              "nll": 0.00437164306640625
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/629/758cf40d28c4923ee871f339384da09a48109f9a5e8c487f3503c08f4c93f968",
+      "task_id": "mbpp/full/train/629",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 48,
+          "repair_tokens": 1,
+          "nll_sum": 0.012472152709960938,
+          "repair_nll_sum": 3.814697265625e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " ==",
+              "top1": " ==",
+              "nll": 3.814697265625e-06
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 42,
+          "repair_tokens": 1,
+          "nll_sum": 13.599784851074219,
+          "repair_nll_sum": 0.000110626220703125,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " ==",
+              "top1": " ==",
+              "nll": 0.000110626220703125
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/629/6c3cb73956e773236f3d2b4b4c2aeeeb331712b01441bae5289ed2ba8d216550",
+      "task_id": "mbpp/full/train/629",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 48,
+          "repair_tokens": 1,
+          "nll_sum": 0.014673233032226562,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " %",
+              "top1": " %",
+              "nll": 0.0
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 42,
+          "repair_tokens": 1,
+          "nll_sum": 14.315071105957031,
+          "repair_nll_sum": 3.814697265625e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " %",
+              "top1": " %",
+              "nll": 3.814697265625e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/630/5f5a1bc48a33dfcfb1ebdf2801cd21de294a613f38b18f84f431b5b35d904dae",
+      "task_id": "mbpp/full/train/630",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 94,
+          "repair_tokens": 1,
+          "nll_sum": 0.10150146484375,
+          "repair_nll_sum": 0.00018310546875,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " -",
+              "top1": " -",
+              "nll": 0.00018310546875
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 87,
+          "repair_tokens": 1,
+          "nll_sum": 25.035009384155273,
+          "repair_nll_sum": 0.0007457733154296875,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " -",
+              "top1": " -",
+              "nll": 0.0007457733154296875
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/630/af20a23ecce28fc33284f63c749de7b70f10858ef75a078d1220d645cb0924ad",
+      "task_id": "mbpp/full/train/630",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 94,
+          "repair_tokens": 1,
+          "nll_sum": 0.08769798278808594,
+          "repair_nll_sum": 0.0005474090576171875,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " +",
+              "top1": " +",
+              "nll": 0.0005474090576171875
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 87,
+          "repair_tokens": 1,
+          "nll_sum": 23.38644790649414,
+          "repair_nll_sum": 0.000598907470703125,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " +",
+              "top1": " +",
+              "nll": 0.000598907470703125
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/632/e87b935d2a906ec27a6bf176083b654a51e7bcd21e9a352ab44c11958e2ca6a1",
+      "task_id": "mbpp/full/train/632",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 53,
+          "repair_tokens": 1,
+          "nll_sum": 0.027347564697265625,
+          "repair_nll_sum": 5.340576171875e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 5.340576171875e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 52,
+          "repair_tokens": 1,
+          "nll_sum": 11.87287712097168,
+          "repair_nll_sum": 5.340576171875e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 5.340576171875e-05
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/632/c2ca15dc8a2fa74984158b65ae13f21016da9c972fd6370a4e9b5746e84cee5d",
+      "task_id": "mbpp/full/train/632",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 53,
+          "repair_tokens": 1,
+          "nll_sum": 0.028339385986328125,
+          "repair_nll_sum": 0.00017547607421875,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " !=",
+              "top1": " !=",
+              "nll": 0.00017547607421875
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 52,
+          "repair_tokens": 1,
+          "nll_sum": 11.233407974243164,
+          "repair_nll_sum": 0.00022125244140625,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " !=",
+              "top1": " !=",
+              "nll": 0.00022125244140625
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/633/f5d69b29e194be125f14bf7a0b12afd1325d74904052602070785e4dc11fa5b6",
+      "task_id": "mbpp/full/train/633",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 64,
+          "repair_tokens": 1,
+          "nll_sum": 0.045379638671875,
+          "repair_nll_sum": 7.62939453125e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 7.62939453125e-06
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 60,
+          "repair_tokens": 1,
+          "nll_sum": 18.789775848388672,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/633/07719636b8a4fe3d2bf97590c7f02b3f40b7877bf604aaca122e64a64f46910f",
+      "task_id": "mbpp/full/train/633",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 64,
+          "repair_tokens": 1,
+          "nll_sum": 0.06540298461914062,
+          "repair_nll_sum": 2.288818359375e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 2.288818359375e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 60,
+          "repair_tokens": 1,
+          "nll_sum": 19.50599479675293,
+          "repair_nll_sum": 1.1444091796875e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 1.1444091796875e-05
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/634/4b371dc137c4b2192db90346528f2bd2199e33003c8fdeebec4db0058c34df6b",
+      "task_id": "mbpp/full/train/634",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 59,
+          "repair_tokens": 1,
+          "nll_sum": 0.37375450134277344,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 0.0
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 58,
+          "repair_tokens": 1,
+          "nll_sum": 20.814495086669922,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/634/22f90bfea321c201029e053d5b08c38e05a143cf1b0cbce0663136b372c60584",
+      "task_id": "mbpp/full/train/634",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 59,
+          "repair_tokens": 1,
+          "nll_sum": 0.3665046691894531,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 0.0
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 58,
+          "repair_tokens": 1,
+          "nll_sum": 19.592628479003906,
+          "repair_nll_sum": 3.4332275390625e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 3.4332275390625e-05
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/636/0f15db9717ee214f75ccbd1b86ffb8ca4c129c603f6c8434d4338963150da663",
+      "task_id": "mbpp/full/train/636",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 38,
+          "repair_tokens": 1,
+          "nll_sum": 0.12185287475585938,
+          "repair_nll_sum": 0.000118255615234375,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " ==",
+              "top1": " ==",
+              "nll": 0.000118255615234375
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 35,
+          "repair_tokens": 1,
+          "nll_sum": 19.787818908691406,
+          "repair_nll_sum": 0.0061359405517578125,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " ==",
+              "top1": " ==",
+              "nll": 0.0061359405517578125
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/637/73d650d1b41f47826ddb117fd491a19a027aac5338564750897eb1b2e4e8a3ef",
+      "task_id": "mbpp/full/train/637",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 40,
+          "repair_tokens": 1,
+          "nll_sum": 0.1277618408203125,
+          "repair_nll_sum": 1.9073486328125e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " ==",
+              "top1": " ==",
+              "nll": 1.9073486328125e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 38,
+          "repair_tokens": 1,
+          "nll_sum": 16.223098754882812,
+          "repair_nll_sum": 0.0003662109375,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " ==",
+              "top1": " ==",
+              "nll": 0.0003662109375
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/641/004612cd48b5446719033419ef08ef6bbfc0c450b8b40d7d694a574aafaec824",
+      "task_id": "mbpp/full/train/641",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 29,
+          "repair_tokens": 1,
+          "nll_sum": 0.043338775634765625,
+          "repair_nll_sum": 0.0001678466796875,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " /",
+              "top1": " /",
+              "nll": 0.0001678466796875
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 29,
+          "repair_tokens": 1,
+          "nll_sum": 10.979471206665039,
+          "repair_nll_sum": 0.00032806396484375,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " /",
+              "top1": " /",
+              "nll": 0.00032806396484375
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/641/82d75044b22abc0f111bea3a880590ded847803555e6256a31b567e938218f80",
+      "task_id": "mbpp/full/train/641",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 29,
+          "repair_tokens": 1,
+          "nll_sum": 0.0522613525390625,
+          "repair_nll_sum": 5.7220458984375e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " *",
+              "top1": " *",
+              "nll": 5.7220458984375e-06
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 29,
+          "repair_tokens": 1,
+          "nll_sum": 10.735050201416016,
+          "repair_nll_sum": 9.5367431640625e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " *",
+              "top1": " *",
+              "nll": 9.5367431640625e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/654/b38ba850cb94325cd1cb9f8e5f26ce7fb499bd3606ce75f85ec6dbb7cae39f71",
+      "task_id": "mbpp/full/train/654",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 25,
+          "repair_tokens": 1,
+          "nll_sum": 0.005573272705078125,
+          "repair_nll_sum": 3.0517578125e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "*(",
+              "top1": "*(",
+              "nll": 3.0517578125e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 29,
+          "repair_tokens": 1,
+          "nll_sum": 28.058469772338867,
+          "repair_nll_sum": 0.6954994201660156,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " *",
+              "top1": " *",
+              "nll": 0.6954994201660156
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/654/aba3b5f15109709905fd314df7abf9e3b59309389921d505fb9d4855a23d1000",
+      "task_id": "mbpp/full/train/654",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 25,
+          "repair_tokens": 1,
+          "nll_sum": 0.0058803558349609375,
+          "repair_nll_sum": 1.9073486328125e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "2",
+              "top1": "2",
+              "nll": 1.9073486328125e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 29,
+          "repair_tokens": 1,
+          "nll_sum": 28.333948135375977,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "2",
+              "top1": "2",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/655/3a859c11b33a9cf2f1180a769da093507093ed567f565e76bf57c7c9d3f4b3c8",
+      "task_id": "mbpp/full/train/655",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 52,
+          "repair_tokens": 1,
+          "nll_sum": 0.11996269226074219,
+          "repair_nll_sum": 2.288818359375e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 2.288818359375e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 52,
+          "repair_tokens": 1,
+          "nll_sum": 24.16176414489746,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/655/0e93e14933262aeea25cb8ce2cdc1c4c6254a2f61cd2342c1850bacd7aa344a6",
+      "task_id": "mbpp/full/train/655",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 52,
+          "repair_tokens": 1,
+          "nll_sum": 0.1298694610595703,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 0.0
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 52,
+          "repair_tokens": 1,
+          "nll_sum": 22.41961097717285,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/656/13eb84131137e7dcfb56e9352024bbb68839b53ac73ad0519f44bc0119ed3be8",
+      "task_id": "mbpp/full/train/656",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 58,
+          "repair_tokens": 1,
+          "nll_sum": 0.05613517761230469,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 0.0
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 55,
+          "repair_tokens": 1,
+          "nll_sum": 12.431583404541016,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/656/15fdd3e6177d4ceda50764b86fffd2eab242651d0ce021814892692b70b2be95",
+      "task_id": "mbpp/full/train/656",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 58,
+          "repair_tokens": 1,
+          "nll_sum": 0.05518913269042969,
+          "repair_nll_sum": 0.0005016326904296875,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " +",
+              "top1": " +",
+              "nll": 0.0005016326904296875
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 55,
+          "repair_tokens": 1,
+          "nll_sum": 12.29719352722168,
+          "repair_nll_sum": 0.011049270629882812,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " +",
+              "top1": " +",
+              "nll": 0.011049270629882812
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/659/244914f9f5b7029bc99660acbebabdaff9b2d568b2e863f0eb2d1c9859481c6c",
+      "task_id": "mbpp/full/train/659",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 81,
+          "repair_tokens": 1,
+          "nll_sum": 0.021213531494140625,
+          "repair_nll_sum": 0.0002269744873046875,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " +",
+              "top1": " +",
+              "nll": 0.0002269744873046875
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 74,
+          "repair_tokens": 1,
+          "nll_sum": 6.563623428344727,
+          "repair_nll_sum": 0.019327163696289062,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " +",
+              "top1": " +",
+              "nll": 0.019327163696289062
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/659/d9774f7d2ac283249b4d55c0ac1027d5f044de43c5813a661eddcd05be05aebd",
+      "task_id": "mbpp/full/train/659",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 81,
+          "repair_tokens": 1,
+          "nll_sum": 0.031045913696289062,
+          "repair_nll_sum": 0.000667572021484375,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 0.000667572021484375
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 74,
+          "repair_tokens": 1,
+          "nll_sum": 6.581155776977539,
+          "repair_nll_sum": 0.0010986328125,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 0.0010986328125
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/663/fa9a6df10c412e97107d0a68bbb001615bad68826e713656a0d07322ab4370b7",
+      "task_id": "mbpp/full/train/663",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 76,
+          "repair_tokens": 1,
+          "nll_sum": 0.075347900390625,
+          "repair_nll_sum": 5.7220458984375e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " +",
+              "top1": " +",
+              "nll": 5.7220458984375e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 69,
+          "repair_tokens": 1,
+          "nll_sum": 29.462112426757812,
+          "repair_nll_sum": 0.000148773193359375,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " +",
+              "top1": " +",
+              "nll": 0.000148773193359375
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/663/46a3fcee72a4f791fe02e9f9caf3c5af239174f3830b82be502938e30c68b1cd",
+      "task_id": "mbpp/full/train/663",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 76,
+          "repair_tokens": 1,
+          "nll_sum": 0.06826210021972656,
+          "repair_nll_sum": 0.0001373291015625,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " ==",
+              "top1": " ==",
+              "nll": 0.0001373291015625
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 69,
+          "repair_tokens": 1,
+          "nll_sum": 27.534605026245117,
+          "repair_nll_sum": 0.00067901611328125,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " ==",
+              "top1": " ==",
+              "nll": 0.00067901611328125
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/664/73a4db5b60f0e1e108985a29ea37b49c8afa3609e2378c96c13ab58c4604cd1a",
+      "task_id": "mbpp/full/train/664",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 87,
+          "repair_tokens": 1,
+          "nll_sum": 0.373565673828125,
+          "repair_nll_sum": 0.000518798828125,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "!=",
+              "top1": "!=",
+              "nll": 0.000518798828125
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 81,
+          "repair_tokens": 1,
+          "nll_sum": 17.19770050048828,
+          "repair_nll_sum": 0.034862518310546875,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " !=",
+              "top1": " !=",
+              "nll": 0.034862518310546875
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/664/695f4d97fb3a6c6e996f94720203c6b7bb7ab6c9e052d57b4e077955ceb77ce4",
+      "task_id": "mbpp/full/train/664",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 87,
+          "repair_tokens": 1,
+          "nll_sum": 0.3285636901855469,
+          "repair_nll_sum": 1.9073486328125e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 1.9073486328125e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 81,
+          "repair_tokens": 1,
+          "nll_sum": 17.053775787353516,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/681/347e092af20aea5b8cb11f162fe553bf26047be58593555623870e3955327c85",
+      "task_id": "mbpp/full/train/681",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 75,
+          "repair_tokens": 1,
+          "nll_sum": 0.12506484985351562,
+          "repair_nll_sum": 1.1444091796875e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " ==",
+              "top1": " ==",
+              "nll": 1.1444091796875e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 65,
+          "repair_tokens": 1,
+          "nll_sum": 15.514142990112305,
+          "repair_nll_sum": 0.02472686767578125,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " ==",
+              "top1": " ==",
+              "nll": 0.02472686767578125
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/681/683e73c9b7774db26677999a4dc8f43f41bdc916ef859a4427e13628424b17f5",
+      "task_id": "mbpp/full/train/681",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 75,
+          "repair_tokens": 1,
+          "nll_sum": 0.12236213684082031,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "3",
+              "top1": "3",
+              "nll": 0.0
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 65,
+          "repair_tokens": 1,
+          "nll_sum": 15.959274291992188,
+          "repair_nll_sum": 5.340576171875e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "3",
+              "top1": "3",
+              "nll": 5.340576171875e-05
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/685/b73956d3d3f3d85f13818583f79149e6225204f2fa71185911da3a72fb220c56",
+      "task_id": "mbpp/full/train/685",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 120,
+          "repair_tokens": 1,
+          "nll_sum": 0.24645614624023438,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "2",
+              "top1": "2",
+              "nll": 0.0
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 113,
+          "repair_tokens": 1,
+          "nll_sum": 10.387632369995117,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "2",
+              "top1": "2",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/685/abd8b7598989dd5156366985d58d4e18886158dfa6931fcf9951331f0a10560b",
+      "task_id": "mbpp/full/train/685",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 120,
+          "repair_tokens": 1,
+          "nll_sum": 0.21732139587402344,
+          "repair_nll_sum": 2.6702880859375e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 2.6702880859375e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 113,
+          "repair_tokens": 1,
+          "nll_sum": 10.451944351196289,
+          "repair_nll_sum": 0.000423431396484375,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 0.000423431396484375
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/686/1036ad941156c9681e1e3c242b5b9bc97ccff4591b41fc0646518d94117ccbff",
+      "task_id": "mbpp/full/train/686",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 48,
+          "repair_tokens": 1,
+          "nll_sum": 0.056919097900390625,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 0.0
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 47,
+          "repair_tokens": 1,
+          "nll_sum": 23.92378807067871,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/687/d14537985a1b2f21dc4eac79c4b9cf971fe5f9ecfe292d0a1a9e80b7ec980342",
+      "task_id": "mbpp/full/train/687",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 64,
+          "repair_tokens": 1,
+          "nll_sum": 0.05059242248535156,
+          "repair_nll_sum": 1.1444091796875e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " ==",
+              "top1": " ==",
+              "nll": 1.1444091796875e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 67,
+          "repair_tokens": 1,
+          "nll_sum": 19.957094192504883,
+          "repair_nll_sum": 1.1444091796875e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " ==",
+              "top1": " ==",
+              "nll": 1.1444091796875e-05
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/687/71b24e57cf0f15de3e30640b2ab23bafdc3f78b712d93dcc8157cb254a485d8d",
+      "task_id": "mbpp/full/train/687",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 64,
+          "repair_tokens": 1,
+          "nll_sum": 0.04911994934082031,
+          "repair_nll_sum": 3.814697265625e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 3.814697265625e-06
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 67,
+          "repair_tokens": 1,
+          "nll_sum": 19.536813735961914,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/695/a7b97068518f8787be2b7749a698bd68964665cac21495dd633144ecc5d16ef3",
+      "task_id": "mbpp/full/train/695",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 47,
+          "repair_tokens": 1,
+          "nll_sum": 0.10196113586425781,
+          "repair_nll_sum": 3.814697265625e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " <",
+              "top1": " <",
+              "nll": 3.814697265625e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 47,
+          "repair_tokens": 1,
+          "nll_sum": 22.12473487854004,
+          "repair_nll_sum": 0.00011444091796875,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " <",
+              "top1": " <",
+              "nll": 0.00011444091796875
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/697/e5aa7bf9f4646848018095c3633b3f88bb4126781f29663023faa98d28a83c13",
+      "task_id": "mbpp/full/train/697",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 39,
+          "repair_tokens": 1,
+          "nll_sum": 0.049335479736328125,
+          "repair_nll_sum": 3.814697265625e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " ==",
+              "top1": " ==",
+              "nll": 3.814697265625e-06
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 38,
+          "repair_tokens": 1,
+          "nll_sum": 19.124197006225586,
+          "repair_nll_sum": 0.0003814697265625,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " ==",
+              "top1": " ==",
+              "nll": 0.0003814697265625
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/697/395a83bc4f94d36d789d241670a4536d277daef44ba610907c8b0c130d81ca4b",
+      "task_id": "mbpp/full/train/697",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 39,
+          "repair_tokens": 1,
+          "nll_sum": 0.03156471252441406,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "%",
+              "top1": "%",
+              "nll": 0.0
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 38,
+          "repair_tokens": 1,
+          "nll_sum": 20.199359893798828,
+          "repair_nll_sum": 3.51458740234375,
+          "repair_top1_correct": 0,
+          "repair_predictions": [
+            {
+              "gold": " %",
+              "top1": "%",
+              "nll": 3.51458740234375
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/700/f6896a489a1b01ad06bf34fc6a32ab3c865e7a0c495b05e8072c64ec7fd099b1",
+      "task_id": "mbpp/full/train/700",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 46,
+          "repair_tokens": 1,
+          "nll_sum": 0.03759765625,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 0.0
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 47,
+          "repair_tokens": 1,
+          "nll_sum": 7.265693664550781,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/700/2c327181c66aecf86a8976fbe57bd2e9191a014f582de3bf43d55d377ec91a1c",
+      "task_id": "mbpp/full/train/700",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 46,
+          "repair_tokens": 1,
+          "nll_sum": 0.031764984130859375,
+          "repair_nll_sum": 3.814697265625e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " <=",
+              "top1": " <=",
+              "nll": 3.814697265625e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 47,
+          "repair_tokens": 1,
+          "nll_sum": 7.417598724365234,
+          "repair_nll_sum": 4.00543212890625e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " <=",
+              "top1": " <=",
+              "nll": 4.00543212890625e-05
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/701/80a7a1dcbd657b5ae679130037c98d2f583c158952b7f08c5483a40a3062ec1b",
+      "task_id": "mbpp/full/train/701",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 62,
+          "repair_tokens": 1,
+          "nll_sum": 0.06482124328613281,
+          "repair_nll_sum": 0.0005245208740234375,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 0.0005245208740234375
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 63,
+          "repair_tokens": 1,
+          "nll_sum": 8.306570053100586,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/701/2d50a52cb420662e15c4bde7808d415400e7320782b6c56b336d804f507951ea",
+      "task_id": "mbpp/full/train/701",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 62,
+          "repair_tokens": 1,
+          "nll_sum": 0.05511283874511719,
+          "repair_nll_sum": 0.000514984130859375,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " ==",
+              "top1": " ==",
+              "nll": 0.000514984130859375
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 63,
+          "repair_tokens": 1,
+          "nll_sum": 7.955329895019531,
+          "repair_nll_sum": 0.001003265380859375,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " ==",
+              "top1": " ==",
+              "nll": 0.001003265380859375
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/709/0a5ab0fbecf82a985ed75dc1bf20ea53ef99825ec7e270c8bb44f6bd92319fd3",
+      "task_id": "mbpp/full/train/709",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 78,
+          "repair_tokens": 1,
+          "nll_sum": 0.10730361938476562,
+          "repair_nll_sum": 0.00222015380859375,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 0.00222015380859375
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 77,
+          "repair_tokens": 1,
+          "nll_sum": 21.155855178833008,
+          "repair_nll_sum": 0.001049041748046875,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "0",
+              "top1": "0",
+              "nll": 0.001049041748046875
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/716/963da05e6af4a27225ef5cb6a5a694a529db9727c4be6f08cd14fdda90508a12",
+      "task_id": "mbpp/full/train/716",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 23,
+          "repair_tokens": 1,
+          "nll_sum": 0.022129058837890625,
+          "repair_nll_sum": 7.05718994140625e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "*a",
+              "top1": "*a",
+              "nll": 7.05718994140625e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 25,
+          "repair_tokens": 1,
+          "nll_sum": 18.583072662353516,
+          "repair_nll_sum": 1.0846500396728516,
+          "repair_top1_correct": 0,
+          "repair_predictions": [
+            {
+              "gold": " *",
+              "top1": "*a",
+              "nll": 1.0846500396728516
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/716/878f638e856d41e2787c8bb8f1bddb84ea3b4212667e88fa4b9eea7fc101267c",
+      "task_id": "mbpp/full/train/716",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 23,
+          "repair_tokens": 1,
+          "nll_sum": 0.026119232177734375,
+          "repair_nll_sum": 1.33514404296875e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "4",
+              "top1": "4",
+              "nll": 1.33514404296875e-05
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 25,
+          "repair_tokens": 1,
+          "nll_sum": 19.847034454345703,
+          "repair_nll_sum": 3.814697265625e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "4",
+              "top1": "4",
+              "nll": 3.814697265625e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/717/9d75d689bcca9242304a20056a40d6ed31175a569eae19bfeece359193f31c0a",
+      "task_id": "mbpp/full/train/717",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 142,
+          "repair_tokens": 1,
+          "nll_sum": 0.06570243835449219,
+          "repair_nll_sum": 7.62939453125e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " /",
+              "top1": " /",
+              "nll": 7.62939453125e-06
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 147,
+          "repair_tokens": 1,
+          "nll_sum": 35.62449645996094,
+          "repair_nll_sum": 4.57763671875e-05,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": " /",
+              "top1": " /",
+              "nll": 4.57763671875e-05
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/717/cd7f1e271be0845cdbfc9a8465a67a11fac3715d97494fbf4650c9ecc5bcd731",
+      "task_id": "mbpp/full/train/717",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 142,
+          "repair_tokens": 1,
+          "nll_sum": 0.07235908508300781,
+          "repair_nll_sum": 1.9073486328125e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 1.9073486328125e-06
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 147,
+          "repair_tokens": 1,
+          "nll_sum": 36.414031982421875,
+          "repair_nll_sum": 1.9073486328125e-06,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "1",
+              "top1": "1",
+              "nll": 1.9073486328125e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "example_id": "mbpp/full/train/718/c40c34e044a55b51dcca54b687f4f3608071e41024cf0ba74a18442ad437f368",
+      "task_id": "mbpp/full/train/718",
+      "status": "pass",
+      "unchanged_buggy_ast": false,
+      "teacher_forcing": {
+        "raw": {
+          "tokens": 34,
+          "repair_tokens": 1,
+          "nll_sum": 0.013864517211914062,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "2",
+              "top1": "2",
+              "nll": 0.0
+            }
+          ]
+        },
+        "canonical": {
+          "tokens": 35,
+          "repair_tokens": 1,
+          "nll_sum": 6.189231872558594,
+          "repair_nll_sum": 0.0,
+          "repair_top1_correct": 1,
+          "repair_predictions": [
+            {
+              "gold": "2",
+              "top1": "2",
+              "nll": 0.0
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Seen-data fitting diagnostic only.",
+    "AST-equivalent formatting can change tokenization; compare token-weighted means and matched rollouts cautiously.",
+    "Repair top1 is teacher-forced, not an independently generated repair.",
+    "Passing six checks does not prove semantic correctness."
+  ]
+}

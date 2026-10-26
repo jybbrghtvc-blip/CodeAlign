@@ -1,5 +1,6 @@
 """Check that the refactored raw-target path reproduces historical step four."""
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -12,9 +13,13 @@ from codealign.evaluation import file_sha256
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--validation', type=Path, default=Path('adapters/sft_v2_raw_validation'))
+    parser.add_argument('--report', type=Path, default=Path('reports/sft_v2_raw_path_validation.json'))
+    args = parser.parse_args()
     mx.set_default_device(mx.cpu)
     old = json.loads(Path('reports/sft_v1_training.json').read_text())
-    new = json.loads(Path('adapters/sft_v2_raw_validation/report.json').read_text())
+    new = json.loads((args.validation / 'report.json').read_text())
     if new['completed_steps'] != 4 or new['complete'] or new['protocol']['plan_sha256'] != old['protocol']['plan_sha256']:
         raise RuntimeError('Expected the same plan stopped after four updates')
     if new['initial_metrics'] != old['initial_metrics']:
@@ -25,7 +30,7 @@ def main():
             if before[key] != after[key]:
                 raise RuntimeError(f'Raw training path differs: {key}')
     original = Path('adapters/sft_v1/checkpoints/step-00004')
-    validation = Path('adapters/sft_v2_raw_validation/checkpoints/step-00004')
+    validation = args.validation / 'checkpoints/step-00004'
     left = mx.load(str(original / 'adapters.safetensors'))
     right = mx.load(str(validation / 'adapters.safetensors'))
     if left.keys() != right.keys():
@@ -45,7 +50,7 @@ def main():
         'checkpoint_adapter_file_sha256_equal': file_sha256(original / 'adapters.safetensors') == file_sha256(validation / 'adapters.safetensors'),
         'raw_validation_protocol_sha256': new['protocol_sha256'], 'historical_v1_protocol_sha256': old['protocol_sha256'],
     }
-    Path('reports/sft_v2_raw_path_validation.json').write_text(json.dumps(report, indent=2) + '\n')
+    args.report.write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(report))
 
 
