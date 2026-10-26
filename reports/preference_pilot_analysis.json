@@ -1,0 +1,64 @@
+{
+  "purpose": "training-only preference feasibility audit; not a DPO performance result",
+  "sampling_protocol_sha256": "5fcf60f51343fd675049848ad4d70008d10f15eb69a8603cee26c4317f8c6566",
+  "tasks": 12,
+  "candidate_slots": 96,
+  "ast_unique_completed_candidates": 34,
+  "ast_unique_enhanced_grades": {
+    "test_failure": 17,
+    "pass": 9,
+    "runtime_error": 8
+  },
+  "task_pairability_reasons": {
+    "no_passing_candidate": 5,
+    "has_positive_and_logic_negative": 3,
+    "no_assertion_failing_candidate": 4
+  },
+  "weak_pass_but_enhanced_nonpass_ast_candidates": [],
+  "matched_pairs_per_grader": 3,
+  "matched_grader_pair_differences": [
+    {
+      "task_id": "mbpp/full/train/627",
+      "chosen_same": true,
+      "weak_rejected_id": "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519/sample-01",
+      "enhanced_rejected_id": "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519/sample-03",
+      "weak_rejected_enhanced_grade": "runtime_error",
+      "enhanced_rejected_enhanced_grade": "test_failure"
+    }
+  ],
+  "matched_task_ids": [
+    "mbpp/full/train/608",
+    "mbpp/full/train/610",
+    "mbpp/full/train/627"
+  ],
+  "audit": {
+    "weak_all": {
+      "pairs": 3,
+      "chosen_pass_audit": 3,
+      "rejected_pass_audit": 0
+    },
+    "enhanced_all": {
+      "pairs": 3,
+      "chosen_pass_audit": 3,
+      "rejected_pass_audit": 0
+    },
+    "weak_matched": {
+      "pairs": 3,
+      "chosen_pass_audit": 3,
+      "rejected_pass_audit": 0
+    },
+    "enhanced_matched": {
+      "pairs": 3,
+      "chosen_pass_audit": 3,
+      "rejected_pass_audit": 0
+    }
+  },
+  "pair_files_unchanged_and_recomputed_without_audit_feedback": true,
+  "report_sha256": "095bc9e0b74f27ad85ae2255580f9a82f602fcea355bc5914947deb7cbcfe351",
+  "conclusions": [
+    "3 original training tasks yield matched pairs under the predefined sampling and selection rules.",
+    "No weak-pass/enhanced-nonpass positive candidate was observed; this pool cannot demonstrate noisy weak positive labels.",
+    "1 matched prompts select a different candidate pair; inspect recorded negative eligibility before interpreting this as label noise.",
+    "A broader and more diverse candidate pool is needed before a meaningful fixed-budget DPO comparison."
+  ]
+}

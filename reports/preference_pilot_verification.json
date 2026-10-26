@@ -1,0 +1,17 @@
+{
+  "unit_math_data_docker_tests_passed": 53,
+  "candidate_slots": 96,
+  "source_training_tasks": 12,
+  "same_prompt_matched_pairs_per_grader": 3,
+  "candidates_and_pairs_unchanged_by_completed_resume": true,
+  "changed_sampling_temperature_resume_rejected": true,
+  "verbatim_generation_cache_matches_candidate_journal": true,
+  "frozen_pair_hashes_unchanged_after_extra_audit": true,
+  "audit_checks_excluded_from_pair_selection": true,
+  "selected_candidates_audited": 7,
+  "candidate_code_execution_backend": "Docker only",
+  "source_development_task_and_group_overlap": 0,
+  "new_optimizer_updates": 0,
+  "frozen_adapter_sha256": "ad71e4402e0fae401981a73657246ada1ed9150285e300bc556118970bfcb499",
+  "historical_model_reports_preserved": true
+}

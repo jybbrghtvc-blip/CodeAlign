@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "purpose": "training-only candidate and preference feasibility audit; no DPO optimizer updates",
+  "protocol_sha256": "5fcf60f51343fd675049848ad4d70008d10f15eb69a8603cee26c4317f8c6566",
+  "protocol": {
+    "config": {
+      "purpose": "training-only candidate and preference feasibility audit; no DPO optimizer updates",
+      "model_source": "configs/model_smoke.json",
+      "adapter_path": "adapters/sft_v1",
+      "sft_report": "reports/sft_v1_training.json",
+      "training_dir": "data/sft_curated_v1",
+      "source_dir": "data/mbpp_source",
+      "seed": 20261026,
+      "candidates_per_prompt": 8,
+      "greedy_candidates": 1,
+      "temperature": 0.8,
+      "top_p": 0.95,
+      "max_tokens": 512,
+      "max_prompt_tokens": 2048,
+      "generation_timeout_seconds": 60,
+      "memory_limit_gib": 8,
+      "extra_eos_tokens": [
+        "<|im_end|>"
+      ],
+      "selection": "first stored mutation for each predefined training task, before generation",
+      "pair_selection": "first AST-unique passing candidate and first AST-unique assertion-failing candidate, per grader; one pair per prompt",
+      "audit_usage": "run only after pair files are frozen; never used to select, filter, relabel or replace training pairs",
+      "tasks": {
+        "602": [
+          "assert first_repeated_char('abcb') == 'b'",
+          "assert first_repeated_char('xyzx') == 'x'",
+          "assert first_repeated_char('aabb') == 'a'"
+        ],
+        "608": [
+          "assert bell_Number(6) == 203",
+          "assert bell_Number(7) == 877",
+          "assert bell_Number(8) == 4140"
+        ],
+        "610": [
+          "assert remove_kth_element([10, 20, 30, 40], 2) == [10, 30, 40]",
+          "assert remove_kth_element([-1, 3, 5], 2) == [-1, 5]",
+          "assert remove_kth_element([7, 8], 2) == [7]"
+        ],
+        "616": [
+          "assert tuple_modulo((13, 9), (4, 5)) == (1, 4)",
+          "assert tuple_modulo((0, 7), (3, 4)) == (0, 3)",
+          "assert tuple_modulo((-7, 8), (4, -3)) == (1, -1)"
+        ],
+        "625": [
+          "assert swap_List([5, 6, 7, 8]) == [8, 6, 7, 5]",
+          "assert swap_List([0, 0]) == [0, 0]",
+          "assert swap_List(['a', 'b', 'c']) == ['c', 'b', 'a']"
+        ],
+        "626": [
+          "assert triangle_area(4) == 16",
+          "assert triangle_area(0.5) == 0.25",
+          "assert triangle_area(-0.5) == -1"
+        ],
+        "627": [
+          "assert find_First_Missing([0, 1, 3, 4], 0, 3) == 2",
+          "assert find_First_Missing([1], 0, 0) == 0",
+          "assert find_First_Missing([0, 1, 2, 4, 5], 0, 4) == 3"
+        ],
+        "629": [
+          "assert Split([9, 10, -8, 7]) == [10, -8]",
+          "assert Split([6, 6, 3]) == [6, 6]",
+          "assert Split([11]) == []"
+        ],
+        "630": [
+          "assert get_coordinates((2,)) == [[1], [2], [3]]",
+          "assert get_coordinates((1, 0)) == [[0, -1], [0, 0], [0, 1], [1, -1], [1, 0], [1, 1], [2, -1], [2, 0], [2, 1]]",
+          "assert len(get_coordinates((0, 0, 0))) == 27 and [-1, -1, -1] in get_coordinates((0, 0, 0)) and [1, 1, 1] in get_coordinates((0, 0, 0))"
+        ],
+        "663": [
+          "assert find_max_val(8, 3, 2) == 8",
+          "assert find_max_val(2, 7, 5) == -1",
+          "assert find_max_val(12, 5, 1) == 11"
+        ],
+        "681": [
+          "assert smallest_Divisor(77) == 7",
+          "assert smallest_Divisor(121) == 11",
+          "assert smallest_Divisor(23) == 23"
+        ],
+        "717": [
+          "assert abs(sd_calc([2, 4]) - 1.4142135623730951) < 1e-12",
+          "assert sd_calc([0, 0, 0]) == 0.0",
+          "assert sd_calc([2, 4, 6]) == 2.0"
+        ]
+      }
+    },
+    "model_source": {
+      "repo_id": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+      "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+      "local_dir": "models/qwen2.5-coder-1.5b-instruct-4bit",
+      "upstream_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "weight_file": "model.safetensors",
+      "weight_bytes": 868628559,
+      "weight_sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+      "purpose": "one-step training smoke test, not performance evaluation",
+      "allow_patterns": [
+        "*.json",
+        "*.safetensors",
+        "*.txt",
+        "README.md"
+      ]
+    },
+    "model_files_sha256": {
+      "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+      "config.json": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+      "model.safetensors.index.json": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+      "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+      "tokenizer_config.json": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "model.safetensors": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58"
+    },
+    "adapter_files_sha256": {
+      "adapters.safetensors": "ad71e4402e0fae401981a73657246ada1ed9150285e300bc556118970bfcb499",
+      "adapter_config.json": "9ead15558ec087cbd19d4b5f3115c12ab9429599e0009a4e488f59b35328bc62"
+    },
+    "sft_protocol_sha256": "ab0e334712b48e8af35d26878d2fcd24b81c47a5257af19ab0cc9a6c78b579d9",
+    "training_file_sha256": "cd83a4f4cb47d09377e8a3403bc7e146de1f1c49fd121b9e6f6001897cc1fafb",
+    "source_development_sha256": "37c632260c3da6c18d9fd2917ebbeeb6113e218b6b9e692c51265d044ce29f3b",
+    "example_ids": [
+      "mbpp/full/train/602/2436ec870b4bd21ac7ba56d38fbdfaecd1382f4de4f34336e778c16c056e0d67",
+      "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61",
+      "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce",
+      "mbpp/full/train/616/ccfb587a504d21b5f24f0fb8f3ba6bf40984f409d2c75c7a93851fe55b71eb73",
+      "mbpp/full/train/625/87493cfd3ff83e7578c09f13e342bee1260898b5d95fe49846346b939abf195b",
+      "mbpp/full/train/626/650dfbc7ffbc5d6b52c2f0fcbbaf0ee5d51f0373816235d070271080b4bfade4",
+      "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519",
+      "mbpp/full/train/629/758cf40d28c4923ee871f339384da09a48109f9a5e8c487f3503c08f4c93f968",
+      "mbpp/full/train/630/5f5a1bc48a33dfcfb1ebdf2801cd21de294a613f38b18f84f431b5b35d904dae",
+      "mbpp/full/train/663/fa9a6df10c412e97107d0a68bbb001615bad68826e713656a0d07322ab4370b7",
+      "mbpp/full/train/681/347e092af20aea5b8cb11f162fe553bf26047be58593555623870e3955327c85",
+      "mbpp/full/train/717/9d75d689bcca9242304a20056a40d6ed31175a569eae19bfeece359193f31c0a"
+    ],
+    "execution": {
+      "image": "python@sha256:d98cc29d3266e535dd9da1099688d9cb3ca4753813571e071763d17725460962",
+      "wall_timeout_seconds": 8,
+      "cpu_seconds": 3,
+      "memory_mb": 256,
+      "output_limit_bytes": 65536,
+      "network": "none",
+      "read_only_rootfs": true,
+      "uid": "65534:65534",
+      "host_mounts": [],
+      "exclude_reference_task_ids": [
+        "mbpp/full/train/605"
+      ]
+    },
+    "implementation_sha256": {
+      "scripts/sample_preferences.py": "3ce02c95c4068b697ea26c5da8e7e106192699c7596e01293806d4fcfca885f5",
+      "codealign/preferences.py": "8b80e526a3a41458be70e9f262fff24137b63d71cfc6d768bba1b6fb75365d39",
+      "codealign/evaluation.py": "3f585d4358bb15f4320507ea730f230d19b7b72ae92bc449de611a8539db1885",
+      "codealign/runner.py": "b39194d3cfd58cf6840c29bf4d6a6964e8595db9c74d445f0a59a94e7e8e43b9"
+    },
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.31.3",
+      "transformers": "5.20.2"
+    }
+  },
+  "training_tasks": 12,
+  "planned_candidates": 96,
+  "completed_candidates": 96,
+  "unique_completed_asts": 34,
+  "parse_status_counts": {
+    "parsed": 96
+  },
+  "finish_reason_counts": {
+    "stop": 96
+  },
+  "per_prompt": [
+    {
+      "task_id": "mbpp/full/train/602",
+      "example_id": "mbpp/full/train/602/2436ec870b4bd21ac7ba56d38fbdfaecd1382f4de4f34336e778c16c056e0d67",
+      "candidates": 8,
+      "unique_completed_asts": 2,
+      "weak_grade_counts": {
+        "test_failure": 8
+      },
+      "enhanced_grade_counts": {
+        "test_failure": 8
+      },
+      "has_weak_pair": false,
+      "has_enhanced_pair": false
+    },
+    {
+      "task_id": "mbpp/full/train/608",
+      "example_id": "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61",
+      "candidates": 8,
+      "unique_completed_asts": 2,
+      "weak_grade_counts": {
+        "pass": 7,
+        "test_failure": 1
+      },
+      "enhanced_grade_counts": {
+        "pass": 7,
+        "test_failure": 1
+      },
+      "has_weak_pair": true,
+      "has_enhanced_pair": true
+    },
+    {
+      "task_id": "mbpp/full/train/610",
+      "example_id": "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce",
+      "candidates": 8,
+      "unique_completed_asts": 7,
+      "weak_grade_counts": {
+        "test_failure": 7,
+        "pass": 1
+      },
+      "enhanced_grade_counts": {
+        "test_failure": 7,
+        "pass": 1
+      },
+      "has_weak_pair": true,
+      "has_enhanced_pair": true
+    },
+    {
+      "task_id": "mbpp/full/train/616",
+      "example_id": "mbpp/full/train/616/ccfb587a504d21b5f24f0fb8f3ba6bf40984f409d2c75c7a93851fe55b71eb73",
+      "candidates": 8,
+      "unique_completed_asts": 1,
+      "weak_grade_counts": {
+        "pass": 8
+      },
+      "enhanced_grade_counts": {
+        "pass": 8
+      },
+      "has_weak_pair": false,
+      "has_enhanced_pair": false
+    },
+    {
+      "task_id": "mbpp/full/train/625",
+      "example_id": "mbpp/full/train/625/87493cfd3ff83e7578c09f13e342bee1260898b5d95fe49846346b939abf195b",
+      "candidates": 8,
+      "unique_completed_asts": 1,
+      "weak_grade_counts": {
+        "pass": 8
+      },
+      "enhanced_grade_counts": {
+        "pass": 8
+      },
+      "has_weak_pair": false,
+      "has_enhanced_pair": false
+    },
+    {
+      "task_id": "mbpp/full/train/626",
+      "example_id": "mbpp/full/train/626/650dfbc7ffbc5d6b52c2f0fcbbaf0ee5d51f0373816235d070271080b4bfade4",
+      "candidates": 8,
+      "unique_completed_asts": 3,
+      "weak_grade_counts": {
+        "test_failure": 8
+      },
+      "enhanced_grade_counts": {
+        "test_failure": 8
+      },
+      "has_weak_pair": false,
+      "has_enhanced_pair": false
+    },
+    {
+      "task_id": "mbpp/full/train/627",
+      "example_id": "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519",
+      "candidates": 8,
+      "unique_completed_asts": 5,
+      "weak_grade_counts": {
+        "pass": 5,
+        "test_failure": 3
+      },
+      "enhanced_grade_counts": {
+        "pass": 5,
+        "runtime_error": 1,
+        "test_failure": 2
+      },
+      "has_weak_pair": true,
+      "has_enhanced_pair": true
+    },
+    {
+      "task_id": "mbpp/full/train/629",
+      "example_id": "mbpp/full/train/629/758cf40d28c4923ee871f339384da09a48109f9a5e8c487f3503c08f4c93f968",
+      "candidates": 8,
+      "unique_completed_asts": 2,
+      "weak_grade_counts": {
+        "pass": 8
+      },
+      "enhanced_grade_counts": {
+        "pass": 8
+      },
+      "has_weak_pair": false,
+      "has_enhanced_pair": false
+    },
+    {
+      "task_id": "mbpp/full/train/630",
+      "example_id": "mbpp/full/train/630/5f5a1bc48a33dfcfb1ebdf2801cd21de294a613f38b18f84f431b5b35d904dae",
+      "candidates": 8,
+      "unique_completed_asts": 2,
+      "weak_grade_counts": {
+        "test_failure": 8
+      },
+      "enhanced_grade_counts": {
+        "test_failure": 8
+      },
+      "has_weak_pair": false,
+      "has_enhanced_pair": false
+    },
+    {
+      "task_id": "mbpp/full/train/663",
+      "example_id": "mbpp/full/train/663/fa9a6df10c412e97107d0a68bbb001615bad68826e713656a0d07322ab4370b7",
+      "candidates": 8,
+      "unique_completed_asts": 5,
+      "weak_grade_counts": {
+        "runtime_error": 7,
+        "test_failure": 1
+      },
+      "enhanced_grade_counts": {
+        "runtime_error": 7,
+        "test_failure": 1
+      },
+      "has_weak_pair": false,
+      "has_enhanced_pair": false
+    },
+    {
+      "task_id": "mbpp/full/train/681",
+      "example_id": "mbpp/full/train/681/347e092af20aea5b8cb11f162fe553bf26047be58593555623870e3955327c85",
+      "candidates": 8,
+      "unique_completed_asts": 1,
+      "weak_grade_counts": {
+        "pass": 8
+      },
+      "enhanced_grade_counts": {
+        "pass": 8
+      },
+      "has_weak_pair": false,
+      "has_enhanced_pair": false
+    },
+    {
+      "task_id": "mbpp/full/train/717",
+      "example_id": "mbpp/full/train/717/9d75d689bcca9242304a20056a40d6ed31175a569eae19bfeece359193f31c0a",
+      "candidates": 8,
+      "unique_completed_asts": 3,
+      "weak_grade_counts": {
+        "runtime_error": 8
+      },
+      "enhanced_grade_counts": {
+        "runtime_error": 8
+      },
+      "has_weak_pair": false,
+      "has_enhanced_pair": false
+    }
+  ],
+  "frozen_pairs": {
+    "protocol_sha256": "5fcf60f51343fd675049848ad4d70008d10f15eb69a8603cee26c4317f8c6566",
+    "counts": {
+      "weak_all": 3,
+      "enhanced_all": 3,
+      "weak_matched": 3,
+      "enhanced_matched": 3
+    },
+    "matched_example_ids": [
+      "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61",
+      "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce",
+      "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519"
+    ],
+    "file_sha256": {
+      "weak_all.jsonl": "169dc139290822c1415b4e226c331ffc5f6b96d549d4fc28d33858a507a844b9",
+      "enhanced_all.jsonl": "7af0ba130a5d887720f8e28e65c8cb84c1dced1fbe30b5294cfda50e2ef88227",
+      "weak_matched.jsonl": "169dc139290822c1415b4e226c331ffc5f6b96d549d4fc28d33858a507a844b9",
+      "enhanced_matched.jsonl": "7af0ba130a5d887720f8e28e65c8cb84c1dced1fbe30b5294cfda50e2ef88227"
+    }
+  },
+  "pair_audits": {
+    "weak_all": {
+      "pairs": 3,
+      "chosen_pass_audit": 3,
+      "rejected_pass_audit": 0,
+      "details": [
+        {
+          "task_id": "mbpp/full/train/608",
+          "chosen_id": "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61/sample-00",
+          "rejected_id": "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61/sample-05",
+          "chosen_enhanced_grade": "pass",
+          "chosen_audit_status": "pass",
+          "rejected_audit_status": "test_failure"
+        },
+        {
+          "task_id": "mbpp/full/train/610",
+          "chosen_id": "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce/sample-06",
+          "rejected_id": "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce/sample-00",
+          "chosen_enhanced_grade": "pass",
+          "chosen_audit_status": "pass",
+          "rejected_audit_status": "test_failure"
+        },
+        {
+          "task_id": "mbpp/full/train/627",
+          "chosen_id": "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519/sample-00",
+          "rejected_id": "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519/sample-01",
+          "chosen_enhanced_grade": "pass",
+          "chosen_audit_status": "pass",
+          "rejected_audit_status": "test_failure"
+        }
+      ]
+    },
+    "enhanced_all": {
+      "pairs": 3,
+      "chosen_pass_audit": 3,
+      "rejected_pass_audit": 0,
+      "details": [
+        {
+          "task_id": "mbpp/full/train/608",
+          "chosen_id": "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61/sample-00",
+          "rejected_id": "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61/sample-05",
+          "chosen_enhanced_grade": "pass",
+          "chosen_audit_status": "pass",
+          "rejected_audit_status": "test_failure"
+        },
+        {
+          "task_id": "mbpp/full/train/610",
+          "chosen_id": "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce/sample-06",
+          "rejected_id": "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce/sample-00",
+          "chosen_enhanced_grade": "pass",
+          "chosen_audit_status": "pass",
+          "rejected_audit_status": "test_failure"
+        },
+        {
+          "task_id": "mbpp/full/train/627",
+          "chosen_id": "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519/sample-00",
+          "rejected_id": "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519/sample-03",
+          "chosen_enhanced_grade": "pass",
+          "chosen_audit_status": "pass",
+          "rejected_audit_status": "test_failure"
+        }
+      ]
+    },
+    "weak_matched": {
+      "pairs": 3,
+      "chosen_pass_audit": 3,
+      "rejected_pass_audit": 0,
+      "details": [
+        {
+          "task_id": "mbpp/full/train/608",
+          "chosen_id": "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61/sample-00",
+          "rejected_id": "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61/sample-05",
+          "chosen_enhanced_grade": "pass",
+          "chosen_audit_status": "pass",
+          "rejected_audit_status": "test_failure"
+        },
+        {
+          "task_id": "mbpp/full/train/610",
+          "chosen_id": "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce/sample-06",
+          "rejected_id": "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce/sample-00",
+          "chosen_enhanced_grade": "pass",
+          "chosen_audit_status": "pass",
+          "rejected_audit_status": "test_failure"
+        },
+        {
+          "task_id": "mbpp/full/train/627",
+          "chosen_id": "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519/sample-00",
+          "rejected_id": "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519/sample-01",
+          "chosen_enhanced_grade": "pass",
+          "chosen_audit_status": "pass",
+          "rejected_audit_status": "test_failure"
+        }
+      ]
+    },
+    "enhanced_matched": {
+      "pairs": 3,
+      "chosen_pass_audit": 3,
+      "rejected_pass_audit": 0,
+      "details": [
+        {
+          "task_id": "mbpp/full/train/608",
+          "chosen_id": "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61/sample-00",
+          "rejected_id": "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61/sample-05",
+          "chosen_enhanced_grade": "pass",
+          "chosen_audit_status": "pass",
+          "rejected_audit_status": "test_failure"
+        },
+        {
+          "task_id": "mbpp/full/train/610",
+          "chosen_id": "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce/sample-06",
+          "rejected_id": "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce/sample-00",
+          "chosen_enhanced_grade": "pass",
+          "chosen_audit_status": "pass",
+          "rejected_audit_status": "test_failure"
+        },
+        {
+          "task_id": "mbpp/full/train/627",
+          "chosen_id": "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519/sample-00",
+          "rejected_id": "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519/sample-03",
+          "chosen_enhanced_grade": "pass",
+          "chosen_audit_status": "pass",
+          "rejected_audit_status": "test_failure"
+        }
+      ]
+    }
+  },
+  "audited_selected_candidates": 7,
+  "audit_did_not_modify_pairs": true,
+  "source_development_task_overlap": 0,
+  "source_development_group_overlap": 0,
+  "generation_seconds": 77.136,
+  "generation_tokens": 6341,
+  "peak_mlx_memory_bytes": 1268971266,
+  "candidates_sha256": "69fe495ab88ffd21fa3a5b3736307116f594911ad7576f15741d54c4b12fd596",
+  "audit_sha256": "80099f61706b816d3eb814aee36395331ff674d5fea2f99efd9fd270fa6d58dc",
+  "reference_preflight_sha256": "335fdd0ba413cd04e7fec7483e10aa64e12c4cfcbd8aa20aa393b830d41277c5",
+  "new_optimizer_updates": 0,
+  "limitations": [
+    "A 12-task training-only feasibility pilot, not a generalization benchmark or a DPO training result.",
+    "Sampled from problems already used for SFT; duplicates and small pair counts limit useful training volume.",
+    "Chosen/rejected labels refer only to their selected checks; passing tests is not a proof of correctness.",
+    "Extra audit checks are prewritten same-problem checks, held out from pair selection; they are not an independent final problem set.",
+    "No audit-based filtering or relabeling is performed; all raw responses are retained locally.",
+    "Wall generation timeout is checked between tokens, not an OS-enforced GPU deadline."
+  ]
+}
