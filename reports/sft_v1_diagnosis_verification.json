@@ -1,0 +1,28 @@
+{
+  "new_static_import_audit_tests_passed": 4,
+  "new_generation_evaluations": 2,
+  "new_tasks_evaluated": 40,
+  "additional_optimizer_updates": 0,
+  "evaluated_checkpoint_steps": [
+    15,
+    30
+  ],
+  "protocols_match_original_except_adapter": true,
+  "evaluated_weights_match_saved_checkpoints": true,
+  "candidate_journal_hashes_verified": true,
+  "training_target_modules_preserved": 60,
+  "training_examples_with_imports": 6,
+  "original_reports_and_training_config_unchanged": [
+    "reports/base_dev_pilot.json",
+    "reports/sft_v1_training.json",
+    "reports/sft_v1_dev_pilot.json",
+    "reports/sft_v1_comparison.json",
+    "configs/sft_v1.json"
+  ],
+  "original_final_result_retained": {
+    "step": 60,
+    "passed": 13,
+    "tasks": 20
+  },
+  "post_hoc_development_diagnosis": true
+}

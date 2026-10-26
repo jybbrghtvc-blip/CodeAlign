@@ -84,6 +84,14 @@ python3 -m venv .venv-plot
 .venv-plot/bin/python scripts/plot_sft.py
 ```
 
+## 第五步 检查点与导入遗漏诊断
+
+已评测现有第 15、30 步权重，未新增训练。固定开发题通过数依次为：原模型 14/20，第 15 步 12/20，第 30 步 13/20，第 60 步 13/20。三处导入相关 NameError 在第 15 步就已出现。
+
+全部 60 条训练答案都保留完整源参考模块，6 条带导入。原模型输出均带代码块包装，而训练目标及这三个 SFT 阶段的输出均为裸代码。该变化尚未被证明是原因，下一轮将只改变目标包装格式做对照。
+
+详见 [检查点诊断](docs/lessons/05-checkpoint-diagnosis.md)、`reports/sft_v1_checkpoint_diagnosis.json` 和 [下一轮预定计划](docs/experiments/sft-v2-format-plan.md)。这次属于事后开发诊断，原 SFT v1 最终成绩继续保留为 13/20。
+
 ## 项目路线
 
 1. 固定公开数据版本，先按原始问题划分，再构造代码缺陷和修复样本。

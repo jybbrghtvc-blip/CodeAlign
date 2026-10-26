@@ -1,0 +1,1312 @@
+{
+  "schema_version": 1,
+  "purpose": "post-hoc development diagnosis of existing checkpoints; no new training",
+  "training_protocol_sha256": "ab0e334712b48e8af35d26878d2fcd24b81c47a5257af19ab0cc9a6c78b579d9",
+  "new_training_steps": 0,
+  "original_checkpoint_selection": "final fixed-budget checkpoint, selected before training; no generation-based checkpoint search",
+  "original_final_result": {
+    "planned_tasks": 20,
+    "evaluated_tasks": 20,
+    "complete": true,
+    "all_checks_passed": 13,
+    "single_attempt_success_rate": 0.65,
+    "status_counts": {
+      "runtime_error": 3,
+      "pass": 13,
+      "test_failure": 4
+    },
+    "source_checks_passed": 13,
+    "extra_checks_passed": 13,
+    "public_check_passed": 13,
+    "length_limited_outputs": 0,
+    "denominator_policy": "Every attempted task, including format/syntax/runtime errors and timeouts, counts in the denominator."
+  },
+  "checkpoints": [
+    {
+      "step": 0,
+      "passed": 14,
+      "tasks": 20,
+      "success_rate": 0.7,
+      "status_counts": {
+        "pass": 14,
+        "test_failure": 5,
+        "runtime_error": 1
+      },
+      "dev_teacher_forced_loss": 0.6133616954002326,
+      "output_style_counts": {
+        "fenced": 20
+      },
+      "missing_source_import_candidates": {},
+      "confirmed_import_name_errors": {},
+      "source_import_task_outcomes": {
+        "mbpp/full/train/606": "pass",
+        "mbpp/full/train/691": "pass",
+        "mbpp/full/train/780": "test_failure"
+      },
+      "relative_to_original": {
+        "improved": [],
+        "regressed": [],
+        "both_passed": [
+          {
+            "task_id": "mbpp/full/train/606",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/618",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/621",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/645",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/649",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/666",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/817",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/682",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/690",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/691",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/711",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/729",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/772",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/782",
+            "before": "pass",
+            "after": "pass"
+          }
+        ],
+        "both_failed": [
+          {
+            "task_id": "mbpp/full/train/644",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/706",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/707",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/741",
+            "before": "runtime_error",
+            "after": "runtime_error"
+          },
+          {
+            "task_id": "mbpp/full/train/760",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/780",
+            "before": "test_failure",
+            "after": "test_failure"
+          }
+        ]
+      },
+      "relative_to_final": {
+        "improved": [
+          {
+            "task_id": "mbpp/full/train/606",
+            "before": "runtime_error",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/817",
+            "before": "test_failure",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/691",
+            "before": "runtime_error",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/711",
+            "before": "test_failure",
+            "after": "pass"
+          }
+        ],
+        "regressed": [
+          {
+            "task_id": "mbpp/full/train/706",
+            "before": "pass",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/707",
+            "before": "pass",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/741",
+            "before": "pass",
+            "after": "runtime_error"
+          }
+        ],
+        "both_passed": [
+          {
+            "task_id": "mbpp/full/train/618",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/621",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/645",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/649",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/666",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/682",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/690",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/729",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/772",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/782",
+            "before": "pass",
+            "after": "pass"
+          }
+        ],
+        "both_failed": [
+          {
+            "task_id": "mbpp/full/train/644",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/760",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/780",
+            "before": "runtime_error",
+            "after": "test_failure"
+          }
+        ]
+      },
+      "evaluation_report_sha256": "b38caf76152b3d07b705d7ef1249f5900b0cd34d7044c220fabd4f5cc9d2ede4",
+      "evaluation_protocol_sha256": "46b09c2ef382ef658e3da69fc9dde764b323f9133e5cbaa0eba25b3ac14565ae",
+      "adapter_sha256": null
+    },
+    {
+      "step": 15,
+      "passed": 12,
+      "tasks": 20,
+      "success_rate": 0.6,
+      "status_counts": {
+        "runtime_error": 3,
+        "pass": 12,
+        "test_failure": 5
+      },
+      "dev_teacher_forced_loss": 0.35153466795895905,
+      "output_style_counts": {
+        "raw_or_other": 20
+      },
+      "missing_source_import_candidates": {
+        "mbpp/full/train/606": [
+          "math"
+        ],
+        "mbpp/full/train/691": [
+          "groupby"
+        ],
+        "mbpp/full/train/780": [
+          "combinations"
+        ]
+      },
+      "confirmed_import_name_errors": {
+        "mbpp/full/train/606": [
+          "math"
+        ],
+        "mbpp/full/train/691": [
+          "groupby"
+        ],
+        "mbpp/full/train/780": [
+          "combinations"
+        ]
+      },
+      "source_import_task_outcomes": {
+        "mbpp/full/train/606": "runtime_error",
+        "mbpp/full/train/691": "runtime_error",
+        "mbpp/full/train/780": "runtime_error"
+      },
+      "relative_to_original": {
+        "improved": [
+          {
+            "task_id": "mbpp/full/train/741",
+            "before": "runtime_error",
+            "after": "pass"
+          }
+        ],
+        "regressed": [
+          {
+            "task_id": "mbpp/full/train/606",
+            "before": "pass",
+            "after": "runtime_error"
+          },
+          {
+            "task_id": "mbpp/full/train/691",
+            "before": "pass",
+            "after": "runtime_error"
+          },
+          {
+            "task_id": "mbpp/full/train/711",
+            "before": "pass",
+            "after": "test_failure"
+          }
+        ],
+        "both_passed": [
+          {
+            "task_id": "mbpp/full/train/618",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/621",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/645",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/649",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/666",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/817",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/682",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/690",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/729",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/772",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/782",
+            "before": "pass",
+            "after": "pass"
+          }
+        ],
+        "both_failed": [
+          {
+            "task_id": "mbpp/full/train/644",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/706",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/707",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/760",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/780",
+            "before": "test_failure",
+            "after": "runtime_error"
+          }
+        ]
+      },
+      "relative_to_final": {
+        "improved": [
+          {
+            "task_id": "mbpp/full/train/817",
+            "before": "test_failure",
+            "after": "pass"
+          }
+        ],
+        "regressed": [
+          {
+            "task_id": "mbpp/full/train/706",
+            "before": "pass",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/707",
+            "before": "pass",
+            "after": "test_failure"
+          }
+        ],
+        "both_passed": [
+          {
+            "task_id": "mbpp/full/train/618",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/621",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/645",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/649",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/666",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/682",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/690",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/729",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/741",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/772",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/782",
+            "before": "pass",
+            "after": "pass"
+          }
+        ],
+        "both_failed": [
+          {
+            "task_id": "mbpp/full/train/606",
+            "before": "runtime_error",
+            "after": "runtime_error"
+          },
+          {
+            "task_id": "mbpp/full/train/644",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/691",
+            "before": "runtime_error",
+            "after": "runtime_error"
+          },
+          {
+            "task_id": "mbpp/full/train/711",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/760",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/780",
+            "before": "runtime_error",
+            "after": "runtime_error"
+          }
+        ]
+      },
+      "evaluation_report_sha256": "7a31f0a955ec26c3c294fd5f578c686e1b95a63f92365dac4973d81eac2ecdd1",
+      "evaluation_protocol_sha256": "a86a833a4a6ea454042a42ab3f1b3418af2d6814fda425599e653fc7c805d311",
+      "adapter_sha256": "4b39865351cc5d4e00d2859b399ff8d658dfdfcad75bfd8664e5111f7044fd90"
+    },
+    {
+      "step": 30,
+      "passed": 13,
+      "tasks": 20,
+      "success_rate": 0.65,
+      "status_counts": {
+        "runtime_error": 3,
+        "pass": 13,
+        "test_failure": 4
+      },
+      "dev_teacher_forced_loss": 0.3273039867423339,
+      "output_style_counts": {
+        "raw_or_other": 20
+      },
+      "missing_source_import_candidates": {
+        "mbpp/full/train/606": [
+          "math"
+        ],
+        "mbpp/full/train/691": [
+          "groupby"
+        ],
+        "mbpp/full/train/780": [
+          "combinations"
+        ]
+      },
+      "confirmed_import_name_errors": {
+        "mbpp/full/train/606": [
+          "math"
+        ],
+        "mbpp/full/train/691": [
+          "groupby"
+        ],
+        "mbpp/full/train/780": [
+          "combinations"
+        ]
+      },
+      "source_import_task_outcomes": {
+        "mbpp/full/train/606": "runtime_error",
+        "mbpp/full/train/691": "runtime_error",
+        "mbpp/full/train/780": "runtime_error"
+      },
+      "relative_to_original": {
+        "improved": [
+          {
+            "task_id": "mbpp/full/train/706",
+            "before": "test_failure",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/741",
+            "before": "runtime_error",
+            "after": "pass"
+          }
+        ],
+        "regressed": [
+          {
+            "task_id": "mbpp/full/train/606",
+            "before": "pass",
+            "after": "runtime_error"
+          },
+          {
+            "task_id": "mbpp/full/train/691",
+            "before": "pass",
+            "after": "runtime_error"
+          },
+          {
+            "task_id": "mbpp/full/train/711",
+            "before": "pass",
+            "after": "test_failure"
+          }
+        ],
+        "both_passed": [
+          {
+            "task_id": "mbpp/full/train/618",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/621",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/645",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/649",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/666",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/817",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/682",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/690",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/729",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/772",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/782",
+            "before": "pass",
+            "after": "pass"
+          }
+        ],
+        "both_failed": [
+          {
+            "task_id": "mbpp/full/train/644",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/707",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/760",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/780",
+            "before": "test_failure",
+            "after": "runtime_error"
+          }
+        ]
+      },
+      "relative_to_final": {
+        "improved": [
+          {
+            "task_id": "mbpp/full/train/817",
+            "before": "test_failure",
+            "after": "pass"
+          }
+        ],
+        "regressed": [
+          {
+            "task_id": "mbpp/full/train/707",
+            "before": "pass",
+            "after": "test_failure"
+          }
+        ],
+        "both_passed": [
+          {
+            "task_id": "mbpp/full/train/618",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/621",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/645",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/649",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/666",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/682",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/690",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/706",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/729",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/741",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/772",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/782",
+            "before": "pass",
+            "after": "pass"
+          }
+        ],
+        "both_failed": [
+          {
+            "task_id": "mbpp/full/train/606",
+            "before": "runtime_error",
+            "after": "runtime_error"
+          },
+          {
+            "task_id": "mbpp/full/train/644",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/691",
+            "before": "runtime_error",
+            "after": "runtime_error"
+          },
+          {
+            "task_id": "mbpp/full/train/711",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/760",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/780",
+            "before": "runtime_error",
+            "after": "runtime_error"
+          }
+        ]
+      },
+      "evaluation_report_sha256": "1b5d43eabc0962ce05dd57e5de2db801bdcbbc78c9d4ac383baff101eca2e4a0",
+      "evaluation_protocol_sha256": "6f3df0a1673d96e101ccbc43ea6e42159195a867ee7c29d2e1ad5308bebc6c21",
+      "adapter_sha256": "bba543dfa95b90c3b2181b9ef8112354dd3db1486a2e76a60993215e99aec419"
+    },
+    {
+      "step": 60,
+      "passed": 13,
+      "tasks": 20,
+      "success_rate": 0.65,
+      "status_counts": {
+        "runtime_error": 3,
+        "pass": 13,
+        "test_failure": 4
+      },
+      "dev_teacher_forced_loss": 0.3184224692218929,
+      "output_style_counts": {
+        "raw_or_other": 20
+      },
+      "missing_source_import_candidates": {
+        "mbpp/full/train/606": [
+          "math"
+        ],
+        "mbpp/full/train/691": [
+          "groupby"
+        ],
+        "mbpp/full/train/780": [
+          "combinations"
+        ]
+      },
+      "confirmed_import_name_errors": {
+        "mbpp/full/train/606": [
+          "math"
+        ],
+        "mbpp/full/train/691": [
+          "groupby"
+        ],
+        "mbpp/full/train/780": [
+          "combinations"
+        ]
+      },
+      "source_import_task_outcomes": {
+        "mbpp/full/train/606": "runtime_error",
+        "mbpp/full/train/691": "runtime_error",
+        "mbpp/full/train/780": "runtime_error"
+      },
+      "relative_to_original": {
+        "improved": [
+          {
+            "task_id": "mbpp/full/train/706",
+            "before": "test_failure",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/707",
+            "before": "test_failure",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/741",
+            "before": "runtime_error",
+            "after": "pass"
+          }
+        ],
+        "regressed": [
+          {
+            "task_id": "mbpp/full/train/606",
+            "before": "pass",
+            "after": "runtime_error"
+          },
+          {
+            "task_id": "mbpp/full/train/817",
+            "before": "pass",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/691",
+            "before": "pass",
+            "after": "runtime_error"
+          },
+          {
+            "task_id": "mbpp/full/train/711",
+            "before": "pass",
+            "after": "test_failure"
+          }
+        ],
+        "both_passed": [
+          {
+            "task_id": "mbpp/full/train/618",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/621",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/645",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/649",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/666",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/682",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/690",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/729",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/772",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/782",
+            "before": "pass",
+            "after": "pass"
+          }
+        ],
+        "both_failed": [
+          {
+            "task_id": "mbpp/full/train/644",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/760",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/780",
+            "before": "test_failure",
+            "after": "runtime_error"
+          }
+        ]
+      },
+      "relative_to_final": {
+        "improved": [],
+        "regressed": [],
+        "both_passed": [
+          {
+            "task_id": "mbpp/full/train/618",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/621",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/645",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/649",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/666",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/682",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/690",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/706",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/707",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/729",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/741",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/772",
+            "before": "pass",
+            "after": "pass"
+          },
+          {
+            "task_id": "mbpp/full/train/782",
+            "before": "pass",
+            "after": "pass"
+          }
+        ],
+        "both_failed": [
+          {
+            "task_id": "mbpp/full/train/606",
+            "before": "runtime_error",
+            "after": "runtime_error"
+          },
+          {
+            "task_id": "mbpp/full/train/644",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/817",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/691",
+            "before": "runtime_error",
+            "after": "runtime_error"
+          },
+          {
+            "task_id": "mbpp/full/train/711",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/760",
+            "before": "test_failure",
+            "after": "test_failure"
+          },
+          {
+            "task_id": "mbpp/full/train/780",
+            "before": "runtime_error",
+            "after": "runtime_error"
+          }
+        ]
+      },
+      "evaluation_report_sha256": "fc818b5c32b9d6f7da914dbbf9b634793221dfc143126134a0e322b54a9e6b70",
+      "evaluation_protocol_sha256": "2886295831a4e897f9018e11c2e200773af852796f9cfd9115b4febd054765e0",
+      "adapter_sha256": "ad71e4402e0fae401981a73657246ada1ed9150285e300bc556118970bfcb499"
+    }
+  ],
+  "task_status_matrix": {
+    "mbpp/full/train/606": {
+      "0": "pass",
+      "15": "runtime_error",
+      "30": "runtime_error",
+      "60": "runtime_error"
+    },
+    "mbpp/full/train/618": {
+      "0": "pass",
+      "15": "pass",
+      "30": "pass",
+      "60": "pass"
+    },
+    "mbpp/full/train/621": {
+      "0": "pass",
+      "15": "pass",
+      "30": "pass",
+      "60": "pass"
+    },
+    "mbpp/full/train/644": {
+      "0": "test_failure",
+      "15": "test_failure",
+      "30": "test_failure",
+      "60": "test_failure"
+    },
+    "mbpp/full/train/645": {
+      "0": "pass",
+      "15": "pass",
+      "30": "pass",
+      "60": "pass"
+    },
+    "mbpp/full/train/649": {
+      "0": "pass",
+      "15": "pass",
+      "30": "pass",
+      "60": "pass"
+    },
+    "mbpp/full/train/666": {
+      "0": "pass",
+      "15": "pass",
+      "30": "pass",
+      "60": "pass"
+    },
+    "mbpp/full/train/817": {
+      "0": "pass",
+      "15": "pass",
+      "30": "pass",
+      "60": "test_failure"
+    },
+    "mbpp/full/train/682": {
+      "0": "pass",
+      "15": "pass",
+      "30": "pass",
+      "60": "pass"
+    },
+    "mbpp/full/train/690": {
+      "0": "pass",
+      "15": "pass",
+      "30": "pass",
+      "60": "pass"
+    },
+    "mbpp/full/train/691": {
+      "0": "pass",
+      "15": "runtime_error",
+      "30": "runtime_error",
+      "60": "runtime_error"
+    },
+    "mbpp/full/train/706": {
+      "0": "test_failure",
+      "15": "test_failure",
+      "30": "pass",
+      "60": "pass"
+    },
+    "mbpp/full/train/707": {
+      "0": "test_failure",
+      "15": "test_failure",
+      "30": "test_failure",
+      "60": "pass"
+    },
+    "mbpp/full/train/711": {
+      "0": "pass",
+      "15": "test_failure",
+      "30": "test_failure",
+      "60": "test_failure"
+    },
+    "mbpp/full/train/729": {
+      "0": "pass",
+      "15": "pass",
+      "30": "pass",
+      "60": "pass"
+    },
+    "mbpp/full/train/741": {
+      "0": "runtime_error",
+      "15": "pass",
+      "30": "pass",
+      "60": "pass"
+    },
+    "mbpp/full/train/760": {
+      "0": "test_failure",
+      "15": "test_failure",
+      "30": "test_failure",
+      "60": "test_failure"
+    },
+    "mbpp/full/train/772": {
+      "0": "pass",
+      "15": "pass",
+      "30": "pass",
+      "60": "pass"
+    },
+    "mbpp/full/train/780": {
+      "0": "test_failure",
+      "15": "runtime_error",
+      "30": "runtime_error",
+      "60": "runtime_error"
+    },
+    "mbpp/full/train/782": {
+      "0": "pass",
+      "15": "pass",
+      "30": "pass",
+      "60": "pass"
+    }
+  },
+  "training_target_audit": {
+    "examples": 60,
+    "unique_tasks": 34,
+    "full_source_modules_preserved": 60,
+    "source_import_bindings_preserved": 60,
+    "examples_with_imports": 6,
+    "unique_tasks_with_imports": 4,
+    "import_task_ids": [
+      "mbpp/full/train/663",
+      "mbpp/full/train/686",
+      "mbpp/full/train/709",
+      "mbpp/full/train/717"
+    ],
+    "import_binding_counts_by_example": {
+      "sys": 4,
+      "defaultdict": 2,
+      "math": 2
+    },
+    "used_import_binding_counts_by_example": {
+      "sys": 2,
+      "defaultdict": 2,
+      "math": 2
+    },
+    "target_output_styles": {
+      "raw_or_other": 60
+    },
+    "development_tasks_with_imports": 3,
+    "per_import_example": [
+      {
+        "example_id": "mbpp/full/train/663/fa9a6df10c412e97107d0a68bbb001615bad68826e713656a0d07322ab4370b7",
+        "task_id": "mbpp/full/train/663",
+        "full_source_module_preserved": true,
+        "source_import_bindings_preserved": true,
+        "import_bindings": {
+          "sys": "sys"
+        },
+        "used_import_bindings": [
+          "sys"
+        ],
+        "style": "raw_or_other"
+      },
+      {
+        "example_id": "mbpp/full/train/663/46a3fcee72a4f791fe02e9f9caf3c5af239174f3830b82be502938e30c68b1cd",
+        "task_id": "mbpp/full/train/663",
+        "full_source_module_preserved": true,
+        "source_import_bindings_preserved": true,
+        "import_bindings": {
+          "sys": "sys"
+        },
+        "used_import_bindings": [
+          "sys"
+        ],
+        "style": "raw_or_other"
+      },
+      {
+        "example_id": "mbpp/full/train/686/1036ad941156c9681e1e3c242b5b9bc97ccff4591b41fc0646518d94117ccbff",
+        "task_id": "mbpp/full/train/686",
+        "full_source_module_preserved": true,
+        "source_import_bindings_preserved": true,
+        "import_bindings": {
+          "defaultdict": "collections.defaultdict"
+        },
+        "used_import_bindings": [
+          "defaultdict"
+        ],
+        "style": "raw_or_other"
+      },
+      {
+        "example_id": "mbpp/full/train/709/0a5ab0fbecf82a985ed75dc1bf20ea53ef99825ec7e270c8bb44f6bd92319fd3",
+        "task_id": "mbpp/full/train/709",
+        "full_source_module_preserved": true,
+        "source_import_bindings_preserved": true,
+        "import_bindings": {
+          "defaultdict": "collections.defaultdict"
+        },
+        "used_import_bindings": [
+          "defaultdict"
+        ],
+        "style": "raw_or_other"
+      },
+      {
+        "example_id": "mbpp/full/train/717/9d75d689bcca9242304a20056a40d6ed31175a569eae19bfeece359193f31c0a",
+        "task_id": "mbpp/full/train/717",
+        "full_source_module_preserved": true,
+        "source_import_bindings_preserved": true,
+        "import_bindings": {
+          "math": "math",
+          "sys": "sys"
+        },
+        "used_import_bindings": [
+          "math"
+        ],
+        "style": "raw_or_other"
+      },
+      {
+        "example_id": "mbpp/full/train/717/cd7f1e271be0845cdbfc9a8465a67a11fac3715d97494fbf4650c9ecc5bcd731",
+        "task_id": "mbpp/full/train/717",
+        "full_source_module_preserved": true,
+        "source_import_bindings_preserved": true,
+        "import_bindings": {
+          "math": "math",
+          "sys": "sys"
+        },
+        "used_import_bindings": [
+          "math"
+        ],
+        "style": "raw_or_other"
+      }
+    ]
+  },
+  "input_file_sha256": {
+    "data/sft_curated_v1/train.jsonl": "cd83a4f4cb47d09377e8a3403bc7e146de1f1c49fd121b9e6f6001897cc1fafb",
+    "data/dev_pilot/valid.jsonl": "629dc67147e58f23b585c58a2a85d98a7ffa5fbc2ee87c5e83d75a7cdfe0950d",
+    "reports/sft_v1_training.json": "e4266ab414f7c662c0173100d3c3c49b7f73086ebd720ea2bee93d69aed4d1c8",
+    "reports/base_dev_pilot.json": "b38caf76152b3d07b705d7ef1249f5900b0cd34d7044c220fabd4f5cc9d2ede4",
+    "reports/sft_v1_dev_pilot.json": "fc818b5c32b9d6f7da914dbbf9b634793221dfc143126134a0e322b54a9e6b70"
+  },
+  "implementation_sha256": {
+    "scripts/diagnose_sft_checkpoints.py": "07c2f629fe8e168d4d7795b2ad30ab7a1c9370855ccd961a3a3a20860c56cb9e",
+    "codealign/import_audit.py": "d45ded58446ba9fc0c1dff39045b2e77ae039de79522d4c9ddc6620996a2bfc2"
+  },
+  "limitations": [
+    "Exploratory checkpoint evaluation after seeing the final result; the original preselected final score is not replaced.",
+    "Only checkpoints 0, 15, 30 and 60 were evaluated here, so the precise first failing update is unknown.",
+    "Twenty manually selected development problems and one seed do not establish generalization or statistical significance.",
+    "Import coverage and output-format associations are observations, not identified causes.",
+    "Static import flags are scope-insensitive hints; confirmed failures additionally require runtime NameError evidence."
+  ]
+}

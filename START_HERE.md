@@ -28,6 +28,10 @@ Docker 执行隔离已通过 7 项集成检查，加入评测、训练和对照�
 
 阅读 [首轮 SFT 说明与曲线](docs/lessons/04-sft-v1.md)。训练、开发评测及逐题对照分别在 `reports/sft_v1_training.json`、`reports/sft_v1_dev_pilot.json`、`reports/sft_v1_comparison.json`。41 项检查通过，已从第 4 步恢复真实训练，最终适配器重载误差为 0。
 
-下一阶段检查完整模块与 import 的训练覆盖，做单一因素的受控改动，再考虑执行反馈偏好数据。开发题保持在开发部分；DPO 和独立最终测试尚未开展。
+已完成检查点诊断，未新增训练：第 15 步通过 12/20，第 30 步通过 13/20，与最终第 60 步的 13/20 对照，均未超过原模型的 14/20。三处导入遗漏在第 15 步已出现。
 
-目标仓库为 jybbrghtvc-blip/intern，GitHub 连接已切换到目标账号并确认写权限。首版使用该连接提交；本机 HTTPS Git 仍需配置认证。浏览器登录、GitHub 连接与本机 Git 登录分别管理。
+60 条训练目标全部保留完整源模块，其中 6 条带导入。原模型开发输出 20/20 带代码块包装；SFT 目标及第 15、30、60 步输出均为裸代码。阅读 [检查点诊断](docs/lessons/05-checkpoint-diagnosis.md) 与 `reports/sft_v1_checkpoint_diagnosis.json`。本轮新增 4 项静态导入审计检查通过；这次为事后诊断，原最终成绩保持 13/20。
+
+下一阶段按 [格式对照计划](docs/experiments/sft-v2-format-plan.md)，仅改变目标代码块包装，保持模块正文及其余训练配置，检验输出格式因素。该因素目前只是待验证假设。开发题保持在开发部分；DPO 和独立最终测试尚未开展。
+
+目标仓库现名为 jybbrghtvc-blip/CodeAlign（由 intern 改名，GitHub 仓库 ID 未变），已确认写权限。提交继续使用已授权的 GitHub 连接；本机 HTTPS Git 尚无可用凭据。浏览器登录、GitHub 连接与本机 Git 登录分别管理。

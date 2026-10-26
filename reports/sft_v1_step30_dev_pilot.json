@@ -1,0 +1,760 @@
+{
+  "schema_version": 1,
+  "purpose": "single-attempt greedy development baseline on frozen derived repair tasks",
+  "protocol_sha256": "6f3df0a1673d96e101ccbc43ea6e42159195a867ee7c29d2e1ad5308bebc6c21",
+  "protocol": {
+    "config": {
+      "purpose": "single-attempt greedy development baseline on frozen derived repair tasks",
+      "model_source": "configs/model_smoke.json",
+      "dataset_dir": "data/dev_pilot",
+      "source_training_file": "data/mbpp_source/train.jsonl",
+      "adapter_path": "adapters/sft_v1/checkpoints/step-00030",
+      "seed": 42,
+      "temperature": 0.0,
+      "extra_eos_tokens": [
+        "<|im_end|>"
+      ],
+      "max_tokens": 512,
+      "max_prompt_tokens": 2048,
+      "generation_timeout_seconds": 60,
+      "memory_limit_gib": 8,
+      "candidate_extraction": "raw Python or one whole-response Python/unlabelled fenced block; no repairs",
+      "attempts_per_task": 1
+    },
+    "model_source": {
+      "repo_id": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+      "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+      "local_dir": "models/qwen2.5-coder-1.5b-instruct-4bit",
+      "upstream_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "weight_file": "model.safetensors",
+      "weight_bytes": 868628559,
+      "weight_sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+      "purpose": "one-step training smoke test, not performance evaluation",
+      "allow_patterns": [
+        "*.json",
+        "*.safetensors",
+        "*.txt",
+        "README.md"
+      ]
+    },
+    "model_files_sha256": {
+      "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+      "config.json": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+      "model.safetensors.index.json": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+      "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+      "tokenizer_config.json": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "model.safetensors": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58"
+    },
+    "adapter_files_sha256": {
+      "adapter_config.json": "9ead15558ec087cbd19d4b5f3115c12ab9429599e0009a4e488f59b35328bc62",
+      "adapters.safetensors": "bba543dfa95b90c3b2181b9ef8112354dd3db1486a2e76a60993215e99aec419"
+    },
+    "dataset_manifest_sha256": "f4ed97782c211addf748b3aba702faaf7d06d363a687b15711e8166169620a07",
+    "dataset_sha256": "629dc67147e58f23b585c58a2a85d98a7ffa5fbc2ee87c5e83d75a7cdfe0950d",
+    "execution": {
+      "image": "python@sha256:d98cc29d3266e535dd9da1099688d9cb3ca4753813571e071763d17725460962",
+      "wall_timeout_seconds": 8,
+      "cpu_seconds": 3,
+      "memory_mb": 256,
+      "output_limit_bytes": 65536,
+      "network": "none",
+      "read_only_rootfs": true,
+      "uid": "65534:65534",
+      "host_mounts": [],
+      "exclude_reference_task_ids": [
+        "mbpp/full/train/605"
+      ]
+    },
+    "task_ids": [
+      "mbpp/full/train/606",
+      "mbpp/full/train/618",
+      "mbpp/full/train/621",
+      "mbpp/full/train/644",
+      "mbpp/full/train/645",
+      "mbpp/full/train/649",
+      "mbpp/full/train/666",
+      "mbpp/full/train/817",
+      "mbpp/full/train/682",
+      "mbpp/full/train/690",
+      "mbpp/full/train/691",
+      "mbpp/full/train/706",
+      "mbpp/full/train/707",
+      "mbpp/full/train/711",
+      "mbpp/full/train/729",
+      "mbpp/full/train/741",
+      "mbpp/full/train/760",
+      "mbpp/full/train/772",
+      "mbpp/full/train/780",
+      "mbpp/full/train/782"
+    ],
+    "implementation_sha256": {
+      "scripts/evaluate_repairs.py": "31bd3110334ed110c1ce38a225494b04ac66ce7fa573880bae670749c1734468",
+      "codealign/evaluation.py": "3f585d4358bb15f4320507ea730f230d19b7b72ae92bc449de611a8539db1885",
+      "codealign/runner.py": "b39194d3cfd58cf6840c29bf4d6a6964e8595db9c74d445f0a59a94e7e8e43b9"
+    },
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.31.3",
+      "transformers": "5.20.2"
+    }
+  },
+  "summary": {
+    "planned_tasks": 20,
+    "evaluated_tasks": 20,
+    "complete": true,
+    "all_checks_passed": 13,
+    "single_attempt_success_rate": 0.65,
+    "status_counts": {
+      "runtime_error": 3,
+      "pass": 13,
+      "test_failure": 4
+    },
+    "source_checks_passed": 13,
+    "extra_checks_passed": 13,
+    "public_check_passed": 13,
+    "length_limited_outputs": 0,
+    "denominator_policy": "Every attempted task, including format/syntax/runtime errors and timeouts, counts in the denominator."
+  },
+  "dataset": {
+    "schema_version": 1,
+    "purpose": "curated development pilot; not a final test or official MBPP score",
+    "selection": "manually reviewed development tasks, chosen before model generation; one detectable AST mutation per task",
+    "source": {
+      "repo_id": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "filename": "full/train-00000-of-00001.parquet",
+      "sha256": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae",
+      "upstream_config": "full",
+      "upstream_split": "train",
+      "source_url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+      "license": "cc-by-4.0",
+      "attribution": "MBPP dataset, Google Research contributors",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "config_sha256": "b4c98efec3d4e87947c6acab4069aabf25e84b2c40361d20def353ff3c3bf18d",
+    "source_manifest_sha256": "c82af4afd81ec254999e9ef4f4123585a877a7d853d233215819a82ad632671a",
+    "source_training_sha256": "e3e81c369e1eb9e292e71d81f302a20d1c2adb1046ba3c3144fd7425de796f50",
+    "file_sha256": {
+      "valid.jsonl": "629dc67147e58f23b585c58a2a85d98a7ffa5fbc2ee87c5e83d75a7cdfe0950d",
+      "execution_audit.jsonl": "793801f9f11c2d33f0af9b0c0d5bec9be83038a9de39bcb46255ca9cef457d3e"
+    },
+    "task_ids": [
+      "mbpp/full/train/606",
+      "mbpp/full/train/618",
+      "mbpp/full/train/621",
+      "mbpp/full/train/644",
+      "mbpp/full/train/645",
+      "mbpp/full/train/649",
+      "mbpp/full/train/666",
+      "mbpp/full/train/817",
+      "mbpp/full/train/682",
+      "mbpp/full/train/690",
+      "mbpp/full/train/691",
+      "mbpp/full/train/706",
+      "mbpp/full/train/707",
+      "mbpp/full/train/711",
+      "mbpp/full/train/729",
+      "mbpp/full/train/741",
+      "mbpp/full/train/760",
+      "mbpp/full/train/772",
+      "mbpp/full/train/780",
+      "mbpp/full/train/782"
+    ],
+    "task_count": 20,
+    "group_count": 20,
+    "source_tests_per_task": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "extra_tests_per_task": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "source_training_task_overlap": 0,
+    "source_training_group_overlap": 0,
+    "reference_checks": "All references pass source and hand-written extra checks in Docker.",
+    "excluded_review_notes": {
+      "mbpp/full/train/617": "Jump count reference and source test expect 3.5 for min_Jumps(3,4,11), inconsistent with a count of jumps. Excluded before generation.",
+      "mbpp/full/train/672": "No source-assertion-detectable mutation found within the fixed 12-variant budget; replaced before model generation."
+    },
+    "execution": {
+      "image": "python@sha256:d98cc29d3266e535dd9da1099688d9cb3ca4753813571e071763d17725460962",
+      "wall_timeout_seconds": 8,
+      "cpu_seconds": 3,
+      "memory_mb": 256,
+      "output_limit_bytes": 65536,
+      "network": "none",
+      "read_only_rootfs": true,
+      "uid": "65534:65534",
+      "host_mounts": [],
+      "exclude_reference_task_ids": [
+        "mbpp/full/train/605"
+      ]
+    },
+    "limitations": [
+      "A manually selected development pilot, not a representative final test or an official MBPP score.",
+      "Extra checks were authored before generation and also validate references; they are not independent final tests.",
+      "Passing available checks does not prove semantic correctness; public tasks may have pretraining contamination."
+    ]
+  },
+  "results_sha256": "dccc3cefdef716218cd41a10347e137b392b00b6b8eaee7483e011781afc1df6",
+  "peak_mlx_memory_bytes": 1219061824,
+  "generation_seconds": 11.982,
+  "per_task": [
+    {
+      "task_id": "mbpp/full/train/606",
+      "status": "runtime_error",
+      "public_passed": false,
+      "source_passed": false,
+      "extra_passed": false,
+      "prompt_tokens": 118,
+      "generation_tokens": 26,
+      "finish_reason": "stop",
+      "generation_seconds": 0.392,
+      "response_sha256": "cbdb4d3468797aa7f16fb219dc6a94fd59dde42d46aa676614a2878ddc589056",
+      "code_sha256": "cbdb4d3468797aa7f16fb219dc6a94fd59dde42d46aa676614a2878ddc589056",
+      "failed_checks": [
+        {
+          "index": 0,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'math' is not defined"
+        },
+        {
+          "index": 1,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'math' is not defined"
+        },
+        {
+          "index": 2,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'math' is not defined"
+        },
+        {
+          "index": 3,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'math' is not defined"
+        },
+        {
+          "index": 4,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'math' is not defined"
+        },
+        {
+          "index": 5,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'math' is not defined"
+        }
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/618",
+      "status": "pass",
+      "public_passed": true,
+      "source_passed": true,
+      "extra_passed": true,
+      "prompt_tokens": 130,
+      "generation_tokens": 34,
+      "finish_reason": "stop",
+      "generation_seconds": 0.489,
+      "response_sha256": "4060a7b9fec88e195c007367524356353c8a21495601a7ecbdcf6b7d96e43753",
+      "code_sha256": "4060a7b9fec88e195c007367524356353c8a21495601a7ecbdcf6b7d96e43753",
+      "failed_checks": []
+    },
+    {
+      "task_id": "mbpp/full/train/621",
+      "status": "pass",
+      "public_passed": true,
+      "source_passed": true,
+      "extra_passed": true,
+      "prompt_tokens": 169,
+      "generation_tokens": 40,
+      "finish_reason": "stop",
+      "generation_seconds": 0.51,
+      "response_sha256": "3608769c9b545d6d14d688a9bc24c3f0f8ace0ca52a3e618b06c9f186c2c2c42",
+      "code_sha256": "3608769c9b545d6d14d688a9bc24c3f0f8ace0ca52a3e618b06c9f186c2c2c42",
+      "failed_checks": []
+    },
+    {
+      "task_id": "mbpp/full/train/644",
+      "status": "test_failure",
+      "public_passed": false,
+      "source_passed": false,
+      "extra_passed": false,
+      "prompt_tokens": 135,
+      "generation_tokens": 27,
+      "finish_reason": "stop",
+      "generation_seconds": 0.424,
+      "response_sha256": "b47d5222c6b0438372ab3fa9ebb578a228fa427ac94946504c3706e1f86be486",
+      "code_sha256": "b47d5222c6b0438372ab3fa9ebb578a228fa427ac94946504c3706e1f86be486",
+      "failed_checks": [
+        {
+          "index": 0,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        },
+        {
+          "index": 1,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        },
+        {
+          "index": 2,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        },
+        {
+          "index": 3,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        },
+        {
+          "index": 5,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/645",
+      "status": "pass",
+      "public_passed": true,
+      "source_passed": true,
+      "extra_passed": true,
+      "prompt_tokens": 166,
+      "generation_tokens": 58,
+      "finish_reason": "stop",
+      "generation_seconds": 0.67,
+      "response_sha256": "8a8fc27c40ef38dba2a1d8852a6614fac95c20d9f3f2d0210a641821a3d49a4e",
+      "code_sha256": "8a8fc27c40ef38dba2a1d8852a6614fac95c20d9f3f2d0210a641821a3d49a4e",
+      "failed_checks": []
+    },
+    {
+      "task_id": "mbpp/full/train/649",
+      "status": "pass",
+      "public_passed": true,
+      "source_passed": true,
+      "extra_passed": true,
+      "prompt_tokens": 174,
+      "generation_tokens": 48,
+      "finish_reason": "stop",
+      "generation_seconds": 0.562,
+      "response_sha256": "f8127ea321d79732e4fd06e4a4560db12b6c9d9e6876e4c49dbc314b4e5a30cc",
+      "code_sha256": "f8127ea321d79732e4fd06e4a4560db12b6c9d9e6876e4c49dbc314b4e5a30cc",
+      "failed_checks": []
+    },
+    {
+      "task_id": "mbpp/full/train/666",
+      "status": "pass",
+      "public_passed": true,
+      "source_passed": true,
+      "extra_passed": true,
+      "prompt_tokens": 117,
+      "generation_tokens": 42,
+      "finish_reason": "stop",
+      "generation_seconds": 0.534,
+      "response_sha256": "5b382a573a41d49b4a56d744b52ccd04138414a99f3f77d40efd32c8f25ca892",
+      "code_sha256": "5b382a573a41d49b4a56d744b52ccd04138414a99f3f77d40efd32c8f25ca892",
+      "failed_checks": []
+    },
+    {
+      "task_id": "mbpp/full/train/817",
+      "status": "pass",
+      "public_passed": true,
+      "source_passed": true,
+      "extra_passed": true,
+      "prompt_tokens": 191,
+      "generation_tokens": 41,
+      "finish_reason": "stop",
+      "generation_seconds": 0.509,
+      "response_sha256": "0a95020d67f7e1f5b4937d875b292a77f8d0d9fcbf9e74c39d36ad2c0090d51f",
+      "code_sha256": "0a95020d67f7e1f5b4937d875b292a77f8d0d9fcbf9e74c39d36ad2c0090d51f",
+      "failed_checks": []
+    },
+    {
+      "task_id": "mbpp/full/train/682",
+      "status": "pass",
+      "public_passed": true,
+      "source_passed": true,
+      "extra_passed": true,
+      "prompt_tokens": 126,
+      "generation_tokens": 34,
+      "finish_reason": "stop",
+      "generation_seconds": 0.459,
+      "response_sha256": "45e3919fa9b5e29c1b54cf85612cead2c98cdfbf0eb12860ef5adc437d005426",
+      "code_sha256": "45e3919fa9b5e29c1b54cf85612cead2c98cdfbf0eb12860ef5adc437d005426",
+      "failed_checks": []
+    },
+    {
+      "task_id": "mbpp/full/train/690",
+      "status": "pass",
+      "public_passed": true,
+      "source_passed": true,
+      "extra_passed": true,
+      "prompt_tokens": 153,
+      "generation_tokens": 35,
+      "finish_reason": "stop",
+      "generation_seconds": 0.488,
+      "response_sha256": "f36c51d2eaa5130a274fb59c6638f339a0704aefe10a3db6e00368b6bc8834ca",
+      "code_sha256": "f36c51d2eaa5130a274fb59c6638f339a0704aefe10a3db6e00368b6bc8834ca",
+      "failed_checks": []
+    },
+    {
+      "task_id": "mbpp/full/train/691",
+      "status": "runtime_error",
+      "public_passed": false,
+      "source_passed": false,
+      "extra_passed": false,
+      "prompt_tokens": 208,
+      "generation_tokens": 58,
+      "finish_reason": "stop",
+      "generation_seconds": 0.67,
+      "response_sha256": "c15a94900a59f3b7a497b070e7050c98bcab49260b9d4cf52545d0ad99d890b8",
+      "code_sha256": "c15a94900a59f3b7a497b070e7050c98bcab49260b9d4cf52545d0ad99d890b8",
+      "failed_checks": [
+        {
+          "index": 0,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'groupby' is not defined"
+        },
+        {
+          "index": 1,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'groupby' is not defined"
+        },
+        {
+          "index": 2,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'groupby' is not defined"
+        },
+        {
+          "index": 3,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'groupby' is not defined"
+        },
+        {
+          "index": 4,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'groupby' is not defined"
+        },
+        {
+          "index": 5,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'groupby' is not defined"
+        }
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/706",
+      "status": "pass",
+      "public_passed": true,
+      "source_passed": true,
+      "extra_passed": true,
+      "prompt_tokens": 184,
+      "generation_tokens": 72,
+      "finish_reason": "stop",
+      "generation_seconds": 0.763,
+      "response_sha256": "f188e74ca2f822b7c8d6224eb1a1b9249e8eae77bc025dfe7735d89a1b5b383d",
+      "code_sha256": "f188e74ca2f822b7c8d6224eb1a1b9249e8eae77bc025dfe7735d89a1b5b383d",
+      "failed_checks": []
+    },
+    {
+      "task_id": "mbpp/full/train/707",
+      "status": "test_failure",
+      "public_passed": false,
+      "source_passed": false,
+      "extra_passed": false,
+      "prompt_tokens": 181,
+      "generation_tokens": 102,
+      "finish_reason": "stop",
+      "generation_seconds": 1.068,
+      "response_sha256": "499bc28aa00230593ca28d1cdaf449a39362c5080242b84779206a9ab682617e",
+      "code_sha256": "499bc28aa00230593ca28d1cdaf449a39362c5080242b84779206a9ab682617e",
+      "failed_checks": [
+        {
+          "index": 0,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        },
+        {
+          "index": 1,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        },
+        {
+          "index": 2,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        },
+        {
+          "index": 3,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        },
+        {
+          "index": 4,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        },
+        {
+          "index": 5,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/711",
+      "status": "test_failure",
+      "public_passed": false,
+      "source_passed": false,
+      "extra_passed": false,
+      "prompt_tokens": 203,
+      "generation_tokens": 105,
+      "finish_reason": "stop",
+      "generation_seconds": 1.11,
+      "response_sha256": "39d835374999966be18bba5f8c1300b401f28e6c71abb19b458c4cf25ad1d5a0",
+      "code_sha256": "39d835374999966be18bba5f8c1300b401f28e6c71abb19b458c4cf25ad1d5a0",
+      "failed_checks": [
+        {
+          "index": 0,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        },
+        {
+          "index": 5,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/729",
+      "status": "pass",
+      "public_passed": true,
+      "source_passed": true,
+      "extra_passed": true,
+      "prompt_tokens": 126,
+      "generation_tokens": 34,
+      "finish_reason": "stop",
+      "generation_seconds": 0.448,
+      "response_sha256": "f8b45ee4a61d076577cd99bc886095101ac9efaaafcb5e0d447c3356433a2c05",
+      "code_sha256": "f8b45ee4a61d076577cd99bc886095101ac9efaaafcb5e0d447c3356433a2c05",
+      "failed_checks": []
+    },
+    {
+      "task_id": "mbpp/full/train/741",
+      "status": "pass",
+      "public_passed": true,
+      "source_passed": true,
+      "extra_passed": true,
+      "prompt_tokens": 122,
+      "generation_tokens": 46,
+      "finish_reason": "stop",
+      "generation_seconds": 0.569,
+      "response_sha256": "4aee502c827e6d1d3f88d3b1ff2cca729f1b57d2d29d2deae6e097ad76c3251e",
+      "code_sha256": "4aee502c827e6d1d3f88d3b1ff2cca729f1b57d2d29d2deae6e097ad76c3251e",
+      "failed_checks": []
+    },
+    {
+      "task_id": "mbpp/full/train/760",
+      "status": "test_failure",
+      "public_passed": false,
+      "source_passed": false,
+      "extra_passed": false,
+      "prompt_tokens": 121,
+      "generation_tokens": 40,
+      "finish_reason": "stop",
+      "generation_seconds": 0.51,
+      "response_sha256": "baaf3677960d984c79f2311530843b5ee9cea9c853004ab7b80e0be36df1ebcf",
+      "code_sha256": "baaf3677960d984c79f2311530843b5ee9cea9c853004ab7b80e0be36df1ebcf",
+      "failed_checks": [
+        {
+          "index": 0,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        },
+        {
+          "index": 1,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        },
+        {
+          "index": 2,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        },
+        {
+          "index": 3,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        },
+        {
+          "index": 4,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        },
+        {
+          "index": 5,
+          "status": "test_failure",
+          "error_type": "AssertionError",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/772",
+      "status": "pass",
+      "public_passed": true,
+      "source_passed": true,
+      "extra_passed": true,
+      "prompt_tokens": 133,
+      "generation_tokens": 47,
+      "finish_reason": "stop",
+      "generation_seconds": 0.569,
+      "response_sha256": "55b11b28d2652c1caf13c48dfbdd8a3ae925b46a8f10ff6acb441bcb7ac71a91",
+      "code_sha256": "55b11b28d2652c1caf13c48dfbdd8a3ae925b46a8f10ff6acb441bcb7ac71a91",
+      "failed_checks": []
+    },
+    {
+      "task_id": "mbpp/full/train/780",
+      "status": "runtime_error",
+      "public_passed": false,
+      "source_passed": false,
+      "extra_passed": false,
+      "prompt_tokens": 198,
+      "generation_tokens": 50,
+      "finish_reason": "stop",
+      "generation_seconds": 0.604,
+      "response_sha256": "18b8d817fb2c19c13dbcbb7dd05618b1b656d5d97520779508a19d24e9399abd",
+      "code_sha256": "18b8d817fb2c19c13dbcbb7dd05618b1b656d5d97520779508a19d24e9399abd",
+      "failed_checks": [
+        {
+          "index": 0,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'combinations' is not defined"
+        },
+        {
+          "index": 1,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'combinations' is not defined"
+        },
+        {
+          "index": 2,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'combinations' is not defined"
+        },
+        {
+          "index": 3,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'combinations' is not defined"
+        },
+        {
+          "index": 4,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'combinations' is not defined"
+        },
+        {
+          "index": 5,
+          "status": "runtime_error",
+          "error_type": "NameError",
+          "message": "name 'combinations' is not defined"
+        }
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/782",
+      "status": "pass",
+      "public_passed": true,
+      "source_passed": true,
+      "extra_passed": true,
+      "prompt_tokens": 141,
+      "generation_tokens": 56,
+      "finish_reason": "stop",
+      "generation_seconds": 0.634,
+      "response_sha256": "e251537c821e23c130d8eb851e1c5279e7c373f740e3c8888471e298443b0a66",
+      "code_sha256": "e251537c821e23c130d8eb851e1c5279e7c373f740e3c8888471e298443b0a66",
+      "failed_checks": []
+    }
+  ],
+  "limitations": [
+    "A manually selected development pilot, not a representative final test or an official MBPP score.",
+    "Extra checks were authored before generation and also validate references; they are not independent final tests.",
+    "Passing available checks does not prove semantic correctness; public tasks may have pretraining contamination.",
+    "Greedy one-candidate derived repair evaluation; no pass@k or official benchmark claim.",
+    "Generation wall timeout is checked between yielded tokens, not an OS-enforced GPU deadline.",
+    "Peak memory covers MLX allocations, not total system or Docker memory."
+  ]
+}
