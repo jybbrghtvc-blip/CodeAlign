@@ -2,7 +2,7 @@
 
 执行反馈驱动的小模型代码修复后训练实验。研究单元测试的质量如何影响偏好标签，以及 SFT + DPO 是否能提高未见问题上的修复成功率。
 
-当前已完成一次真实的 LoRA-SFT 参数更新，以及原模型在固定 20 道开发修复题上的首次基线：14/20 通过每题全部 6 条检查，单次成功率 70%。这是人工复核的小规模开发实验，不是官方 MBPP 分数。尚未完成完整 SFT 对照、DPO 训练或独立最终测试。
+当前已完成首轮完整预算的 LoRA-SFT：34 道训练问题、60 条修复样本、2 个 epoch、60 次更新。固定 20 道开发题上，原模型 14/20（70%），SFT v1 为 13/20（65%）；修好 3 题、退步 4 题，尚未取得本批成功率提升。学习曲线、可续训检查点和失败分析均已保存。结果属于小规模开发实验，不是官方 MBPP 分数；DPO 与独立最终测试仍待完成。
 
 ## 本地环境
 
@@ -58,6 +58,31 @@ CODEALIGN_RUN_CONTAINER_TESTS=1 .venv/bin/python -m unittest discover -s tests -
 模型每题只看需求、缺陷代码和一条公开失败检查，贪心生成一次，最多 512 token。评价使用原有 3 条检查及事先编写的 3 条边界检查，所有生成代码仅在 Docker 内执行。20 个问题及相似簇均未进入本项目的训练划分。
 
 结果为 14 题通过、5 题断言失败、1 题运行错误。33 项数学、数据、解析与 Docker 检查通过，续跑及协议变更拒绝检查也已通过。配置、逐题摘要和失败分析见 [基线说明](docs/lessons/03-baseline.md) 与 `reports/base_dev_pilot.json`；完整输出留在本地。旧的 8/2 冒烟数据只用于工程验证，不用于本次成绩。
+
+## 第四步 完整 SFT 与逐题对照
+
+```sh
+.venv/bin/python scripts/build_sft_data.py
+.venv/bin/python scripts/train_sft.py
+.venv/bin/python scripts/evaluate_repairs.py --config configs/eval_sft_v1.json --output outputs/sft_v1_dev_pilot
+.venv/bin/python scripts/compare_repairs.py
+```
+
+训练输出默认在 `adapters/sft_v1/`。`--resume` 恢复 LoRA、AdamW 状态、随机状态与数据进度；`--max-new-steps` 可用于分段运行。训练开始前固定选择最后一个检查点；本轮没有按生成成绩挑选训练步数。
+
+复现新一轮时，先重新建立第三步的基线，并将其 `outputs/base_dev_pilot_v1/report.json` 复制到 `reports/base_dev_pilot.json`，再训练与比较。执行日志包含耗时，重建清单的指纹可能变化，严格对照应使用同一轮冻结数据下的两份评测报告。历史报告保留在 Git 提交中；已有非空输出目录不会被覆盖。
+
+本轮 41 项检查通过，并验证过从第 4 步真实恢复训练、最终适配器重载和训练/评测权重哈希一致。详见 [SFT 结果与损失解读](docs/lessons/04-sft-v1.md)。
+
+![首轮 SFT 的训练损失、开发损失与修复成功率](reports/figures/sft_v1.svg)
+
+图表使用独立可选环境，不改变训练依赖：
+
+```sh
+python3 -m venv .venv-plot
+.venv-plot/bin/python -m pip install -r requirements-plot-lock.txt
+.venv-plot/bin/python scripts/plot_sft.py
+```
 
 ## 项目路线
 

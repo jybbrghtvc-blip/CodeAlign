@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "purpose": "first bounded completion-only SFT experiment; reviewed source-training subset",
+  "source": {
+    "repo_id": "google-research-datasets/mbpp",
+    "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "filename": "full/train-00000-of-00001.parquet",
+    "sha256": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae",
+    "upstream_config": "full",
+    "upstream_split": "train",
+    "source_url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+    "license": "cc-by-4.0",
+    "attribution": "MBPP dataset, Google Research contributors",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "config_sha256": "3729b67f75f108f14018801b94ca5507afb44237b76e364098d6956d0c925ec7",
+  "source_training_sha256": "e3e81c369e1eb9e292e71d81f302a20d1c2adb1046ba3c3144fd7425de796f50",
+  "frozen_development_sha256": "629dc67147e58f23b585c58a2a85d98a7ffa5fbc2ee87c5e83d75a7cdfe0950d",
+  "file_sha256": {
+    "train.jsonl": "cd83a4f4cb47d09377e8a3403bc7e146de1f1c49fd121b9e6f6001897cc1fafb",
+    "execution_audit.jsonl": "f7fc4dc7398510bc49c69f35f7bea21d022a4d3d33d33383cba1b87a2a6f4169"
+  },
+  "selected_tasks": 36,
+  "accepted_tasks": 34,
+  "examples": 60,
+  "group_count": 34,
+  "task_ids": [
+    "mbpp/full/train/602",
+    "mbpp/full/train/608",
+    "mbpp/full/train/610",
+    "mbpp/full/train/615",
+    "mbpp/full/train/616",
+    "mbpp/full/train/625",
+    "mbpp/full/train/626",
+    "mbpp/full/train/627",
+    "mbpp/full/train/629",
+    "mbpp/full/train/630",
+    "mbpp/full/train/632",
+    "mbpp/full/train/633",
+    "mbpp/full/train/634",
+    "mbpp/full/train/636",
+    "mbpp/full/train/637",
+    "mbpp/full/train/641",
+    "mbpp/full/train/654",
+    "mbpp/full/train/655",
+    "mbpp/full/train/656",
+    "mbpp/full/train/659",
+    "mbpp/full/train/663",
+    "mbpp/full/train/664",
+    "mbpp/full/train/681",
+    "mbpp/full/train/685",
+    "mbpp/full/train/686",
+    "mbpp/full/train/687",
+    "mbpp/full/train/695",
+    "mbpp/full/train/697",
+    "mbpp/full/train/700",
+    "mbpp/full/train/701",
+    "mbpp/full/train/709",
+    "mbpp/full/train/716",
+    "mbpp/full/train/717",
+    "mbpp/full/train/718"
+  ],
+  "examples_per_task": {
+    "mbpp/full/train/602": 2,
+    "mbpp/full/train/608": 2,
+    "mbpp/full/train/610": 2,
+    "mbpp/full/train/615": 1,
+    "mbpp/full/train/616": 1,
+    "mbpp/full/train/625": 2,
+    "mbpp/full/train/626": 2,
+    "mbpp/full/train/627": 2,
+    "mbpp/full/train/629": 2,
+    "mbpp/full/train/630": 2,
+    "mbpp/full/train/632": 2,
+    "mbpp/full/train/633": 2,
+    "mbpp/full/train/634": 2,
+    "mbpp/full/train/636": 1,
+    "mbpp/full/train/637": 1,
+    "mbpp/full/train/641": 2,
+    "mbpp/full/train/654": 2,
+    "mbpp/full/train/655": 2,
+    "mbpp/full/train/656": 2,
+    "mbpp/full/train/659": 2,
+    "mbpp/full/train/663": 2,
+    "mbpp/full/train/664": 2,
+    "mbpp/full/train/681": 2,
+    "mbpp/full/train/685": 2,
+    "mbpp/full/train/686": 1,
+    "mbpp/full/train/687": 2,
+    "mbpp/full/train/695": 1,
+    "mbpp/full/train/697": 2,
+    "mbpp/full/train/700": 2,
+    "mbpp/full/train/701": 2,
+    "mbpp/full/train/709": 1,
+    "mbpp/full/train/716": 2,
+    "mbpp/full/train/717": 2,
+    "mbpp/full/train/718": 1
+  },
+  "mutation_kind_counts": {
+    "Gt_to_GtE": 2,
+    "integer_plus_one": 28,
+    "Sub_to_Add": 2,
+    "Div_to_Mult": 3,
+    "Mod_to_FloorDiv": 3,
+    "Lt_to_LtE": 2,
+    "Mult_to_Add": 4,
+    "Add_to_Sub": 5,
+    "Eq_to_NotEq": 8,
+    "NotEq_to_Eq": 2,
+    "LtE_to_Lt": 1
+  },
+  "reference_status_counts": {
+    "pass": 36
+  },
+  "mutation_status_counts": {
+    "test_failure": 60,
+    "runtime_error": 16,
+    "pass": 4
+  },
+  "rejected": [
+    {
+      "task_id": "mbpp/full/train/658",
+      "reason": "no_assertion_detectable_mutation"
+    },
+    {
+      "task_id": "mbpp/full/train/710",
+      "reason": "no_assertion_detectable_mutation"
+    }
+  ],
+  "excluded_review_notes": {
+    "605": "Known prime-reference edge-case failures; see docs/audits/mbpp-605.md.",
+    "609": "Periodic-function specification omits the function and domain; reference cannot be justified from the instruction.",
+    "631": "Instruction requests both directions, but the second replacement is unreachable after return.",
+    "650": "Comparison loop stops at n-2 and can miss a mismatch in the last sorted element.",
+    "665": "Instruction says move the first element; reference moves every equal value instead.",
+    "670": "Instruction says decreasing, while reference and tests require ascending order."
+  },
+  "source_development_task_overlap": 0,
+  "source_development_group_overlap": 0,
+  "execution": {
+    "image": "python@sha256:d98cc29d3266e535dd9da1099688d9cb3ca4753813571e071763d17725460962",
+    "wall_timeout_seconds": 8,
+    "cpu_seconds": 3,
+    "memory_mb": 256,
+    "output_limit_bytes": 65536,
+    "network": "none",
+    "read_only_rootfs": true,
+    "uid": "65534:65534",
+    "host_mounts": [],
+    "exclude_reference_task_ids": [
+      "mbpp/full/train/605"
+    ]
+  },
+  "limitations": [
+    "A small manually reviewed training subset; passing six checks is not a proof of correctness.",
+    "Up to two mutations share an original problem and target; report unique task and example counts separately.",
+    "No official validation/test split was read; current development pilot is for development only."
+  ]
+}

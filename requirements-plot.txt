@@ -1,0 +1,2 @@
+# Optional plotting environment, separate from the frozen MLX training environment.
+matplotlib==3.11.2

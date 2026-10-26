@@ -1,0 +1,13 @@
+{
+  "unit_math_data_docker_checks_passed": 41,
+  "real_checkpoint_resume_from_step": 4,
+  "checkpoint_probe_loss_error": 0.0,
+  "final_adapter_reload_probe_loss_error": 0.0,
+  "every_training_example_seen_exactly_twice": true,
+  "training_examples_seen": 120,
+  "completed_resume_repeats_no_updates": true,
+  "changed_training_protocol_resume_rejected": true,
+  "baseline_evaluation_protocol_matches_except_adapter": true,
+  "trained_adapter_hash_matches_evaluated_adapter": true,
+  "training_environment_unchanged_by_plotting": true
+}
