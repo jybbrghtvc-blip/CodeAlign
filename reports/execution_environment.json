@@ -1,0 +1,17 @@
+{
+  "backend": "Docker Desktop",
+  "server_version": "29.9.2",
+  "architecture": "aarch64",
+  "os": "linux",
+  "image": "python@sha256:d98cc29d3266e535dd9da1099688d9cb3ca4753813571e071763d17725460962",
+  "integration_tests_passed": 7,
+  "all_tests_passed": 27,
+  "network": "none",
+  "read_only_rootfs": true,
+  "host_mounts": [],
+  "uid": "65534:65534",
+  "memory_mb": 256,
+  "pids_limit": 16,
+  "worker_process_limit": 1,
+  "limitations": "Container isolation and bounded resources do not prove program correctness. The runner is for code-repair experiments, not a hardened adversarial grading service."
+}

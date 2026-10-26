@@ -1,6 +1,6 @@
 # MBPP 第 605 题参考实现审核
 
-状态：人工静态推演发现缺陷，待隔离执行复核；原参考实现不可直接作为正确的 SFT 标签。本记录不等于已在数据管线中自动排除该题，标签导出阶段必须读取并处理审核结果。
+状态：已在 Docker 内执行复核。原参考实现通过三个上游测试，但补充边界测试失败；自写修复通过两组合并检查。`configs/execution.json` 已将该题列入参考实现排除名单，本次训练样本不包含此题。
 
 来源：[Google Research MBPP](https://huggingface.co/datasets/google-research-datasets/mbpp)，revision `4bb6404fdc6cacfda99d4ac4205087b89d32030c`，`full/train`，task_id `605`。数据许可 CC BY 4.0，归属 MBPP / Google Research contributors。
 
@@ -35,4 +35,4 @@ assert prime_num(13) is True
 
 三个上游测试未覆盖这些缺陷。若直接把参考实现作为正确答案做 SFT，或仅据这些测试生成 DPO 偏好标签，可能引入错误监督。本题当前只用于审核练习，后续应修正参考实现、补充测试、隔离执行验证，再决定是否纳入训练。
 
-下一项练习：自行写出修正函数，先处理 num < 2，仅在发现因子时提前返回 False，完成所有候选因子检查后再返回 True。
+执行证据和自写修复见 `reports/mbpp_605_execution.json`；可运行 `scripts/audit_prime_reference.py` 重现。修复没有自动进入训练集，后续仍需统一数据审核与标签治理。

@@ -1,0 +1,12 @@
+{
+  "image": "python@sha256:d98cc29d3266e535dd9da1099688d9cb3ca4753813571e071763d17725460962",
+  "wall_timeout_seconds": 8,
+  "cpu_seconds": 3,
+  "memory_mb": 256,
+  "output_limit_bytes": 65536,
+  "network": "none",
+  "read_only_rootfs": true,
+  "uid": "65534:65534",
+  "host_mounts": [],
+  "exclude_reference_task_ids": ["mbpp/full/train/605"]
+}

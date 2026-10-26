@@ -1,0 +1,11 @@
+{
+  "repo_id": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+  "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+  "local_dir": "models/qwen2.5-coder-1.5b-instruct-4bit",
+  "upstream_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "weight_file": "model.safetensors",
+  "weight_bytes": 868628559,
+  "weight_sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+  "purpose": "one-step training smoke test, not performance evaluation",
+  "allow_patterns": ["*.json", "*.safetensors", "*.txt", "README.md"]
+}

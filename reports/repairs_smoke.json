@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "purpose": "small data-pipeline and training smoke test only",
+  "execution": {
+    "image": "python@sha256:d98cc29d3266e535dd9da1099688d9cb3ca4753813571e071763d17725460962",
+    "wall_timeout_seconds": 8,
+    "cpu_seconds": 3,
+    "memory_mb": 256,
+    "output_limit_bytes": 65536,
+    "network": "none",
+    "read_only_rootfs": true,
+    "uid": "65534:65534",
+    "host_mounts": [],
+    "exclude_reference_task_ids": [
+      "mbpp/full/train/605"
+    ]
+  },
+  "source": {
+    "repo_id": "google-research-datasets/mbpp",
+    "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "filename": "full/train-00000-of-00001.parquet",
+    "sha256": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae",
+    "upstream_config": "full",
+    "upstream_split": "train",
+    "source_url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+    "license": "cc-by-4.0",
+    "attribution": "MBPP dataset, Google Research contributors",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "counts": {
+    "train": 8,
+    "valid": 2
+  },
+  "reference_status_counts": {
+    "pass": 16,
+    "excluded_manual_review": 1
+  },
+  "mutation_status_counts": {
+    "pass": 2,
+    "test_failure": 10,
+    "runtime_error": 1
+  },
+  "tasks": {
+    "train": [
+      "mbpp/full/train/601",
+      "mbpp/full/train/602",
+      "mbpp/full/train/603",
+      "mbpp/full/train/608",
+      "mbpp/full/train/609",
+      "mbpp/full/train/610",
+      "mbpp/full/train/615",
+      "mbpp/full/train/616"
+    ],
+    "valid": [
+      "mbpp/full/train/606",
+      "mbpp/full/train/617"
+    ]
+  },
+  "file_sha256": {
+    "train.jsonl": "e53e18c57563a6745c2bef17381ec5ba13de38511d67d5cd3d6ea09f6daa0c4c",
+    "valid.jsonl": "cac74cd93b596f7908dd7e0429d5e9ae3362d441748da95b42eb1014ce331503"
+  },
+  "group_overlap": 0,
+  "limitations": "References only pass available source tests; semantic correctness is not proven. Reserved tests are source tests, not an independent enhanced suite. No model scores are reported."
+}

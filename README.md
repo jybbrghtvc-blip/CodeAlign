@@ -2,7 +2,7 @@
 
 执行反馈驱动的小模型代码修复后训练实验。研究单元测试的质量如何影响偏好标签，以及 SFT + DPO 是否能提高未见问题上的修复成功率。
 
-当前为训练准备阶段：已实现 MLX 的 completion log probability、SFT 和 DPO 损失原语，以及公开原问题的下载、静态检查和分组划分。尚未验证代码执行、构造修复标签、训练模型或复现 benchmark。
+当前已完成一次真实的 LoRA-SFT 参数更新，并验证适配器保存和重载。Docker 内已构造 8 条训练、2 条开发修复样本。本轮仅检查训练链路，尚未开展正式基线、完整 SFT 对照、DPO 训练或 benchmark 评测。
 
 ## 本地环境
 
@@ -25,6 +25,26 @@ Metal 检查需要在能访问 GPU 的本地进程运行。完整依赖冻结记
 ```
 
 脚本只下载固定版本的 MBPP 原始训练部分，不执行其中的代码。阅读 `data/mbpp_source/review_samples.md`，完成 [数据阅读练习](docs/lessons/01-data.md)。当前原问题池为 300 条 train、74 条 dev；相似簇保持在同一划分，尚不是可直接训练的修复数据。
+
+## 第二步 执行验证与首次训练
+
+Docker Desktop 启动后，按 [首次训练说明](docs/lessons/02-first-training-step.md) 准备固定镜像和模型。核心命令为：
+
+```sh
+.venv/bin/python scripts/build_repair_data.py
+.venv/bin/python scripts/download_smoke_model.py
+.venv/bin/python scripts/train_sft_smoke.py --output adapters/sft_smoke_repeat
+```
+
+执行器使用无网络、只读根文件系统、非 root 身份、资源与超时限制，不挂载宿主目录。源码/变异仅在容器内执行。训练继续使用本机 MLX；不会在容器内训练 Mac GPU 模型。
+
+本次只有一条样本参加一次优化器更新，训练样本 loss 由 0.770911 降至 0.717218；这个变化不代表泛化性能改善。训练报告在 `reports/sft_smoke.json`。模型、原始数据和适配器留在本地，不进入 Git。
+
+整体检查（需 Metal 和 Docker 引擎可用）：
+
+```sh
+CODEALIGN_RUN_CONTAINER_TESTS=1 .venv/bin/python -m unittest discover -s tests -v
+```
 
 ## 项目路线
 

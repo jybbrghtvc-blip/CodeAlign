@@ -10,8 +10,14 @@
 
 已新增 6 项数据检查，覆盖输入字段、语法、只解析不执行、重复 ID、顺序无关的确定性划分、重复/相似簇不跨划分。
 
-现在阅读 [第一课](docs/lessons/01-data.md) 和本地 `data/mbpp_source/review_samples.md`，复核第 605 题。下一阶段配置执行隔离、验证标签，再完成一个真实训练 step。
+Docker 执行隔离已通过 7 项集成检查，整体 27 项检查通过。已在容器内生成 8 条训练、2 条开发修复样本，参考实现通过现有测试，变异版本会触发断言失败；这不构成完整语义正确性证明。
 
-尚未下载模型、训练、生成 benchmark 分数或执行 git push。当前损失原语不构成完整训练器。
+固定模型权重已下载并通过 SHA256 校验。已完成一次真实 LoRA-SFT 更新：第 602 题共 168 个 token，其中 44 个 completion token 参与 loss；329728 个 LoRA 参数可训练，loss 由 0.770911 变为 0.717218。适配器重载检查通过。
+
+阅读 [第一次训练说明](docs/lessons/02-first-training-step.md)，对应实测报告 `reports/sft_smoke.json`。本地实际输入、答案和 mask 分别在 `data/repairs_smoke/sample_preview.md` 与 `token_mask_preview.md`。
+
+第 605 题已完成容器内复核，原参考实现的边界问题被确认；本次样本构建已自动排除此题。
+
+下一阶段建立未见问题的起始模型基线，扩充并复核训练数据，再进行完整 SFT。尚无正式模型质量分数或 DPO 训练结果。
 
 目标仓库为 jybbrghtvc-blip/intern，GitHub 连接已切换到目标账号并确认写权限。首版使用该连接提交；本机 HTTPS Git 仍需配置认证。浏览器登录、GitHub 连接与本机 Git 登录分别管理。

@@ -1,0 +1,161 @@
+{
+  "task_id": "mbpp/full/train/605",
+  "source": {
+    "attribution": "MBPP dataset, Google Research contributors",
+    "filename": "full/train-00000-of-00001.parquet",
+    "license": "cc-by-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "repo_id": "google-research-datasets/mbpp",
+    "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "sha256": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae",
+    "source_url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+    "upstream_config": "full",
+    "upstream_split": "train"
+  },
+  "original_available_tests": {
+    "schema_version": 1,
+    "status": "pass",
+    "tests": [
+      {
+        "index": 0,
+        "status": "pass"
+      },
+      {
+        "index": 1,
+        "status": "pass"
+      },
+      {
+        "index": 2,
+        "status": "pass"
+      }
+    ],
+    "captured": "",
+    "elapsed_seconds": 0.156
+  },
+  "original_enhanced_tests": {
+    "schema_version": 1,
+    "status": "test_failure",
+    "tests": [
+      {
+        "index": 0,
+        "status": "pass"
+      },
+      {
+        "index": 1,
+        "status": "pass"
+      },
+      {
+        "index": 2,
+        "status": "test_failure",
+        "error_type": "AssertionError",
+        "message": ""
+      },
+      {
+        "index": 3,
+        "status": "test_failure",
+        "error_type": "AssertionError",
+        "message": ""
+      },
+      {
+        "index": 4,
+        "status": "test_failure",
+        "error_type": "AssertionError",
+        "message": ""
+      },
+      {
+        "index": 5,
+        "status": "test_failure",
+        "error_type": "AssertionError",
+        "message": ""
+      },
+      {
+        "index": 6,
+        "status": "test_failure",
+        "error_type": "AssertionError",
+        "message": ""
+      },
+      {
+        "index": 7,
+        "status": "pass"
+      },
+      {
+        "index": 8,
+        "status": "test_failure",
+        "error_type": "AssertionError",
+        "message": ""
+      }
+    ],
+    "captured": "",
+    "elapsed_seconds": 0.158
+  },
+  "curated_fix": "def prime_num(num):\n    if num < 2:\n        return False\n    divisor = 2\n    while divisor * divisor <= num:\n        if num % divisor == 0:\n            return False\n        divisor += 1\n    return True\n",
+  "curated_fix_combined_tests": {
+    "schema_version": 1,
+    "status": "pass",
+    "tests": [
+      {
+        "index": 0,
+        "status": "pass"
+      },
+      {
+        "index": 1,
+        "status": "pass"
+      },
+      {
+        "index": 2,
+        "status": "pass"
+      },
+      {
+        "index": 3,
+        "status": "pass"
+      },
+      {
+        "index": 4,
+        "status": "pass"
+      },
+      {
+        "index": 5,
+        "status": "pass"
+      },
+      {
+        "index": 6,
+        "status": "pass"
+      },
+      {
+        "index": 7,
+        "status": "pass"
+      },
+      {
+        "index": 8,
+        "status": "pass"
+      },
+      {
+        "index": 9,
+        "status": "pass"
+      },
+      {
+        "index": 10,
+        "status": "pass"
+      },
+      {
+        "index": 11,
+        "status": "pass"
+      }
+    ],
+    "captured": "",
+    "elapsed_seconds": 0.162
+  },
+  "enhanced_tests": [
+    "assert prime_num(-3) is False",
+    "assert prime_num(0) is False",
+    "assert prime_num(1) is False",
+    "assert prime_num(2) is True",
+    "assert prime_num(3) is True",
+    "assert prime_num(4) is False",
+    "assert prime_num(9) is False",
+    "assert prime_num(13) is True",
+    "assert prime_num(25) is False"
+  ],
+  "training_status": "excluded from current smoke batch",
+  "limitations": "Handwritten edge cases for one task, not an independent benchmark or full correctness proof."
+}
