@@ -1,0 +1,33 @@
+{
+  "purpose": "curated development pilot; not a final test or official MBPP score",
+  "source_dir": "data/mbpp_source",
+  "output_dir": "data/dev_pilot",
+  "max_variants": 12,
+  "selection": "manually reviewed development tasks, chosen before model generation; one detectable AST mutation per task",
+  "excluded_review_notes": {
+    "mbpp/full/train/617": "Jump count reference and source test expect 3.5 for min_Jumps(3,4,11), inconsistent with a count of jumps. Excluded before generation.",
+    "mbpp/full/train/672": "No source-assertion-detectable mutation found within the fixed 12-variant budget; replaced before model generation."
+  },
+  "tasks": {
+    "606": ["assert radian_degree(0) == 0", "assert abs(radian_degree(180) - 3.141592653589793) < 1e-12", "assert abs(radian_degree(-90) + 1.5707963267948966) < 1e-12"],
+    "618": ["assert div_list([], []) == []", "assert div_list([-6, 0], [3, 2]) == [-2.0, 0.0]", "assert div_list([1, 3], [2, 2]) == [0.5, 1.5]"],
+    "621": ["assert increment_numerics([], 3) == []", "assert increment_numerics(['0', 'abc', '12'], 0) == ['0', 'abc', '12']", "assert increment_numerics(['5', 'x'], -2) == ['3', 'x']"],
+    "644": ["assert reverse_Array_Upto_K([1, 2, 3], 1) == [1, 2, 3]", "assert reverse_Array_Upto_K([1, 2, 3], 3) == [3, 2, 1]", "assert reverse_Array_Upto_K([4, 4, 2, 9], 2) == [4, 4, 2, 9]"],
+    "645": ["assert find_k_product([(2, 3)], 0) == 2", "assert find_k_product([(0, 2), (3, -4)], 0) == 0", "assert find_k_product([(-2, 5), (3, 6)], 0) == -6"],
+    "649": ["assert sum_Range_list([4, 5, 6], 0, 0) == 4", "assert sum_Range_list([4, 5, 6], 0, 2) == 15", "assert sum_Range_list([-2, 0, 3], 0, 1) == -2"],
+    "666": ["assert count_char('', 'a') == 0", "assert count_char('aaaa', 'a') == 4", "assert count_char('AaA', 'a') == 1"],
+    "817": ["assert div_of_nums([], 2, 3) == []", "assert div_of_nums([0, 1, 2, 3, 5, 6], 2, 3) == [0, 2, 3, 6]", "assert div_of_nums([-6, -5, -4], 2, 3) == [-6, -4]"],
+    "682": ["assert mul_list([], []) == []", "assert mul_list([-2, 0], [3, 4]) == [-6, 0]", "assert mul_list([0.5, 2], [4, -3]) == [2.0, -6]"],
+    "690": ["assert mul_consecutive_nums([]) == []", "assert mul_consecutive_nums([7]) == []", "assert mul_consecutive_nums([-2, 0, 3, -4]) == [0, 0, -12]"],
+    "691": ["assert group_element([]) == {}", "assert group_element([('a', 2), ('b', 1), ('c', 2)]) == {1: ['b'], 2: ['a', 'c']}", "assert group_element([(3, 0), (3, 0)]) == {0: [3, 3]}"],
+    "706": ["assert is_subset([1, 2], 2, [], 0) is True", "assert is_subset([1, 2], 2, [3], 1) is False", "assert is_subset([1, 2], 2, [1, 2], 2) is True"],
+    "707": ["assert count_Set_Bits(0) == 0", "assert count_Set_Bits(1) == 1", "assert count_Set_Bits(7) == 12"],
+    "711": ["assert product_Equal(7) is False", "assert product_Equal(11) is True", "assert product_Equal(1001) is True"],
+    "729": ["assert add_list([], []) == []", "assert add_list([-2, 0], [3, -4]) == [1, -4]", "assert add_list([0.5, 2], [1.5, -2]) == [2.0, 0]"],
+    "741": ["assert all_Characters_Same('x') is True", "assert all_Characters_Same('aab') is False", "assert all_Characters_Same('!!!') is True"],
+    "760": ["assert unique_Element([8], 1) == 'YES'", "assert unique_Element([-2, -2], 2) == 'YES'", "assert unique_Element([1, 1, 2], 3) == 'NO'"],
+    "772": ["assert remove_length('', 2) == ''", "assert remove_length('a bb ccc', 2) == 'a ccc'", "assert remove_length('one two', 3) == ''"],
+    "780": ["assert find_combinations([]) == []", "assert find_combinations([(1, 2)]) == []", "assert find_combinations([(-1, 0), (2, 3)]) == [(1, 3)]"],
+    "782": ["assert Odd_Length_Sum([]) == 0", "assert Odd_Length_Sum([5]) == 5", "assert Odd_Length_Sum([-1, 2, -3]) == -4"]
+  }
+}

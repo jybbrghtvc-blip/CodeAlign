@@ -1,0 +1,9 @@
+{
+  "unit_and_docker_checks_passed": 33,
+  "completed_resume_repeats_no_generation": true,
+  "changed_decoding_protocol_resume_rejected": true,
+  "all_20_outputs_stopped_without_chat_end_marker": true,
+  "base_adapter_path": null,
+  "candidate_code_execution_backend": "Docker only",
+  "training_performed_this_milestone": false
+}

@@ -2,11 +2,11 @@
 
 执行反馈驱动的小模型代码修复后训练实验。研究单元测试的质量如何影响偏好标签，以及 SFT + DPO 是否能提高未见问题上的修复成功率。
 
-当前已完成一次真实的 LoRA-SFT 参数更新，并验证适配器保存和重载。Docker 内已构造 8 条训练、2 条开发修复样本。本轮仅检查训练链路，尚未开展正式基线、完整 SFT 对照、DPO 训练或 benchmark 评测。
+当前已完成一次真实的 LoRA-SFT 参数更新，以及原模型在固定 20 道开发修复题上的首次基线：14/20 通过每题全部 6 条检查，单次成功率 70%。这是人工复核的小规模开发实验，不是官方 MBPP 分数。尚未完成完整 SFT 对照、DPO 训练或独立最终测试。
 
 ## 本地环境
 
-Apple silicon，Python 3.13。项目使用独立虚拟环境；实际模型峰值内存和速度仍需训练冒烟实验确认。
+Apple silicon，Python 3.13。项目使用独立虚拟环境；单步训练及本次推理的实测资源记录分别见训练报告和基线报告。
 
 ```sh
 python3 -m venv .venv
@@ -24,7 +24,7 @@ Metal 检查需要在能访问 GPU 的本地进程运行。完整依赖冻结记
 .venv/bin/python -m unittest discover -s tests -p test_data.py -v
 ```
 
-脚本只下载固定版本的 MBPP 原始训练部分，不执行其中的代码。阅读 `data/mbpp_source/review_samples.md`，完成 [数据阅读练习](docs/lessons/01-data.md)。当前原问题池为 300 条 train、74 条 dev；相似簇保持在同一划分，尚不是可直接训练的修复数据。
+脚本只下载固定版本的 MBPP 原始训练部分，不执行其中的代码。样本在 `data/mbpp_source/review_samples.md`，检查说明见 [数据阅读](docs/lessons/01-data.md)。当前原问题池为 300 条 train、74 条 dev；相似簇保持在同一划分，尚不是可直接训练的修复数据。
 
 ## 第二步 执行验证与首次训练
 
@@ -45,6 +45,19 @@ Docker Desktop 启动后，按 [首次训练说明](docs/lessons/02-first-traini
 ```sh
 CODEALIGN_RUN_CONTAINER_TESTS=1 .venv/bin/python -m unittest discover -s tests -v
 ```
+
+## 第三步 原模型开发集基线
+
+```sh
+.venv/bin/python scripts/build_dev_pilot.py
+.venv/bin/python scripts/evaluate_repairs.py
+```
+
+数据构建拒绝覆盖已有开发集；评测输出默认位于 `outputs/base_dev_pilot_v1/`。中断后使用 `--resume`，模型、数据、解码或评测代码指纹变化时会拒绝续跑。重新评测请指定新的 `--output`。
+
+模型每题只看需求、缺陷代码和一条公开失败检查，贪心生成一次，最多 512 token。评价使用原有 3 条检查及事先编写的 3 条边界检查，所有生成代码仅在 Docker 内执行。20 个问题及相似簇均未进入本项目的训练划分。
+
+结果为 14 题通过、5 题断言失败、1 题运行错误。33 项数学、数据、解析与 Docker 检查通过，续跑及协议变更拒绝检查也已通过。配置、逐题摘要和失败分析见 [基线说明](docs/lessons/03-baseline.md) 与 `reports/base_dev_pilot.json`；完整输出留在本地。旧的 8/2 冒烟数据只用于工程验证，不用于本次成绩。
 
 ## 项目路线
 
