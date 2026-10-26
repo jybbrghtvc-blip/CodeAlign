@@ -17,6 +17,19 @@ def target_mask(token_count: int, prompt_length: int) -> list[int]:
     return [int(target_index >= prompt_length) for target_index in range(1, token_count)]
 
 
+def format_completion(completion, mode='raw_python'):
+    """Change only the outer presentation; preserve the module body verbatim."""
+    if not isinstance(completion, str) or not completion.strip():
+        raise ValueError('Completion must be a nonempty string')
+    if mode == 'raw_python':
+        return completion
+    if mode == 'python_fence':
+        if '```' in completion:
+            raise ValueError('Nested code fences are ambiguous under the fixed evaluator')
+        return '```python\n' + completion + '\n```'
+    raise ValueError(f'Unsupported completion format: {mode}')
+
+
 def encode_completion(tokenizer, prompt, completion, max_seq_length):
     if not isinstance(prompt, str) or not prompt.strip() or not isinstance(completion, str) or not completion.strip():
         raise ValueError('A nonempty prompt and completion are required')

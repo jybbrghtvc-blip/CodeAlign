@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from codealign.evaluation import assert_disjoint, file_sha256, fingerprint
-from codealign.training_data import encode_completion, learning_rate_at, training_plan
+from codealign.training_data import encode_completion, format_completion, learning_rate_at, training_plan
 
 
 def read_jsonl(path):
@@ -29,6 +29,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, default=Path('configs/sft_v1.json'))
     parser.add_argument('--output', type=Path, default=Path('adapters/sft_v1'))
+    parser.add_argument('--report', type=Path, help='Optional publication copy; the local output report is always saved')
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--max-new-steps', type=int)
     args = parser.parse_args()
@@ -52,6 +53,8 @@ def main():
     if model_files[source['weight_file']] != source['weight_sha256']:
         raise RuntimeError('Base model checksum mismatch')
     rows, dev_rows = read_jsonl(data / 'train.jsonl'), read_jsonl(dev / 'valid.jsonl')
+    completion_format = config.get('completion_format', 'raw_python')
+    formatted = [format_completion(row['completion'], completion_format) for row in rows]
     if len({row['example_id'] for row in rows}) != len(rows):
         raise RuntimeError('Duplicate training example IDs')
     assert_disjoint(dev_rows, rows)
@@ -71,6 +74,10 @@ def main():
         'development_data_sha256': dev_manifest['file_sha256']['valid.jsonl'],
         'baseline_protocol_sha256': baseline['protocol_sha256'],
         'plan_sha256': fingerprint(plan), 'optimizer_steps': len(plan),
+        'effective_completion_format': completion_format,
+        'formatted_training_targets_sha256': fingerprint([
+            {'example_id': row['example_id'], 'completion': target} for row, target in zip(rows, formatted)]),
+        'development_loss_completion_format': 'raw_python',
         'implementation_sha256': {name: file_sha256(name) for name in (
             'scripts/train_sft.py', 'codealign/sft.py', 'codealign/training_data.py', 'codealign/objectives.py')},
         'versions': {name: importlib.metadata.version(name) for name in ('mlx', 'mlx-lm', 'transformers')},
@@ -114,7 +121,10 @@ def main():
     mx.random.seed(config['seed'])
     os.environ['HF_HUB_OFFLINE'] = '1'
     model, tokenizer = load(str(model_path), tokenizer_config={'trust_remote_code': False, 'local_files_only': True})
-    encoded = [encode_completion(tokenizer, row['prompt'], row['completion'], config['max_seq_length']) for row in rows]
+    encoded = [encode_completion(tokenizer, row['prompt'], target, config['max_seq_length'])
+               for row, target in zip(rows, formatted)]
+    raw_encoded = encoded if completion_format == 'raw_python' else [
+        encode_completion(tokenizer, row['prompt'], row['completion'], config['max_seq_length']) for row in rows]
     encoded_dev = [encode_completion(tokenizer, row['prompt'], row['reference_code'], config['max_seq_length']) for row in dev_rows]
     model.freeze()
     linear_to_lora_layers(model, config['num_layers'], config['lora_parameters'])
@@ -252,6 +262,10 @@ def main():
         'total_completion_tokens': sum(row['completion_tokens'] for row in history),
         'maximum_sequence_tokens': max(len(example['tokens']) for example in encoded + encoded_dev),
         'truncated_examples': 0, 'gradient_weighting': 'completion-token-weighted across microbatches',
+        'training_completion_format': completion_format,
+        'development_loss_completion_format': 'raw_python',
+        'raw_completion_tokens_per_epoch': sum(sum(example['mask']) for example in raw_encoded),
+        'formatted_completion_tokens_per_epoch': sum(sum(example['mask']) for example in encoded),
         'training_step_seconds': round(sum(row['step_seconds'] for row in history), 4),
         'peak_mlx_memory_bytes': max(row['peak_mlx_memory_bytes'] for row in history),
         'resume_events': resume_events, 'validation_loss_curve': validations, 'training_curve': history,
@@ -274,7 +288,8 @@ def main():
         report.update({'adapter_sha256': file_sha256(args.output / 'adapters.safetensors'),
                        'adapter_bytes': (args.output / 'adapters.safetensors').stat().st_size,
                        'final_reload_probe_loss_error': reload_error})
-        write_json(Path('reports/sft_v1_training.json'), report)
+        if args.report is not None:
+            write_json(args.report, report)
     write_json(args.output / 'report.json', report)
     print(json.dumps({key: report[key] for key in ('complete', 'completed_steps', 'initial_metrics', 'final_metrics')}), flush=True)
 

@@ -2,7 +2,7 @@
 
 执行反馈驱动的小模型代码修复后训练实验。研究单元测试的质量如何影响偏好标签，以及 SFT + DPO 是否能提高未见问题上的修复成功率。
 
-当前已完成首轮完整预算的 LoRA-SFT：34 道训练问题、60 条修复样本、2 个 epoch、60 次更新。固定 20 道开发题上，原模型 14/20（70%），SFT v1 为 13/20（65%）；修好 3 题、退步 4 题，尚未取得本批成功率提升。学习曲线、可续训检查点和失败分析均已保存。结果属于小规模开发实验，不是官方 MBPP 分数；DPO 与独立最终测试仍待完成。
+已完成基础模型与两轮小规模 LoRA-SFT 对照：同一份 34 道训练问题、60 条修复样本，每轮 2 个 epoch、60 次更新。固定 20 道开发题上，原模型 14/20（70%），裸代码目标 SFT v1 为 13/20（65%），仅增加目标代码块包装的 v2 为 12/20（60%）。v2 的导入错误由 3 题降至 0，仍未取得总体成功率收益。48 项检查通过，曲线、可续训检查点和失败分析均已保存。这些是小规模开发结果；DPO 与独立最终测试仍待完成。
 
 ## 本地环境
 
@@ -63,7 +63,7 @@ CODEALIGN_RUN_CONTAINER_TESTS=1 .venv/bin/python -m unittest discover -s tests -
 
 ```sh
 .venv/bin/python scripts/build_sft_data.py
-.venv/bin/python scripts/train_sft.py
+.venv/bin/python scripts/train_sft.py --report reports/sft_v1_training.json
 .venv/bin/python scripts/evaluate_repairs.py --config configs/eval_sft_v1.json --output outputs/sft_v1_dev_pilot
 .venv/bin/python scripts/compare_repairs.py
 ```
@@ -91,6 +91,22 @@ python3 -m venv .venv-plot
 全部 60 条训练答案都保留完整源参考模块，6 条带导入。原模型输出均带代码块包装，而训练目标及这三个 SFT 阶段的输出均为裸代码。该变化尚未被证明是原因，下一轮将只改变目标包装格式做对照。
 
 详见 [检查点诊断](docs/lessons/05-checkpoint-diagnosis.md)、`reports/sft_v1_checkpoint_diagnosis.json` 和 [下一轮预定计划](docs/experiments/sft-v2-format-plan.md)。这次属于事后开发诊断，原 SFT v1 最终成绩继续保留为 13/20。
+
+## 第六步 目标格式对照
+
+已执行此前的计划：仅给同一训练模块增加 Python 代码块包装，从同一基础模型重新完成 60 次更新。固定开发题上，SFT v2 为 12/20（60%）；v1 为 13/20（65%），原模型为 14/20（70%）。v2 的导入相关 NameError 由 3 题降为 0 题，仍有 8 道逻辑失败，未取得总体成功率收益。
+
+```sh
+.venv/bin/python scripts/train_sft.py --config configs/sft_v2_format.json --output adapters/sft_v2_format --report reports/sft_v2_format_training.json
+.venv/bin/python scripts/evaluate_repairs.py --config configs/eval_sft_v2_format.json --output outputs/sft_v2_format_dev_pilot
+.venv/bin/python scripts/analyze_format_control.py
+```
+
+原路径另做 4 步工程核验，损失、参数、优化器和随机状态均与历史值一致。v2 实验本身从基础模型新起 60 步，包装使答案 token 增加 546 个（约 7.92%），更新数和样本数一致，token 数不完全一致。48 项检查通过。
+
+详见 [格式对照结果](docs/lessons/06-format-control.md) 与 `reports/sft_v2_format_control.json`。原计划及旧报告保留原样；此后训练器默认只写本地输出报告，`--report` 用于显式保存报告副本。跨实现版本的精确续训仍需匹配原协议。
+
+下一阶段准备训练题的候选修复与执行偏好审计，再确定 DPO 配置；v2 保留为格式消融，不替换原 SFT 主线。
 
 ## 项目路线
 

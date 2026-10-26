@@ -1,0 +1,11 @@
+{
+  "purpose": "engineering parity check, separate from the planned 60-step format experiment",
+  "validation_optimizer_updates": 4,
+  "initial_metrics_exact_match": true,
+  "first_four_update_losses_gradients_and_order_exact_match": true,
+  "lora_parameter_max_error": 0.0,
+  "optimizer_and_rng_array_values_exact_match": true,
+  "checkpoint_adapter_file_sha256_equal": true,
+  "raw_validation_protocol_sha256": "f261e92f47b13d8ec59b09e0c77187c5ba132911663ba43948e6dbc1dc9ca82b",
+  "historical_v1_protocol_sha256": "ab0e334712b48e8af35d26878d2fcd24b81c47a5257af19ab0cc9a6c78b579d9"
+}

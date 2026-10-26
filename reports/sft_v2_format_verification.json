@@ -1,0 +1,18 @@
+{
+  "unit_math_data_docker_tests_passed": 48,
+  "format_body_preservation_cases": 60,
+  "raw_path_first_four_updates_exactly_reproduced": true,
+  "raw_path_parameter_max_error": 0.0,
+  "raw_path_optimizer_and_rng_exact_match": true,
+  "format_experiment_updates": 60,
+  "separate_engineering_validation_updates": 4,
+  "final_adapter_reload_probe_loss_error": 0.0,
+  "frozen_data_order_and_hyperparameters_except_format_verified": true,
+  "frozen_evaluation_protocol_except_adapter_verified": true,
+  "evaluated_adapter_matches_final_step_60_weights": true,
+  "completed_resume_repeats_no_updates": true,
+  "changed_target_format_resume_rejected": true,
+  "historical_reports_and_pre_run_plan_preserved": true,
+  "token_budget_difference_reported": 546,
+  "only_final_checkpoint_used_for_generation_evaluation": true
+}

@@ -1,0 +1,16 @@
+{
+  "experiment": "sft_v2_format",
+  "active_factor": "training completion outer format: raw_python to python_fence",
+  "training_config_difference_keys": [
+    "completion_format"
+  ],
+  "training_modules_preserved": 60,
+  "training_file_sha256": "cd83a4f4cb47d09377e8a3403bc7e146de1f1c49fd121b9e6f6001897cc1fafb",
+  "development_file_sha256": "629dc67147e58f23b585c58a2a85d98a7ffa5fbc2ee87c5e83d75a7cdfe0950d",
+  "predefined_plan_sha256": "3ec3cb2b6d11ce9a3f40751cab02d788db41688ea91b5e8b58231f84e69758c4",
+  "raw_targets_sha256": "e82fd2cd95fe44a56ddc28e94e53ddee7fdd086bcc265f9cb848b37c978adc85",
+  "fenced_targets_sha256": "211e6ac4382342f52f36e89f9424e423f24d86916aff176e847fd296958b144e",
+  "checkpoint_selection": "final step 60 selected before training",
+  "development_loss_targets": "raw_python, unchanged from v1",
+  "expected_companion_change": "completion token count changes; measure and report rather than claiming a matched token budget"
+}
