@@ -1,0 +1,215 @@
+{
+  "purpose": "pre-output coverage supplement for full SFT closure; never replace primary cases",
+  "selection": "all remaining unused source-development groups outside pilot and primary twelve, one task per group in stable hash order",
+  "source_development_sha256": "37c632260c3da6c18d9fd2917ebbeeb6113e218b6b9e692c51265d044ce29f3b",
+  "primary_selection_sha256": "542018732aaf37a204106beae49a9db0a90fd960227bab7898437d14d96f4894",
+  "task_records": [
+    {
+      "task_id": "mbpp/full/train/773",
+      "group_id": "2c405753e3f0599471b6e4c948befeb76de1ca3396cff7c1640c1eee15edd5c4",
+      "record_hash": "a548118afe4fb9f19a55c6da3ac17a2dae3c99b7ddde24a69b1bae52a9bda774"
+    },
+    {
+      "task_id": "mbpp/full/train/738",
+      "group_id": "fc8a1b7913f59478b1f1ed4716f59627e93db72bc54474af361bc5e5c5fbe2b7",
+      "record_hash": "ca4715f013856106a339e840706ff9aea6ca35fd59874a345107b806fec22913"
+    },
+    {
+      "task_id": "mbpp/full/train/821",
+      "group_id": "0a9d8a2a2265b68fd7b32d533625c23a06dc8e82af6aea12d04848d6f1cab75e",
+      "record_hash": "5ad128863366a022b45880ebd4eaec0425b2576a38be586c0db8fc11aaf2aa83"
+    },
+    {
+      "task_id": "mbpp/full/train/939",
+      "group_id": "8cc1b3b2c7041130bfe7747c710e41a7f984ee36aa962b82a47bbaaa1c5f378b",
+      "record_hash": "c4faff564f8629c9b02588a8e5c18722ffc39ebada7bc0a6a04ea4540cb8f779"
+    },
+    {
+      "task_id": "mbpp/full/train/849",
+      "group_id": "599496a61cd31f7cd686a6c1caf11ffab2e9fea6398b524d83452e5c9fe7aba7",
+      "record_hash": "ed69d2df23b9d214a8a700618e9bd8964c29f69d83a6024c759fc52a9036222e"
+    },
+    {
+      "task_id": "mbpp/full/train/704",
+      "group_id": "a060cb99865285e6d9ed245cf021c2a87a541c1a3f0721785545dad4a0d91d4d",
+      "record_hash": "3c08bd1baa40b02faf650acb38350e79b19c6d0dd9500f7e409e674d4dae1eae"
+    },
+    {
+      "task_id": "mbpp/full/train/869",
+      "group_id": "6bd20c661f6b818bc00bc4b91f972e44a81b1ce343755299caaa871d05381f93",
+      "record_hash": "090c06cc5aefab53a5c56bf9fda9321636e7add9d8b4439d5e60d0619ae5a734"
+    },
+    {
+      "task_id": "mbpp/full/train/824",
+      "group_id": "1b47bdfb36d720807039e7992ccd7a2346f2e175bc9c8463557500883a4c5a52",
+      "record_hash": "d771e24a849eb4b363895fa721ee3dbfcfb71dff13b6a6415edabfea1343d52f"
+    },
+    {
+      "task_id": "mbpp/full/train/861",
+      "group_id": "dd9ad0d38d148723c0fb243af9e82e86e6c483ffaa1d9a499da09ace1da66636",
+      "record_hash": "27cd7f9d9caef89edc97d42c3ae197f785a95a7060beab40d5f8e811842a2c3e"
+    },
+    {
+      "task_id": "mbpp/full/train/733",
+      "group_id": "25d859dd96274fe1e506e913fca3fd9cfd472a6482acf1890f148dcedc257ddc",
+      "record_hash": "a7d7de5b86aafe626daaa733cd2ae82e8b4706d322985a5d55f0f0b8f76c5f5e"
+    },
+    {
+      "task_id": "mbpp/full/train/970",
+      "group_id": "1a81e20a9942c32fcd64ef2cc83f4114409d062effeda507e0b4739c31d7be7e",
+      "record_hash": "ac4e8c01b2ff6bd066fc94cc9df17a4a51b75cdc2a7fb449f52a7e1ba5733db5"
+    },
+    {
+      "task_id": "mbpp/full/train/672",
+      "group_id": "3a6f19b52276b189bc188a18a2450fd192a7c6034780ba4dbb8a81c8230c5f79",
+      "record_hash": "65f990e0dd0cc797a9bdbd57d11c66c5777de23a5d4c91738f3b89e8ff836cb7"
+    },
+    {
+      "task_id": "mbpp/full/train/961",
+      "group_id": "fead42cfe9df9f4c1947d093c9eb836d103f8e99156ca359d4bedb96930d6c75",
+      "record_hash": "225e9bb6b35edc27138af6e3b35da391d34488abb8efbf459302effc33c68c2b"
+    },
+    {
+      "task_id": "mbpp/full/train/617",
+      "group_id": "17e2108903cfbaf86b21199243689eea16a664463eaa1f32eccc32e1fd8869d5",
+      "record_hash": "d385cbcabab2e522da7f64359138b4c92e940710bf262b3b85ab01a003ffce29"
+    },
+    {
+      "task_id": "mbpp/full/train/954",
+      "group_id": "0bb92d927ccfadf7f23c57b00d7f6dbed8d916c652041fdbd37d5e7feeff1521",
+      "record_hash": "89d127f069b9d7b237e2ea02f9225212d3c6d7dc3d874e5bb8ef4fdab4fa195b"
+    },
+    {
+      "task_id": "mbpp/full/train/886",
+      "group_id": "7382a8d62ec26d68187fcc7bf895dc1c1e2ebfe4ed79e7ebecf145c002422d7c",
+      "record_hash": "fe8728e18df93924eb6b2751edfac776e58d311ac251526a80689158d1a65400"
+    },
+    {
+      "task_id": "mbpp/full/train/964",
+      "group_id": "826337ea311d252bc23154b665a8d85f4ab2257b5989504e8d9930332cfbf368",
+      "record_hash": "8868f47a5cc77f5aa35acb523eeed217e1ab3277c0009f407c690aaa177327c2"
+    },
+    {
+      "task_id": "mbpp/full/train/699",
+      "group_id": "ebb09766a03786c410cb3f8dc4da0370b34deff8dd66e3ed6b6458c1a2f49b50",
+      "record_hash": "acf7357919cfb4dcd8aeb02f6183bdf2cb51c921d61fa27c6ab3103872c8c0ad"
+    },
+    {
+      "task_id": "mbpp/full/train/628",
+      "group_id": "1f5d066995c70f80c3755560b83d12c0689ef02ecb380647e576d93b3a94a1d9",
+      "record_hash": "d501823048d24e0ae68447ad7bc8748b5bacec587950978380a2c4d171eb00fb"
+    },
+    {
+      "task_id": "mbpp/full/train/646",
+      "group_id": "c43d05613eee51c211f4dd422b3b4afe8ba5c7c37e218740ec0bd2f353d9564f",
+      "record_hash": "ee5647756e3ca3102e32545030a7514afa4cfed9cd8bd0ef1f4eebf267f4a6a2"
+    },
+    {
+      "task_id": "mbpp/full/train/834",
+      "group_id": "576ef615a602e7cb459888b73de24ba1e8d182c5e1150636368f3ce07c44483d",
+      "record_hash": "ac299ea083e7f23165992c8ad66e9697e570b67c0bd585c204d77a7df04e8aa9"
+    },
+    {
+      "task_id": "mbpp/full/train/920",
+      "group_id": "ada01a72598793ae02d20c0667bfec7f20dd26c294253e19289c7b10903cbce3",
+      "record_hash": "96bc0d6514fabcac6fb9725e341051a98dc29fb89fc11b6936189503f65b1630"
+    },
+    {
+      "task_id": "mbpp/full/train/661",
+      "group_id": "609d79ad39d8aabef1771b3a41d30c260bb7dadf0b02a76b82787a12fc68a72b",
+      "record_hash": "471af56dad67e890918dfe7336e60de365faf16031161532e5cb10b593c53f0c"
+    },
+    {
+      "task_id": "mbpp/full/train/806",
+      "group_id": "8bdd88d23c5e0cde55ad263ba2b132936bc2c7f4112de631efa4f3f4149972f3",
+      "record_hash": "c8c3bdfc2afdf89eaa8e0f7eb64d0c73c48f2d1f13b91ffc5b92767aac1b2314"
+    },
+    {
+      "task_id": "mbpp/full/train/759",
+      "group_id": "45595be799be7a15d8fe8a003b5b896a755a3b6e7c1deef0b5f0f5a5a928823a",
+      "record_hash": "fbda902c8688f7202b1721ef2867a2cb32b3039001db90302057b530a3b15bdb"
+    },
+    {
+      "task_id": "mbpp/full/train/781",
+      "group_id": "f03c1d0f31fe2e02234a0f29236ba9d8cb7a8db87170b720a9bac417ae74d23d",
+      "record_hash": "9374ae98d7582cebbdd324953be18efc9b88cd1887cf5b09465fa1a5d56567b1"
+    },
+    {
+      "task_id": "mbpp/full/train/838",
+      "group_id": "dd61279b53ad45c3a4f4a2681f268e24321b718f2faf2f7010485be7bbc5dbb9",
+      "record_hash": "9f1069eb0cdd93a3895bc33ab6a70961812ff728d2e5e01d898983c8f872a998"
+    },
+    {
+      "task_id": "mbpp/full/train/945",
+      "group_id": "f171d453672f94a4bb2d5ad49fcc88ccc8bf9be2313431c580d65c8986273157",
+      "record_hash": "a7b6ec0841ce33127c6c22f72012a428a6c637b2fb1827db48834db74c479692"
+    },
+    {
+      "task_id": "mbpp/full/train/963",
+      "group_id": "c200c0f6269950040560c3ce90b316724b47d61674255b132a80ca21e93c1fc7",
+      "record_hash": "410b2d5105272ed46ba78a099138f2a50c2f4945d55c0d794854886ed564bf75"
+    },
+    {
+      "task_id": "mbpp/full/train/832",
+      "group_id": "ffb4984c78dca1913e39a8104f1c5fa57885f832ca09d77789511dbe6e129851",
+      "record_hash": "15c5cbc891278bc84f8e1c81794d416bac6f820586b42cff9e588103adc2ea62"
+    },
+    {
+      "task_id": "mbpp/full/train/906",
+      "group_id": "877f46725d953b22cc9ce2996707401ecf28d99627c9fbd4a325ea5367348dc3",
+      "record_hash": "8a20aecb80556bd9a543fde362afd2b95caf37414546dab4dba4c11725855532"
+    },
+    {
+      "task_id": "mbpp/full/train/827",
+      "group_id": "11feb90961c8a9522c5db766c7d1436ffa300c3f218234b61b33291058cf0758",
+      "record_hash": "1030f21862d996405562d455f174f7c4c1c202449dc5a95c25424e2e7428f825"
+    },
+    {
+      "task_id": "mbpp/full/train/816",
+      "group_id": "9c6ded341104a65ff554a1c8ca2e00bd61a59ed1a98799f24690d3b10c829e0f",
+      "record_hash": "29b167833eea79fdacc79322e788c11a7222de12efc9635c7ce600a99f57978b"
+    },
+    {
+      "task_id": "mbpp/full/train/921",
+      "group_id": "b5aa61028fcef8b37b85d3d59a1fe7fb0cf2ea89938fc8780644cb17f381f0d7",
+      "record_hash": "6d8fab09001824a24da018724be3d8e73be684767f8438ceb6d818899b70f508"
+    },
+    {
+      "task_id": "mbpp/full/train/730",
+      "group_id": "82fa0e9295d29a57e74516961251dcfc9833f724083b203b237f2539522f7859",
+      "record_hash": "8fabb6e2947cbe36afcc8596565ea5a1c08037fde77fbfb64f46799cb93b83f4"
+    },
+    {
+      "task_id": "mbpp/full/train/898",
+      "group_id": "a05edf994366931786ef6890386a58032928739c0fb48dba99c3c5aa6f3d7822",
+      "record_hash": "16f2c9bc6ee77ec4d43f8c565bb568bcaa6b85264809d74682a44055b7492574"
+    },
+    {
+      "task_id": "mbpp/full/train/692",
+      "group_id": "c79e192aea383c0862cc8a14889f0951862b885586a56c3247608d90628c9609",
+      "record_hash": "0db1a764949b48bd3060411c76b82cfcc760c8c88942dcea4f85baffcbdc0f87"
+    },
+    {
+      "task_id": "mbpp/full/train/689",
+      "group_id": "6f8a87b44c1cdf333f1eed835ad18c9c47f597c34d47fe9bebe58aa7046a8e8a",
+      "record_hash": "6bb7b0fac2b4ae608003d0ae4569a1d388b2559a5dee5251513cf5455a4b0c61"
+    },
+    {
+      "task_id": "mbpp/full/train/864",
+      "group_id": "58e23ced973355a3e8e1189496918c4ea44ecdf1f3501693a3cb77ea6f6105e1",
+      "record_hash": "ff4f89cc913b1bc4a29a5afcb90571b588a088706b2904c41da108c1b2a8cda1"
+    },
+    {
+      "task_id": "mbpp/full/train/857",
+      "group_id": "ff2841bc746ea4479afa82ea68d8466908784d32b888d524fb198dcaf4c6dca1",
+      "record_hash": "81311f08191b29900922db4bcf41d8f1d2212d4221873027e16df8a8be0b4dcc"
+    },
+    {
+      "task_id": "mbpp/full/train/755",
+      "group_id": "7fbbb803b0c2d5ca9223a794f10b2f69fd1b296638ccd0b0e761b4e2fd71951b",
+      "record_hash": "91ade3c2d1f75c170a3aae3a846418431351f283ee5ae522f87e12f45bfef9b5"
+    }
+  ],
+  "ready_for_evaluation": false,
+  "model_outputs_seen": false
+}

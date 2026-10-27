@@ -2,7 +2,9 @@
 
 执行反馈驱动的小模型代码修复后训练实验。研究单元测试的质量如何影响偏好标签，以及 SFT + DPO 是否能提高未见问题上的修复成功率。
 
-已完成 40 道候选训练题的审核，训练集扩为 49 题、87 条修复输入。相同 240 次更新下，v6 开发为 12/20；只统一正确答案正文排版的 v7 为 15/20（75%），原模型为 14/20（70%）。v7 训练通过 87/87，70 项检查通过。这是单种子、20 道反复用于开发的题上的初步结果，尚未验证稳定泛化；多种子复训与新确认题已固定计划但未运行，DPO 暂缓。
+**SFT 阶段已完成并自行验收。** 训练数据为 49 题、87 条修复输入，三个种子均完成固定 240 步且训练检查通过 87/87。旧开发集为原模型 14/20、三个 SFT 均 15/20；新 20 道内部确认题上原模型 10/20，SFT 为 13/20、11/20、13/20，平均 61.7%。原 6 道确认子集存在回退，完整保留。83 项测试、自审、便携适配器导出与实际推理验证均通过；DPO 未启动。
+
+先看 [SFT 使用与复验入口](SFT_README.md)、[模型说明](MODEL_CARD.md) 和 [完成验收报告](docs/lessons/12-sft-completion.md)。本地交付包为 `outputs/sft_release_v1.zip`，约 4.9 MB，不包含基座或原始数据。
 
 ## 本地环境
 
@@ -154,9 +156,24 @@ v2 保留为格式消融，不替换原 SFT 主线。
 
 v7 只对正确目标正文执行 AST 保真的统一排版，再使用相同代码块包装。相同数据、样本顺序、学习率与 240 步下，开发通过 15/20，v6 为 12/20、原模型为 14/20；训练通过 87/87。相对原模型修好 4 题、退步 3 题，净多一道，尚不能宣称稳定提升。
 
-详见 [排版对照与逐题结果](docs/lessons/11-source-layout-control.md)。旧路径另重放前 60 步，损失、梯度、参数、优化器和随机状态均精确一致。接下来按 [确认计划](docs/experiments/sft-confirmation-plan.md) 做种子复训及未调参新题检查，当前尚未执行。
+详见 [排版对照与逐题结果](docs/lessons/11-source-layout-control.md)。旧路径另重放前 60 步，损失、梯度、参数、优化器和随机状态均精确一致。随后已按 [确认计划](docs/experiments/sft-confirmation-plan.md) 及 [完整验收协议](docs/experiments/sft-closure-plan.md) 完成第十二步。
 
 ![排版对照的开发成绩](reports/figures/sft_source_layout.svg)
+
+## 第十二步 完成 SFT 复训、确认、自审和交付
+
+三个种子的训练输入均通过 87/87，旧开发集均为 15/20。确认候选在任何确认输出前审核冻结，最终保留原 6 道与补充 14 道；分别报告结果，合并确认题的原模型为 10/20、三个 SFT 为 13/20、11/20、13/20。覆盖 19 个语义族，不把三个种子当成三倍独立题目，不作广泛或显著性提升宣称。
+
+```sh
+.venv/bin/python scripts/run_sft_acceptance.py --stage all --report-dir reports
+.venv/bin/python scripts/analyze_sft_acceptance.py
+.venv/bin/python scripts/audit_sft_acceptance.py
+.venv/bin/python scripts/repair_with_sft.py --request examples/sft_repair_request.json --adapter outputs/sft_release_v1 --output outputs/my_repair.json --verify
+```
+
+83 项检查通过。便携包的解压、CRC、所有 SHA256、重复导出、错误配置和被篡改缓存均经过验证；包内适配器已真实加载并生成通过 6 项检查的已见示例。自审与失败详情见 [阶段完成报告](docs/lessons/12-sft-completion.md)，使用说明见 [SFT_README.md](SFT_README.md)。
+
+![完整确认结果，保留原子集的回退](reports/figures/sft_acceptance.svg)
 
 ## 项目路线
 

@@ -1,0 +1,14 @@
+{
+  "instruction": "Write a python function to find the first repeated character in a given string.",
+  "buggy_code": "def first_repeated_char(str1):\n    for index, c in enumerate(str1):\n        if str1[:index + 1].count(c) >= 1:\n            return c\n    return 'None'",
+  "public_test": "assert first_repeated_char(\"abc\") == \"None\"",
+  "checks": [
+    "assert first_repeated_char(\"abcabc\") == \"a\"",
+    "assert first_repeated_char(\"abc\") == \"None\"",
+    "assert first_repeated_char(\"123123\") == \"1\"",
+    "assert first_repeated_char('') == 'None'",
+    "assert first_repeated_char('abba') == 'b'",
+    "assert first_repeated_char('aa') == 'a'"
+  ],
+  "test_setup_code": ""
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "pre-export SFT data/training/evaluation/code self-audit; delivery smoke is recorded separately",
+  "all_required_checks_passed": true,
+  "tests_passed": 83,
+  "real_docker_and_metal_tests_enabled": true,
+  "completed_workflow_repeated_no_generations_or_updates": true,
+  "wrong_seed_resume_rejected_without_changes": true,
+  "wrong_adapter_eval_resume_rejected_without_changes": true,
+  "all_three_seed_fitting_checks": "87/87 each",
+  "trained_weights_equal_evaluated_weights": true,
+  "frozen_confirmation_source_and_journal_hashes_valid": true,
+  "public_prompts_contain_only_instruction_bug_and_one_source_check": true,
+  "full_confirmation_modules_and_prompts_retained_only_locally": true,
+  "primary_and_supplemental_results_reported_separately": true,
+  "duplicate_semantic_families_not_counted_as_independent_seed_samples": true,
+  "representative_seed": 42,
+  "best_seed_selection_performed": false,
+  "official_final_test_read": false,
+  "dpo_training_performed": false,
+  "test_log_sha256": "62167d5f54c9a8251716afc7c0493bbe25ca28c6fc919f7ed7c32ac577ef51cb",
+  "resume_log_sha256": "4ec0484046b0c1bcf648863d14c12440806dab07dcfa5cbc161a79cb84e32ea5",
+  "material_findings": [
+    "Original six-task primary confirmation regresses for every SFT seed; pooled gain is not universal.",
+    "Seed 7 changes mutiple_tuple to multiple_tuple and violates the preserved interface.",
+    "SFT heap repair omits a recursion branch and fails a boundary/property check.",
+    "Seed 7 spiral loop retains a boundary error and hits the original resource limit.",
+    "SFT evidence is bounded to a small internal confirmation set, not a broad benchmark claim."
+  ]
+}

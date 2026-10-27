@@ -1,0 +1,3246 @@
+{
+  "schema_version": 1,
+  "purpose": "untuned SFT confirmation partition: supplemental",
+  "partition": "supplemental",
+  "selection": "all remaining unused source-development groups outside pilot and primary twelve, one task per group in stable hash order",
+  "source": {
+    "repo_id": "google-research-datasets/mbpp",
+    "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "filename": "full/train-00000-of-00001.parquet",
+    "sha256": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae",
+    "upstream_config": "full",
+    "upstream_split": "train",
+    "source_url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+    "license": "cc-by-4.0",
+    "attribution": "MBPP dataset, Google Research contributors",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "builder_protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+  "source_training_sha256": "e3e81c369e1eb9e292e71d81f302a20d1c2adb1046ba3c3144fd7425de796f50",
+  "file_sha256": {
+    "valid.jsonl": "d1e3b4a2b9b117bc87a6ffe2484ea50b17420824957a14dc577b9764a41f6bb3",
+    "execution_audit.jsonl": "27ef9d32cfcbaa96cd14dbfaf95d69ef79832765c8ca5ba2909d92b723ea85f7"
+  },
+  "task_ids": [
+    "mbpp/full/train/849",
+    "mbpp/full/train/869",
+    "mbpp/full/train/861",
+    "mbpp/full/train/961",
+    "mbpp/full/train/886",
+    "mbpp/full/train/964",
+    "mbpp/full/train/834",
+    "mbpp/full/train/920",
+    "mbpp/full/train/661",
+    "mbpp/full/train/781",
+    "mbpp/full/train/963",
+    "mbpp/full/train/921",
+    "mbpp/full/train/898",
+    "mbpp/full/train/864"
+  ],
+  "task_count": 14,
+  "group_count": 14,
+  "candidate_count": 41,
+  "outcome_counts": {
+    "excluded_by_review": 19,
+    "frozen": 14,
+    "no_assertion_detectable_mutation": 8
+  },
+  "semantic_family_counts": {
+    "prime_divisor_sum": 1,
+    "bounded_sublists": 1,
+    "anagram_filter": 1,
+    "roman_numeral": 1,
+    "arithmetic_mean": 1,
+    "word_length_parity": 1,
+    "spiral_matrix": 1,
+    "filter_none_tuples": 1,
+    "no_three_consecutive_sum": 1,
+    "divisor_parity": 1,
+    "discriminant": 1,
+    "tuple_chunking": 1,
+    "exact_run_length": 1,
+    "palindrome_filter": 1
+  },
+  "source_training_task_overlap": 0,
+  "source_training_group_overlap": 0,
+  "pilot_task_and_group_overlap": 0,
+  "execution": {
+    "image": "python@sha256:d98cc29d3266e535dd9da1099688d9cb3ca4753813571e071763d17725460962",
+    "wall_timeout_seconds": 8,
+    "cpu_seconds": 3,
+    "memory_mb": 256,
+    "output_limit_bytes": 65536,
+    "network": "none",
+    "read_only_rootfs": true,
+    "uid": "65534:65534",
+    "host_mounts": [],
+    "exclude_reference_task_ids": [
+      "mbpp/full/train/605"
+    ]
+  },
+  "limitations": [
+    "Internal source-training split confirmation, not official MBPP or final project testing.",
+    "Review and checks were frozen before these questions had model outputs; no performance-based replacements.",
+    "Finite checks and explicitly stated input contracts do not establish full semantic correctness.",
+    "Arithmetic/comparison/integer mutation families exclude many otherwise valid tasks.",
+    "Semantic families may contain multiple task IDs; do not inflate independence across families or seeds."
+  ],
+  "audit": [
+    {
+      "task_id": "mbpp/full/train/773",
+      "group_id": "2c405753e3f0599471b6e4c948befeb76de1ca3396cff7c1640c1eee15edd5c4",
+      "record_hash": "a548118afe4fb9f19a55c6da3ac17a2dae3c99b7ddde24a69b1bae52a9bda774",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "substring_occurrences",
+        "reason": "Instruction asks for occurrences/positions without defining first versus all matches or literal versus regex matching; source returns only the first tuple.",
+        "probes": []
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 1.356
+      },
+      "independent_checks_or_exclusion_probes": null,
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/738",
+      "group_id": "fc8a1b7913f59478b1f1ed4716f59627e93db72bc54474af361bc5e5c5fbe2b7",
+      "record_hash": "ca4715f013856106a339e840706ff9aea6ca35fd59874a345107b806fec22913",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "geometric_sum",
+        "reason": "The ratio and indexing of the stated geometric sum of n-1 are unspecified and conflict with the source implementation's sum through n.",
+        "probes": []
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.174
+      },
+      "independent_checks_or_exclusion_probes": null,
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/821",
+      "group_id": "0a9d8a2a2265b68fd7b32d533625c23a06dc8e82af6aea12d04848d6f1cab75e",
+      "record_hash": "5ad128863366a022b45880ebd4eaec0425b2576a38be586c0db8fc11aaf2aa83",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "dictionary_merge",
+        "reason": "Conflict precedence is unspecified; source tests only duplicate keys with equal values and cannot resolve first-wins versus last-wins.",
+        "probes": []
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.173
+      },
+      "independent_checks_or_exclusion_probes": null,
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/939",
+      "group_id": "8cc1b3b2c7041130bfe7747c710e41a7f984ee36aa962b82a47bbaaa1c5f378b",
+      "record_hash": "c4faff564f8629c9b02588a8e5c18722ffc39ebada7bc0a6a04ea4540cb8f779",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "dictionary_sort",
+        "reason": "Instruction does not specify a dictionary sort key or direction; reference silently chooses color.",
+        "probes": []
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.164
+      },
+      "independent_checks_or_exclusion_probes": null,
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/849",
+      "group_id": "599496a61cd31f7cd686a6c1caf11ffab2e9fea6398b524d83452e5c9fe7aba7",
+      "record_hash": "ed69d2df23b9d214a8a700618e9bd8964c29f69d83a6024c759fc52a9036222e",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "prime_divisor_sum",
+        "contract": "Sum distinct positive prime divisors of positive n; one has no prime divisors.",
+        "extra_tests": [
+          "assert Sum(1) == 0",
+          "assert Sum(49) == 7",
+          "assert all(Sum(n) == sum(d for d in range(2,n+1) if n%d==0 and all(d%k for k in range(2,d))) for n in range(1,65))"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.172
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.179
+      },
+      "mutations": [
+        {
+          "mutation_id": "4866e2e17727cd72c323ef9c963f66f47a674c305ce4213069f5dadc478c80bf",
+          "schema_version": 1,
+          "status": "runtime_error",
+          "tests": [
+            {
+              "index": 0,
+              "status": "runtime_error",
+              "error_type": "TypeError",
+              "message": "can only concatenate list (not \"int\") to list"
+            },
+            {
+              "index": 1,
+              "status": "runtime_error",
+              "error_type": "TypeError",
+              "message": "can only concatenate list (not \"int\") to list"
+            },
+            {
+              "index": 2,
+              "status": "runtime_error",
+              "error_type": "TypeError",
+              "message": "can only concatenate list (not \"int\") to list"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.168
+        },
+        {
+          "mutation_id": "22ee762b7e81738d8d91516e7fde44012ec91f2add2b1af131720f5351054390",
+          "schema_version": 1,
+          "status": "runtime_error",
+          "tests": [
+            {
+              "index": 0,
+              "status": "runtime_error",
+              "error_type": "IndexError",
+              "message": "list index out of range"
+            },
+            {
+              "index": 1,
+              "status": "runtime_error",
+              "error_type": "IndexError",
+              "message": "list index out of range"
+            },
+            {
+              "index": 2,
+              "status": "runtime_error",
+              "error_type": "IndexError",
+              "message": "list index out of range"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.179
+        },
+        {
+          "mutation_id": "e3e5d60d1f12176b4569cf9d87ffe2bb9dc58c727926c61713ba7a352769c0c6",
+          "schema_version": 1,
+          "status": "test_failure",
+          "tests": [
+            {
+              "index": 0,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 1,
+              "status": "pass"
+            },
+            {
+              "index": 2,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.172
+        }
+      ],
+      "outcome": "frozen",
+      "example_summary": {
+        "task_id": "mbpp/full/train/849",
+        "group_id": "599496a61cd31f7cd686a6c1caf11ffab2e9fea6398b524d83452e5c9fe7aba7",
+        "source_record_hash": "ed69d2df23b9d214a8a700618e9bd8964c29f69d83a6024c759fc52a9036222e",
+        "public_test_index": 0,
+        "semantic_family": "prime_divisor_sum",
+        "model_prompt_sha256": "0fb13a62032bdc0fb0a1cec349ee46cf6f8e8591f9aa9b946c42e368590d170b",
+        "reference_code_sha256": "34557b2c1d6f65d9d2f3239c1dff4dd402a884ed6ead0e40d363740173014d21",
+        "mutation_id": "e3e5d60d1f12176b4569cf9d87ffe2bb9dc58c727926c61713ba7a352769c0c6",
+        "mutation_code_sha256": "e3e5d60d1f12176b4569cf9d87ffe2bb9dc58c727926c61713ba7a352769c0c6"
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/704",
+      "group_id": "a060cb99865285e6d9ed245cf021c2a87a541c1a3f0721785545dad4a0d91d4d",
+      "record_hash": "3c08bd1baa40b02faf650acb38350e79b19c6d0dd9500f7e409e674d4dae1eae",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "harmonic_sum",
+        "reason": "Instruction asks for harmonic sum of n-1 whereas examples/reference compute H_n; no correction is made to the task or gold answer.",
+        "probes": []
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.17
+      },
+      "independent_checks_or_exclusion_probes": null,
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/869",
+      "group_id": "6bd20c661f6b818bc00bc4b91f972e44a81b1ce343755299caaa871d05381f93",
+      "record_hash": "090c06cc5aefab53a5c56bf9fda9321636e7add9d8b4439d5e60d0619ae5a734",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "bounded_sublists",
+        "contract": "Keep nonempty inner lists whose values all lie within inclusive numeric bounds; outer list may be empty.",
+        "extra_tests": [
+          "assert remove_list_range([],0,1) == []",
+          "assert remove_list_range([[0,1],[1],[2,3]],1,2) == [[1]]",
+          "assert remove_list_range([[-3,-2],[-2,0],[0,2]],-3,0) == [[-3,-2],[-2,0]]"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.172
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.168
+      },
+      "mutations": [
+        {
+          "mutation_id": "7965e3a56c45afc71cfd2468060ad390e4f27b8395fd80e77add742b43dca7c7",
+          "schema_version": 1,
+          "status": "test_failure",
+          "tests": [
+            {
+              "index": 0,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 1,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 2,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.171
+        }
+      ],
+      "outcome": "frozen",
+      "example_summary": {
+        "task_id": "mbpp/full/train/869",
+        "group_id": "6bd20c661f6b818bc00bc4b91f972e44a81b1ce343755299caaa871d05381f93",
+        "source_record_hash": "090c06cc5aefab53a5c56bf9fda9321636e7add9d8b4439d5e60d0619ae5a734",
+        "public_test_index": 0,
+        "semantic_family": "bounded_sublists",
+        "model_prompt_sha256": "1a332a24d5e063523fa63aa98826668fea53d4c94ca47720ea62e38373f93f6d",
+        "reference_code_sha256": "2b28ef731d57c4f0d9e12b049d5e6f6907d9b6727cbc8701c92532b328c5c210",
+        "mutation_id": "7965e3a56c45afc71cfd2468060ad390e4f27b8395fd80e77add742b43dca7c7",
+        "mutation_code_sha256": "7965e3a56c45afc71cfd2468060ad390e4f27b8395fd80e77add742b43dca7c7"
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/824",
+      "group_id": "1b47bdfb36d720807039e7992ccd7a2346f2e175bc9c8463557500883a4c5a52",
+      "record_hash": "d771e24a849eb4b363895fa721ee3dbfcfb71dff13b6a6415edabfea1343d52f",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "remove_even",
+        "reason": "Removing while iterating skips adjacent even elements.",
+        "probes": [
+          "assert remove_even([2,4,5]) == [5]",
+          "assert remove_even([2,4]) == []",
+          "assert remove_even([-2,0,2,3]) == [3]"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.171
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "test_failure",
+        "tests": [
+          {
+            "index": 0,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          },
+          {
+            "index": 1,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          },
+          {
+            "index": 2,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.182
+      },
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/861",
+      "group_id": "dd9ad0d38d148723c0fb243af9e82e86e6c483ffaa1d9a499da09ace1da66636",
+      "record_hash": "27cd7f9d9caef89edc97d42c3ae197f785a95a7060beab40d5f8e811842a2c3e",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "anagram_filter",
+        "contract": "Case-sensitive equal character multisets; preserve input list order and duplicates.",
+        "extra_tests": [
+          "assert anagram_lambda([], 'a') == []",
+          "assert anagram_lambda(['','a',''], '') == ['', '']",
+          "assert anagram_lambda(['aab','aba','abb','baa'], 'aab') == ['aab','aba','baa']"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.167
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.167
+      },
+      "mutations": [
+        {
+          "mutation_id": "fb956009af117f6fd5299dab8d962d411cb16ea999db2a0a37cea597b6249fcf",
+          "schema_version": 1,
+          "status": "test_failure",
+          "tests": [
+            {
+              "index": 0,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 1,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 2,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.166
+        }
+      ],
+      "outcome": "frozen",
+      "example_summary": {
+        "task_id": "mbpp/full/train/861",
+        "group_id": "dd9ad0d38d148723c0fb243af9e82e86e6c483ffaa1d9a499da09ace1da66636",
+        "source_record_hash": "27cd7f9d9caef89edc97d42c3ae197f785a95a7060beab40d5f8e811842a2c3e",
+        "public_test_index": 0,
+        "semantic_family": "anagram_filter",
+        "model_prompt_sha256": "941e0ce2ef927677e7433ef98a2f6dd13c4539822871d4fba8842be242510ec7",
+        "reference_code_sha256": "c51303de450c93a2f6d93765ddcfce14b37e65c6a71333877c8263a4169c9327",
+        "mutation_id": "fb956009af117f6fd5299dab8d962d411cb16ea999db2a0a37cea597b6249fcf",
+        "mutation_code_sha256": "fb956009af117f6fd5299dab8d962d411cb16ea999db2a0a37cea597b6249fcf"
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/733",
+      "group_id": "25d859dd96274fe1e506e913fca3fd9cfd472a6482acf1890f148dcedc257ddc",
+      "record_hash": "a7d7de5b86aafe626daaa733cd2ae82e8b4706d322985a5d55f0f0b8f76c5f5e",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "binary_first_occurrence",
+        "reason": "An original check violates the explicitly sorted-array input contract. Keep source checks unchanged and exclude rather than assess on an inconsistent input domain.",
+        "probes": []
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.163
+      },
+      "independent_checks_or_exclusion_probes": null,
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/970",
+      "group_id": "1a81e20a9942c32fcd64ef2cc83f4114409d062effeda507e0b4739c31d7be7e",
+      "record_hash": "ac4e8c01b2ff6bd066fc94cc9df17a4a51b75cdc2a7fb449f52a7e1ba5733db5",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "minimum_two",
+        "contract": "Return the smaller of two real numbers; ties may return either equal value.",
+        "extra_tests": [
+          "assert min_of_two(5,5) == 5",
+          "assert min_of_two(-3,2) == -3",
+          "assert min_of_two(1.5,0) == 0"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.176
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.165
+      },
+      "mutations": [
+        {
+          "mutation_id": "1267484d6c43a780ce23c022d88749e8f5cc1743eab091fec831652f254e38f9",
+          "schema_version": 1,
+          "status": "pass",
+          "tests": [
+            {
+              "index": 0,
+              "status": "pass"
+            },
+            {
+              "index": 1,
+              "status": "pass"
+            },
+            {
+              "index": 2,
+              "status": "pass"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.175
+        }
+      ],
+      "outcome": "no_assertion_detectable_mutation",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/672",
+      "group_id": "3a6f19b52276b189bc188a18a2450fd192a7c6034780ba4dbb8a81c8230c5f79",
+      "record_hash": "65f990e0dd0cc797a9bdbd57d11c66c5777de23a5d4c91738f3b89e8ff836cb7",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "maximum_three",
+        "contract": "Return the maximum numeric value including all tie cases.",
+        "extra_tests": [
+          "assert max_of_three(2,2,1) == 2",
+          "assert max_of_three(1,2,2) == 2",
+          "assert all(max_of_three(a,b,c)==max(a,b,c) for a,b,c in __import__('itertools').product((-1,0,1),repeat=3))"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.163
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.17
+      },
+      "mutations": [
+        {
+          "mutation_id": "69d3604d8f813b3e92ba195cf2f5896208ca44abb0131d91ebefbce7a83e395f",
+          "schema_version": 1,
+          "status": "pass",
+          "tests": [
+            {
+              "index": 0,
+              "status": "pass"
+            },
+            {
+              "index": 1,
+              "status": "pass"
+            },
+            {
+              "index": 2,
+              "status": "pass"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.175
+        },
+        {
+          "mutation_id": "4dd6c9e6261145fff7ae09d0f59e5778ebb4737f7c3c567a0125346698c27a86",
+          "schema_version": 1,
+          "status": "pass",
+          "tests": [
+            {
+              "index": 0,
+              "status": "pass"
+            },
+            {
+              "index": 1,
+              "status": "pass"
+            },
+            {
+              "index": 2,
+              "status": "pass"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.17
+        },
+        {
+          "mutation_id": "d22898d9b46747ce793f36c10dafd7c6a5d94ec51192a2a185932e1bcc4492a6",
+          "schema_version": 1,
+          "status": "pass",
+          "tests": [
+            {
+              "index": 0,
+              "status": "pass"
+            },
+            {
+              "index": 1,
+              "status": "pass"
+            },
+            {
+              "index": 2,
+              "status": "pass"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.168
+        },
+        {
+          "mutation_id": "a4cfefe7bd388d91298c5fdc85b3f9df9a0dc4321611cb3cac945ef70ac9c8d4",
+          "schema_version": 1,
+          "status": "pass",
+          "tests": [
+            {
+              "index": 0,
+              "status": "pass"
+            },
+            {
+              "index": 1,
+              "status": "pass"
+            },
+            {
+              "index": 2,
+              "status": "pass"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.168
+        }
+      ],
+      "outcome": "no_assertion_detectable_mutation",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/961",
+      "group_id": "fead42cfe9df9f4c1947d093c9eb836d103f8e99156ca359d4bedb96930d6c75",
+      "record_hash": "225e9bb6b35edc27138af6e3b35da391d34488abb8efbf459302effc33c68c2b",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "roman_numeral",
+        "contract": "Parse uppercase valid Roman notation; retain source examples allowing repeated M above 3999.",
+        "extra_tests": [
+          "assert roman_to_int('I') == 1",
+          "assert roman_to_int('MCMXCIV') == 1994",
+          "assert all(roman_to_int(s)==n for s,n in [('IV',4),('IX',9),('XL',40),('XC',90),('CD',400),('CM',900)])"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.168
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.17
+      },
+      "mutations": [
+        {
+          "mutation_id": "0da8d46364c8fa6f874e60e5b2be1d3b09b6cc592634a465fb883c6a53b38c78",
+          "schema_version": 1,
+          "status": "test_failure",
+          "tests": [
+            {
+              "index": 0,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 1,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 2,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.17
+        }
+      ],
+      "outcome": "frozen",
+      "example_summary": {
+        "task_id": "mbpp/full/train/961",
+        "group_id": "fead42cfe9df9f4c1947d093c9eb836d103f8e99156ca359d4bedb96930d6c75",
+        "source_record_hash": "225e9bb6b35edc27138af6e3b35da391d34488abb8efbf459302effc33c68c2b",
+        "public_test_index": 0,
+        "semantic_family": "roman_numeral",
+        "model_prompt_sha256": "96bbd5e00db79a892d455e963de6ca2c0a541a0c33fdb8a46df062a02af8fe25",
+        "reference_code_sha256": "4c523e1ddb69f27166d81bb12d60699b84ded84691a4687a64e299d83069f1ee",
+        "mutation_id": "0da8d46364c8fa6f874e60e5b2be1d3b09b6cc592634a465fb883c6a53b38c78",
+        "mutation_code_sha256": "0da8d46364c8fa6f874e60e5b2be1d3b09b6cc592634a465fb883c6a53b38c78"
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/617",
+      "group_id": "17e2108903cfbaf86b21199243689eea16a664463eaa1f32eccc32e1fd8869d5",
+      "record_hash": "d385cbcabab2e522da7f64359138b4c92e940710bf262b3b85ab01a003ffce29",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "fixed_length_jumps",
+        "reason": "Known source error returns fractional jump counts from true division.",
+        "probes": [
+          "assert min_Jumps(3,4,11) == 3",
+          "assert min_Jumps(3,4,4) == 1"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.159
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "test_failure",
+        "tests": [
+          {
+            "index": 0,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          },
+          {
+            "index": 1,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.168
+      },
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/954",
+      "group_id": "0bb92d927ccfadf7f23c57b00d7f6dbed8d916c652041fdbd37d5e7feeff1521",
+      "record_hash": "89d127f069b9d7b237e2ea02f9225212d3c6d7dc3d874e5bb8ef4fdab4fa195b",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "profit",
+        "reason": "Reference and tests reverse profit/loss: cost greater than sale is a loss, but reference returns it as profit.",
+        "probes": [
+          "assert profit_amount(100,150) == 50",
+          "assert profit_amount(150,100) is None",
+          "assert profit_amount(100,100) is None"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.174
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "test_failure",
+        "tests": [
+          {
+            "index": 0,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          },
+          {
+            "index": 1,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.166
+      },
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/886",
+      "group_id": "7382a8d62ec26d68187fcc7bf895dc1c1e2ebfe4ed79e7ebecf145c002422d7c",
+      "record_hash": "fe8728e18df93924eb6b2751edfac776e58d311ac251526a80689158d1a65400",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "arithmetic_mean",
+        "contract": "Arithmetic mean of a nonempty numeric sequence.",
+        "extra_tests": [
+          "assert sum_num([-4]) == -4",
+          "assert sum_num([0,2]) == 1",
+          "assert sum_num([-1,1]) == 0"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.182
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.161
+      },
+      "mutations": [
+        {
+          "mutation_id": "08df5408fc45134cb610f1b3c8c94357786f64c2267a7fa74f08ba54605e97e3",
+          "schema_version": 1,
+          "status": "test_failure",
+          "tests": [
+            {
+              "index": 0,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 1,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 2,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.175
+        }
+      ],
+      "outcome": "frozen",
+      "example_summary": {
+        "task_id": "mbpp/full/train/886",
+        "group_id": "7382a8d62ec26d68187fcc7bf895dc1c1e2ebfe4ed79e7ebecf145c002422d7c",
+        "source_record_hash": "fe8728e18df93924eb6b2751edfac776e58d311ac251526a80689158d1a65400",
+        "public_test_index": 0,
+        "semantic_family": "arithmetic_mean",
+        "model_prompt_sha256": "13387aa90a176e49e29967fe7b3949b9794e62d811ed693767ff9143827ef595",
+        "reference_code_sha256": "7d3071cf45ebe6ddb289b6ec0382999e6813257889d0d4d49c12b297d943d72e",
+        "mutation_id": "08df5408fc45134cb610f1b3c8c94357786f64c2267a7fa74f08ba54605e97e3",
+        "mutation_code_sha256": "08df5408fc45134cb610f1b3c8c94357786f64c2267a7fa74f08ba54605e97e3"
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/964",
+      "group_id": "826337ea311d252bc23154b665a8d85f4ab2257b5989504e8d9930332cfbf368",
+      "record_hash": "8868f47a5cc77f5aa35acb523eeed217e1ab3277c0009f407c690aaa177327c2",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "word_length_parity",
+        "contract": "Parity of the number of characters in one word, not a whitespace-separated sentence.",
+        "extra_tests": [
+          "assert word_len('a') is False",
+          "assert word_len('ab') is True",
+          "assert word_len('你好') is True"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.175
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.165
+      },
+      "mutations": [
+        {
+          "mutation_id": "c49384e16678d48b5469fd75322c2b4d48577e13865515f4e199c0deeaddb0dc",
+          "schema_version": 1,
+          "status": "test_failure",
+          "tests": [
+            {
+              "index": 0,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 1,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 2,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.158
+        }
+      ],
+      "outcome": "frozen",
+      "example_summary": {
+        "task_id": "mbpp/full/train/964",
+        "group_id": "826337ea311d252bc23154b665a8d85f4ab2257b5989504e8d9930332cfbf368",
+        "source_record_hash": "8868f47a5cc77f5aa35acb523eeed217e1ab3277c0009f407c690aaa177327c2",
+        "public_test_index": 0,
+        "semantic_family": "word_length_parity",
+        "model_prompt_sha256": "deefb72546b6d1243da566575bf88650001d559b7a2461d71239828474015f5b",
+        "reference_code_sha256": "ed59dd260a09ca13f74e4e3cf57f808f1cf23a831b9f8110d9fa7f3dd368e42e",
+        "mutation_id": "c49384e16678d48b5469fd75322c2b4d48577e13865515f4e199c0deeaddb0dc",
+        "mutation_code_sha256": "c49384e16678d48b5469fd75322c2b4d48577e13865515f4e199c0deeaddb0dc"
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/699",
+      "group_id": "ebb09766a03786c410cb3f8dc4da0370b34deff8dd66e3ed6b6458c1a2f49b50",
+      "record_hash": "acf7357919cfb4dcd8aeb02f6183bdf2cb51c921d61fa27c6ab3103872c8c0ad",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "binary_swaps_within",
+        "reason": "Source examples imply swaps within one string, but the implementation only checks mismatch parity and ignores unequal one-bit counts.",
+        "probes": [
+          "assert min_Swaps('11','00') == 'Not Possible'",
+          "assert min_Swaps('1111','0000') == 'Not Possible'"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.158
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "test_failure",
+        "tests": [
+          {
+            "index": 0,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          },
+          {
+            "index": 1,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.165
+      },
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/628",
+      "group_id": "1f5d066995c70f80c3755560b83d12c0689ef02ecb380647e576d93b3a94a1d9",
+      "record_hash": "d501823048d24e0ae68447ad7bc8748b5bacec587950978380a2c4d171eb00fb",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "space_replacement",
+        "reason": "Reference strips leading/trailing spaces instead of replacing all spaces as requested.",
+        "probes": [
+          "assert replace_spaces(' abc') == '%20abc'",
+          "assert replace_spaces('x ') == 'x%20'",
+          "assert replace_spaces(' ') == '%20'"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.162
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "test_failure",
+        "tests": [
+          {
+            "index": 0,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          },
+          {
+            "index": 1,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          },
+          {
+            "index": 2,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.17
+      },
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/646",
+      "group_id": "c43d05613eee51c211f4dd422b3b4afe8ba5c7c37e218740ec0bd2f353d9564f",
+      "record_hash": "ee5647756e3ca3102e32545030a7514afa4cfed9cd8bd0ef1f4eebf267f4a6a2",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "cube_placement_count",
+        "reason": "Admissible cube-size domain is unspecified; reference can return a negative count when the small cube does not fit.",
+        "probes": [
+          "assert No_of_cubes(2,4) == 0"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.165
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "test_failure",
+        "tests": [
+          {
+            "index": 0,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.157
+      },
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/834",
+      "group_id": "576ef615a602e7cb459888b73de24ba1e8d182c5e1150636368f3ce07c44483d",
+      "record_hash": "ac299ea083e7f23165992c8ad66e9697e570b67c0bd585c204d77a7df04e8aa9",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "spiral_matrix",
+        "contract": "Clockwise n-by-n spiral of integers 1 through n squared; n=0 yields an empty matrix.",
+        "extra_tests": [
+          "assert generate_matrix(0) == []",
+          "assert generate_matrix(1) == [[1]]",
+          "assert generate_matrix(4) == [[1,2,3,4],[12,13,14,5],[11,16,15,6],[10,9,8,7]]"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.162
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.169
+      },
+      "mutations": [
+        {
+          "mutation_id": "1062b90e7a6942907e32c805afa4d34089310e0ca78a1075d225ad8c9dfeff5c",
+          "schema_version": 1,
+          "status": "pass",
+          "tests": [
+            {
+              "index": 0,
+              "status": "pass"
+            },
+            {
+              "index": 1,
+              "status": "pass"
+            },
+            {
+              "index": 2,
+              "status": "pass"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.163
+        },
+        {
+          "mutation_id": "fa2bc3c0c4e6cf4e27fe617cfb19fce0727951d9656c7c855d91910b87fce2a6",
+          "status": "resource_limit",
+          "tests": [],
+          "exit_code": 137,
+          "elapsed_seconds": 3.117
+        },
+        {
+          "mutation_id": "35ccfdadc7672fd7b87c9f30c21ecb9ee7b7f24246fd63236d041d310d5fe03d",
+          "schema_version": 1,
+          "status": "runtime_error",
+          "tests": [
+            {
+              "index": 0,
+              "status": "runtime_error",
+              "error_type": "IndexError",
+              "message": "list index out of range"
+            },
+            {
+              "index": 1,
+              "status": "runtime_error",
+              "error_type": "IndexError",
+              "message": "list index out of range"
+            },
+            {
+              "index": 2,
+              "status": "runtime_error",
+              "error_type": "IndexError",
+              "message": "list index out of range"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.172
+        },
+        {
+          "mutation_id": "215c532a9d29713f38440b70a1eb4031cc041b534ea50d6100f1dd36dedccb72",
+          "status": "resource_limit",
+          "tests": [],
+          "exit_code": 137,
+          "elapsed_seconds": 3.125
+        },
+        {
+          "mutation_id": "da3085483e98a763233fe3b6f61f2e7442af08379279cd97b7b752517dadf334",
+          "schema_version": 1,
+          "status": "runtime_error",
+          "tests": [
+            {
+              "index": 0,
+              "status": "runtime_error",
+              "error_type": "IndexError",
+              "message": "list assignment index out of range"
+            },
+            {
+              "index": 1,
+              "status": "runtime_error",
+              "error_type": "IndexError",
+              "message": "list assignment index out of range"
+            },
+            {
+              "index": 2,
+              "status": "runtime_error",
+              "error_type": "IndexError",
+              "message": "list assignment index out of range"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.169
+        },
+        {
+          "mutation_id": "37921ecb3c3f9105ef52a068c386e6ecd677b3ae6d5d5e705bf0c0bf0f58b9c9",
+          "schema_version": 1,
+          "status": "test_failure",
+          "tests": [
+            {
+              "index": 0,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 1,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 2,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.167
+        }
+      ],
+      "outcome": "frozen",
+      "example_summary": {
+        "task_id": "mbpp/full/train/834",
+        "group_id": "576ef615a602e7cb459888b73de24ba1e8d182c5e1150636368f3ce07c44483d",
+        "source_record_hash": "ac299ea083e7f23165992c8ad66e9697e570b67c0bd585c204d77a7df04e8aa9",
+        "public_test_index": 0,
+        "semantic_family": "spiral_matrix",
+        "model_prompt_sha256": "35b5df1973d287907a03ba8792a9574482a465743bd210eebac263be1817a644",
+        "reference_code_sha256": "3047eea350637aea1e3e0588eb711c9127b9c5e3f021eab994f97a11f0a776d1",
+        "mutation_id": "37921ecb3c3f9105ef52a068c386e6ecd677b3ae6d5d5e705bf0c0bf0f58b9c9",
+        "mutation_code_sha256": "37921ecb3c3f9105ef52a068c386e6ecd677b3ae6d5d5e705bf0c0bf0f58b9c9"
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/920",
+      "group_id": "ada01a72598793ae02d20c0667bfec7f20dd26c294253e19289c7b10903cbce3",
+      "record_hash": "96bc0d6514fabcac6fb9725e341051a98dc29fb89fc11b6936189503f65b1630",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "filter_none_tuples",
+        "contract": "Remove tuples whose entries are all None and return list repr, as original examples require; empty tuples are vacuously all-None.",
+        "extra_tests": [
+          "assert remove_tuple([]) == '[]'",
+          "assert remove_tuple([(None,),()]) == '[]'",
+          "assert remove_tuple([(0,False),('',None),(None,None)]) == \"[(0, False), ('', None)]\""
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.169
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.168
+      },
+      "mutations": [
+        {
+          "mutation_id": "533db426229499397b5216e9f48babe2831b3d475161d69f77e373a81946016c",
+          "schema_version": 1,
+          "status": "test_failure",
+          "tests": [
+            {
+              "index": 0,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 1,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 2,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.174
+        }
+      ],
+      "outcome": "frozen",
+      "example_summary": {
+        "task_id": "mbpp/full/train/920",
+        "group_id": "ada01a72598793ae02d20c0667bfec7f20dd26c294253e19289c7b10903cbce3",
+        "source_record_hash": "96bc0d6514fabcac6fb9725e341051a98dc29fb89fc11b6936189503f65b1630",
+        "public_test_index": 0,
+        "semantic_family": "filter_none_tuples",
+        "model_prompt_sha256": "a3dc920083057df64ee6b3e297311e75451df40cad18fa13941f8f5f1fe78c7d",
+        "reference_code_sha256": "b11f896d42c60d3eb485573e244b709994d50e2fa054d74af8b830de6909dda1",
+        "mutation_id": "533db426229499397b5216e9f48babe2831b3d475161d69f77e373a81946016c",
+        "mutation_code_sha256": "533db426229499397b5216e9f48babe2831b3d475161d69f77e373a81946016c"
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/661",
+      "group_id": "609d79ad39d8aabef1771b3a41d30c260bb7dadf0b02a76b82787a12fc68a72b",
+      "record_hash": "471af56dad67e890918dfe7336e60de365faf16031161532e5cb10b593c53f0c",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "no_three_consecutive_sum",
+        "contract": "Maximum selected sum without three consecutive indices for a nonempty nonnegative array, n=len(arr); this bounded contract is stated explicitly for review.",
+        "extra_tests": [
+          "assert max_sum_of_three_consecutive([5],1) == 5",
+          "assert max_sum_of_three_consecutive([1,2,3],3) == 5",
+          "assert all(max_sum_of_three_consecutive(list(a),len(a)) == max(sum(a[i] for i in range(len(a)) if mask>>i&1) for mask in range(1<<len(a)) if all(not all(mask>>j&1 for j in range(i,i+3)) for i in range(len(a)-2))) for n in range(1,6) for a in __import__('itertools').product((0,1,2),repeat=n))"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.179
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.171
+      },
+      "mutations": [
+        {
+          "mutation_id": "7a24f53f644c4755485175ebd3fb5687ba81a9cd4a8a6ab85f2dbb3f50937d7b",
+          "schema_version": 1,
+          "status": "pass",
+          "tests": [
+            {
+              "index": 0,
+              "status": "pass"
+            },
+            {
+              "index": 1,
+              "status": "pass"
+            },
+            {
+              "index": 2,
+              "status": "pass"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.162
+        },
+        {
+          "mutation_id": "0a0643e9fdf00c28fa8640a397993e91372460fae6b4195d979644c28027a71c",
+          "schema_version": 1,
+          "status": "pass",
+          "tests": [
+            {
+              "index": 0,
+              "status": "pass"
+            },
+            {
+              "index": 1,
+              "status": "pass"
+            },
+            {
+              "index": 2,
+              "status": "pass"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.183
+        },
+        {
+          "mutation_id": "e61163a6589f85eccd1f5cbc09fc17d50f59f59bd52b5e4bd2a278ec529388ee",
+          "schema_version": 1,
+          "status": "pass",
+          "tests": [
+            {
+              "index": 0,
+              "status": "pass"
+            },
+            {
+              "index": 1,
+              "status": "pass"
+            },
+            {
+              "index": 2,
+              "status": "pass"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.165
+        },
+        {
+          "mutation_id": "cf6a59385c53eee4c3adaadae7c61f79511962d139a5fb55fcf0dbc862024c99",
+          "schema_version": 1,
+          "status": "pass",
+          "tests": [
+            {
+              "index": 0,
+              "status": "pass"
+            },
+            {
+              "index": 1,
+              "status": "pass"
+            },
+            {
+              "index": 2,
+              "status": "pass"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.171
+        },
+        {
+          "mutation_id": "061a31db1385a0c3ede741c40d18e1bf30270d2da935ecb52e2d4b454f5d869c",
+          "schema_version": 1,
+          "status": "pass",
+          "tests": [
+            {
+              "index": 0,
+              "status": "pass"
+            },
+            {
+              "index": 1,
+              "status": "pass"
+            },
+            {
+              "index": 2,
+              "status": "pass"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.165
+        },
+        {
+          "mutation_id": "6e23fce00e6477b856739164d0e7601735f51b0fb38c397780768f56414c29bf",
+          "schema_version": 1,
+          "status": "pass",
+          "tests": [
+            {
+              "index": 0,
+              "status": "pass"
+            },
+            {
+              "index": 1,
+              "status": "pass"
+            },
+            {
+              "index": 2,
+              "status": "pass"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.165
+        },
+        {
+          "mutation_id": "f91b15b7b113aeeb723ed84ff5fb029ad18236933c4077521f457a9cc249e78b",
+          "schema_version": 1,
+          "status": "test_failure",
+          "tests": [
+            {
+              "index": 0,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 1,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 2,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.176
+        }
+      ],
+      "outcome": "frozen",
+      "example_summary": {
+        "task_id": "mbpp/full/train/661",
+        "group_id": "609d79ad39d8aabef1771b3a41d30c260bb7dadf0b02a76b82787a12fc68a72b",
+        "source_record_hash": "471af56dad67e890918dfe7336e60de365faf16031161532e5cb10b593c53f0c",
+        "public_test_index": 0,
+        "semantic_family": "no_three_consecutive_sum",
+        "model_prompt_sha256": "b12ca919922e910b208e62e4ce8851d125a21cfc6ff0d4c2b18796ff8e40d70e",
+        "reference_code_sha256": "d63e49a65103d5586f9d982694ee6f086823346e9fb49f69f2e8ca2136967131",
+        "mutation_id": "f91b15b7b113aeeb723ed84ff5fb029ad18236933c4077521f457a9cc249e78b",
+        "mutation_code_sha256": "f91b15b7b113aeeb723ed84ff5fb029ad18236933c4077521f457a9cc249e78b"
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/806",
+      "group_id": "8bdd88d23c5e0cde55ad263ba2b132936bc2c7f4112de631efa4f3f4149972f3",
+      "record_hash": "c8c3bdfc2afdf89eaa8e0f7eb64d0c73c48f2d1f13b91ffc5b92767aac1b2314",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "uppercase_run",
+        "reason": "Reference overwrites the largest run with a later shorter run and crashes on empty strings.",
+        "probes": [
+          "assert max_run_uppercase('ABCxD') == 3",
+          "assert max_run_uppercase('ABcD') == 2",
+          "assert max_run_uppercase('') == 0"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.175
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "runtime_error",
+        "tests": [
+          {
+            "index": 0,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          },
+          {
+            "index": 1,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          },
+          {
+            "index": 2,
+            "status": "runtime_error",
+            "error_type": "IndexError",
+            "message": "string index out of range"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.175
+      },
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/759",
+      "group_id": "45595be799be7a15d8fe8a003b5b896a755a3b6e7c1deef0b5f0f5a5a928823a",
+      "record_hash": "fbda902c8688f7202b1721ef2867a2cb32b3039001db90302057b530a3b15bdb",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "decimal_validation",
+        "reason": "The precision requirement does not specify exactly versus at most two digits, signs, or whether integer-only strings are valid.",
+        "probes": []
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.161
+      },
+      "independent_checks_or_exclusion_probes": null,
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/781",
+      "group_id": "f03c1d0f31fe2e02234a0f29236ba9d8cb7a8db87170b720a9bac417ae74d23d",
+      "record_hash": "9374ae98d7582cebbdd324953be18efc9b88cd1887cf5b09465fa1a5d56567b1",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "divisor_parity",
+        "contract": "Even/odd number of positive divisors of positive n; compare against direct enumeration.",
+        "extra_tests": [
+          "assert count_Divisors(1) == 'Odd'",
+          "assert count_Divisors(2) == 'Even'",
+          "assert all(count_Divisors(n) == ('Odd' if sum(n%d==0 for d in range(1,n+1))%2 else 'Even') for n in range(1,101))"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.175
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.176
+      },
+      "mutations": [
+        {
+          "mutation_id": "c4deb74a3c9139f4bdf2b6c09569fdd2f195768ccd997af7805ecf8215c08b57",
+          "schema_version": 1,
+          "status": "test_failure",
+          "tests": [
+            {
+              "index": 0,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 1,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 2,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.171
+        }
+      ],
+      "outcome": "frozen",
+      "example_summary": {
+        "task_id": "mbpp/full/train/781",
+        "group_id": "f03c1d0f31fe2e02234a0f29236ba9d8cb7a8db87170b720a9bac417ae74d23d",
+        "source_record_hash": "9374ae98d7582cebbdd324953be18efc9b88cd1887cf5b09465fa1a5d56567b1",
+        "public_test_index": 0,
+        "semantic_family": "divisor_parity",
+        "model_prompt_sha256": "0b3334246fcc98e12599ecc431848bf38dcef17f4a4dcbe700ac0582380240cf",
+        "reference_code_sha256": "f316c595da288c62a188392ce00b78da7f14845d438fe265ee677c39eaea2060",
+        "mutation_id": "c4deb74a3c9139f4bdf2b6c09569fdd2f195768ccd997af7805ecf8215c08b57",
+        "mutation_code_sha256": "c4deb74a3c9139f4bdf2b6c09569fdd2f195768ccd997af7805ecf8215c08b57"
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/838",
+      "group_id": "dd61279b53ad45c3a4f4a2681f268e24321b718f2faf2f7010485be7bbc5dbb9",
+      "record_hash": "9f1069eb0cdd93a3895bc33ab6a70961812ff728d2e5e01d898983c8f872a998",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "binary_swaps_cross",
+        "reason": "Allowed swap operation is unspecified; source examples imply cross-string swaps, unlike other equally worded tasks. Do not invent the missing operation.",
+        "probes": []
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.183
+      },
+      "independent_checks_or_exclusion_probes": null,
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/945",
+      "group_id": "f171d453672f94a4bb2d5ad49fcc88ccc8bf9be2313431c580d65c8986273157",
+      "record_hash": "a7b6ec0841ce33127c6c22f72012a428a6c637b2fb1827db48834db74c479692",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "tuple_to_set",
+        "contract": "Convert hashable tuple entries into a set.",
+        "extra_tests": [
+          "assert tuple_to_set(()) == set()",
+          "assert tuple_to_set((1,1,2)) == {1,2}",
+          "assert tuple_to_set(((1,2),(1,2))) == {(1,2)}"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.178
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.161
+      },
+      "mutations": [],
+      "outcome": "no_assertion_detectable_mutation",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/963",
+      "group_id": "c200c0f6269950040560c3ce90b316724b47d61674255b132a80ca21e93c1fc7",
+      "record_hash": "410b2d5105272ed46ba78a099138f2a50c2f4945d55c0d794854886ed564bf75",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "discriminant",
+        "contract": "Return b squared minus 4ac and the source examples' labels for its sign.",
+        "extra_tests": [
+          "assert discriminant_value(1,2,1) == ('one solution',0)",
+          "assert discriminant_value(1,0,1) == ('no real solution',-4)",
+          "assert discriminant_value(1,3,2) == ('Two solutions',1)"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.175
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.179
+      },
+      "mutations": [
+        {
+          "mutation_id": "442d463a8b71a54b6af92a140df356bd44497eae232fe504bb38890f97647414",
+          "schema_version": 1,
+          "status": "test_failure",
+          "tests": [
+            {
+              "index": 0,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 1,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 2,
+              "status": "pass"
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.176
+        }
+      ],
+      "outcome": "frozen",
+      "example_summary": {
+        "task_id": "mbpp/full/train/963",
+        "group_id": "c200c0f6269950040560c3ce90b316724b47d61674255b132a80ca21e93c1fc7",
+        "source_record_hash": "410b2d5105272ed46ba78a099138f2a50c2f4945d55c0d794854886ed564bf75",
+        "public_test_index": 0,
+        "semantic_family": "discriminant",
+        "model_prompt_sha256": "7674a9e8cc2013d27b4a2db2e9743f59dafa090aaf26e12d0ec06c550586aec4",
+        "reference_code_sha256": "f94bfe5504b0da65cc04ab157f87ee4b06b975a391d5f783df15682dbb4b2500",
+        "mutation_id": "442d463a8b71a54b6af92a140df356bd44497eae232fe504bb38890f97647414",
+        "mutation_code_sha256": "442d463a8b71a54b6af92a140df356bd44497eae232fe504bb38890f97647414"
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/832",
+      "group_id": "ffb4984c78dca1913e39a8104f1c5fa57885f832ca09d77789511dbe6e129851",
+      "record_hash": "15c5cbc891278bc84f8e1c81794d416bac6f820586b42cff9e588103adc2ea62",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "extract_unsigned_integer",
+        "contract": "Maximum nonnegative decimal digit run in a string with at least one digit run.",
+        "extra_tests": [
+          "assert extract_max('0a00b7') == 7",
+          "assert extract_max('x0012y009') == 12",
+          "assert extract_max('9x99x999') == 999"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "<candidate>:3: SyntaxWarning: invalid escape sequence '\\d'\n",
+        "elapsed_seconds": 0.179
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "<candidate>:3: SyntaxWarning: invalid escape sequence '\\d'\n",
+        "elapsed_seconds": 0.174
+      },
+      "mutations": [],
+      "outcome": "no_assertion_detectable_mutation",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/906",
+      "group_id": "877f46725d953b22cc9ce2996707401ecf28d99627c9fbd4a325ea5367348dc3",
+      "record_hash": "8a20aecb80556bd9a543fde362afd2b95caf37414546dab4dba4c11725855532",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "url_date",
+        "reason": "Reference requires a slash after the day and misses a date at the end of a URL or before a query.",
+        "probes": [
+          "assert extract_date('https://x/2020/01/02') == [('2020','01','02')]",
+          "assert extract_date('https://x/1999/12/31?q=1') == [('1999','12','31')]"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.167
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "test_failure",
+        "tests": [
+          {
+            "index": 0,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          },
+          {
+            "index": 1,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.168
+      },
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/827",
+      "group_id": "11feb90961c8a9522c5db766c7d1436ffa300c3f218234b61b33291058cf0758",
+      "record_hash": "1030f21862d996405562d455f174f7c4c1c202449dc5a95c25424e2e7428f825",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "column_sum",
+        "contract": "Sum valid column indices, including Python negative indices; empty outer list sums to zero.",
+        "extra_tests": [
+          "assert sum_column([],0) == 0",
+          "assert sum_column([[1,-2],[3,4]],1) == 2",
+          "assert sum_column([[1,2],[3,4]],-1) == 6"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.173
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.172
+      },
+      "mutations": [],
+      "outcome": "no_assertion_detectable_mutation",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/816",
+      "group_id": "9c6ded341104a65ff554a1c8ca2e00bd61a59ed1a98799f24690d3b10c829e0f",
+      "record_hash": "29b167833eea79fdacc79322e788c11a7222de12efc9635c7ce600a99f57978b",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "clear_tuple",
+        "contract": "Return an empty tuple for any supplied tuple.",
+        "extra_tests": [
+          "assert clear_tuple(()) == ()",
+          "assert clear_tuple((1,)) == ()",
+          "assert clear_tuple((None,(1,2),'x')) == ()"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.167
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.169
+      },
+      "mutations": [],
+      "outcome": "no_assertion_detectable_mutation",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/921",
+      "group_id": "b5aa61028fcef8b37b85d3d59a1fe7fb0cf2ea89938fc8780644cb17f381f0d7",
+      "record_hash": "6d8fab09001824a24da018724be3d8e73be684767f8438ceb6d818899b70f508",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "tuple_chunking",
+        "contract": "Positive chunk size, contiguous chunks, retain a final partial chunk.",
+        "extra_tests": [
+          "assert chunk_tuples((),3) == []",
+          "assert chunk_tuples((1,2),5) == [(1,2)]",
+          "assert chunk_tuples((1,2,3),1) == [(1,),(2,),(3,)]"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.176
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.179
+      },
+      "mutations": [
+        {
+          "mutation_id": "1f580c3555a9be7661112dfa8656b9e6902c92a08ef69135cea0179172ef70e1",
+          "schema_version": 1,
+          "status": "test_failure",
+          "tests": [
+            {
+              "index": 0,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 1,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 2,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.174
+        }
+      ],
+      "outcome": "frozen",
+      "example_summary": {
+        "task_id": "mbpp/full/train/921",
+        "group_id": "b5aa61028fcef8b37b85d3d59a1fe7fb0cf2ea89938fc8780644cb17f381f0d7",
+        "source_record_hash": "6d8fab09001824a24da018724be3d8e73be684767f8438ceb6d818899b70f508",
+        "public_test_index": 0,
+        "semantic_family": "tuple_chunking",
+        "model_prompt_sha256": "156acb715265e4b04b5acb9cec53427f238f4cff74bf22061c73a989d0c53d69",
+        "reference_code_sha256": "b237422ff0aac5cb1608713fdfac8dfb4f934bf3e456d1946a4bd98e6be358ea",
+        "mutation_id": "1f580c3555a9be7661112dfa8656b9e6902c92a08ef69135cea0179172ef70e1",
+        "mutation_code_sha256": "1f580c3555a9be7661112dfa8656b9e6902c92a08ef69135cea0179172ef70e1"
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/730",
+      "group_id": "82fa0e9295d29a57e74516961251dcfc9833f724083b203b237f2539522f7859",
+      "record_hash": "8fabb6e2947cbe36afcc8596565ea5a1c08037fde77fbfb64f46799cb93b83f4",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "consecutive_deduplication",
+        "contract": "Collapse each maximal run to one value, preserving later nonadjacent repeats.",
+        "extra_tests": [
+          "assert consecutive_duplicates([]) == []",
+          "assert consecutive_duplicates([2,2,2]) == [2]",
+          "assert consecutive_duplicates([1,1,2,1,1]) == [1,2,1]"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.18
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.179
+      },
+      "mutations": [],
+      "outcome": "no_assertion_detectable_mutation",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/898",
+      "group_id": "a05edf994366931786ef6890386a58032928739c0fb48dba99c3c5aa6f3d7822",
+      "record_hash": "16f2c9bc6ee77ec4d43f8c565bb568bcaa6b85264809d74682a44055b7492574",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "exact_run_length",
+        "contract": "Return the value of each maximal consecutive run whose length is exactly n, preserving repeat runs.",
+        "extra_tests": [
+          "assert extract_elements([],2) == []",
+          "assert extract_elements([1,1,1,2,2,3],2) == [2]",
+          "assert extract_elements([1,1,0,1,1],2) == [1,1]"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.169
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.175
+      },
+      "mutations": [
+        {
+          "mutation_id": "25b97c69da50f96929e027fdf51b24af8f8992a33f3d828d6863a2fce2da02e6",
+          "schema_version": 1,
+          "status": "test_failure",
+          "tests": [
+            {
+              "index": 0,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 1,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 2,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.17
+        }
+      ],
+      "outcome": "frozen",
+      "example_summary": {
+        "task_id": "mbpp/full/train/898",
+        "group_id": "a05edf994366931786ef6890386a58032928739c0fb48dba99c3c5aa6f3d7822",
+        "source_record_hash": "16f2c9bc6ee77ec4d43f8c565bb568bcaa6b85264809d74682a44055b7492574",
+        "public_test_index": 0,
+        "semantic_family": "exact_run_length",
+        "model_prompt_sha256": "cbb88e9e1a0995ea366219d8f23c8c8944db7c13cbc92e637f552aad3ad9568f",
+        "reference_code_sha256": "89f8003386738197281ba6da26cd6c9fbc4e2bdcab990a5eeae6da5cae607415",
+        "mutation_id": "25b97c69da50f96929e027fdf51b24af8f8992a33f3d828d6863a2fce2da02e6",
+        "mutation_code_sha256": "25b97c69da50f96929e027fdf51b24af8f8992a33f3d828d6863a2fce2da02e6"
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/692",
+      "group_id": "c79e192aea383c0862cc8a14889f0951862b885586a56c3247608d90628c9609",
+      "record_hash": "0db1a764949b48bd3060411c76b82cfcc760c8c88942dcea4f85baffcbdc0f87",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "factorial_last_digits",
+        "reason": "Reference returns None for n>=10 although the last two factorial digits are 00.",
+        "probes": [
+          "assert last_Two_Digits(10) == 0",
+          "assert last_Two_Digits(20) == 0",
+          "assert last_Two_Digits(0) == 1"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.169
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "test_failure",
+        "tests": [
+          {
+            "index": 0,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          },
+          {
+            "index": 1,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.173
+      },
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/689",
+      "group_id": "6f8a87b44c1cdf333f1eed835ad18c9c47f597c34d47fe9bebe58aa7046a8e8a",
+      "record_hash": "6bb7b0fac2b4ae608003d0ae4569a1d388b2559a5dee5251513cf5455a4b0c61",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "array_min_jumps",
+        "reason": "A one-element [0] array already starts at its destination and needs zero jumps, but reference returns infinity.",
+        "probes": [
+          "assert min_jumps([0],1) == 0",
+          "assert min_jumps([1],1) == 0"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.167
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "test_failure",
+        "tests": [
+          {
+            "index": 0,
+            "status": "test_failure",
+            "error_type": "AssertionError",
+            "message": ""
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.175
+      },
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/864",
+      "group_id": "58e23ced973355a3e8e1189496918c4ea44ecdf1f3501693a3cb77ea6f6105e1",
+      "record_hash": "ff4f89cc913b1bc4a29a5afcb90571b588a088706b2904c41da108c1b2a8cda1",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "palindrome_filter",
+        "contract": "Case-sensitive exact string palindrome filtering, preserving order and empty-string palindromes.",
+        "extra_tests": [
+          "assert palindrome_lambda([]) == []",
+          "assert palindrome_lambda(['','a','ab']) == ['','a']",
+          "assert palindrome_lambda(['Aa','aa','aba']) == ['aa','aba']"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.176
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.18
+      },
+      "mutations": [
+        {
+          "mutation_id": "a488134db78ee11c491a034f5adfd38490871b1e3b98ed6830685bb134941ad7",
+          "schema_version": 1,
+          "status": "test_failure",
+          "tests": [
+            {
+              "index": 0,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 1,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            },
+            {
+              "index": 2,
+              "status": "test_failure",
+              "error_type": "AssertionError",
+              "message": ""
+            }
+          ],
+          "captured": "",
+          "elapsed_seconds": 0.176
+        }
+      ],
+      "outcome": "frozen",
+      "example_summary": {
+        "task_id": "mbpp/full/train/864",
+        "group_id": "58e23ced973355a3e8e1189496918c4ea44ecdf1f3501693a3cb77ea6f6105e1",
+        "source_record_hash": "ff4f89cc913b1bc4a29a5afcb90571b588a088706b2904c41da108c1b2a8cda1",
+        "public_test_index": 0,
+        "semantic_family": "palindrome_filter",
+        "model_prompt_sha256": "1d4f0ca37b36209c7b63bb8a5093e7b73b99987207720f071c45119f576f0632",
+        "reference_code_sha256": "d95c64453cd1cea7d1645dd7d883c9cc6fe57eb5dfb8ae843be8b2ac9dc79e8b",
+        "mutation_id": "a488134db78ee11c491a034f5adfd38490871b1e3b98ed6830685bb134941ad7",
+        "mutation_code_sha256": "a488134db78ee11c491a034f5adfd38490871b1e3b98ed6830685bb134941ad7"
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/857",
+      "group_id": "ff2841bc746ea4479afa82ea68d8466908784d32b888d524fb198dcaf4c6dca1",
+      "record_hash": "81311f08191b29900922db4bcf41d8f1d2212d4221873027e16df8a8be0b4dcc",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "include",
+        "family": "listify_strings",
+        "contract": "Convert each string to its list of characters, preserving whitespace and Unicode characters.",
+        "extra_tests": [
+          "assert listify_list([]) == []",
+          "assert listify_list(['']) == [[]]",
+          "assert listify_list(['ab','你']) == [['a','b'],['你']]"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.169
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.168
+      },
+      "mutations": [],
+      "outcome": "no_assertion_detectable_mutation",
+      "example_summary": null
+    },
+    {
+      "task_id": "mbpp/full/train/755",
+      "group_id": "7fbbb803b0c2d5ca9223a794f10b2f69fd1b296638ccd0b0e761b4e2fd71951b",
+      "record_hash": "91ade3c2d1f75c170a3aae3a846418431351f283ee5ae522f87e12f45bfef9b5",
+      "protocol_sha256": "607bde1cde133fbab441d9f8909af878db207d6c9d8c2cb7216b4ed6a992c838",
+      "review": {
+        "decision": "exclude",
+        "family": "second_distinct_minimum",
+        "reason": "Reference returns None for two identical values but crashes for three identical values with no second distinct minimum.",
+        "probes": [
+          "assert second_smallest([5,5,5]) is None",
+          "assert second_smallest([]) is None",
+          "assert second_smallest([3,1,1,2]) == 2"
+        ]
+      },
+      "source_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.173
+      },
+      "independent_checks_or_exclusion_probes": {
+        "schema_version": 1,
+        "status": "runtime_error",
+        "tests": [
+          {
+            "index": 0,
+            "status": "runtime_error",
+            "error_type": "IndexError",
+            "message": "list index out of range"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.172
+      },
+      "mutations": [],
+      "outcome": "excluded_by_review",
+      "example_summary": null
+    }
+  ],
+  "ready_for_evaluation": true,
+  "local_full_report_sha256": "43d502e76c54eda30ba2bb13240ee197eccb1600bec2a5ff3fc041518641975b",
+  "publication_scope": "Audit decisions/check outcomes and hashes only; full modules/prompts remain in local data."
+}

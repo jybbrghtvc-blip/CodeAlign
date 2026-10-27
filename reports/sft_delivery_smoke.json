@@ -1,0 +1,21 @@
+{
+  "delivery_checks_passed": true,
+  "loaded_from_release_adapter": true,
+  "seen_training_demo_only_not_generalization": true,
+  "demo_status": "pass",
+  "demo_checks_passed": 6,
+  "demo_checks_total": 6,
+  "same_code_as_identical_prompt_training_root_inference": true,
+  "archive_crc_and_member_list_verified": true,
+  "extracted_all_file_hashes_verified": true,
+  "tampered_extracted_file_rejected": true,
+  "changed_request_cache_rejected_without_modification": true,
+  "tampered_cached_result_rejected": true,
+  "repeat_export_archive_bytes_identical": true,
+  "adapter_sha256": "dfab08839cd8383ae7be24c71e79f2f63887b0ea20360dc3af0a13086a449ddf",
+  "archive_sha256": "cbf3cb0da3704e58a3d3969f0c1a98a037e7b1de348965caa4e2584cde18d186",
+  "demo_protocol_sha256": "163c2ad61ecb93711232eccdbe863887be8fec625af9be5fd635979385593509",
+  "demo_code_sha256": "846230037a62cee1c7fd6c2bb90b7a8cf095e7ef5b69bc0241232829bba8acb4",
+  "original_response_unchanged": true,
+  "post_generation_code_repairs": 0
+}

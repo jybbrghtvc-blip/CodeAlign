@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "scope": "SFT only: data review, three-seed training, confirmation, self-audit and local portable delivery",
+  "representative_seed": 42,
+  "pilot_base_passed": 14,
+  "pilot_sft_per_seed": {
+    "42": 15,
+    "7": 15,
+    "2026": 15
+  },
+  "pilot_questions": 20,
+  "confirmation_base_passed": 10,
+  "confirmation_sft_per_seed": {
+    "42": 13,
+    "7": 11,
+    "2026": 13
+  },
+  "confirmation_questions": 20,
+  "confirmation_semantic_families": 19,
+  "confirmation_mean_success_rate": 0.6166666666666667,
+  "original_primary_confirmation_regression_disclosed": true,
+  "all_three_seen_training_passed": 87,
+  "seen_training_examples": 87,
+  "tests_passed": 83,
+  "delivery_checks_passed": true,
+  "delivery_smoke_passed": 6,
+  "delivery_smoke_total": 6,
+  "delivery_smoke_is_seen_training_not_generalization": true,
+  "archive": "outputs/sft_release_v1.zip",
+  "archive_bytes": 4926646,
+  "archive_sha256": "cbf3cb0da3704e58a3d3969f0c1a98a037e7b1de348965caa4e2584cde18d186",
+  "artifact_adapter_sha256": "dfab08839cd8383ae7be24c71e79f2f63887b0ea20360dc3af0a13086a449ddf",
+  "evidence_sha256": {
+    "reports/sft_acceptance_summary.json": "37c44d8e3015c32e0c085ce3abce00c021355fc39465956d00b46401a84a4501",
+    "reports/sft_self_audit.json": "94a786c06d493fe0169734ec2f033e48134007fffec37626efe3284774605b6f",
+    "reports/sft_delivery_smoke.json": "ce239715103c90507622055569f753c16e1ecb5274f983d44318f5037091193f",
+    "reports/sft_release_verification.json": "c955afa6ff898c5c0b2ab38337da19eb1667e073b191cb0d0a4241afc75a7d07",
+    "MODEL_CARD.md": "a21778088f84996a82015de7f5851ee67c1de8d2ff85bc721171922162e7fb7e",
+    "SFT_README.md": "5cbc124f397b9bfa824a15eae37375c6348f992724cae0d6422dfa7c42f6b4ae"
+  },
+  "scientific_limit": "Small internal confirmation with related questions; no broad or statistical-significance claim.",
+  "official_validation_test_read": false,
+  "dpo_training_performed": false
+}
