@@ -1,0 +1,17 @@
+{
+  "tests_passed": 70,
+  "real_container_checks_enabled": true,
+  "all_87_target_asts_preserved": true,
+  "same_sample_order_and_learning_rates_as_v6": true,
+  "verbatim_60_update_losses_gradients_parameters_optimizer_rng_exact_match": true,
+  "final_reload_error": 0,
+  "training_and_evaluation_adapter_sha256_equal": true,
+  "completed_train_eval_diagnostic_resumes_repeat_no_work": true,
+  "changed_layout_training_resume_rejected_without_file_changes": true,
+  "changed_adapter_diagnostic_resume_rejected_without_file_changes": true,
+  "seed_repeats_performed": false,
+  "new_confirmation_references_reviewed": false,
+  "new_confirmation_model_outputs_generated": false,
+  "official_final_test_read": false,
+  "dpo_training_performed": false
+}

@@ -1,0 +1,71 @@
+{
+  "purpose": "freeze previously untuned source-development questions before confirmation model outputs",
+  "selection": "first twelve distinct groups by SHA256(codealign-confirmation-v1/task_id), excluding all pilot groups",
+  "source_development_sha256": "37c632260c3da6c18d9fd2917ebbeeb6113e218b6b9e692c51265d044ce29f3b",
+  "pilot_data_sha256": "629dc67147e58f23b585c58a2a85d98a7ffa5fbc2ee87c5e83d75a7cdfe0950d",
+  "task_records": [
+    {
+      "task_id": "mbpp/full/train/888",
+      "group_id": "aab7f627b005a64287c15dea45851ec61f187a0a34ce1a0e02e9dcaec7f2024a",
+      "record_hash": "891b4b75a7d301ca9845df0487a19dca689cbeccdbc626abc480eab0fd8eced0"
+    },
+    {
+      "task_id": "mbpp/full/train/822",
+      "group_id": "e677a0edcd8ea7c97afa66bd91d93f7d54c6bc9aaa742076c8a1f5ec259c7495",
+      "record_hash": "23fc177117eb0c50ea7a6bf0361dda1952ea2877f4d73b0a4acee0f1f9fa357e"
+    },
+    {
+      "task_id": "mbpp/full/train/907",
+      "group_id": "033a6c5e42dfef43030a75a5782acf22b4b9cb47109673a1f88268abdb7337b0",
+      "record_hash": "eb95df1cb4ec34920a9d1f8ef452301b9e548a96e9e61c9f7ef0aca0c0bd6799"
+    },
+    {
+      "task_id": "mbpp/full/train/913",
+      "group_id": "d00084f569aaa2aff7e4aa0a42d1f7d93f7f679872f83792962bb685ca262f1a",
+      "record_hash": "d01d4127516a2543c1fbd5b9c0abcf887759703e819587e6d664b1f009c8990b"
+    },
+    {
+      "task_id": "mbpp/full/train/683",
+      "group_id": "1495e2a444a0903b13c5468a2476241f6f4beff512f1c6f3bc85ea001396644c",
+      "record_hash": "6a42439425f476cc62e20c71a4024497c3a4159403fff6d35bda9c800ee74d4c"
+    },
+    {
+      "task_id": "mbpp/full/train/925",
+      "group_id": "42c93983bb71a31f285ba0f5dc044688c7c29ec24048602f49b27ce1f1d5fe32",
+      "record_hash": "bf848f9c3efdbe70c8756740ddab90108e8269dabb8cc25fe23f5f2eb0ec2be7"
+    },
+    {
+      "task_id": "mbpp/full/train/866",
+      "group_id": "4230a30822fdcfcf52d7a0bfbb142a06b97362caf20d57367871371048265efc",
+      "record_hash": "4cb1a2984ebe00ed7902684bccfb5b9b385ae23c04763bc8efc46e80455682ce"
+    },
+    {
+      "task_id": "mbpp/full/train/751",
+      "group_id": "c3b4fff0c9d77e77060d0add5976271231e6b80726a244fcca8ee3281e3b2596",
+      "record_hash": "39d25ba5f6f3ccf8789f261f7ef1fffae8cb3a0e406eaa2630dd182ab6743b60"
+    },
+    {
+      "task_id": "mbpp/full/train/943",
+      "group_id": "11a1f3516605e5d60c619b6912cbfc1248e21379424781913dcd7706f2bf7a0b",
+      "record_hash": "36bdde5cf8acbd053c258e2dc81ac1bcf7a103896721272b99e6d23a696f1f48"
+    },
+    {
+      "task_id": "mbpp/full/train/919",
+      "group_id": "badbc87a63e6cd430ff1fae72373ce61874b260143518d89d6d4c6ed90539245",
+      "record_hash": "d9e4a4d5cf5c07b6868337f058bd96a8f0f2ebcc2cb6bebd048185756276675f"
+    },
+    {
+      "task_id": "mbpp/full/train/673",
+      "group_id": "e6fd664fcf3a805dfa8bf9ff47cf40b3409058c65b3380449c5fed3a954ae385",
+      "record_hash": "00e162a25305f66f328cb01d0a276047ca8f8f2699cba84a989f391d053becc4"
+    },
+    {
+      "task_id": "mbpp/full/train/815",
+      "group_id": "8d420e935a08caac94936eadd79d1864a0011b18875cc9f025d9670fc6c742b2",
+      "record_hash": "e9afe0b5412d56a3344ddb2b2e7f96af641339118457bc47a0478068658af9ce"
+    }
+  ],
+  "reference_review_complete": false,
+  "ready_for_evaluation": false,
+  "independent_official_final_test": false
+}

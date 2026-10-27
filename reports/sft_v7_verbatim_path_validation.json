@@ -1,0 +1,13 @@
+{
+  "purpose": "engineering parity, not the v7 experiment checkpoint or an additional model selection",
+  "control_updates": 60,
+  "initial_metrics_exact_match": true,
+  "all_sixty_update_losses_gradients_order_and_rates_exact_match": true,
+  "target_and_plan_fingerprints_equal": true,
+  "array_max_errors": {
+    "adapters.safetensors": 0,
+    "training_state.npz": 0
+  },
+  "old_training_protocol_sha256": "1097ba53327980a609301e8499c708b19c011a512810fa368b561260c494cd48",
+  "new_control_protocol_sha256": "4250c6ddd3ceb0dc5feda11112f2623eac6aa7262d1342ffef9ada6e72b25e1c"
+}

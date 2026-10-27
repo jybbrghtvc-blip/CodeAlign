@@ -1,0 +1,32 @@
+{
+  "purpose": "predeclared seed repeat of the frozen v7 configuration; no best-seed selection",
+  "model_source": "configs/model_smoke.json",
+  "data_dir": "data/sft_curated_v2",
+  "dev_dir": "data/dev_pilot",
+  "baseline_report": "reports/base_dev_pilot.json",
+  "seed": 7,
+  "epochs": 8,
+  "micro_batch_size": 1,
+  "gradient_accumulation_steps": 2,
+  "learning_rate": 5e-05,
+  "warmup_steps": 5,
+  "end_learning_rate_ratio": 0.1,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0,
+  "max_gradient_norm": 1.0,
+  "max_seq_length": 1024,
+  "num_layers": 4,
+  "lora_parameters": {
+    "rank": 8,
+    "scale": 16.0,
+    "dropout": 0.0
+  },
+  "memory_limit_gib": 8,
+  "checkpoint_every_steps": 60,
+  "report_every_steps": 20,
+  "checkpoint_selection": "final fixed-budget checkpoint, selected before training; no generation-based checkpoint search",
+  "repair_token_weight": 20,
+  "completion_format": "python_fence",
+  "max_optimizer_steps": 240,
+  "source_layout": "ast_unparse"
+}

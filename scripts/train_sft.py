@@ -17,6 +17,7 @@ from codealign.evaluation import assert_disjoint, file_sha256, fingerprint
 from codealign.training_data import encode_completion, format_completion, learning_rate_at, training_plan
 from codealign.repair_focus import focus_mask
 from codealign.repair_weighting import repair_weights
+from codealign.source_format import normalize_source
 
 
 def read_jsonl(path):
@@ -57,7 +58,9 @@ def main():
     rows, dev_rows = read_jsonl(data / 'train.jsonl'), read_jsonl(dev / 'valid.jsonl')
     completion_format = config.get('completion_format', 'raw_python')
     repair_weight = config.get('repair_token_weight', 1)
-    formatted = [format_completion(row['completion'], completion_format) for row in rows]
+    source_layout = config.get('source_layout', 'verbatim')
+    bodies = [normalize_source(row['completion'], source_layout) for row in rows]
+    formatted = [format_completion(body, completion_format) for body in bodies]
     if len({row['example_id'] for row in rows}) != len(rows):
         raise RuntimeError('Duplicate training example IDs')
     assert_disjoint(dev_rows, rows)
@@ -83,9 +86,10 @@ def main():
             {'example_id': row['example_id'], 'completion': target} for row, target in zip(rows, formatted)]),
         'development_loss_completion_format': 'raw_python',
         'repair_token_weight': repair_weight,
+        'source_layout': source_layout,
         'implementation_sha256': {name: file_sha256(name) for name in (
             'scripts/train_sft.py', 'codealign/sft.py', 'codealign/training_data.py', 'codealign/objectives.py',
-            'codealign/repair_focus.py', 'codealign/repair_weighting.py')},
+            'codealign/repair_focus.py', 'codealign/repair_weighting.py', 'codealign/source_format.py')},
         'versions': {name: importlib.metadata.version(name) for name in ('mlx', 'mlx-lm', 'transformers')},
     }
     protocol_hash = fingerprint(protocol)
@@ -130,12 +134,14 @@ def main():
     encoded = [encode_completion(tokenizer, row['prompt'], target, config['max_seq_length'])
                for row, target in zip(rows, formatted)]
     if repair_weight != 1:
-        for row, example in zip(rows, encoded):
+        for row, example, body in zip(rows, encoded, bodies):
             prefix, suffix = ('```python\n', '\n```') if completion_format == 'python_fence' else ('', '')
-            focused = focus_mask(tokenizer, row['prompt'], row['completion'], row['mutation']['code'],
+            focused = focus_mask(tokenizer, row['prompt'], body, row['mutation']['code'],
                                  example, prefix, suffix)
             example['weights'] = repair_weights(example['mask'], focused, repair_weight)
     raw_encoded = encoded if completion_format == 'raw_python' else [
+        encode_completion(tokenizer, row['prompt'], body, config['max_seq_length']) for row, body in zip(rows, bodies)]
+    original_encoded = raw_encoded if source_layout == 'verbatim' else [
         encode_completion(tokenizer, row['prompt'], row['completion'], config['max_seq_length']) for row in rows]
     encoded_dev = [encode_completion(tokenizer, row['prompt'], row['reference_code'], config['max_seq_length']) for row in dev_rows]
     model.freeze()
@@ -281,10 +287,12 @@ def main():
         'maximum_sequence_tokens': max(len(example['tokens']) for example in encoded + encoded_dev),
         'truncated_examples': 0, 'gradient_weighting': 'supervision-weight-sum across microbatches',
         'repair_token_weight': repair_weight,
+        'source_layout': source_layout,
         'loss_note': 'train_loss uses optional repair weights; dev_loss is ordinary raw-reference completion CE',
         'training_completion_format': completion_format,
         'development_loss_completion_format': 'raw_python',
         'raw_completion_tokens_per_epoch': sum(sum(example['mask']) for example in raw_encoded),
+        'original_reference_completion_tokens_per_epoch': sum(sum(example['mask']) for example in original_encoded),
         'formatted_completion_tokens_per_epoch': sum(sum(example['mask']) for example in encoded),
         'training_step_seconds': round(sum(row['step_seconds'] for row in history), 4),
         'peak_mlx_memory_bytes': max(row['peak_mlx_memory_bytes'] for row in history),
