@@ -54,10 +54,11 @@ def main():
     parser.add_argument('--adapter', help='Omit for the original model')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--data-dir', type=Path, default=Path('data/sft_curated_v1'))
     parser.add_argument('--completion-format', choices=('raw_python', 'python_fence'), default='raw_python',
                         help='Teacher-forced target wrapper only; generation prompt and scoring stay fixed')
     args = parser.parse_args()
-    data = Path('data/sft_curated_v1')
+    data = args.data_dir
     manifest = json.loads((data / 'manifest.json').read_text())
     if file_sha256(data / 'train.jsonl') != manifest['file_sha256']['train.jsonl']:
         raise RuntimeError('Training dataset checksum mismatch')

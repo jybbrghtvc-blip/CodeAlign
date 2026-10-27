@@ -1,0 +1,14 @@
+{
+  "tests_passed": 70,
+  "real_container_checks_enabled": true,
+  "ordinary_path_first_four_updates_exact_match": true,
+  "original_60_rows_unchanged": true,
+  "development_task_and_group_overlap": 0,
+  "training_eval_adapter_sha256_equal": true,
+  "learning_rate_at_every_update_matches_v5": true,
+  "completed_train_eval_diagnostic_resumes_repeat_no_work": true,
+  "changed_data_diagnostic_resume_rejected_without_file_changes": true,
+  "official_validation_or_test_read": false,
+  "dpo_training_performed": false,
+  "v7_training_performed": false
+}

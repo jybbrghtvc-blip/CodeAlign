@@ -1,0 +1,360 @@
+{
+  "purpose": "reviewed source-training expansion; original SFT examples preserved; development split unchanged",
+  "source_dir": "data/mbpp_source",
+  "dev_dir": "data/dev_pilot",
+  "output_dir": "data/sft_curated_v2",
+  "max_variants": 24,
+  "repairs_per_task": 2,
+  "minimum_tasks": 44,
+  "minimum_examples": 75,
+  "excluded_review_notes": {
+    "605": "Known prime-reference edge-case failures; see docs/audits/mbpp-605.md.",
+    "609": "Periodic-function specification omits the function and domain; reference cannot be justified from the instruction.",
+    "631": "Instruction requests both directions, but the second replacement is unreachable after return.",
+    "650": "Comparison loop stops at n-2 and can miss a mismatch in the last sorted element.",
+    "665": "Instruction says move the first element; reference moves every equal value instead.",
+    "670": "Instruction says decreasing, while reference and tests require ascending order.",
+    "829": "Second-most frequency has no tie rule or insufficient-distinct-values rule; source tests only use unambiguous rankings.",
+    "823": "Treats the supplied literal substring as a regular expression; metacharacters can give incorrect prefix decisions.",
+    "917": "Unexpected end anchor misses a valid uppercase/lowercase sequence earlier in a string.",
+    "638": "Prompt omits wind and temperature units, physical validity domain and integer rounding convention. Formula and provided warm-temperature cases do not establish an unambiguous wind-chill contract.",
+    "882": "Perimeter is twice the sum of adjacent sides, whereas the reference multiplies them.",
+    "852": "Removing from a list while iterating skips adjacent negatives.",
+    "968": "The periodic function is absent from the instruction; inputs and examples do not define the requested optimization.",
+    "897": "Splitting only literal spaces misses words separated by tabs or newlines.",
+    "847": "Instruction asks for a list from a singleton tuple; reference and tests instead copy a plain list. Do not invent a different task contract.",
+    "715": "Reference silently requires comma-plus-space separators; the instruction does not specify that restriction, and comma-only integer strings fail.",
+    "874": "Division by the pattern length crashes on an empty pattern; the instruction does not rule it out or define an exception policy."
+  },
+  "tasks": {
+    "602": [
+      "assert first_repeated_char('') == 'None'",
+      "assert first_repeated_char('abba') == 'b'",
+      "assert first_repeated_char('aa') == 'a'"
+    ],
+    "608": [
+      "assert bell_Number(0) == 1",
+      "assert bell_Number(1) == 1",
+      "assert bell_Number(5) == 52"
+    ],
+    "610": [
+      "assert remove_kth_element([9], 1) == []",
+      "assert remove_kth_element([1, 2, 3], 1) == [2, 3]",
+      "assert remove_kth_element([1, 2, 3], 3) == [1, 2]"
+    ],
+    "615": [
+      "assert average_tuple(((2, 4), (4, 6))) == [3.0, 5.0]",
+      "assert average_tuple(((-1, 0), (1, 2))) == [0.0, 1.0]",
+      "assert average_tuple(((7, 9),)) == [7.0, 9.0]"
+    ],
+    "616": [
+      "assert tuple_modulo((), ()) == ()",
+      "assert tuple_modulo((-5, 0), (3, 2)) == (1, 0)",
+      "assert tuple_modulo((1, 2), (2, 2)) == (1, 0)"
+    ],
+    "625": [
+      "assert swap_List([9]) == [9]",
+      "assert swap_List([1, 2]) == [2, 1]",
+      "assert swap_List([-1, 0, 2]) == [2, 0, -1]"
+    ],
+    "626": [
+      "assert triangle_area(3) == 9",
+      "assert triangle_area(1) == 1",
+      "assert triangle_area(-2) == -1"
+    ],
+    "627": [
+      "assert find_First_Missing([], 0, -1) == 0",
+      "assert find_First_Missing([0, 2, 3], 0, 2) == 1",
+      "assert find_First_Missing([0, 1], 0, 1) == 2"
+    ],
+    "629": [
+      "assert Split([]) == []",
+      "assert Split([-2, -1, 0, 1, 2]) == [-2, 0, 2]",
+      "assert Split([1, 3, 5]) == []"
+    ],
+    "630": [
+      "assert get_coordinates((0,)) == [[-1], [0], [1]]",
+      "assert get_coordinates(()) == [[]]",
+      "assert len(get_coordinates((-1, 1))) == 9 and [-2, 0] in get_coordinates((-1, 1))"
+    ],
+    "632": [
+      "assert move_zero([]) == []",
+      "assert move_zero([0, 0]) == [0, 0]",
+      "assert move_zero([-1, 0, 2, 0]) == [-1, 2, 0, 0]"
+    ],
+    "633": [
+      "assert pair_OR_Sum([], 0) == 0",
+      "assert pair_OR_Sum([1, 2], 2) == 3",
+      "assert pair_OR_Sum([1, 1, 2], 3) == 6"
+    ],
+    "634": [
+      "assert even_Power_Sum(0) == 0",
+      "assert even_Power_Sum(1) == 16",
+      "assert even_Power_Sum(3) == 1568"
+    ],
+    "636": [
+      "assert Check_Solution(1, 0, 1) == 'Yes'",
+      "assert Check_Solution(1, -2, 1) == 'Yes'",
+      "assert Check_Solution(1, 2, 2) == 'No'"
+    ],
+    "637": [
+      "assert noprofit_noloss(0, 0) is True",
+      "assert noprofit_noloss(10, 9) is False",
+      "assert noprofit_noloss(3, 3) is True"
+    ],
+    "641": [
+      "assert is_nonagonal(0) == 0",
+      "assert is_nonagonal(1) == 1",
+      "assert is_nonagonal(2) == 9"
+    ],
+    "654": [
+      "assert rectangle_perimeter(0, 0) == 0",
+      "assert rectangle_perimeter(3, 4) == 14",
+      "assert rectangle_perimeter(1.5, 2.5) == 8"
+    ],
+    "655": [
+      "assert fifth_Power_Sum(0) == 0",
+      "assert fifth_Power_Sum(1) == 1",
+      "assert fifth_Power_Sum(5) == 4425"
+    ],
+    "656": [
+      "assert find_Min_Sum([], [], 0) == 0",
+      "assert find_Min_Sum([1, 4], [2, 3], 2) == 2",
+      "assert find_Min_Sum([-2, 0], [1, -1], 2) == 2"
+    ],
+    "658": [
+      "assert max_occurrences([5]) == 5",
+      "assert max_occurrences([2, 1, 2, 1, 1]) == 1",
+      "assert max_occurrences([-1, -1, 0]) == -1"
+    ],
+    "659": [
+      "assert Repeat([]) == []",
+      "assert Repeat([2, 2, 2]) == [2]",
+      "assert Repeat([1, 2, 1, 2]) == [1, 2]"
+    ],
+    "663": [
+      "assert find_max_val(5, 10, 7) == -1",
+      "assert find_max_val(0, 3, 0) == 0",
+      "assert find_max_val(10, 3, 1) == 10"
+    ],
+    "664": [
+      "assert average_Even(2) == 2",
+      "assert average_Even(6) == 4",
+      "assert average_Even(3) == 'Invalid Input'"
+    ],
+    "681": [
+      "assert smallest_Divisor(2) == 2",
+      "assert smallest_Divisor(49) == 7",
+      "assert smallest_Divisor(17) == 17"
+    ],
+    "685": [
+      "assert sum_Of_Primes(0) == 0",
+      "assert sum_Of_Primes(2) == 2",
+      "assert sum_Of_Primes(7) == 17"
+    ],
+    "686": [
+      "assert freq_element(()) == '{}'",
+      "assert freq_element((2, 2)) == '{2: 2}'",
+      "assert freq_element((1, 2, 1)) == '{1: 2, 2: 1}'"
+    ],
+    "687": [
+      "assert recur_gcd(0, 6) == 6",
+      "assert recur_gcd(21, 14) == 7",
+      "assert recur_gcd(8, 8) == 8"
+    ],
+    "695": [
+      "assert check_greater((1, 2), (2, 3)) is True",
+      "assert check_greater((1, 2), (1, 3)) is False",
+      "assert check_greater((), ()) is True"
+    ],
+    "697": [
+      "assert count_even([]) == 0",
+      "assert count_even([0, -2, 3]) == 2",
+      "assert count_even([1, 3, 5]) == 0"
+    ],
+    "700": [
+      "assert count_range_in_list([], 0, 1) == 0",
+      "assert count_range_in_list([1, 2, 3], 1, 3) == 3",
+      "assert count_range_in_list([1, 1, 2], 1, 1) == 2"
+    ],
+    "701": [
+      "assert equilibrium_index([]) == -1",
+      "assert equilibrium_index([5]) == 0",
+      "assert equilibrium_index([0, 0]) == 0"
+    ],
+    "709": [
+      "assert get_unique([]) == '{}'",
+      "assert get_unique([(1, 4), (1, 4), (2, 4)]) == '{4: 2}'",
+      "assert get_unique([(1, 2), (1, 3)]) == '{2: 1, 3: 1}'"
+    ],
+    "710": [
+      "assert front_and_rear((5,)) == (5, 5)",
+      "assert front_and_rear((-1, 0, 2)) == (-1, 2)",
+      "assert front_and_rear(('a', 'z')) == ('a', 'z')"
+    ],
+    "716": [
+      "assert rombus_perimeter(0) == 0",
+      "assert rombus_perimeter(1) == 4",
+      "assert rombus_perimeter(2.5) == 10"
+    ],
+    "717": [
+      "assert sd_calc([]) == 0.0",
+      "assert sd_calc([4]) == 0.0",
+      "assert abs(sd_calc([1, 3]) - 1.4142135623730951) < 1e-12"
+    ],
+    "718": [
+      "assert alternate_elements([]) == []",
+      "assert alternate_elements([9]) == [9]",
+      "assert alternate_elements([0, 1, 2, 3]) == [0, 2]"
+    ],
+    "674": [
+      "assert remove_duplicate('') == ''",
+      "assert remove_duplicate('a a A a') == 'a A'",
+      "assert remove_duplicate('x\\ty\\nx') == 'x y'"
+    ],
+    "739": [
+      "assert find_Index(1) == 1",
+      "assert find_Index(5) == 141",
+      "assert all((lambda k, n: k*(k+1)//2 >= 10**(n-1) and (k-1)*k//2 < 10**(n-1))(find_Index(n), n) for n in range(1, 9))"
+    ],
+    "930": [
+      "assert text_match('') == 'Not matched!'",
+      "assert text_match('bbb') == 'Not matched!'",
+      "assert text_match('a') == 'Found a match!'"
+    ],
+    "676": [
+      "assert remove_extra_char('') == ''",
+      "assert remove_extra_char('A_1-β!') == 'A1β'",
+      "assert remove_extra_char(' \\t\\n_') == ''"
+    ],
+    "732": [
+      "assert replace_specialchar('') == ''",
+      "assert replace_specialchar('a,. b') == 'a:::b'",
+      "assert replace_specialchar('x\\ty') == 'x\\ty'"
+    ],
+    "765": [
+      "assert is_polite(1) == 3",
+      "assert is_polite(57) == 63",
+      "assert is_polite(58) == 65"
+    ],
+    "731": [
+      "assert lateralsurface_cone(0, 3) == 0",
+      "assert abs(lateralsurface_cone(3, 4) - 47.12388980384689) < 1e-10",
+      "assert abs(lateralsurface_cone(1, 0) - 3.141592653589793) < 1e-12"
+    ],
+    "736": [
+      "assert left_insertion([], 3) == 0",
+      "assert left_insertion([1, 2, 2, 3], 2) == 1",
+      "assert left_insertion([-3, -1, 4], -4) == 0"
+    ],
+    "853": [
+      "assert sum_of_odd_Factors(1) == 1",
+      "assert sum_of_odd_Factors(8) == 1",
+      "assert all(sum_of_odd_Factors(n) == sum(d for d in range(1, n+1, 2) if n % d == 0) for n in range(1, 81))"
+    ],
+    "800": [
+      "assert remove_all_spaces('') == ''",
+      "assert remove_all_spaces('\\tA\\nB\\r') == 'AB'",
+      "assert remove_all_spaces(' \\u2003 ') == ''"
+    ],
+    "787": [
+      "assert text_match_three('abbb') == 'Found a match!'",
+      "assert text_match_three('abb') == 'Not matched!'",
+      "assert text_match_three('xabbbz') == 'Found a match!'"
+    ],
+    "965": [
+      "assert camel_to_snake('') == ''",
+      "assert camel_to_snake('parseHTTPResponse') == 'parse_http_response'",
+      "assert camel_to_snake('camelCase2Word') == 'camel_case2_word'"
+    ],
+    "766": [
+      "assert pair_wise([]) == []",
+      "assert pair_wise([9]) == []",
+      "assert pair_wise([None, None, 1]) == [(None, None), (None, 1)]"
+    ],
+    "883": [
+      "assert div_of_nums([], 2, 3) == []",
+      "assert div_of_nums([-12, -6, 0, 6, 12], 2, 3) == [-12, -6, 0, 6, 12]",
+      "assert div_of_nums([-4, -3, -2, -1, 0, 1, 2, 3, 4], 2, 4) == [-4, 0, 4]"
+    ],
+    "825": [
+      "assert access_elements([1, 2], []) == []",
+      "assert access_elements([1, 2, 3], [-1, 0, -1]) == [3, 1, 3]",
+      "assert access_elements([], []) == []"
+    ],
+    "811": [
+      "assert check_identical([], []) is True",
+      "assert check_identical([(1,), (2,)], [(2,), (1,)]) is False",
+      "assert check_identical([(1, 2)], [(1, 3)]) is False"
+    ],
+    "872": [
+      "assert check_subset([], []) is True",
+      "assert check_subset([[1]], []) is True",
+      "assert check_subset([[1], [2]], [[2], [3]]) is False"
+    ],
+    "903": [
+      "assert count_Unset_Bits(0) == 0",
+      "assert count_Unset_Bits(1) == 0",
+      "assert all(count_Unset_Bits(n) == sum(bin(i)[2:].count('0') for i in range(1, n+1)) for n in range(0, 33))"
+    ],
+    "754": [
+      "assert extract_index_list([], [], []) == []",
+      "assert extract_index_list([1, 2], [1, 3], [1, 2]) == [1]",
+      "assert extract_index_list([1, 2, 3], [1], [1, 2]) == [1]"
+    ],
+    "696": [
+      "assert zip_list([], []) == []",
+      "assert zip_list([[], [1]], [[2], []]) == [[2], [1]]",
+      "assert zip_list([[1], [2]], [[3]]) == [[1, 3]]"
+    ],
+    "870": [
+      "assert sum_positivenum([]) == 0",
+      "assert sum_positivenum([-3, 0, -1]) == 0",
+      "assert sum_positivenum([-1, 0, 1.5, 2.5]) == 4.0"
+    ],
+    "623": [
+      "assert nth_nums([], 2) == []",
+      "assert nth_nums([-2, 0, 3], 2) == [4, 0, 9]",
+      "assert nth_nums([0, 2, -3], 0) == [1, 1, 1]"
+    ],
+    "783": [
+      "assert rgb_to_hsv(0, 0, 0) == (0, 0, 0)",
+      "assert rgb_to_hsv(255, 0, 0) == (0, 100, 100)",
+      "assert all(all(abs(a-b) < 1e-9 for a,b in zip(rgb_to_hsv(r,g,b), (h*360,s*100,v*100))) for r in (0,64,255) for g in (0,64,255) for b in (0,64,255) for h,s,v in [__import__('colorsys').rgb_to_hsv(r/255,g/255,b/255)])"
+    ],
+    "768": [
+      "assert check_Odd_Parity(0) is False",
+      "assert check_Odd_Parity(1) is True",
+      "assert all(check_Odd_Parity(n) == (bin(n).count('1') % 2 == 1) for n in range(64))"
+    ],
+    "962": [
+      "assert sum_Even(1, 1) == 0",
+      "assert sum_Even(1, 2) == 2",
+      "assert all(sum_Even(l,r) == sum(i for i in range(l,r+1) if i % 2 == 0) for l in range(1,11) for r in range(l,16))"
+    ],
+    "745": [
+      "assert divisible_by_digits(10, 10) == []",
+      "assert divisible_by_digits(26, 35) == [33]",
+      "assert divisible_by_digits(111, 112) == [111, 112]"
+    ],
+    "885": [
+      "assert is_Isomorphic('', '') is True",
+      "assert is_Isomorphic('aa', 'ab') is False",
+      "assert is_Isomorphic('abc', 'xy') is False"
+    ],
+    "619": [
+      "assert move_num('') == ''",
+      "assert move_num('123') == '123'",
+      "assert move_num('a1b2') == 'ab12'"
+    ],
+    "796": [
+      "assert return_sum({}) == 0",
+      "assert return_sum({'x': -2, 'y': 5}) == 3",
+      "assert return_sum({'x': 1.5, 'y': -0.5, 'z': 0}) == 1.0"
+    ]
+  },
+  "additional_review": {
+    "path": "reports/sft_expansion_review.json",
+    "sha256": "b486d23affa52fa667ece9c5a8c00496f46d49b0c77b9a4a29b553af8b7e5cbb"
+  }
+}

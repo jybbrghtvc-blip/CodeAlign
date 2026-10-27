@@ -1,0 +1,19 @@
+{
+  "old_examples": 60,
+  "expanded_examples": 87,
+  "old_tasks": 34,
+  "expanded_tasks": 49,
+  "added_examples": 27,
+  "added_tasks": 15,
+  "all_original_examples_preserved_field_for_field": true,
+  "all_references_unchanged_from_source": true,
+  "one_supported_ast_edit_per_example": true,
+  "new_questions_passed_independent_review": true,
+  "source_dev_task_and_group_overlap": 0,
+  "dataset_sha256": "a549ac82875a64a748312e779e435da4fffa8c4f7e77367ceb8eb3fe31664852",
+  "optimizer_updates": 240,
+  "planned_example_exposures": 475,
+  "learning_rates_equal_v5_step_for_step": true,
+  "import_examples": 14,
+  "import_tasks": 8
+}

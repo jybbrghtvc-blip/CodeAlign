@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "purpose": "reviewed source-training expansion; original SFT examples preserved; development split unchanged",
+  "source": {
+    "repo_id": "google-research-datasets/mbpp",
+    "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "filename": "full/train-00000-of-00001.parquet",
+    "sha256": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae",
+    "upstream_config": "full",
+    "upstream_split": "train",
+    "source_url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+    "license": "cc-by-4.0",
+    "attribution": "MBPP dataset, Google Research contributors",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "config_sha256": "e4c8d8b6fdc6de79224f5253941c0f07b97bc742c82d797053e92a542e42315f",
+  "source_training_sha256": "e3e81c369e1eb9e292e71d81f302a20d1c2adb1046ba3c3144fd7425de796f50",
+  "frozen_development_sha256": "629dc67147e58f23b585c58a2a85d98a7ffa5fbc2ee87c5e83d75a7cdfe0950d",
+  "file_sha256": {
+    "train.jsonl": "a549ac82875a64a748312e779e435da4fffa8c4f7e77367ceb8eb3fe31664852",
+    "execution_audit.jsonl": "d414e08b2b6451cc8bd73d546fe01c8bae2bd9e924168fc5b7331a47d2508b75"
+  },
+  "selected_tasks": 65,
+  "accepted_tasks": 49,
+  "examples": 87,
+  "group_count": 49,
+  "task_ids": [
+    "mbpp/full/train/602",
+    "mbpp/full/train/608",
+    "mbpp/full/train/610",
+    "mbpp/full/train/615",
+    "mbpp/full/train/616",
+    "mbpp/full/train/625",
+    "mbpp/full/train/626",
+    "mbpp/full/train/627",
+    "mbpp/full/train/629",
+    "mbpp/full/train/630",
+    "mbpp/full/train/632",
+    "mbpp/full/train/633",
+    "mbpp/full/train/634",
+    "mbpp/full/train/636",
+    "mbpp/full/train/637",
+    "mbpp/full/train/641",
+    "mbpp/full/train/654",
+    "mbpp/full/train/655",
+    "mbpp/full/train/656",
+    "mbpp/full/train/659",
+    "mbpp/full/train/663",
+    "mbpp/full/train/664",
+    "mbpp/full/train/681",
+    "mbpp/full/train/685",
+    "mbpp/full/train/686",
+    "mbpp/full/train/687",
+    "mbpp/full/train/695",
+    "mbpp/full/train/697",
+    "mbpp/full/train/700",
+    "mbpp/full/train/701",
+    "mbpp/full/train/709",
+    "mbpp/full/train/716",
+    "mbpp/full/train/717",
+    "mbpp/full/train/718",
+    "mbpp/full/train/731",
+    "mbpp/full/train/739",
+    "mbpp/full/train/745",
+    "mbpp/full/train/754",
+    "mbpp/full/train/765",
+    "mbpp/full/train/766",
+    "mbpp/full/train/768",
+    "mbpp/full/train/783",
+    "mbpp/full/train/796",
+    "mbpp/full/train/811",
+    "mbpp/full/train/853",
+    "mbpp/full/train/883",
+    "mbpp/full/train/885",
+    "mbpp/full/train/903",
+    "mbpp/full/train/962"
+  ],
+  "examples_per_task": {
+    "mbpp/full/train/602": 2,
+    "mbpp/full/train/608": 2,
+    "mbpp/full/train/610": 2,
+    "mbpp/full/train/615": 1,
+    "mbpp/full/train/616": 1,
+    "mbpp/full/train/625": 2,
+    "mbpp/full/train/626": 2,
+    "mbpp/full/train/627": 2,
+    "mbpp/full/train/629": 2,
+    "mbpp/full/train/630": 2,
+    "mbpp/full/train/632": 2,
+    "mbpp/full/train/633": 2,
+    "mbpp/full/train/634": 2,
+    "mbpp/full/train/636": 1,
+    "mbpp/full/train/637": 1,
+    "mbpp/full/train/641": 2,
+    "mbpp/full/train/654": 2,
+    "mbpp/full/train/655": 2,
+    "mbpp/full/train/656": 2,
+    "mbpp/full/train/659": 2,
+    "mbpp/full/train/663": 2,
+    "mbpp/full/train/664": 2,
+    "mbpp/full/train/681": 2,
+    "mbpp/full/train/685": 2,
+    "mbpp/full/train/686": 1,
+    "mbpp/full/train/687": 2,
+    "mbpp/full/train/695": 1,
+    "mbpp/full/train/697": 2,
+    "mbpp/full/train/700": 2,
+    "mbpp/full/train/701": 2,
+    "mbpp/full/train/709": 1,
+    "mbpp/full/train/716": 2,
+    "mbpp/full/train/717": 2,
+    "mbpp/full/train/718": 1,
+    "mbpp/full/train/739": 2,
+    "mbpp/full/train/765": 2,
+    "mbpp/full/train/731": 2,
+    "mbpp/full/train/853": 2,
+    "mbpp/full/train/766": 2,
+    "mbpp/full/train/883": 2,
+    "mbpp/full/train/811": 1,
+    "mbpp/full/train/903": 2,
+    "mbpp/full/train/754": 1,
+    "mbpp/full/train/783": 2,
+    "mbpp/full/train/768": 2,
+    "mbpp/full/train/962": 2,
+    "mbpp/full/train/745": 2,
+    "mbpp/full/train/885": 1,
+    "mbpp/full/train/796": 2
+  },
+  "mutation_kind_counts": {
+    "Gt_to_GtE": 2,
+    "integer_plus_one": 36,
+    "Sub_to_Add": 4,
+    "Div_to_Mult": 3,
+    "Mod_to_FloorDiv": 3,
+    "Lt_to_LtE": 2,
+    "Mult_to_Add": 9,
+    "Add_to_Sub": 10,
+    "Eq_to_NotEq": 15,
+    "NotEq_to_Eq": 2,
+    "LtE_to_Lt": 1
+  },
+  "reference_status_counts": {
+    "pass": 65
+  },
+  "mutation_status_counts": {
+    "test_failure": 87,
+    "runtime_error": 23,
+    "pass": 7,
+    "resource_limit": 1
+  },
+  "rejected": [
+    {
+      "task_id": "mbpp/full/train/658",
+      "reason": "no_assertion_detectable_mutation"
+    },
+    {
+      "task_id": "mbpp/full/train/710",
+      "reason": "no_assertion_detectable_mutation"
+    },
+    {
+      "task_id": "mbpp/full/train/674",
+      "reason": "no_assertion_detectable_mutation"
+    },
+    {
+      "task_id": "mbpp/full/train/930",
+      "reason": "no_assertion_detectable_mutation"
+    },
+    {
+      "task_id": "mbpp/full/train/676",
+      "reason": "no_assertion_detectable_mutation"
+    },
+    {
+      "task_id": "mbpp/full/train/732",
+      "reason": "no_assertion_detectable_mutation"
+    },
+    {
+      "task_id": "mbpp/full/train/736",
+      "reason": "no_assertion_detectable_mutation"
+    },
+    {
+      "task_id": "mbpp/full/train/800",
+      "reason": "no_assertion_detectable_mutation"
+    },
+    {
+      "task_id": "mbpp/full/train/787",
+      "reason": "no_assertion_detectable_mutation"
+    },
+    {
+      "task_id": "mbpp/full/train/965",
+      "reason": "no_assertion_detectable_mutation"
+    },
+    {
+      "task_id": "mbpp/full/train/825",
+      "reason": "no_assertion_detectable_mutation"
+    },
+    {
+      "task_id": "mbpp/full/train/872",
+      "reason": "no_assertion_detectable_mutation"
+    },
+    {
+      "task_id": "mbpp/full/train/696",
+      "reason": "no_assertion_detectable_mutation"
+    },
+    {
+      "task_id": "mbpp/full/train/870",
+      "reason": "no_assertion_detectable_mutation"
+    },
+    {
+      "task_id": "mbpp/full/train/623",
+      "reason": "no_assertion_detectable_mutation"
+    },
+    {
+      "task_id": "mbpp/full/train/619",
+      "reason": "no_assertion_detectable_mutation"
+    }
+  ],
+  "excluded_review_notes": {
+    "605": "Known prime-reference edge-case failures; see docs/audits/mbpp-605.md.",
+    "609": "Periodic-function specification omits the function and domain; reference cannot be justified from the instruction.",
+    "631": "Instruction requests both directions, but the second replacement is unreachable after return.",
+    "650": "Comparison loop stops at n-2 and can miss a mismatch in the last sorted element.",
+    "665": "Instruction says move the first element; reference moves every equal value instead.",
+    "670": "Instruction says decreasing, while reference and tests require ascending order.",
+    "829": "Second-most frequency has no tie rule or insufficient-distinct-values rule; source tests only use unambiguous rankings.",
+    "823": "Treats the supplied literal substring as a regular expression; metacharacters can give incorrect prefix decisions.",
+    "917": "Unexpected end anchor misses a valid uppercase/lowercase sequence earlier in a string.",
+    "638": "Prompt omits wind and temperature units, physical validity domain and integer rounding convention. Formula and provided warm-temperature cases do not establish an unambiguous wind-chill contract.",
+    "882": "Perimeter is twice the sum of adjacent sides, whereas the reference multiplies them.",
+    "852": "Removing from a list while iterating skips adjacent negatives.",
+    "968": "The periodic function is absent from the instruction; inputs and examples do not define the requested optimization.",
+    "897": "Splitting only literal spaces misses words separated by tabs or newlines.",
+    "847": "Instruction asks for a list from a singleton tuple; reference and tests instead copy a plain list. Do not invent a different task contract.",
+    "715": "Reference silently requires comma-plus-space separators; the instruction does not specify that restriction, and comma-only integer strings fail.",
+    "874": "Division by the pattern length crashes on an empty pattern; the instruction does not rule it out or define an exception policy."
+  },
+  "source_development_task_overlap": 0,
+  "source_development_group_overlap": 0,
+  "execution": {
+    "image": "python@sha256:d98cc29d3266e535dd9da1099688d9cb3ca4753813571e071763d17725460962",
+    "wall_timeout_seconds": 8,
+    "cpu_seconds": 3,
+    "memory_mb": 256,
+    "output_limit_bytes": 65536,
+    "network": "none",
+    "read_only_rootfs": true,
+    "uid": "65534:65534",
+    "host_mounts": [],
+    "exclude_reference_task_ids": [
+      "mbpp/full/train/605"
+    ]
+  },
+  "limitations": [
+    "A small manually reviewed training subset; passing six checks is not a proof of correctness.",
+    "Up to two mutations share an original problem and target; report unique task and example counts separately.",
+    "No official validation/test split was read; current development pilot is for development only."
+  ]
+}

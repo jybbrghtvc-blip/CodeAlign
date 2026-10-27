@@ -69,7 +69,8 @@ def main():
         original = source_train[row['task_id']]
         if row['source_record_hash'] != original['record_hash'] or row['group_id'] != original['group_id']:
             raise RuntimeError('Training example provenance mismatch')
-    plan = training_plan(len(rows), config['epochs'], config['gradient_accumulation_steps'], config['seed'])
+    plan = training_plan(len(rows), config['epochs'], config['gradient_accumulation_steps'], config['seed'],
+                         config.get('max_optimizer_steps'))
     protocol = {
         'config': config, 'model_source': source, 'model_files_sha256': model_files,
         'training_manifest_sha256': file_sha256(data / 'manifest.json'),
@@ -272,6 +273,8 @@ def main():
         'training_examples': len(rows), 'unique_training_tasks': manifest['accepted_tasks'],
         'trainable_lora_parameters': parameter_count, 'initial_metrics': initial_metrics, 'final_metrics': final_metrics,
         'total_examples_seen': sum(row['examples'] for row in history),
+        'epoch_example_exposures': {epoch: sum(row['examples'] for row in history if row['epoch'] == epoch)
+                                   for epoch in sorted({row['epoch'] for row in history})},
         'total_completion_tokens': sum(row['completion_tokens'] for row in history),
         'total_actual_completion_tokens': sum(row['actual_completion_tokens'] for row in history),
         'total_supervision_weight': sum(row['supervision_weight_sum'] for row in history),

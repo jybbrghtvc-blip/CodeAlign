@@ -1,6 +1,6 @@
 import unittest
 
-from codealign.training_data import format_completion, target_mask
+from codealign.training_data import format_completion, target_mask, training_plan
 
 
 class TargetMaskTests(unittest.TestCase):
@@ -40,6 +40,20 @@ class CompletionFormatTests(unittest.TestCase):
                            ('x = 1', 'unknown'), ('```python\nx=1\n```', 'python_fence')]:
             with self.assertRaises(ValueError):
                 format_completion(text, mode)
+
+
+class FixedBudgetTests(unittest.TestCase):
+    def test_budget_is_a_deterministic_prefix_and_keeps_epoch_remainders(self):
+        full = training_plan(5, 3, 2, 42)
+        capped = training_plan(5, 3, 2, 42, max_steps=4)
+        self.assertEqual(capped, full[:4])
+        self.assertEqual([len(x['indices']) for x in capped], [2, 2, 1, 2])
+        self.assertEqual(training_plan(5, 3, 2, 42, max_steps=len(full)), full)
+
+    def test_invalid_or_unreachable_step_budget_is_rejected(self):
+        for budget in (0, -1, True, 1.5, 10):
+            with self.assertRaises(ValueError):
+                training_plan(5, 3, 2, 42, max_steps=budget)
 
 
 if __name__ == '__main__':

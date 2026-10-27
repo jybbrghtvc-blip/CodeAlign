@@ -43,7 +43,7 @@ def encode_completion(tokenizer, prompt, completion, max_seq_length):
     return {'tokens': tokens, 'mask': target_mask(len(tokens), len(prefix)), 'prompt_tokens': len(prefix)}
 
 
-def training_plan(size, epochs, accumulation_steps, seed):
+def training_plan(size, epochs, accumulation_steps, seed, max_steps=None):
     if any(type(value) is not int or value < 1 for value in (size, epochs, accumulation_steps)):
         raise ValueError('Dataset size, epochs and accumulation must be positive integers')
     plan = []
@@ -52,6 +52,10 @@ def training_plan(size, epochs, accumulation_steps, seed):
         random.Random(seed + epoch).shuffle(order)
         for index in range(0, size, accumulation_steps):
             plan.append({'epoch': epoch + 1, 'indices': order[index:index + accumulation_steps]})
+    if max_steps is not None:
+        if type(max_steps) is not int or not 1 <= max_steps <= len(plan):
+            raise ValueError('Step budget must be a positive integer within the epoch plan')
+        return plan[:max_steps]
     return plan
 
 

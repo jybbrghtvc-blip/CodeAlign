@@ -16,8 +16,13 @@ from codealign.runner import load_execution_config, run_code
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, default=Path('configs/train_curated_v1.json'))
+    parser.add_argument('--report', type=Path, help='Optional publication copy; the local manifest is always written')
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
+    if 'additional_review' in config:
+        review = config['additional_review']
+        if file_sha256(review['path']) != review['sha256']:
+            raise RuntimeError('Additional review ledger checksum mismatch')
     output, source, dev_dir = map(Path, (config['output_dir'], config['source_dir'], config['dev_dir']))
     if output.exists() and any(output.iterdir()):
         raise RuntimeError('Refusing to overwrite frozen training data')
@@ -100,7 +105,7 @@ def main():
             'No official validation/test split was read; current development pilot is for development only.',
         ],
     }
-    for path in (output / 'manifest.json', Path('reports/sft_curated_v1_data.json')):
+    for path in [output / 'manifest.json'] + ([] if args.report is None else [args.report]):
         path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({'tasks': len(task_ids), 'examples': len(examples), 'rejected': rejected}), flush=True)
 
