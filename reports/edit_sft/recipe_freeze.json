@@ -1,0 +1,61 @@
+{
+  "selected_recipe": "C_coverage480",
+  "seed42": {
+    "config_path": "configs/edit_sft_coverage_C_42.json",
+    "adapter_path": "adapters/edit_sft_coverage_C_42",
+    "training_protocol_sha256": "4c3cea52143cf76390de4ead6ad868f84400eb906c2cabc8c2eb809b48ac2bf2",
+    "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+    "training_tasks": 60,
+    "training_examples": 107,
+    "updates": 480,
+    "learning_rate": 5e-05,
+    "actual_supervised_tokens": 67927,
+    "example_exposures": 952,
+    "splits": {
+      "pilot": {
+        "baseline_passed": 14,
+        "candidate_passed": 17,
+        "improved_task_ids": [
+          "mbpp/full/train/706",
+          "mbpp/full/train/707",
+          "mbpp/full/train/741",
+          "mbpp/full/train/760"
+        ],
+        "regressed_task_ids": [
+          "mbpp/full/train/691"
+        ],
+        "unchanged_task_count": 15,
+        "total_tasks": 20
+      },
+      "confirmation": {
+        "baseline_passed": 10,
+        "candidate_passed": 13,
+        "improved_task_ids": [
+          "mbpp/full/train/869",
+          "mbpp/full/train/861",
+          "mbpp/full/train/964",
+          "mbpp/full/train/921"
+        ],
+        "regressed_task_ids": [
+          "mbpp/full/train/751"
+        ],
+        "unchanged_task_count": 15,
+        "total_tasks": 20
+      }
+    },
+    "development_successes": 30,
+    "evaluation_report_sha256": {
+      "outputs/edit_coverage_C_pilot_42": "0d34b1d0e8750ec5fd444d4c7db4ed7ead5cdd7bedb8b45ab14a5d15105b5c56",
+      "outputs/edit_coverage_C_confirmation_42": "a981b5135a27e12dd54e8817f43cf136999fca50a646e7fb005ebd9fa686957f"
+    }
+  },
+  "development_summary_sha256": "c89af5bfc5cd58ce8a70f1bde06fe0210430cb4ee71d816fae055dc1a70cb9b8",
+  "external_data_sha256": "ef1a2737fec32e83635855386d498f25db9bd1a44d1e57d432ce3b98ac3a6998",
+  "external_manifest_sha256": "dacd3b691e0e0ca06c443a65e05582f2604be299e933de69e514b22d24c3a097",
+  "replication_seeds": [
+    7,
+    2026
+  ],
+  "representative_seed": 42,
+  "external_model_outputs_used_for_selection": false
+}

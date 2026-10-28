@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "source_parity": {
+    "trainer_sha256": {
+      "scripts/train_edit_sft.py": "25989dcdaa77e2119c93b80485bfaf86ff28b4eba4e143c5fb9fb60043637bef",
+      "scripts/train_edit_sft_v2.py": "5db64437aca7894542f07650f816e6ece2aac6e2397ece56bb36b198af4c1226"
+    },
+    "byte_identical_block_sha256": {
+      "model_encoding_optimizer_and_restore": "fab431d133d8dc042a49e0a3822a09469972227a1271730f172e88aed7f4dae9",
+      "final_metrics_export_and_reload": "2420cfd6c2c0490abd21138c7514e0609b985ee349e39a618d0fad3a57220cc5",
+      "optimizer_loop": "ab570e04c46af00e221f1610e69f161e27a18e92a3057959fef894aaeffddac9",
+      "checkpoint_writer": "87e452e3b264badc0d76bc79b60a72504a7de728b400bde7b0d894a0cfa4a710"
+    }
+  },
+  "config_sha256": "cc39253163c8cd247647508ea7c4e615f0b27de646bb34d104689c4787900930",
+  "training_data_sha256": "99ce606f5183e47c7fb3ade458bf8c20b3150603c4f2e8884ea58e13aabb3cbb",
+  "base_model_files_sha256": {
+    "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+    "config.json": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+    "model.safetensors.index.json": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+    "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+    "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+    "tokenizer_config.json": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "model.safetensors": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58"
+  },
+  "old_protocol_sha256": "caa964b698a710a86f395bf5d9022b94932f19b16b1ee18eeda5c1cc6af40c11",
+  "v2_protocol_sha256": "8493e4607facb1c117b858977cdddef6f6c98d5e7dcbb887f2e4e2ba92e5ee74",
+  "optimizer_steps_per_run": 4,
+  "training_examples": 87,
+  "step_losses_old": [
+    0.10601029545068741,
+    0.03323005512356758,
+    0.061204683035612106,
+    0.11303547769784927
+  ],
+  "step_losses_v2": [
+    0.10601029545068741,
+    0.03323005512356758,
+    0.061204683035612106,
+    0.11303547769784927
+  ],
+  "old_adapter_sha256": "8bcd62a966b4e6fef984ae0d5230c4e0c21f2f5f03b77c7a8fa20be972456c02",
+  "v2_adapter_sha256": "8bcd62a966b4e6fef984ae0d5230c4e0c21f2f5f03b77c7a8fa20be972456c02",
+  "recovered_adapter_sha256": "8bcd62a966b4e6fef984ae0d5230c4e0c21f2f5f03b77c7a8fa20be972456c02",
+  "removed_only_owned_files": [
+    {
+      "path": "v2/adapters.safetensors",
+      "sha256_before_removal": "8bcd62a966b4e6fef984ae0d5230c4e0c21f2f5f03b77c7a8fa20be972456c02"
+    },
+    {
+      "path": "v2/adapter_config.json",
+      "sha256_before_removal": "9ead15558ec087cbd19d4b5f3115c12ab9429599e0009a4e488f59b35328bc62"
+    },
+    {
+      "path": "v2/report.json",
+      "sha256_before_removal": "3e145146aec176c2596c6785143603ac3f90717b0979b5b021797dee2d0fb774"
+    }
+  ],
+  "resume_event": {
+    "restored_step": 4,
+    "probe_loss_error": 0.0,
+    "optimizer_state_restored": true,
+    "rng_state_restored": true
+  },
+  "checks": {
+    "byte_identical_training_blocks": true,
+    "identical_adapter_bytes": true,
+    "identical_step_losses": true,
+    "identical_model_data_schedule_target_protocol": true,
+    "zero_extra_recovery_updates": true,
+    "checkpoints_and_curve_unchanged": true,
+    "intact_resume_preserves_all_file_sha256": true,
+    "wrong_seed_resume_refused": true,
+    "refusal_preserves_all_file_sha256": true
+  },
+  "v2_artifact_files_sha256": {
+    "adapter_config.json": "9ead15558ec087cbd19d4b5f3115c12ab9429599e0009a4e488f59b35328bc62",
+    "adapters.safetensors": "8bcd62a966b4e6fef984ae0d5230c4e0c21f2f5f03b77c7a8fa20be972456c02",
+    "checkpoints/step-00002/adapter_config.json": "9ead15558ec087cbd19d4b5f3115c12ab9429599e0009a4e488f59b35328bc62",
+    "checkpoints/step-00002/adapters.safetensors": "14158d1034e980d4eb3776bd7a1c731647d2dfd45e0154e6997556932f220118",
+    "checkpoints/step-00002/checkpoint.json": "6c79206cdc0be3dcc81fb1bc55f939406edfd3145eb3bef7a1c6dd073fd1238f",
+    "checkpoints/step-00002/training_state.npz": "5dd6fa49b0771896f84e9ef33b722a04b333f56bc0ecf9122a6fc20991d9a7d4",
+    "checkpoints/step-00004/adapter_config.json": "9ead15558ec087cbd19d4b5f3115c12ab9429599e0009a4e488f59b35328bc62",
+    "checkpoints/step-00004/adapters.safetensors": "8bcd62a966b4e6fef984ae0d5230c4e0c21f2f5f03b77c7a8fa20be972456c02",
+    "checkpoints/step-00004/checkpoint.json": "db673b711aa8bab4dc6bfb4e2c5527556c441f3a76e892a621b3fdd0faa2e8d8",
+    "checkpoints/step-00004/training_state.npz": "36e4df62559557cd33344e83b97d51439c0a16395348d4c64baf0a5eb97334b8",
+    "curve.jsonl": "1a953adbd0b3bf218e1e145cfb12e52de26dc43278352009684e5ad7567388f9",
+    "finalization.json": "3291dee6a68a3d12b333302ebbeec8b05d6da05733636ad72f8c3632f453463d",
+    "latest.json": "a8da7d3943ab121c9810d99eda6bc9424a6815cc31ac818689cea0f6288e7103",
+    "protocol.json": "aa73482dd6fafbad6c1a69e10075ad22c96e755c5b4dfb873ef3237cab5e8a71",
+    "report.json": "c153870b2de3c269da2b7b9bdb9cf82e7976352c1b4d8fd31841fe066141aeb2"
+  },
+  "events": [
+    {
+      "stage": "01-old-train",
+      "script": "train_edit_sft.py",
+      "returncode": 0,
+      "seconds": 25.577,
+      "stdout_sha256": "0687eeb337285cdf2474d0833ecfcf1910d6c06cb5b5b564246762d3d0a5e179",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "02-v2-train",
+      "script": "train_edit_sft_v2.py",
+      "returncode": 0,
+      "seconds": 23.943,
+      "stdout_sha256": "c57907a550eff3bccadc9e423fde74ae5b2ed13c8133fe14c0fb5abc959081fb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "03-v2-recover-finalization",
+      "script": "train_edit_sft_v2.py",
+      "returncode": 0,
+      "seconds": 10.53,
+      "stdout_sha256": "956fd29c6f533314efe5d68ccc361cacd757c22b77678e1ea5d4be7e357a5398",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "04-v2-intact-noop",
+      "script": "train_edit_sft_v2.py",
+      "returncode": 0,
+      "seconds": 0.376,
+      "stdout_sha256": "1c2d367f6132adf9d0709ffefd07e7e7b1eacc71530e5f5c0519338c1320f34b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "05-v2-wrong-seed-refusal",
+      "script": "train_edit_sft_v2.py",
+      "returncode": 1,
+      "seconds": 0.345,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a43e036e7900f0ff15061b0f95b7c5e5555ec1a77ecfc67557ca0d680d7d6af0"
+    }
+  ],
+  "limitations": [
+    "This validates real four-update training and finalization recovery, not repair quality.",
+    "The historical trainer and current experiment protocols remain unchanged."
+  ],
+  "evidence_sha256": "7793ec9c59f5f2eb22ee1027fbde86b94d33b07287796afb296c9c0291e22d3f"
+}

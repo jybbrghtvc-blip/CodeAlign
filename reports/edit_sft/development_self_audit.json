@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "all_required_checks_passed": true,
+  "scope": "Frozen SFT provenance, optimizer state, independent prompt tokenization, cache/journal integrity, no-op resumes, and optional unchanged-runner replay",
+  "docker_replay_requested": true,
+  "evaluations": [
+    {
+      "evaluation_dir": "outputs/edit_v1_pilot_module_base",
+      "tasks": 20,
+      "protocol_sha256": "cc79544172851ec42b11d03a62ab048bbea10464a33830a61ba06e64bf536094",
+      "results_sha256": "4e438946d46ac73919292c8f5b31717a902c36932be5a90f283deee394f9d460",
+      "dataset_sha256": "73b70a69888b37304b34761970d31bd716502586eaebe25e26cd8c5b4c0c17cd",
+      "all_prompt_token_hashes_recomputed_offline": true,
+      "all_caches_journals_extraction_execution_checks_and_flags_valid": true,
+      "tasks_with_additional_suite": 20,
+      "additional_suite_evidence": "recorded_for_tasks_with_nonempty_additional_checks",
+      "extra_suite_warning": "Empty additional suites are vacuously true in legacy summaries and supply no independent quality evidence.",
+      "docker_replay": {
+        "cached_executions_replayed": 19,
+        "all_status_and_check_sequences_identical": true,
+        "invalid_or_generation_timeout_outputs_not_executed": 1
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "b50c174b4785304cd02bf2f0fd9e1fb69341acf03ac6adfec2716d54ff31e3d4"
+      }
+    },
+    {
+      "evaluation_dir": "outputs/edit_v1_confirmation_module_base",
+      "tasks": 20,
+      "protocol_sha256": "f2bd9101ccdcfb035d9e1a5c59fe434886b3b7b3fadb867e0954f623eb061d2e",
+      "results_sha256": "7ef96d3786231a2816625b2569771daa6a47913105fbfa279765127fd95d1eb0",
+      "dataset_sha256": "76a127cff42add00e3c32061c4809da331c8a804e8986c8ad268d65b10b2cab3",
+      "all_prompt_token_hashes_recomputed_offline": true,
+      "all_caches_journals_extraction_execution_checks_and_flags_valid": true,
+      "tasks_with_additional_suite": 20,
+      "additional_suite_evidence": "recorded_for_tasks_with_nonempty_additional_checks",
+      "extra_suite_warning": "Empty additional suites are vacuously true in legacy summaries and supply no independent quality evidence.",
+      "docker_replay": {
+        "cached_executions_replayed": 20,
+        "all_status_and_check_sequences_identical": true,
+        "invalid_or_generation_timeout_outputs_not_executed": 0
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "b50c174b4785304cd02bf2f0fd9e1fb69341acf03ac6adfec2716d54ff31e3d4"
+      }
+    },
+    {
+      "evaluation_dir": "outputs/edit_coverage_C_pilot_42",
+      "tasks": 20,
+      "protocol_sha256": "4ff619bff79ccdcf86fa9b5936b59b7ee4454fa820d2349d23737c846ed99412",
+      "results_sha256": "bd333105cb968d659b37e13663d637934f2decf16b0caa29a68b81d6d5164fbc",
+      "dataset_sha256": "73b70a69888b37304b34761970d31bd716502586eaebe25e26cd8c5b4c0c17cd",
+      "all_prompt_token_hashes_recomputed_offline": true,
+      "all_caches_journals_extraction_execution_checks_and_flags_valid": true,
+      "tasks_with_additional_suite": 20,
+      "additional_suite_evidence": "recorded_for_tasks_with_nonempty_additional_checks",
+      "extra_suite_warning": "Empty additional suites are vacuously true in legacy summaries and supply no independent quality evidence.",
+      "docker_replay": {
+        "cached_executions_replayed": 20,
+        "all_status_and_check_sequences_identical": true,
+        "invalid_or_generation_timeout_outputs_not_executed": 0
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "b50c174b4785304cd02bf2f0fd9e1fb69341acf03ac6adfec2716d54ff31e3d4"
+      }
+    },
+    {
+      "evaluation_dir": "outputs/edit_coverage_C_confirmation_42",
+      "tasks": 20,
+      "protocol_sha256": "ef8f33a1f3f89cf3079fc29c901135fd1700bea2089261df30485a71169530dd",
+      "results_sha256": "c2ce2fb428bd2c6e672af024a797f87bb6c7bb6f126e40923ca429494cf9d2ea",
+      "dataset_sha256": "76a127cff42add00e3c32061c4809da331c8a804e8986c8ad268d65b10b2cab3",
+      "all_prompt_token_hashes_recomputed_offline": true,
+      "all_caches_journals_extraction_execution_checks_and_flags_valid": true,
+      "tasks_with_additional_suite": 20,
+      "additional_suite_evidence": "recorded_for_tasks_with_nonempty_additional_checks",
+      "extra_suite_warning": "Empty additional suites are vacuously true in legacy summaries and supply no independent quality evidence.",
+      "docker_replay": {
+        "cached_executions_replayed": 20,
+        "all_status_and_check_sequences_identical": true,
+        "invalid_or_generation_timeout_outputs_not_executed": 0
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "b50c174b4785304cd02bf2f0fd9e1fb69341acf03ac6adfec2716d54ff31e3d4"
+      }
+    },
+    {
+      "evaluation_dir": "outputs/edit_selected_pilot_7",
+      "tasks": 20,
+      "protocol_sha256": "0bd1f42f6ce6b855d3cb1a82174caab9f06f7f39279161182c49c82db38c8933",
+      "results_sha256": "e951ec60f5cce24293e03c8b9711e9f452481a3dfca60befe190177d40b532fd",
+      "dataset_sha256": "73b70a69888b37304b34761970d31bd716502586eaebe25e26cd8c5b4c0c17cd",
+      "all_prompt_token_hashes_recomputed_offline": true,
+      "all_caches_journals_extraction_execution_checks_and_flags_valid": true,
+      "tasks_with_additional_suite": 20,
+      "additional_suite_evidence": "recorded_for_tasks_with_nonempty_additional_checks",
+      "extra_suite_warning": "Empty additional suites are vacuously true in legacy summaries and supply no independent quality evidence.",
+      "docker_replay": {
+        "cached_executions_replayed": 20,
+        "all_status_and_check_sequences_identical": true,
+        "invalid_or_generation_timeout_outputs_not_executed": 0
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "b50c174b4785304cd02bf2f0fd9e1fb69341acf03ac6adfec2716d54ff31e3d4"
+      }
+    },
+    {
+      "evaluation_dir": "outputs/edit_selected_confirmation_7",
+      "tasks": 20,
+      "protocol_sha256": "4f844871b6d409d23e09f8829a9fc0deb0ae856dc6cd1c30969efdc3167e8f46",
+      "results_sha256": "7addd178e801ff53d79932095cc6cf4d95b38fc9a247a1fd5393b86d89087d58",
+      "dataset_sha256": "76a127cff42add00e3c32061c4809da331c8a804e8986c8ad268d65b10b2cab3",
+      "all_prompt_token_hashes_recomputed_offline": true,
+      "all_caches_journals_extraction_execution_checks_and_flags_valid": true,
+      "tasks_with_additional_suite": 20,
+      "additional_suite_evidence": "recorded_for_tasks_with_nonempty_additional_checks",
+      "extra_suite_warning": "Empty additional suites are vacuously true in legacy summaries and supply no independent quality evidence.",
+      "docker_replay": {
+        "cached_executions_replayed": 20,
+        "all_status_and_check_sequences_identical": true,
+        "invalid_or_generation_timeout_outputs_not_executed": 0
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "b50c174b4785304cd02bf2f0fd9e1fb69341acf03ac6adfec2716d54ff31e3d4"
+      }
+    },
+    {
+      "evaluation_dir": "outputs/edit_selected_pilot_2026",
+      "tasks": 20,
+      "protocol_sha256": "de7661e12445c3f0833dd870d30bbda888ac4a8f4c76547c23c5c018cae33acd",
+      "results_sha256": "8adaa93c0e71ee6e6ed88b20c59366f7e7f788b76d1850dfd05c054193ff5bce",
+      "dataset_sha256": "73b70a69888b37304b34761970d31bd716502586eaebe25e26cd8c5b4c0c17cd",
+      "all_prompt_token_hashes_recomputed_offline": true,
+      "all_caches_journals_extraction_execution_checks_and_flags_valid": true,
+      "tasks_with_additional_suite": 20,
+      "additional_suite_evidence": "recorded_for_tasks_with_nonempty_additional_checks",
+      "extra_suite_warning": "Empty additional suites are vacuously true in legacy summaries and supply no independent quality evidence.",
+      "docker_replay": {
+        "cached_executions_replayed": 20,
+        "all_status_and_check_sequences_identical": true,
+        "invalid_or_generation_timeout_outputs_not_executed": 0
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "b50c174b4785304cd02bf2f0fd9e1fb69341acf03ac6adfec2716d54ff31e3d4"
+      }
+    },
+    {
+      "evaluation_dir": "outputs/edit_selected_confirmation_2026",
+      "tasks": 20,
+      "protocol_sha256": "8c5562a2afbd9d27b163af937202a0c37da0590d8cb19e00316a0e77315ccf1d",
+      "results_sha256": "c2664121d34d0962e81cdebe9ecd9418f74f0315433179c830e33613d66d0924",
+      "dataset_sha256": "76a127cff42add00e3c32061c4809da331c8a804e8986c8ad268d65b10b2cab3",
+      "all_prompt_token_hashes_recomputed_offline": true,
+      "all_caches_journals_extraction_execution_checks_and_flags_valid": true,
+      "tasks_with_additional_suite": 20,
+      "additional_suite_evidence": "recorded_for_tasks_with_nonempty_additional_checks",
+      "extra_suite_warning": "Empty additional suites are vacuously true in legacy summaries and supply no independent quality evidence.",
+      "docker_replay": {
+        "cached_executions_replayed": 20,
+        "all_status_and_check_sequences_identical": true,
+        "invalid_or_generation_timeout_outputs_not_executed": 0
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "b50c174b4785304cd02bf2f0fd9e1fb69341acf03ac6adfec2716d54ff31e3d4"
+      }
+    }
+  ],
+  "adapters": [
+    {
+      "adapter_dir": "adapters/edit_sft_coverage_C_42",
+      "seed": 42,
+      "optimizer_updates": 480,
+      "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+      "training_protocol_sha256": "4c3cea52143cf76390de4ead6ad868f84400eb906c2cabc8c2eb809b48ac2bf2",
+      "final_checkpoint_cursor_weights_config_and_optimizer_match": true,
+      "dataset": {
+        "dataset_dir": "data/coverage_sft_v1/C",
+        "dataset_sha256": "91e676c989831d17cc93e48df7c154743ec07e3a2b46f0d3b14c283fb094eb81",
+        "examples": 107,
+        "unique_tasks": 60,
+        "unique_groups": 60,
+        "all_gold_asts_equal_pinned_source": true,
+        "all_mutations_in_declared_first24": true,
+        "known_exclusion_union_respected": true,
+        "original87_records_present": 87,
+        "original_records_preserved_before_output_transform": true
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "a1f66ba49910e1ed349ed65f92ecfc8a7a52a82525ec8c1b13c04e007fa65f64"
+      }
+    },
+    {
+      "adapter_dir": "adapters/edit_sft_selected_7",
+      "seed": 7,
+      "optimizer_updates": 480,
+      "adapter_sha256": "b7717d8c65d25f323a6528446ae12bc5c0bddd36d6b33f86df8f5cb449b970e6",
+      "training_protocol_sha256": "664a6d5f7082b410eb3a07e7de439428d51dfb53807717536102e8f71da4524a",
+      "final_checkpoint_cursor_weights_config_and_optimizer_match": true,
+      "dataset": {
+        "dataset_dir": "data/coverage_sft_v1/C",
+        "dataset_sha256": "91e676c989831d17cc93e48df7c154743ec07e3a2b46f0d3b14c283fb094eb81",
+        "examples": 107,
+        "unique_tasks": 60,
+        "unique_groups": 60,
+        "all_gold_asts_equal_pinned_source": true,
+        "all_mutations_in_declared_first24": true,
+        "known_exclusion_union_respected": true,
+        "original87_records_present": 87,
+        "original_records_preserved_before_output_transform": true
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "a1f66ba49910e1ed349ed65f92ecfc8a7a52a82525ec8c1b13c04e007fa65f64"
+      }
+    },
+    {
+      "adapter_dir": "adapters/edit_sft_selected_2026",
+      "seed": 2026,
+      "optimizer_updates": 480,
+      "adapter_sha256": "b0da447a41631f246894f9ea7f0bf535789c2841f56a265fa7243d1c1f951f77",
+      "training_protocol_sha256": "9a3442c532d2b2c2487a268bf90e8ece808446d1577292d1f74eb0f42fdbc5cb",
+      "final_checkpoint_cursor_weights_config_and_optimizer_match": true,
+      "dataset": {
+        "dataset_dir": "data/coverage_sft_v1/C",
+        "dataset_sha256": "91e676c989831d17cc93e48df7c154743ec07e3a2b46f0d3b14c283fb094eb81",
+        "examples": 107,
+        "unique_tasks": 60,
+        "unique_groups": 60,
+        "all_gold_asts_equal_pinned_source": true,
+        "all_mutations_in_declared_first24": true,
+        "known_exclusion_union_respected": true,
+        "original87_records_present": 87,
+        "original_records_preserved_before_output_transform": true
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "a1f66ba49910e1ed349ed65f92ecfc8a7a52a82525ec8c1b13c04e007fa65f64"
+      }
+    }
+  ],
+  "tamper_refusal": {
+    "one_task_positive_control_accepted": true,
+    "tampered_variants_rejected": [
+      "journal_response",
+      "cached_response",
+      "code_hash",
+      "pass_status",
+      "prompt_tokens_hash"
+    ],
+    "publication_checksums_refreshed_in_tampered_fixtures": true,
+    "joint_cache_and_journal_prompt_hash_forgery_rejected_by_retokenization": true
+  },
+  "model_files": [
+    {
+      "model_revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+      "model_files_sha256": {
+        "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "config.json": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "model.safetensors.index.json": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "tokenizer_config.json": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "model.safetensors": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58"
+      },
+      "verified_base_weights_and_tokenizer_files": true
+    }
+  ],
+  "published_raw_modules_or_prompts": false,
+  "new_generations_or_optimizer_updates_requested": false,
+  "full_execution_replay_completed": true
+}

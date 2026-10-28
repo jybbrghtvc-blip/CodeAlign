@@ -1,0 +1,901 @@
+{
+  "schema_version": 1,
+  "hypothesis": "Increase independently reviewed source-training problem diversity without changing held-out tasks",
+  "candidate_source": "data/edit_expansion_candidates.jsonl",
+  "candidate_selection": "Exactly the first 80 unused tasks in the frozen source-training file order; no development or external examples inspected",
+  "review_method": "Static instruction/reference/source-assertion review. Extra expected results derived from task semantics, small enumerations, or mathematics; no supplied code imported or executed on the host. Docker verification remains required.",
+  "limitations": [
+    "Static review and a finite set of assertions do not establish universal correctness.",
+    "Accepted domains are explicit; unsupported inputs must not be silently claimed as validated.",
+    "Some accepted programs may yield no detectable mutants under the existing mutation operator family.",
+    "Tasks 676 and 727 implement the same normalization operation; retain source group handling and do not treat variants as independent families."
+  ],
+  "records": [
+    {
+      "task_id": "mbpp/full/train/601",
+      "decision": "exclude",
+      "reason": "The chain DP assumes the supplied pair order is suitable, but the task specifies an unordered set and the implementation never sorts; unsorted valid pairs can lose chains.",
+      "domain": "General sets of interval pairs",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/603",
+      "decision": "exclude",
+      "reason": "The instruction says a lucid number, the function returns a ludic-number sieve list, and the mathematical sequence definition is absent. The contract cannot be independently fixed from the wording.",
+      "domain": "Unresolved sequence specification",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/604",
+      "decision": "accept",
+      "reason": "Splitting on whitespace and reversing word order matches the task; output uses one separator between words.",
+      "domain": "Strings interpreted as whitespace-separated words; whitespace is normalized",
+      "extra_tests": [
+        "assert reverse_words('one') == 'one'",
+        "assert reverse_words('  alpha\\t beta\\n gamma  ') == 'gamma beta alpha'",
+        "assert reverse_words('') == ''",
+        "assert reverse_words('same same end') == 'end same same'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/605",
+      "decision": "exclude",
+      "reason": "Returns after the first trial divisor, treats 1/2/3 incorrectly, and misses odd composites such as 9. Known incorrect reference must not become a training target.",
+      "domain": "Integer primality",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/607",
+      "decision": "accept",
+      "reason": "For a present literal pattern, re.search returns the first match and the reported half-open location is correct. The task supplies no absent-match contract.",
+      "domain": "A literal pattern with no regex metacharacters that occurs at least once in the text",
+      "extra_tests": [
+        "assert find_literals('fox fox', 'fox') == ('fox', 0, 3)",
+        "assert find_literals('abcEND', 'END') == ('END', 3, 6)",
+        "assert find_literals('aaa', 'a') == ('a', 0, 1)",
+        "assert find_literals('one two one', 'one') == ('one', 0, 3)"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/609",
+      "decision": "exclude",
+      "reason": "The periodic function and allowed optimization interval are not specified, so the formula cannot be validated independently from the three outputs.",
+      "domain": "Unspecified periodic optimization",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/611",
+      "decision": "accept",
+      "reason": "Takes the maximum of the requested zero-based column.",
+      "domain": "Nonempty lists of tuples with a valid common zero-based column index and comparable values",
+      "extra_tests": [
+        "assert max_of_nth([(-8, -2), (-3, -7)], 1) == -2",
+        "assert max_of_nth([(5, 1)], 0) == 5",
+        "assert max_of_nth([(2, 9), (2, -1), (0, 9)], 1) == 9"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/612",
+      "decision": "exclude",
+      "reason": "Instruction requests first and last elements, but reference and the third source test transpose every column; these differ for rows of length greater than two.",
+      "domain": "Lists of rows of arbitrary width",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/613",
+      "decision": "accept",
+      "reason": "Preserves each record key and computes the maximum of its associated values.",
+      "domain": "A list of (key, nonempty sequence of comparable values) records",
+      "extra_tests": [
+        "assert maximum_value([('x', [-5, -1, -8])]) == [('x', -1)]",
+        "assert maximum_value([('a', [4]), ('b', [0, 0])]) == [('a', 4), ('b', 0)]",
+        "assert maximum_value([]) == []"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/614",
+      "decision": "accept",
+      "reason": "Summing each tuple then adding those totals computes the total of every value.",
+      "domain": "Finite lists of numeric tuples, including empty tuples and an empty outer list",
+      "extra_tests": [
+        "assert cummulative_sum([(), (2, -2), (0,)]) == 0",
+        "assert cummulative_sum([(-5, 2), (7,)]) == 4",
+        "assert cummulative_sum([]) == 0",
+        "assert cummulative_sum([(0.5, 1.5), (2,)]) == 4.0"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/619",
+      "decision": "accept",
+      "reason": "Stable partition of characters into nondigits followed by digits matches the intended move-to-end behavior shown by source tests.",
+      "domain": "Strings; digit means Python str.isdigit; relative order of both character groups is preserved",
+      "extra_tests": [
+        "assert move_num('a0b2c1') == 'abc021'",
+        "assert move_num('123') == '123'",
+        "assert move_num('plain') == 'plain'",
+        "assert move_num('') == ''"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/620",
+      "decision": "exclude",
+      "reason": "The DP extends chains using divisibility in either direction without sorting or enforcing all-pairs divisibility; [2, 6, 3] would form a length-three chain although 2 and 3 are incompatible.",
+      "domain": "Arbitrary arrays of nonzero integers",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/622",
+      "decision": "accept",
+      "reason": "The partial merge obtains the two middle values; exhaustion before the final step implies the other list has not advanced, making its first element the next value.",
+      "domain": "Two sorted nonempty numeric arrays of the same size n",
+      "extra_tests": [
+        "assert get_median([1], [9], 1) == 5.0",
+        "assert get_median([1, 2], [8, 9], 2) == 5.0",
+        "assert get_median([-4, -2], [-3, -1], 2) == -2.5",
+        "assert get_median([2, 2], [2, 2], 2) == 2.0"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/623",
+      "decision": "accept",
+      "reason": "The elementwise exponentiation implements the stated operation.",
+      "domain": "Numeric lists and nonnegative integer exponents",
+      "extra_tests": [
+        "assert nth_nums([-2, 0, 3], 3) == [-8, 0, 27]",
+        "assert nth_nums([2, -3], 0) == [1, 1]",
+        "assert nth_nums([], 4) == []",
+        "assert nth_nums([-2, -1, 0], 2) == [4, 1, 0]"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/624",
+      "decision": "accept",
+      "reason": "Python upper implements uppercase conversion without altering digits or separators.",
+      "domain": "Python strings",
+      "extra_tests": [
+        "assert is_upper('a1_b!') == 'A1_B!'",
+        "assert is_upper('') == ''",
+        "assert is_upper('ALREADY') == 'ALREADY'",
+        "assert is_upper('hello world') == 'HELLO WORLD'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/631",
+      "decision": "exclude",
+      "reason": "The instruction requests replacement in both directions, but underscore-to-space logic is unreachable after the first return.",
+      "domain": "Strings containing spaces and underscores",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/635",
+      "decision": "accept",
+      "reason": "Pushing all elements and popping each yields a nondecreasing sequence with duplicates retained.",
+      "domain": "Finite iterables of mutually comparable numbers",
+      "extra_tests": [
+        "assert heap_sort([]) == []",
+        "assert heap_sort([3, -1, 3, 0, -1]) == [-1, -1, 0, 3, 3]",
+        "assert heap_sort([4]) == [4]",
+        "assert heap_sort([5, 4, 3]) == [3, 4, 5]"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/638",
+      "decision": "exclude",
+      "reason": "No units, formula convention, applicability domain, or integer rounding policy are specified for the empirical wind-chill index. Avoid creating a mathematical oracle by copying this reference formula.",
+      "domain": "Unspecified wind-chill convention",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/639",
+      "decision": "exclude",
+      "reason": "Keeps only title-case names, while the task only removes names beginning with lowercase letters; uppercase names such as ABC would be wrongly discarded.",
+      "domain": "Lists of nonempty names",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/640",
+      "decision": "exclude",
+      "reason": "The instruction takes a string but reference iterates over a list and returns only its first item. Input/output contracts conflict and multiple items are silently ignored.",
+      "domain": "Unresolved string/list input contract",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/642",
+      "decision": "exclude",
+      "reason": "Similar rows are not defined; implementation additionally erases duplicate entries inside each row, changing row multiplicities. Source tests do not disambiguate set versus multiset equality.",
+      "domain": "Tuple matrices with possible repeated entries",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/643",
+      "decision": "accept",
+      "reason": "The non-word-boundary checks require a z with a word character on both sides.",
+      "domain": "Strings using regex word-boundary semantics",
+      "extra_tests": [
+        "assert text_match_wordz_middle('zebra') == 'Not matched!'",
+        "assert text_match_wordz_middle('jazz') == 'Found a match!'",
+        "assert text_match_wordz_middle('fizz') == 'Found a match!'",
+        "assert text_match_wordz_middle('buzz z') == 'Found a match!'",
+        "assert text_match_wordz_middle('z az') == 'Not matched!'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/647",
+      "decision": "exclude",
+      "reason": "An initial lowercase segment is silently dropped rather than returned by splitting. The instruction does not restrict inputs to strings beginning with uppercase letters.",
+      "domain": "General strings",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/648",
+      "decision": "exclude",
+      "reason": "zip_longest inserts a None for odd-length lists, changing length instead of preserving the final unpaired element.",
+      "domain": "General finite lists",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/650",
+      "decision": "exclude",
+      "reason": "The loop stops at n-2, so unequal final elements or any two unequal singleton arrays are incorrectly accepted.",
+      "domain": "Arrays of equal length, including singleton arrays",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/651",
+      "decision": "accept",
+      "reason": "Set subset membership is appropriate for the tuple-subset predicate; duplicate membership does not add distinct requirements.",
+      "domain": "Tuples of hashable values interpreted as sets for subset membership",
+      "extra_tests": [
+        "assert check_subset((1, 2, 2), (2, 2)) is True",
+        "assert check_subset((1, 2), ()) is True",
+        "assert check_subset((), (1,)) is False",
+        "assert check_subset((), ()) is True"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/652",
+      "decision": "exclude",
+      "reason": "Returns a string representation instead of the tuple list requested in the instruction; source tests hard-code the conflicting string contract.",
+      "domain": "Tuple matrices",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/653",
+      "decision": "accept",
+      "reason": "Appending values per key preserves source order and groups repeated keys correctly.",
+      "domain": "Finite sequences of (hashable key, arbitrary value) pairs",
+      "extra_tests": [
+        "assert grouping_dictionary([]) == {}",
+        "assert grouping_dictionary([('a', 1), ('b', 2), ('a', 1)]) == {'a': [1, 1], 'b': [2]}",
+        "assert grouping_dictionary([(0, None), (0, False)]) == {0: [None, False]}"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/657",
+      "decision": "exclude",
+      "reason": "Factorial arithmetic is repeatedly converted through float division; sufficiently large integer factorials overflow or lose precision, despite no input bound being specified.",
+      "domain": "Nonnegative integer factorials without a stated upper bound",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/658",
+      "decision": "accept",
+      "reason": "Counts occurrences and returns a maximum-frequency element. Additional cases have a unique winning value, avoiding unspecified ties.",
+      "domain": "Nonempty lists with a unique maximum-frequency item",
+      "extra_tests": [
+        "assert max_occurrences([7]) == 7",
+        "assert max_occurrences([-1, 2, -1, 3, -1]) == -1",
+        "assert max_occurrences(['b', 'a', 'b', 'a', 'b']) == 'b'",
+        "assert max_occurrences([0, 0, 0]) == 0"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/660",
+      "decision": "exclude",
+      "reason": "The interval/point-assignment contract is unclear, and min-left/max-right cannot provide a point exclusive to an inner range when one interval contains the other.",
+      "domain": "General pairs of intervals",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/662",
+      "decision": "accept",
+      "reason": "Each dictionary value is independently sorted; dictionary keys and duplicate values are retained.",
+      "domain": "Dictionaries mapping keys to sortable finite numeric lists",
+      "extra_tests": [
+        "assert sorted_dict({}) == {}",
+        "assert sorted_dict({'x': [], 'y': [2, -1, 2]}) == {'x': [], 'y': [-1, 2, 2]}",
+        "assert sorted_dict({'only': [5]}) == {'only': [5]}"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/665",
+      "decision": "exclude",
+      "reason": "Moves every occurrence of the initial value, not just the first element; [1,2,1,3] is transformed into [2,3,1,1] instead of [2,1,3,1].",
+      "domain": "General nonempty lists",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/667",
+      "decision": "accept",
+      "reason": "Membership against the provided vowel collection counts every occurrence, including repetitions.",
+      "domain": "A string and an explicit vowel-character collection",
+      "extra_tests": [
+        "assert Check_Vow('', 'aeiouAEIOU') == 0",
+        "assert Check_Vow('AEIOUaa', 'aeiouAEIOU') == 7",
+        "assert Check_Vow('rhythm 123', 'aeiouAEIOU') == 0",
+        "assert Check_Vow('AaEe', 'aeiou') == 2"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/668",
+      "decision": "exclude",
+      "reason": "The target character is inserted into a regex without escaping; regex metacharacters such as a dot do not behave as literal characters.",
+      "domain": "Arbitrary character literals",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/669",
+      "decision": "exclude",
+      "reason": "The multi-line regex contains literal whitespace/newlines but does not enable verbose mode, so even the valid-address source examples do not match the intended IPv4 grammar.",
+      "domain": "IPv4 address strings",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/670",
+      "decision": "exclude",
+      "reason": "Implementation and positive examples check ascending order, contradicting the requested decreasing trend.",
+      "domain": "Numeric sequences",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/671",
+      "decision": "accept",
+      "reason": "Sets the lowest zero bit within the existing binary representation; the all-ones no-change convention is explicitly anchored by source test n=15.",
+      "domain": "Nonnegative integers below 2**31; all-one representations are left unchanged, as in the source contract",
+      "extra_tests": [
+        "assert set_Right_most_Unset_Bit(0) == 1",
+        "assert set_Right_most_Unset_Bit(2) == 3",
+        "assert set_Right_most_Unset_Bit(8) == 9",
+        "assert set_Right_most_Unset_Bit(7) == 7",
+        "assert set_Right_most_Unset_Bit(10) == 11"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/674",
+      "decision": "accept",
+      "reason": "Ordered dictionary keys preserve the first occurrence of each whitespace-delimited word.",
+      "domain": "Whitespace-separated, case-sensitive words; output separators normalized to one space",
+      "extra_tests": [
+        "assert remove_duplicate('a b a c b') == 'a b c'",
+        "assert remove_duplicate('') == ''",
+        "assert remove_duplicate('A a A') == 'A a'",
+        "assert remove_duplicate('  same\\t same\\n end ') == 'same end'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/675",
+      "decision": "exclude",
+      "reason": "Inclusive versus half-open interval endpoints are not specified, and all source examples avoid endpoints. Do not invent a boundary contract from the reference's use of range.",
+      "domain": "Integer sums and interval endpoints",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/676",
+      "decision": "accept",
+      "reason": "Removing non-word characters and underscores leaves letters/digits under Python Unicode regex semantics.",
+      "domain": "Strings; Unicode letters and digits are retained, underscore removed",
+      "extra_tests": [
+        "assert remove_extra_char('a_b-2!') == 'ab2'",
+        "assert remove_extra_char('') == ''",
+        "assert remove_extra_char('___!? ') == ''",
+        "assert remove_extra_char('你好_3') == '你好3'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/677",
+      "decision": "exclude",
+      "reason": "The code only checks angle sum and does not reject zero or negative angles; (0,90,90) is accepted although it is not a valid triangle.",
+      "domain": "General triangle validity",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/678",
+      "decision": "accept",
+      "reason": "Removes all literal space characters; no other character is altered.",
+      "domain": "Python strings; space denotes U+0020, not all whitespace",
+      "extra_tests": [
+        "assert remove_spaces(' a  b ') == 'ab'",
+        "assert remove_spaces('') == ''",
+        "assert remove_spaces('   ') == ''",
+        "assert remove_spaces('x\\ty z') == 'x\\tyz'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/679",
+      "decision": "accept",
+      "reason": "Python dictionary iteration preserves insertion order, and indexing the key list selects the requested key.",
+      "domain": "Python 3 insertion-ordered dictionaries with a valid integer index",
+      "extra_tests": [
+        "assert access_key({'z': 1, 'a': 2}, 0) == 'z'",
+        "assert access_key({3: 9}, 0) == 3",
+        "assert access_key({'x': 0, 'y': 0, 'z': 0}, -1) == 'z'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/680",
+      "decision": "exclude",
+      "reason": "Increasing may mean strictly increasing or nondecreasing, while the reference accepts equality and all source tests avoid duplicate neighbors. The tie policy is not independently anchored.",
+      "domain": "Numeric sequences with possible ties",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/684",
+      "decision": "exclude",
+      "reason": "The repeated-string cutoff is hard-coded to ten but the instruction never gives a target length. The missing parameter/contract cannot be reconstructed from examples alone.",
+      "domain": "Unspecified repeated-string prefix length",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/688",
+      "decision": "accept",
+      "reason": "The magnitude of a complex number is the Euclidean length of its real and imaginary parts.",
+      "domain": "Finite real-valued real/imaginary components",
+      "extra_tests": [
+        "assert len_complex(0, 0) == 0.0",
+        "assert len_complex(-3, 4) == 5.0",
+        "assert len_complex(0, -12) == 12.0",
+        "assert len_complex(5, 12) == 13.0"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/693",
+      "decision": "accept",
+      "reason": "Replaces each nonempty run of literal spaces by one space, retaining other whitespace.",
+      "domain": "Strings; multiple U+0020 spaces are collapsed without trimming",
+      "extra_tests": [
+        "assert remove_multiple_spaces('  a   b  ') == ' a b '",
+        "assert remove_multiple_spaces('') == ''",
+        "assert remove_multiple_spaces('a\\tb') == 'a\\tb'",
+        "assert remove_multiple_spaces('    ') == ' '"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/694",
+      "decision": "accept",
+      "reason": "Set union over every dictionary value followed by sorting returns the unique values in deterministic order.",
+      "domain": "Dictionaries of finite lists of mutually comparable hashable values",
+      "extra_tests": [
+        "assert extract_unique({}) == []",
+        "assert extract_unique({'a': [2, -1, 2], 'b': [-1, 0]}) == [-1, 0, 2]",
+        "assert extract_unique({'a': [], 'b': []}) == []",
+        "assert extract_unique({'x': ['b', 'a'], 'y': ['b']}) == ['a', 'b']"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/696",
+      "decision": "accept",
+      "reason": "Concatenates corresponding inner lists, preserving their item order.",
+      "domain": "Two equally long lists of lists",
+      "extra_tests": [
+        "assert zip_list([], []) == []",
+        "assert zip_list([[], [1]], [[2], []]) == [[2], [1]]",
+        "assert zip_list([[-1, 0], [3]], [[4], [5, 6]]) == [[-1, 0, 4], [3, 5, 6]]"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/698",
+      "decision": "accept",
+      "reason": "Sorts two-component tuple keys by their product. New assertions inspect iteration order, which ordinary dictionary equality in the source tests fails to test.",
+      "domain": "Dictionaries whose keys are two numeric components; product ties follow stable original key order",
+      "extra_tests": [
+        "assert list(sort_dict_item({(2, 4): 'a', (-1, 3): 'b', (0, 9): 'c'})) == [(-1, 3), (0, 9), (2, 4)]",
+        "assert list(sort_dict_item({})) == []",
+        "assert list(sort_dict_item({(1, 9): 0, (2, 2): 0, (1, 1): 0})) == [(1, 1), (2, 2), (1, 9)]"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/702",
+      "decision": "exclude",
+      "reason": "The binary search never checks its final candidate and can miss an entirely valid two-element window, returning a removal count of one instead of zero.",
+      "domain": "Nonempty numeric arrays and a nonnegative allowed range",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/703",
+      "decision": "accept",
+      "reason": "Dictionary membership tests keys rather than values and directly implements the predicate.",
+      "domain": "Dictionaries and a hashable query key",
+      "extra_tests": [
+        "assert is_key_present({}, 'x') is False",
+        "assert is_key_present({'a': 7}, 7) is False",
+        "assert is_key_present({'a': None}, 'a') is True",
+        "assert is_key_present({0: False}, 0) is True"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/705",
+      "decision": "accept",
+      "reason": "Stable length sort after lexicographic sort yields length-first, value-second order.",
+      "domain": "Lists of mutually lexicographically comparable lists",
+      "extra_tests": [
+        "assert sort_sublists([]) == []",
+        "assert sort_sublists([[2], [], [1], [0, 3], [0, 2]]) == [[], [1], [2], [0, 2], [0, 3]]",
+        "assert sort_sublists([[1], [1], []]) == [[], [1], [1]]"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/708",
+      "decision": "accept",
+      "reason": "The source contract is word tokenization using literal single spaces; on that explicit domain split produces the requested list.",
+      "domain": "One or more words separated by exactly one literal space; no leading or trailing space",
+      "extra_tests": [
+        "assert Convert('one') == ['one']",
+        "assert Convert('alpha beta gamma') == ['alpha', 'beta', 'gamma']",
+        "assert Convert('A1 B2') == ['A1', 'B2']"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/710",
+      "decision": "accept",
+      "reason": "Returns the first and final tuple items in that order.",
+      "domain": "Nonempty tuples",
+      "extra_tests": [
+        "assert front_and_rear((7,)) == (7, 7)",
+        "assert front_and_rear(('a', 'b')) == ('a', 'b')",
+        "assert front_and_rear((None, 0, False)) == (None, False)"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/712",
+      "decision": "accept",
+      "reason": "Sorting puts equal items together, then groupby emits one item per group. Source examples specify sorted output.",
+      "domain": "Finite lists of mutually sortable comparable values, including comparable inner lists",
+      "extra_tests": [
+        "assert remove_duplicate([]) == []",
+        "assert remove_duplicate([[2], [1], [2], []]) == [[], [1], [2]]",
+        "assert remove_duplicate([3, -1, 3, -1, 0]) == [-1, 0, 3]"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/713",
+      "decision": "accept",
+      "reason": "For the Boolean tuple domain illustrated by all source tests, absence of any false item is the all-valid predicate.",
+      "domain": "Tuples of Boolean values; empty conjunction is True",
+      "extra_tests": [
+        "assert check_valid(()) is True",
+        "assert check_valid((False,)) is False",
+        "assert check_valid((False, True, True)) is False",
+        "assert check_valid((True, True)) is True"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/714",
+      "decision": "exclude",
+      "reason": "Distinct power of prime factor is not mathematically specified: outputs use a triangular exponent decomposition rather than a conventional count of prime factors or prime powers. Avoid inferring this nonstandard contract from implementation.",
+      "domain": "Unspecified prime-power counting convention",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/715",
+      "decision": "accept",
+      "reason": "Parses the comma-space-separated signed decimal integers into an integer tuple, consistent with all source examples.",
+      "domain": "Nonempty strings of signed decimal integer tokens separated by comma followed by one space",
+      "extra_tests": [
+        "assert str_to_tuple('0') == (0,)",
+        "assert str_to_tuple('-2, 0, 2') == (-2, 0, 2)",
+        "assert str_to_tuple('+3, -7') == (3, -7)"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/719",
+      "decision": "accept",
+      "reason": "A substring matching a followed by zero or more b characters exists whenever the text contains a; non-greedy matching does not change existence.",
+      "domain": "Strings; substring regex matching rather than whole-string matching",
+      "extra_tests": [
+        "assert text_match('') == 'Not matched!'",
+        "assert text_match('bbb') == 'Not matched!'",
+        "assert text_match('a') == 'Found a match!'",
+        "assert text_match('xxabbbxx') == 'Found a match!'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/720",
+      "decision": "accept",
+      "reason": "Appends the dictionary as one final tuple element without flattening it.",
+      "domain": "Tuples and dictionaries, including empty ones",
+      "extra_tests": [
+        "assert add_dict_to_tuple((), {}) == ({},)",
+        "assert add_dict_to_tuple((1,), {'x': 2}) == (1, {'x': 2})",
+        "assert add_dict_to_tuple((None, 'a'), {}) == (None, 'a', {})"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/721",
+      "decision": "accept",
+      "reason": "For monotone top-left to bottom-right paths every path has 2*N-1 entries, so maximizing total also maximizes average; the DP considers both allowed predecessors.",
+      "domain": "Nonempty N-by-N numeric matrices; paths go from top-left to bottom-right using only right/down steps, the standard interpretation behind the source examples",
+      "extra_tests": [
+        "assert maxAverageOfPath([[7]], 1) == 7.0",
+        "assert maxAverageOfPath([[1, 2], [10, 3]], 2) == 14 / 3",
+        "assert maxAverageOfPath([[-1, -2], [-3, -4]], 2) == -7 / 3",
+        "assert maxAverageOfPath([[0, 0], [0, 0]], 2) == 0.0"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/722",
+      "decision": "accept",
+      "reason": "Keeps exactly records meeting both lower thresholds, with original names and pairs preserved.",
+      "domain": "Dictionaries mapping student names to (height, second measurement), filtered by inclusive lower thresholds h,w",
+      "extra_tests": [
+        "assert filter_data({}, 1, 1) == {}",
+        "assert filter_data({'a': (5, 6), 'b': (4, 9), 'c': (7, 5)}, 5, 6) == {'a': (5, 6)}",
+        "assert filter_data({'a': (1, 2)}, 2, 1) == {}",
+        "assert filter_data({'a': (1, 2)}, 0, 0) == {'a': (1, 2)}"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/724",
+      "decision": "accept",
+      "reason": "Exact integer exponentiation followed by summing decimal digits implements the task on nonnegative integer inputs.",
+      "domain": "Nonnegative integer base and nonnegative integer exponent, using Python's 0**0 == 1 convention",
+      "extra_tests": [
+        "assert power_base_sum(2, 0) == 1",
+        "assert power_base_sum(0, 5) == 0",
+        "assert power_base_sum(3, 4) == 9",
+        "assert power_base_sum(10, 6) == 1"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/725",
+      "decision": "accept",
+      "reason": "Non-greedy matching extracts successive pairs of double quotation marks without swallowing adjacent quoted values.",
+      "domain": "Single-line text with unescaped double-quoted substrings; escaped/nested quotes are outside this simple extraction grammar",
+      "extra_tests": [
+        "assert extract_quotation('plain') == []",
+        "assert extract_quotation('\"\" and \"x\"') == ['', 'x']",
+        "assert extract_quotation('a \"one\"\"two\" z') == ['one', 'two']",
+        "assert extract_quotation('one unmatched \"') == []"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/726",
+      "decision": "accept",
+      "reason": "Pairs each entry with its immediate successor and multiplies the pair.",
+      "domain": "Numeric tuples, including lengths zero and one",
+      "extra_tests": [
+        "assert multiply_elements(()) == ()",
+        "assert multiply_elements((5,)) == ()",
+        "assert multiply_elements((-2, 3, 0, -1)) == (-6, 0, 0)",
+        "assert multiply_elements((2, 2, 2)) == (4, 4)"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/727",
+      "decision": "accept",
+      "reason": "The same valid letter/digit filtering operation as task 676; preserve dataset grouping rather than claiming an independent algorithm family.",
+      "domain": "Strings; Python Unicode regex letter/digit semantics with underscore removed",
+      "extra_tests": [
+        "assert remove_char('A_1-!') == 'A1'",
+        "assert remove_char('') == ''",
+        "assert remove_char('___!?') == ''",
+        "assert remove_char('文_2') == '文2'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/728",
+      "decision": "accept",
+      "reason": "Adds corresponding entries using their shared index.",
+      "domain": "Two equal-length numeric lists",
+      "extra_tests": [
+        "assert sum_list([], []) == []",
+        "assert sum_list([-1, 0, 3], [1, -2, 4]) == [0, -2, 7]",
+        "assert sum_list([5], [-5]) == [0]"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/732",
+      "decision": "accept",
+      "reason": "The character class independently replaces each literal space, comma, or dot with one colon.",
+      "domain": "Python strings",
+      "extra_tests": [
+        "assert replace_specialchar('') == ''",
+        "assert replace_specialchar('a, .b') == 'a:::b'",
+        "assert replace_specialchar('x:y\\tz') == 'x:y\\tz'",
+        "assert replace_specialchar('...') == ':::'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/734",
+      "decision": "accept",
+      "reason": "The recurrence maintains the sum of products of suffixes starting at the current index, then adds it over all starting points.",
+      "domain": "Numeric arrays with n equal to len(arr), including n=0",
+      "extra_tests": [
+        "assert sum_Of_Subarray_Prod([], 0) == 0",
+        "assert sum_Of_Subarray_Prod([5], 1) == 5",
+        "assert sum_Of_Subarray_Prod([0, 4, 0], 3) == 4",
+        "assert sum_Of_Subarray_Prod([-1, 2, -3], 3) == -4"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/735",
+      "decision": "exclude",
+      "reason": "Zero is changed into one despite having no interior bits to toggle; the mask also implicitly assumes a limited word width while the instruction gives no bound.",
+      "domain": "General nonnegative integers",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/736",
+      "decision": "accept",
+      "reason": "bisect_left is the leftmost insertion index, including duplicates and empty lists.",
+      "domain": "Sorted lists and comparable query values",
+      "extra_tests": [
+        "assert left_insertion([], 4) == 0",
+        "assert left_insertion([1, 2, 2, 4], 2) == 1",
+        "assert left_insertion([1, 2, 4], 0) == 0",
+        "assert left_insertion([1, 2, 4], 3) == 2"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/737",
+      "decision": "accept",
+      "reason": "Anchored vowel prefix tests exactly the first character; later text is irrelevant to the requested predicate.",
+      "domain": "Strings with ASCII vowel definition a,e,i,o,u in either case",
+      "extra_tests": [
+        "assert check_str('') == 'Invalid'",
+        "assert check_str('Apple pie!') == 'Valid'",
+        "assert check_str(' orange') == 'Invalid'",
+        "assert check_str('1apple') == 'Invalid'",
+        "assert check_str('u') == 'Valid'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/740",
+      "decision": "accept",
+      "reason": "Groups adjacent key/value pairs into the standard dictionary constructor; repeated keys follow last-assignment semantics.",
+      "domain": "Even-length tuples alternating hashable keys and values",
+      "extra_tests": [
+        "assert tuple_to_dict(()) == {}",
+        "assert tuple_to_dict(('x', 1)) == {'x': 1}",
+        "assert tuple_to_dict(('a', 1, 'b', 2, 'a', 3)) == {'a': 3, 'b': 2}"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/742",
+      "decision": "accept",
+      "reason": "A regular tetrahedron has four equilateral faces of area sqrt(3)*side**2/4, giving the reference surface-area formula.",
+      "domain": "Regular tetrahedra with a finite nonnegative side length; area denotes total surface area",
+      "extra_tests": [
+        "assert area_tetrahedron(0) == 0.0",
+        "assert abs(area_tetrahedron(1) - 1.7320508075688772) < 1e-12",
+        "assert abs(area_tetrahedron(2) - 6.928203230275509) < 1e-12",
+        "assert abs(area_tetrahedron(0.5) - 0.4330127018922193) < 1e-12"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/743",
+      "decision": "exclude",
+      "reason": "Uses different m and n slice lengths, causing item loss or duplication instead of a rotation; source examples themselves include non-length-preserving outputs.",
+      "domain": "General list rotation",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/744",
+      "decision": "accept",
+      "reason": "Identity testing for None distinguishes it correctly from other false-like values.",
+      "domain": "Tuples of arbitrary values",
+      "extra_tests": [
+        "assert check_none(()) is False",
+        "assert check_none((0, False, '', [])) is False",
+        "assert check_none((None,)) is True",
+        "assert check_none((1, None, None)) is True"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/train/746",
+      "decision": "exclude",
+      "reason": "The instruction does not specify the 22/7 pi approximation or exclusion of a full-circle 360-degree sector, yet those materially determine the source outputs. Avoid extending this underspecified numerical contract.",
+      "domain": "Sector area with unspecified angle/approximation policy",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/train/747",
+      "decision": "accept",
+      "reason": "The source tests require LCS length. The three-dimensional DP correctly matches equal trailing characters or drops a character from one of the three prefixes.",
+      "domain": "Three strings and their exact lengths; output is the length of a longest common subsequence as anchored by source tests",
+      "extra_tests": [
+        "assert lcs_of_three('', 'a', 'a', 0, 1, 1) == 0",
+        "assert lcs_of_three('abc', 'abc', 'abc', 3, 3, 3) == 3",
+        "assert lcs_of_three('ab', 'ba', 'ab', 2, 2, 2) == 1",
+        "assert lcs_of_three('aab', 'aba', 'baa', 3, 3, 3) == 2"
+      ]
+    }
+  ],
+  "candidate_source_sha256": "ea1d5452d7d54d97b3c8547b5ccf5d07547423e0871350b62b706439ecdffded",
+  "candidate_source_record_hashes": {
+    "mbpp/full/train/601": "c64df5b06c5a0d32c71d94c1c9ea34fb5421a2d8e53320c37fc5a16b61773170",
+    "mbpp/full/train/603": "796a6b33281e636e65fef77c1e9ba270b782c60a7874b63a9102788ac62f7041",
+    "mbpp/full/train/604": "5fe759bd237edee78c0aae690bf680709540918cc668e500c68e6e41fa6f9771",
+    "mbpp/full/train/605": "b5d690e30c180cf1cb7f2f36bb123e4f833f86c9a2706fa90bdf10270516a2f8",
+    "mbpp/full/train/607": "e37422c80a9161be988c30ca81057cf1885ef5f203d2d338b90a858d26d835ef",
+    "mbpp/full/train/609": "dcadb97371d0b436dde72cbf1e184ea1db16b1d7630f97328dfc84f7f38c1e44",
+    "mbpp/full/train/611": "0b23f1c20bec751158cb41396f27b9ac0df5923b8980fb94adacc17fbe6f7883",
+    "mbpp/full/train/612": "6ce60886d0d59830e7c0aade3cf86b9bfaaa9a0a73e11b8263d1e2260d6db53d",
+    "mbpp/full/train/613": "21a204e6ac6d0357a1c2a64837cd204a713d5f277cc0d24219389783ab6bf5c3",
+    "mbpp/full/train/614": "544a264834f5de43977b778b4283bc570a6fa41baa01e8800631a8e087c426b4",
+    "mbpp/full/train/619": "b6acb53b595a109522c82a62e653af2837506c4982d4299e99eef8080e278e0d",
+    "mbpp/full/train/620": "0135b9e2355041684476a28fa52f7df1b99f5bcc588cecba2bcf8dc930e7b5b8",
+    "mbpp/full/train/622": "6cb346b57e0e4ef7cec415aa32e846951c5daf871c59b138f32602823387d28b",
+    "mbpp/full/train/623": "54487a47f9ae1611102c5cc56321cc1465a70a0c801377250cdafe9e439d39fc",
+    "mbpp/full/train/624": "2238f204468b6f6db29d9b01f73f9e3ae44a042f299374cc0836a975ca74e246",
+    "mbpp/full/train/631": "bafba27041fc342d0ca8e383c5ee105659e8145df4802b9b9e832ca6759aed27",
+    "mbpp/full/train/635": "0777eee4a8d4bb1ab1507f9a0be51776d6fff83506fa2c81e245316a6da3fb8f",
+    "mbpp/full/train/638": "75671553d398944bde37c8a3f783060b2e2d343a2afd98936c890729348d967e",
+    "mbpp/full/train/639": "ac95aab13849fc95cbf2babc76d9680f11ea91770c0639eff5360bbadaa0fdb5",
+    "mbpp/full/train/640": "59ba0781e577c21ad6886cd5ccabda87254d3dcc4c631c207a0fab5b7bd7ec46",
+    "mbpp/full/train/642": "0f3676442990d20683b7b0fb38f5c365766a698a5bae259cef3aa029f87dab49",
+    "mbpp/full/train/643": "f864aa5231b5ea032e4609d86d8d8ab2b6d7c951ea5f6fc454e895cb60802b54",
+    "mbpp/full/train/647": "051c17fd02bec1aec9d3c55c2651906ada9aa129a5ac852eb1ad2acc12fc2d41",
+    "mbpp/full/train/648": "bfb5cf25ee2f06d50d6af13c6aecf940d36d3f2ec9949d071640f48124ce7ed1",
+    "mbpp/full/train/650": "ca498cb9b197e5ff911b90784d92fd22112ee2e0091fb57956a401d2fdb5238b",
+    "mbpp/full/train/651": "3ea188b800680f8af66bd65d94f3e51edecd2dda53c4cdef45882584691288eb",
+    "mbpp/full/train/652": "0a2b606510af3154a19d9dff9ade5adab5f6586f0e6e70e3e1b32607c1906bcc",
+    "mbpp/full/train/653": "34cc72477cb18f7f78aeded056b7b992de020718723b6332e1fdaf58c5d6f19f",
+    "mbpp/full/train/657": "6ac42ad6f6ed485d47c957f9a3673a55ae9f563f72bd234e6cb6df55b9ec5e07",
+    "mbpp/full/train/658": "c84f34f6f551003993aa7b32a468d3415c66d817a8117d84036e34983bff5e35",
+    "mbpp/full/train/660": "6910a9d7ce9fd8ff02ee67d834a1e8c0f41aa8905f4ec2bf286577e6cd7f5f2c",
+    "mbpp/full/train/662": "309e7af7e834aa0046687ab5cc1a7802b386a2d2828668a2d0be3db124d8c1c1",
+    "mbpp/full/train/665": "e33efad45241abba34b47bcf81d68070a09c78306e41403d8e1b8433545f5b4f",
+    "mbpp/full/train/667": "f023bf36f9db9956c56b4e96ac014161c41fb48b637315cfdfb783414b9c9188",
+    "mbpp/full/train/668": "029226a3ae737a22c77a826078a1e6892a64d776fc3502f88b54993b2417cf87",
+    "mbpp/full/train/669": "4b1e2e9622507ace24edf33661d56aab7b1ef076543647e15c760de1509a5a1c",
+    "mbpp/full/train/670": "95855749da307948d2f5e45255b8a5e7167ae2a79a5454360cc12c2e9bb22c60",
+    "mbpp/full/train/671": "ef6fe3f473b6d57c9e88c1a2e7cf5c75c5c6b7a4c681fd7995e81c3d72d9838e",
+    "mbpp/full/train/674": "c2a0048a6f2c32ce75cd1e22a196281e12d14f76534b2a7c4abc8b08bbef4906",
+    "mbpp/full/train/675": "d87a9563834df0dd1e0fc0bd0e5ea77d22e7e0ca0c68abf8bc48d53190c0f42a",
+    "mbpp/full/train/676": "18fd92b9be76f17ec96ebbcc542c32bb8e5e10e5b384921e2b0bf2a39a9a0e5a",
+    "mbpp/full/train/677": "090e31827ceee951bf8ff982c0f9c24a9f959ad1a9a1979f40586db914b53b87",
+    "mbpp/full/train/678": "55eb2bc96db0d3d2dc458047a74112ff5d285fb5ac3e64d575350c25a42226e1",
+    "mbpp/full/train/679": "c92f3484bef7e8615a5deededc9ec5de63cb0d4a9fdbcd3047ee3afe9203d834",
+    "mbpp/full/train/680": "81a4228cab48f584482f6daa5065d0171b7657134a8b1c974e600f7b9177c8ba",
+    "mbpp/full/train/684": "073b0254ed1c80e66b946e0b40cdd30489ee4a3fb4867f1b826f54b32f5449bc",
+    "mbpp/full/train/688": "b80af61d6cd0a4cefc55e998f17244cd7252c82408943e877794e77eaa062194",
+    "mbpp/full/train/693": "f022f305f203deaa06bdab3dda87d6778c17e052af70f5fc0d114d43f261f144",
+    "mbpp/full/train/694": "9170358478aaa0361bcc3c1bc31ff60c4037c77208700d426dea70fc5124c9c2",
+    "mbpp/full/train/696": "98a8f07a043211c3f63dfc785b9b137095e599075e917e03f63937470840b758",
+    "mbpp/full/train/698": "e1ec151286dacd30a94ba3a67cf2f7f76634c4a0d5d41203c00f3b9e2412abea",
+    "mbpp/full/train/702": "3ba99f71e163381d04600cfe9c500f879e09309cec2537606250ea7c6c3942ad",
+    "mbpp/full/train/703": "ddc811a13a70ce0181dab319c628eb0ce3bfd4ba81fb2136fe83481422b2bdd9",
+    "mbpp/full/train/705": "7e3b75596898901ac246c2bde88f553d65b3229972a19dfc8eb5d496aee1e2a8",
+    "mbpp/full/train/708": "73022370bdcbe228f3f48144d101dc96fa6c5c3fa9989b175ffa78422ab27207",
+    "mbpp/full/train/710": "30bff490803f7d588b89fc25a4a3eb4b5083a2cee5934a813f6f745f6edfafc6",
+    "mbpp/full/train/712": "c8248bd59af97d5ea75aaae3945638c85f703bfd1d1b971dbbabaff2d68a4048",
+    "mbpp/full/train/713": "f1884e9609f2a806517cd8c07c99d8f37bacbfd5b28030f3849c779fdc3006e4",
+    "mbpp/full/train/714": "b99d5902a500f0ccf7a9dedf7e22fc27a9f8483a4b9f93743a973b8a7a8d1b0b",
+    "mbpp/full/train/715": "6f8ea7585025aa77661fe6e7902c8e2a5b076aa91831e042fbbc3be8c727d708",
+    "mbpp/full/train/719": "7f1dad35c42bb3f53f1902f9428ef367add8833031fe390de6ffda9a29320462",
+    "mbpp/full/train/720": "69a77eb2c08fd0592ce7d3a67edfd5a83fb43e4d0916f8721a36deace9498568",
+    "mbpp/full/train/721": "56bfa773fd213da2c8a4128b92e6baf925888b22ec2168ea772bfcb78839ef42",
+    "mbpp/full/train/722": "d48f6c489045183e7286082d619af12bd39a50d1e291eefa7ec819eb68cbafc4",
+    "mbpp/full/train/724": "aef2b01d9e187aec852f661ca62b93e30e960680e79496e1dc11182d1fcc6202",
+    "mbpp/full/train/725": "a5e149908ac9ffe1e071f8a2df90cbd868451a5f98283a5f096cc6d4268023cf",
+    "mbpp/full/train/726": "5cb1c6db1e73e291674a29b2c778a3701abe05ea07ee737b951a6922513d1894",
+    "mbpp/full/train/727": "a4db4e447bbea8061686ff4ba0424df919ebe031c4806a27d4b1dee776c23102",
+    "mbpp/full/train/728": "c812a589226a563a979f7ddece3b67089839e17e8f3af7fc1480348a0c9aa588",
+    "mbpp/full/train/732": "e0c3afa44dc6c50807cd6c65f86d56d69e0e6fccae8ceb4195c75438cfeface6",
+    "mbpp/full/train/734": "1132e7cb4b502a2a45cdd4955817e7a140a2dd695b6a5003ed1ac14ae6d23913",
+    "mbpp/full/train/735": "d54c0ea1f49aff6f8abfc4b8758436605fb2878a47547f5aff691cc4c7aa3095",
+    "mbpp/full/train/736": "a3d304cd6835f655926e606b7ffeafba83ea87a40615d3f9b12a0ff16777a3e4",
+    "mbpp/full/train/737": "bfcfd0a67923462a2732f32b40e741704826a9eb3eaa1e0874cd2775c2df0b2f",
+    "mbpp/full/train/740": "22199a6bcfb2e4103265f2df4eb2e7ad1f442797e9ad2ce3dc70cd8029713ab2",
+    "mbpp/full/train/742": "9e2569c0b90f7698d8d6ad1889cebc12213f11d3d6ebcec05032de49679fcd7c",
+    "mbpp/full/train/743": "2251145d4fdbeb5e8c22ba0b8a3b28b477b0baa0f6891a8b39c351569d6abb31",
+    "mbpp/full/train/744": "6fc94d0011d42f025dd59eb0ba27add82e37bae6eef2bb8ba7d3ebf6a1a83468",
+    "mbpp/full/train/746": "4d2af6af8ad41926cb4efdb29295ad264b12a06214b71ab0e4a1cb166289b63d",
+    "mbpp/full/train/747": "b653f9f3820a16aef93b890242f07a7a44439d95c4ccbb335427a2bdc63032b7"
+  },
+  "review_counts": {
+    "exclude": 30,
+    "accept": 50
+  },
+  "extra_assertions": 188
+}

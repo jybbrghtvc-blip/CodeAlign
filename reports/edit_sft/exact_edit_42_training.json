@@ -1,0 +1,4236 @@
+{
+  "schema_version": 1,
+  "purpose": "Uniform-loss exact_edit controlled SFT",
+  "protocol_sha256": "87fbe6cffae852b433134a84f228b84143d1174b0792d186d4539f76bfa34680",
+  "protocol": {
+    "config": {
+      "purpose": "Uniform-loss exact_edit controlled SFT",
+      "model_source": "configs/model_smoke.json",
+      "data_dir": "data/edit_sft_v1/exact_edit",
+      "dev_dir": "data/edit_dev/pilot/exact_edit",
+      "baseline_report": "outputs/edit_v1_pilot_exact_edit_base/report.json",
+      "seed": 42,
+      "epochs": 8,
+      "micro_batch_size": 1,
+      "gradient_accumulation_steps": 2,
+      "learning_rate": 5e-05,
+      "warmup_steps": 5,
+      "end_learning_rate_ratio": 0.1,
+      "optimizer": "AdamW",
+      "weight_decay": 0.0,
+      "max_gradient_norm": 1.0,
+      "max_seq_length": 1024,
+      "num_layers": 4,
+      "lora_parameters": {
+        "rank": 8,
+        "scale": 16.0,
+        "dropout": 0.0
+      },
+      "memory_limit_gib": 8,
+      "checkpoint_every_steps": 60,
+      "report_every_steps": 20,
+      "checkpoint_selection": "final fixed-budget checkpoint, selected before training; no generation-based checkpoint search",
+      "repair_token_weight": 1,
+      "completion_format": "raw_python",
+      "max_optimizer_steps": 240,
+      "source_layout": "verbatim",
+      "response_mode": "exact_edit"
+    },
+    "model_source": {
+      "repo_id": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+      "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+      "local_dir": "models/qwen2.5-coder-1.5b-instruct-4bit",
+      "upstream_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "weight_file": "model.safetensors",
+      "weight_bytes": 868628559,
+      "weight_sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+      "purpose": "one-step training smoke test, not performance evaluation",
+      "allow_patterns": [
+        "*.json",
+        "*.safetensors",
+        "*.txt",
+        "README.md"
+      ]
+    },
+    "model_files_sha256": {
+      "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+      "config.json": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+      "model.safetensors.index.json": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+      "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+      "tokenizer_config.json": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "model.safetensors": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58"
+    },
+    "training_manifest_sha256": "90fc72e8a405c2d6ea1e5e173e2dbc6b320f42e5197d6180568d604ea33dbeb6",
+    "training_data_sha256": "74f8663b8a2642e25af8977769587b1bd9c4928e25a423c190325b0481d6f969",
+    "development_data_sha256": "6104cae0e28ca0a821543be52ae5db148d44fa3689a50499ae21e0bf6169b9d6",
+    "baseline_protocol_sha256": "bbb36d15639b11322566ffc53a1b2d5b549f0a2873d964fed3db031619c3077d",
+    "plan_sha256": "523ec0ee488676f928d02f48f2d6b83fbf8a513fec52d0d0562ed832f21eee3b",
+    "optimizer_steps": 240,
+    "effective_completion_format": "raw_python",
+    "formatted_training_targets_sha256": "1c6bbe0e6e82f4ef2a0e3a19d5c729148d7f33c2696831a745043d4cbaa734ce",
+    "development_loss_completion_format": "exact_edit_json",
+    "repair_token_weight": 1,
+    "source_layout": "verbatim",
+    "implementation_sha256": {
+      "scripts/train_edit_sft.py": "25989dcdaa77e2119c93b80485bfaf86ff28b4eba4e143c5fb9fb60043637bef",
+      "codealign/exact_edit.py": "7f2bdab5a2f2323369b3025d4e9b16629efbf05a17d9f0cde7d8ce3faf9796f9",
+      "codealign/sft.py": "a79c04026828876f7c8a76f3c0b6602803da33f8d763af511e1f184099f5e25f",
+      "codealign/training_data.py": "f1631e042580d8e6cb42f9d0068ca6336d471e72ec9402e653006f988c7a7aad",
+      "codealign/objectives.py": "f83af2beb3ceed79d52c27553ff2ee617f5068a89838cd3603321583d95c8ef9",
+      "codealign/repair_focus.py": "585418df59e2264ff6ccb52cd479b72edbbbd759bf98510d2e0db830235612cd",
+      "codealign/repair_weighting.py": "5dc34c0625a0608d649d156cfa21d65274be6e479fb47eb7bfc74bd0e8fb8e03",
+      "codealign/source_format.py": "5528f766c855556e2510a2844c52fe37eea550c127bcc6d3e8de942eae3e4262"
+    },
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.31.3",
+      "transformers": "5.20.2"
+    }
+  },
+  "complete": true,
+  "completed_steps": 240,
+  "planned_steps": 240,
+  "training_examples": 87,
+  "unique_training_tasks": 49,
+  "trainable_lora_parameters": 1318912,
+  "initial_metrics": {
+    "train_loss": 0.47799570017461046,
+    "dev_loss": 0.4242787979176787
+  },
+  "final_metrics": {
+    "train_loss": 0.006956055518370631,
+    "dev_loss": 0.06261723120675032
+  },
+  "total_examples_seen": 475,
+  "epoch_example_exposures": {
+    "1": 87,
+    "2": 87,
+    "3": 87,
+    "4": 87,
+    "5": 87,
+    "6": 40
+  },
+  "total_completion_tokens": 18598,
+  "total_actual_completion_tokens": 18598,
+  "total_supervision_weight": 18598,
+  "maximum_sequence_tokens": 431,
+  "truncated_examples": 0,
+  "gradient_weighting": "supervision-weight-sum across microbatches",
+  "repair_token_weight": 1,
+  "source_layout": "verbatim",
+  "loss_note": "Uniform completion-only CE; development targets use the same output contract as training",
+  "training_completion_format": "raw_python",
+  "development_loss_completion_format": "exact_edit_json",
+  "raw_completion_tokens_per_epoch": 3393,
+  "original_reference_completion_tokens_per_epoch": 3393,
+  "formatted_completion_tokens_per_epoch": 3393,
+  "training_step_seconds": 71.4554,
+  "peak_mlx_memory_bytes": 2542450208,
+  "resume_events": [],
+  "validation_loss_curve": [
+    {
+      "step": 0,
+      "dev_loss": 0.4242787979176787
+    },
+    {
+      "step": 60,
+      "dev_loss": 0.06606118010184717
+    },
+    {
+      "step": 120,
+      "dev_loss": 0.06379980843926429
+    },
+    {
+      "step": 180,
+      "dev_loss": 0.061966688805821395
+    },
+    {
+      "step": 240,
+      "dev_loss": 0.06261723120675032
+    }
+  ],
+  "training_curve": [
+    {
+      "step": 1,
+      "epoch": 1,
+      "train_loss": 0.4301530718803406,
+      "learning_rate": 1e-05,
+      "gradient_l2_norm_before_clip": 3.4626271724700928,
+      "completion_tokens": 88,
+      "examples": 2,
+      "actual_completion_tokens": 88,
+      "supervision_weight_sum": 88,
+      "example_ids": [
+        "mbpp/full/train/629/6c3cb73956e773236f3d2b4b4c2aeeeb331712b01441bae5289ed2ba8d216550",
+        "mbpp/full/train/739/648e7d24ba000cbf09e16393a35bd14a22b027ba7306cc5e95bee87dd49e8123"
+      ],
+      "step_seconds": 0.2721,
+      "peak_mlx_memory_bytes": 1924635468
+    },
+    {
+      "step": 2,
+      "epoch": 1,
+      "train_loss": 0.6427692174911499,
+      "learning_rate": 2e-05,
+      "gradient_l2_norm_before_clip": 5.985294342041016,
+      "completion_tokens": 52,
+      "examples": 2,
+      "actual_completion_tokens": 52,
+      "supervision_weight_sum": 52,
+      "example_ids": [
+        "mbpp/full/train/717/cd7f1e271be0845cdbfc9a8465a67a11fac3715d97494fbf4650c9ecc5bcd731",
+        "mbpp/full/train/664/695f4d97fb3a6c6e996f94720203c6b7bb7ab6c9e052d57b4e077955ceb77ce4"
+      ],
+      "step_seconds": 0.3289,
+      "peak_mlx_memory_bytes": 2183229492
+    },
+    {
+      "step": 3,
+      "epoch": 1,
+      "train_loss": 0.4043808877468109,
+      "learning_rate": 3.0000000000000004e-05,
+      "gradient_l2_norm_before_clip": 3.7642674446105957,
+      "completion_tokens": 78,
+      "examples": 2,
+      "actual_completion_tokens": 78,
+      "supervision_weight_sum": 78,
+      "example_ids": [
+        "mbpp/full/train/685/b73956d3d3f3d85f13818583f79149e6225204f2fa71185911da3a72fb220c56",
+        "mbpp/full/train/739/123b932833e53400fbe64b1d96cfeaec1ab08e98d09c874308d52e06a2c8e3d7"
+      ],
+      "step_seconds": 0.3008,
+      "peak_mlx_memory_bytes": 2183229492
+    },
+    {
+      "step": 4,
+      "epoch": 1,
+      "train_loss": 0.25254079699516296,
+      "learning_rate": 4e-05,
+      "gradient_l2_norm_before_clip": 2.1168103218078613,
+      "completion_tokens": 87,
+      "examples": 2,
+      "actual_completion_tokens": 87,
+      "supervision_weight_sum": 87,
+      "example_ids": [
+        "mbpp/full/train/641/004612cd48b5446719033419ef08ef6bbfc0c450b8b40d7d694a574aafaec824",
+        "mbpp/full/train/656/15fdd3e6177d4ceda50764b86fffd2eab242651d0ce021814892692b70b2be95"
+      ],
+      "step_seconds": 0.2684,
+      "peak_mlx_memory_bytes": 2183229492
+    },
+    {
+      "step": 5,
+      "epoch": 1,
+      "train_loss": 0.19674302637577057,
+      "learning_rate": 5e-05,
+      "gradient_l2_norm_before_clip": 2.7345287799835205,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/853/d0f93cbad57c63c467183e1bdc6d0df84c809ea1a31e399cabc77cb6c695bd94",
+        "mbpp/full/train/655/3a859c11b33a9cf2f1180a769da093507093ed567f565e76bf57c7c9d3f4b3c8"
+      ],
+      "step_seconds": 0.3014,
+      "peak_mlx_memory_bytes": 2183229492
+    },
+    {
+      "step": 6,
+      "epoch": 1,
+      "train_loss": 0.1434718817472458,
+      "learning_rate": 5e-05,
+      "gradient_l2_norm_before_clip": 2.861802577972412,
+      "completion_tokens": 48,
+      "examples": 2,
+      "actual_completion_tokens": 48,
+      "supervision_weight_sum": 48,
+      "example_ids": [
+        "mbpp/full/train/685/abd8b7598989dd5156366985d58d4e18886158dfa6931fcf9951331f0a10560b",
+        "mbpp/full/train/633/f5d69b29e194be125f14bf7a0b12afd1325d74904052602070785e4dc11fa5b6"
+      ],
+      "step_seconds": 0.2962,
+      "peak_mlx_memory_bytes": 2183229492
+    },
+    {
+      "step": 7,
+      "epoch": 1,
+      "train_loss": 0.12437286972999573,
+      "learning_rate": 4.999797225177623e-05,
+      "gradient_l2_norm_before_clip": 3.9952802658081055,
+      "completion_tokens": 124,
+      "examples": 2,
+      "actual_completion_tokens": 124,
+      "supervision_weight_sum": 124,
+      "example_ids": [
+        "mbpp/full/train/681/683e73c9b7774db26677999a4dc8f43f41bdc916ef859a4427e13628424b17f5",
+        "mbpp/full/train/745/5db26bd4d7ca509c5f7d2aa9de36016901ead75a9da06e39191b8bd3261b7d5b"
+      ],
+      "step_seconds": 0.33,
+      "peak_mlx_memory_bytes": 2226560908
+    },
+    {
+      "step": 8,
+      "epoch": 1,
+      "train_loss": 0.14600713551044464,
+      "learning_rate": 4.999188937259492e-05,
+      "gradient_l2_norm_before_clip": 3.1501269340515137,
+      "completion_tokens": 52,
+      "examples": 2,
+      "actual_completion_tokens": 52,
+      "supervision_weight_sum": 52,
+      "example_ids": [
+        "mbpp/full/train/768/1ba4929629acba6e6bf44b27734a99987d48269f7aa40bba0ca273afe7f6b8f7",
+        "mbpp/full/train/687/d14537985a1b2f21dc4eac79c4b9cf971fe5f9ecfe292d0a1a9e80b7ec980342"
+      ],
+      "step_seconds": 0.2677,
+      "peak_mlx_memory_bytes": 2226560908
+    },
+    {
+      "step": 9,
+      "epoch": 1,
+      "train_loss": 0.16273505985736847,
+      "learning_rate": 4.998175245886032e-05,
+      "gradient_l2_norm_before_clip": 4.826109886169434,
+      "completion_tokens": 70,
+      "examples": 2,
+      "actual_completion_tokens": 70,
+      "supervision_weight_sum": 70,
+      "example_ids": [
+        "mbpp/full/train/853/c47794c5182b66b206455c9915b41c40f92aeacb8ddaa41314cf5b55236aa30c",
+        "mbpp/full/train/632/c2ca15dc8a2fa74984158b65ae13f21016da9c972fd6370a4e9b5746e84cee5d"
+      ],
+      "step_seconds": 0.324,
+      "peak_mlx_memory_bytes": 2226560908
+    },
+    {
+      "step": 10,
+      "epoch": 1,
+      "train_loss": 0.15058591961860657,
+      "learning_rate": 4.996756333769319e-05,
+      "gradient_l2_norm_before_clip": 3.162883996963501,
+      "completion_tokens": 84,
+      "examples": 2,
+      "actual_completion_tokens": 84,
+      "supervision_weight_sum": 84,
+      "example_ids": [
+        "mbpp/full/train/765/0d1a98182013d38bfa255fd60261cf2b2b2405d6e95d84bf3704fb14265051da",
+        "mbpp/full/train/811/9304c291ed96e9f62eed86da332d0d42224ff247fde4fb27097692b75ba52c56"
+      ],
+      "step_seconds": 0.2641,
+      "peak_mlx_memory_bytes": 2226560908
+    },
+    {
+      "step": 11,
+      "epoch": 1,
+      "train_loss": 0.14810189604759216,
+      "learning_rate": 4.994932456660157e-05,
+      "gradient_l2_norm_before_clip": 3.6366546154022217,
+      "completion_tokens": 62,
+      "examples": 2,
+      "actual_completion_tokens": 62,
+      "supervision_weight_sum": 62,
+      "example_ids": [
+        "mbpp/full/train/796/1701d2450c62d76578a7fa9dab4e09c23498c42775eece45822b967b7b979467",
+        "mbpp/full/train/625/87493cfd3ff83e7578c09f13e342bee1260898b5d95fe49846346b939abf195b"
+      ],
+      "step_seconds": 0.2664,
+      "peak_mlx_memory_bytes": 2226560908
+    },
+    {
+      "step": 12,
+      "epoch": 1,
+      "train_loss": 0.049235999584198,
+      "learning_rate": 4.992703943301973e-05,
+      "gradient_l2_norm_before_clip": 1.6334214210510254,
+      "completion_tokens": 64,
+      "examples": 2,
+      "actual_completion_tokens": 64,
+      "supervision_weight_sum": 64,
+      "example_ids": [
+        "mbpp/full/train/656/13eb84131137e7dcfb56e9352024bbb68839b53ac73ad0519f44bc0119ed3be8",
+        "mbpp/full/train/766/07a75021e6fa9d4d6313a22aab21c748c930224053feecf541a3419e42cd12af"
+      ],
+      "step_seconds": 0.2991,
+      "peak_mlx_memory_bytes": 2226560908
+    },
+    {
+      "step": 13,
+      "epoch": 1,
+      "train_loss": 0.0722949430346489,
+      "learning_rate": 4.9900711953715675e-05,
+      "gradient_l2_norm_before_clip": 1.9777978658676147,
+      "completion_tokens": 70,
+      "examples": 2,
+      "actual_completion_tokens": 70,
+      "supervision_weight_sum": 70,
+      "example_ids": [
+        "mbpp/full/train/731/14735ed4921bf3de35fa2de810898c94862b22fecbcf42649af157a62dab3ca0",
+        "mbpp/full/train/681/347e092af20aea5b8cb11f162fe553bf26047be58593555623870e3955327c85"
+      ],
+      "step_seconds": 0.2715,
+      "peak_mlx_memory_bytes": 2226560908
+    },
+    {
+      "step": 14,
+      "epoch": 1,
+      "train_loss": 0.22398370504379272,
+      "learning_rate": 4.987034687406713e-05,
+      "gradient_l2_norm_before_clip": 3.1321771144866943,
+      "completion_tokens": 60,
+      "examples": 2,
+      "actual_completion_tokens": 60,
+      "supervision_weight_sum": 60,
+      "example_ids": [
+        "mbpp/full/train/701/80a7a1dcbd657b5ae679130037c98d2f583c158952b7f08c5483a40a3062ec1b",
+        "mbpp/full/train/663/fa9a6df10c412e97107d0a68bbb001615bad68826e713656a0d07322ab4370b7"
+      ],
+      "step_seconds": 0.2919,
+      "peak_mlx_memory_bytes": 2226560908
+    },
+    {
+      "step": 15,
+      "epoch": 1,
+      "train_loss": 0.154920756816864,
+      "learning_rate": 4.9835949667206215e-05,
+      "gradient_l2_norm_before_clip": 2.542146682739258,
+      "completion_tokens": 88,
+      "examples": 2,
+      "actual_completion_tokens": 88,
+      "supervision_weight_sum": 88,
+      "example_ids": [
+        "mbpp/full/train/663/46a3fcee72a4f791fe02e9f9caf3c5af239174f3830b82be502938e30c68b1cd",
+        "mbpp/full/train/697/395a83bc4f94d36d789d241670a4536d277daef44ba610907c8b0c130d81ca4b"
+      ],
+      "step_seconds": 0.2933,
+      "peak_mlx_memory_bytes": 2226560908
+    },
+    {
+      "step": 16,
+      "epoch": 1,
+      "train_loss": 0.17370909452438354,
+      "learning_rate": 4.9797526533032945e-05,
+      "gradient_l2_norm_before_clip": 2.2767813205718994,
+      "completion_tokens": 88,
+      "examples": 2,
+      "actual_completion_tokens": 88,
+      "supervision_weight_sum": 88,
+      "example_ids": [
+        "mbpp/full/train/602/ae0ac38a227a2d6274cc6f1547d767542a758b501e4b5efcb9ed51ddb04b7521",
+        "mbpp/full/train/903/55973d96f37c068d017acbc976789aa7e361b06e72ecf604b5530f5c8fb37fc1"
+      ],
+      "step_seconds": 0.2754,
+      "peak_mlx_memory_bytes": 2226560908
+    },
+    {
+      "step": 17,
+      "epoch": 1,
+      "train_loss": 0.10246305912733078,
+      "learning_rate": 4.9755084397097716e-05,
+      "gradient_l2_norm_before_clip": 2.1793980598449707,
+      "completion_tokens": 66,
+      "examples": 2,
+      "actual_completion_tokens": 66,
+      "supervision_weight_sum": 66,
+      "example_ids": [
+        "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519",
+        "mbpp/full/train/634/22f90bfea321c201029e053d5b08c38e05a143cf1b0cbce0663136b372c60584"
+      ],
+      "step_seconds": 0.2931,
+      "peak_mlx_memory_bytes": 2226560908
+    },
+    {
+      "step": 18,
+      "epoch": 1,
+      "train_loss": 0.04851221665740013,
+      "learning_rate": 4.970863090935304e-05,
+      "gradient_l2_norm_before_clip": 1.3266222476959229,
+      "completion_tokens": 110,
+      "examples": 2,
+      "actual_completion_tokens": 110,
+      "supervision_weight_sum": 110,
+      "example_ids": [
+        "mbpp/full/train/632/e87b935d2a906ec27a6bf176083b654a51e7bcd21e9a352ab44c11958e2ca6a1",
+        "mbpp/full/train/695/a7b97068518f8787be2b7749a698bd68964665cac21495dd633144ecc5d16ef3"
+      ],
+      "step_seconds": 0.3092,
+      "peak_mlx_memory_bytes": 2226560908
+    },
+    {
+      "step": 19,
+      "epoch": 1,
+      "train_loss": 0.05163011699914932,
+      "learning_rate": 4.965817444277468e-05,
+      "gradient_l2_norm_before_clip": 0.9372819066047668,
+      "completion_tokens": 100,
+      "examples": 2,
+      "actual_completion_tokens": 100,
+      "supervision_weight_sum": 100,
+      "example_ids": [
+        "mbpp/full/train/687/71b24e57cf0f15de3e30640b2ab23bafdc3f78b712d93dcc8157cb254a485d8d",
+        "mbpp/full/train/616/ccfb587a504d21b5f24f0fb8f3ba6bf40984f409d2c75c7a93851fe55b71eb73"
+      ],
+      "step_seconds": 0.3016,
+      "peak_mlx_memory_bytes": 2226560908
+    },
+    {
+      "step": 20,
+      "epoch": 1,
+      "train_loss": 0.11466076225042343,
+      "learning_rate": 4.9603724091852456e-05,
+      "gradient_l2_norm_before_clip": 1.3755091428756714,
+      "completion_tokens": 92,
+      "examples": 2,
+      "actual_completion_tokens": 92,
+      "supervision_weight_sum": 92,
+      "example_ids": [
+        "mbpp/full/train/659/244914f9f5b7029bc99660acbebabdaff9b2d568b2e863f0eb2d1c9859481c6c",
+        "mbpp/full/train/883/cfe6dbd44be1f72448315ea36b08d8030d15ecebb8ca78b5813d52a67469d54e"
+      ],
+      "step_seconds": 0.3292,
+      "peak_mlx_memory_bytes": 2226560908
+    },
+    {
+      "step": 21,
+      "epoch": 1,
+      "train_loss": 0.1023772656917572,
+      "learning_rate": 4.9545289670951025e-05,
+      "gradient_l2_norm_before_clip": 1.1424875259399414,
+      "completion_tokens": 128,
+      "examples": 2,
+      "actual_completion_tokens": 128,
+      "supervision_weight_sum": 128,
+      "example_ids": [
+        "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61",
+        "mbpp/full/train/630/5f5a1bc48a33dfcfb1ebdf2801cd21de294a613f38b18f84f431b5b35d904dae"
+      ],
+      "step_seconds": 0.3682,
+      "peak_mlx_memory_bytes": 2328083548
+    },
+    {
+      "step": 22,
+      "epoch": 1,
+      "train_loss": 0.04464380070567131,
+      "learning_rate": 4.948288171254089e-05,
+      "gradient_l2_norm_before_clip": 0.8399615287780762,
+      "completion_tokens": 62,
+      "examples": 2,
+      "actual_completion_tokens": 62,
+      "supervision_weight_sum": 62,
+      "example_ids": [
+        "mbpp/full/train/664/73a4db5b60f0e1e108985a29ea37b49c8afa3609e2378c96c13ab58c4604cd1a",
+        "mbpp/full/train/716/878f638e856d41e2787c8bb8f1bddb84ea3b4212667e88fa4b9eea7fc101267c"
+      ],
+      "step_seconds": 0.2635,
+      "peak_mlx_memory_bytes": 2328083548
+    },
+    {
+      "step": 23,
+      "epoch": 1,
+      "train_loss": 0.1410389393568039,
+      "learning_rate": 4.941651146529998e-05,
+      "gradient_l2_norm_before_clip": 3.6922965049743652,
+      "completion_tokens": 48,
+      "examples": 2,
+      "actual_completion_tokens": 48,
+      "supervision_weight_sum": 48,
+      "example_ids": [
+        "mbpp/full/train/634/4b371dc137c4b2192db90346528f2bd2199e33003c8fdeebec4db0058c34df6b",
+        "mbpp/full/train/700/f6896a489a1b01ad06bf34fc6a32ab3c865e7a0c495b05e8072c64ec7fd099b1"
+      ],
+      "step_seconds": 0.2705,
+      "peak_mlx_memory_bytes": 2328083548
+    },
+    {
+      "step": 24,
+      "epoch": 1,
+      "train_loss": 0.20296411216259003,
+      "learning_rate": 4.9346190892086174e-05,
+      "gradient_l2_norm_before_clip": 4.397928237915039,
+      "completion_tokens": 68,
+      "examples": 2,
+      "actual_completion_tokens": 68,
+      "supervision_weight_sum": 68,
+      "example_ids": [
+        "mbpp/full/train/636/0f15db9717ee214f75ccbd1b86ffb8ca4c129c603f6c8434d4338963150da663",
+        "mbpp/full/train/610/8eddb93b40918e33d09626c9f8400b8bd0f3cd84c403b36697923ea4e7a5d3dd"
+      ],
+      "step_seconds": 0.2683,
+      "peak_mlx_memory_bytes": 2328083548
+    },
+    {
+      "step": 25,
+      "epoch": 1,
+      "train_loss": 0.0692659541964531,
+      "learning_rate": 4.927193266778101e-05,
+      "gradient_l2_norm_before_clip": 1.3748104572296143,
+      "completion_tokens": 78,
+      "examples": 2,
+      "actual_completion_tokens": 78,
+      "supervision_weight_sum": 78,
+      "example_ids": [
+        "mbpp/full/train/615/2508dc50aa18c7c9ceab94077178501eec0cbe4f75dd51576d07027fdb089288",
+        "mbpp/full/train/783/25aaaf157c6ac45efc7101ae5b5008d5ecb3bba2a10a4052d88c3a92f440b32d"
+      ],
+      "step_seconds": 0.3949,
+      "peak_mlx_memory_bytes": 2510875248
+    },
+    {
+      "step": 26,
+      "epoch": 1,
+      "train_loss": 0.13437359035015106,
+      "learning_rate": 4.919375017700515e-05,
+      "gradient_l2_norm_before_clip": 1.9283654689788818,
+      "completion_tokens": 70,
+      "examples": 2,
+      "actual_completion_tokens": 70,
+      "supervision_weight_sum": 70,
+      "example_ids": [
+        "mbpp/full/train/718/c40c34e044a55b51dcca54b687f4f3608071e41024cf0ba74a18442ad437f368",
+        "mbpp/full/train/768/0e149f33a10df21a91710c4695465eb8fa7ded233c4c86f9288448e90e6f116b"
+      ],
+      "step_seconds": 0.2665,
+      "peak_mlx_memory_bytes": 2510875248
+    },
+    {
+      "step": 27,
+      "epoch": 1,
+      "train_loss": 0.19473184645175934,
+      "learning_rate": 4.911165751170588e-05,
+      "gradient_l2_norm_before_clip": 3.0751349925994873,
+      "completion_tokens": 68,
+      "examples": 2,
+      "actual_completion_tokens": 68,
+      "supervision_weight_sum": 68,
+      "example_ids": [
+        "mbpp/full/train/625/32dd2dbe1b43906184ad51d7127b11c2386e0eab93124033c912e7759e09c90c",
+        "mbpp/full/train/962/0286135f901a7a70f21dfc990d4de288d3a33938328dfa0c0789e8fa3d2bbf8b"
+      ],
+      "step_seconds": 0.2716,
+      "peak_mlx_memory_bytes": 2510875248
+    },
+    {
+      "step": 28,
+      "epoch": 1,
+      "train_loss": 0.045677945017814636,
+      "learning_rate": 4.902566946861708e-05,
+      "gradient_l2_norm_before_clip": 1.0092504024505615,
+      "completion_tokens": 98,
+      "examples": 2,
+      "actual_completion_tokens": 98,
+      "supervision_weight_sum": 98,
+      "example_ids": [
+        "mbpp/full/train/633/07719636b8a4fe3d2bf97590c7f02b3f40b7877bf604aaca122e64a64f46910f",
+        "mbpp/full/train/883/85c9c5556383bba2a7d070d8d44d0387180fb8ee976b9cea806436f9343f9403"
+      ],
+      "step_seconds": 0.3039,
+      "peak_mlx_memory_bytes": 2510875248
+    },
+    {
+      "step": 29,
+      "epoch": 1,
+      "train_loss": 0.08557812869548798,
+      "learning_rate": 4.89358015465922e-05,
+      "gradient_l2_norm_before_clip": 1.3093622922897339,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/686/1036ad941156c9681e1e3c242b5b9bc97ccff4591b41fc0646518d94117ccbff",
+        "mbpp/full/train/626/650dfbc7ffbc5d6b52c2f0fcbbaf0ee5d51f0373816235d070271080b4bfade4"
+      ],
+      "step_seconds": 0.2821,
+      "peak_mlx_memory_bytes": 2510875248
+    },
+    {
+      "step": 30,
+      "epoch": 1,
+      "train_loss": 0.023233924061059952,
+      "learning_rate": 4.884206994381078e-05,
+      "gradient_l2_norm_before_clip": 0.5556538701057434,
+      "completion_tokens": 86,
+      "examples": 2,
+      "actual_completion_tokens": 86,
+      "supervision_weight_sum": 86,
+      "example_ids": [
+        "mbpp/full/train/765/376564c410714785996d0795e598ba4b835a45cc932b977c0376265c8f526525",
+        "mbpp/full/train/697/e5aa7bf9f4646848018095c3633b3f88bb4126781f29663023faa98d28a83c13"
+      ],
+      "step_seconds": 0.2801,
+      "peak_mlx_memory_bytes": 2510875248
+    },
+    {
+      "step": 31,
+      "epoch": 1,
+      "train_loss": 0.057190943509340286,
+      "learning_rate": 4.874449155485866e-05,
+      "gradient_l2_norm_before_clip": 1.0078948736190796,
+      "completion_tokens": 76,
+      "examples": 2,
+      "actual_completion_tokens": 76,
+      "supervision_weight_sum": 76,
+      "example_ids": [
+        "mbpp/full/train/602/2436ec870b4bd21ac7ba56d38fbdfaecd1382f4de4f34336e778c16c056e0d67",
+        "mbpp/full/train/716/963da05e6af4a27225ef5cb6a5a694a529db9727c4be6f08cd14fdda90508a12"
+      ],
+      "step_seconds": 0.2459,
+      "peak_mlx_memory_bytes": 2510875248
+    },
+    {
+      "step": 32,
+      "epoch": 1,
+      "train_loss": 0.12027950584888458,
+      "learning_rate": 4.864308396768294e-05,
+      "gradient_l2_norm_before_clip": 1.3407787084579468,
+      "completion_tokens": 130,
+      "examples": 2,
+      "actual_completion_tokens": 130,
+      "supervision_weight_sum": 130,
+      "example_ids": [
+        "mbpp/full/train/700/2c327181c66aecf86a8976fbe57bd2e9191a014f582de3bf43d55d377ec91a1c",
+        "mbpp/full/train/745/c2fa6e716b6bd9cc9fb89c4a94096ac4a9582e16e9210f4df7312c2780479bbe"
+      ],
+      "step_seconds": 0.324,
+      "peak_mlx_memory_bytes": 2510875248
+    },
+    {
+      "step": 33,
+      "epoch": 1,
+      "train_loss": 0.1292014867067337,
+      "learning_rate": 4.853786546042184e-05,
+      "gradient_l2_norm_before_clip": 2.5956926345825195,
+      "completion_tokens": 56,
+      "examples": 2,
+      "actual_completion_tokens": 56,
+      "supervision_weight_sum": 56,
+      "example_ids": [
+        "mbpp/full/train/717/9d75d689bcca9242304a20056a40d6ed31175a569eae19bfeece359193f31c0a",
+        "mbpp/full/train/796/9d533e9b535ceabf1f4115f76363c5056ed1192bce23fea613d97ccc74447c2a"
+      ],
+      "step_seconds": 0.3349,
+      "peak_mlx_memory_bytes": 2510875248
+    },
+    {
+      "step": 34,
+      "epoch": 1,
+      "train_loss": 0.12608973681926727,
+      "learning_rate": 4.842885499811012e-05,
+      "gradient_l2_norm_before_clip": 1.5314174890518188,
+      "completion_tokens": 60,
+      "examples": 2,
+      "actual_completion_tokens": 60,
+      "supervision_weight_sum": 60,
+      "example_ids": [
+        "mbpp/full/train/701/2d50a52cb420662e15c4bde7808d415400e7320782b6c56b336d804f507951ea",
+        "mbpp/full/train/637/73d650d1b41f47826ddb117fd491a19a027aac5338564750897eb1b2e4e8a3ef"
+      ],
+      "step_seconds": 0.2826,
+      "peak_mlx_memory_bytes": 2510875248
+    },
+    {
+      "step": 35,
+      "epoch": 1,
+      "train_loss": 0.04637228325009346,
+      "learning_rate": 4.831607222926078e-05,
+      "gradient_l2_norm_before_clip": 1.2882472276687622,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/903/0caeb3b6631aeee5d59d0bdb361d5d21ba28a5b38c2327ec3a8c2803db77ce02",
+        "mbpp/full/train/731/07ebeb0326a0846ab526cad68a378c7759e94af1e5c30c6539dc49341c764e78"
+      ],
+      "step_seconds": 0.2797,
+      "peak_mlx_memory_bytes": 2510875248
+    },
+    {
+      "step": 36,
+      "epoch": 1,
+      "train_loss": 0.11162994801998138,
+      "learning_rate": 4.8199537482323545e-05,
+      "gradient_l2_norm_before_clip": 2.414605140686035,
+      "completion_tokens": 82,
+      "examples": 2,
+      "actual_completion_tokens": 82,
+      "supervision_weight_sum": 82,
+      "example_ids": [
+        "mbpp/full/train/654/aba3b5f15109709905fd314df7abf9e3b59309389921d505fb9d4855a23d1000",
+        "mbpp/full/train/641/82d75044b22abc0f111bea3a880590ded847803555e6256a31b567e938218f80"
+      ],
+      "step_seconds": 0.2653,
+      "peak_mlx_memory_bytes": 2510875248
+    },
+    {
+      "step": 37,
+      "epoch": 1,
+      "train_loss": 0.184865802526474,
+      "learning_rate": 4.807927176202073e-05,
+      "gradient_l2_norm_before_clip": 2.51910138130188,
+      "completion_tokens": 78,
+      "examples": 2,
+      "actual_completion_tokens": 78,
+      "supervision_weight_sum": 78,
+      "example_ids": [
+        "mbpp/full/train/783/1d894b53ba90cc85204eb9aa9ee1b285cc600c1f3aa668e97f8542cfaaef3498",
+        "mbpp/full/train/885/7cedc1c125a4b6cea552e2f13e1dc1a361ae11e73b5bb8bb713685bb09d34cef"
+      ],
+      "step_seconds": 0.4117,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 38,
+      "epoch": 1,
+      "train_loss": 0.18756279349327087,
+      "learning_rate": 4.795529674556129e-05,
+      "gradient_l2_norm_before_clip": 2.390951633453369,
+      "completion_tokens": 80,
+      "examples": 2,
+      "actual_completion_tokens": 80,
+      "supervision_weight_sum": 80,
+      "example_ids": [
+        "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce",
+        "mbpp/full/train/709/0a5ab0fbecf82a985ed75dc1bf20ea53ef99825ec7e270c8bb44f6bd92319fd3"
+      ],
+      "step_seconds": 0.3363,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 39,
+      "epoch": 1,
+      "train_loss": 0.18804916739463806,
+      "learning_rate": 4.782763477873361e-05,
+      "gradient_l2_norm_before_clip": 3.202369213104248,
+      "completion_tokens": 52,
+      "examples": 2,
+      "actual_completion_tokens": 52,
+      "supervision_weight_sum": 52,
+      "example_ids": [
+        "mbpp/full/train/754/d3da4f622746a89b80225c33a22878b99ded778c8b17d15e48b98e849e459c03",
+        "mbpp/full/train/626/322b0158e762c10f9c68ef823e109ff1ba0b94df3fe1d16fe61764e3949a6c7d"
+      ],
+      "step_seconds": 0.2902,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 40,
+      "epoch": 1,
+      "train_loss": 0.15216004848480225,
+      "learning_rate": 4.769630887187782e-05,
+      "gradient_l2_norm_before_clip": 2.2909955978393555,
+      "completion_tokens": 80,
+      "examples": 2,
+      "actual_completion_tokens": 80,
+      "supervision_weight_sum": 80,
+      "example_ids": [
+        "mbpp/full/train/766/93844857b0af2f574f62b33381f92335b970f10fb6b60aca7f9e40bde7c3d43a",
+        "mbpp/full/train/627/1e11f6b608577c0e0ec6437668909ded67000fa9ea2a848e659f954063f132fa"
+      ],
+      "step_seconds": 0.3329,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 41,
+      "epoch": 1,
+      "train_loss": 0.12238999456167221,
+      "learning_rate": 4.756134269573832e-05,
+      "gradient_l2_norm_before_clip": 1.942537784576416,
+      "completion_tokens": 130,
+      "examples": 2,
+      "actual_completion_tokens": 130,
+      "supervision_weight_sum": 130,
+      "example_ids": [
+        "mbpp/full/train/630/af20a23ecce28fc33284f63c749de7b70f10858ef75a078d1220d645cb0924ad",
+        "mbpp/full/train/654/b38ba850cb94325cd1cb9f8e5f26ce7fb499bd3606ce75f85ec6dbb7cae39f71"
+      ],
+      "step_seconds": 0.3306,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 42,
+      "epoch": 1,
+      "train_loss": 0.08628132939338684,
+      "learning_rate": 4.7422760577197226e-05,
+      "gradient_l2_norm_before_clip": 2.0826821327209473,
+      "completion_tokens": 68,
+      "examples": 2,
+      "actual_completion_tokens": 68,
+      "supervision_weight_sum": 68,
+      "example_ids": [
+        "mbpp/full/train/655/0e93e14933262aeea25cb8ce2cdc1c4c6254a2f61cd2342c1850bacd7aa344a6",
+        "mbpp/full/train/659/d9774f7d2ac283249b4d55c0ac1027d5f044de43c5813a661eddcd05be05aebd"
+      ],
+      "step_seconds": 0.3014,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 43,
+      "epoch": 1,
+      "train_loss": 0.09884393215179443,
+      "learning_rate": 4.728058749488963e-05,
+      "gradient_l2_norm_before_clip": 1.766723394393921,
+      "completion_tokens": 74,
+      "examples": 2,
+      "actual_completion_tokens": 74,
+      "supervision_weight_sum": 74,
+      "example_ids": [
+        "mbpp/full/train/608/532ac53779a830fb948f7c3dd3d944001f48b9ef25a42d8786f1bbc2890ec144",
+        "mbpp/full/train/629/758cf40d28c4923ee871f339384da09a48109f9a5e8c487f3503c08f4c93f968"
+      ],
+      "step_seconds": 0.2981,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 44,
+      "epoch": 1,
+      "train_loss": 0.07457786798477173,
+      "learning_rate": 4.713484907470133e-05,
+      "gradient_l2_norm_before_clip": 2.0057530403137207,
+      "completion_tokens": 64,
+      "examples": 1,
+      "actual_completion_tokens": 64,
+      "supervision_weight_sum": 64,
+      "example_ids": [
+        "mbpp/full/train/962/6072cf9e14d44bf3761c770da2b38fa2e13881399bc40d74a8dee10af7028a70"
+      ],
+      "step_seconds": 0.1612,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 45,
+      "epoch": 2,
+      "train_loss": 0.05363760143518448,
+      "learning_rate": 4.6985571585149876e-05,
+      "gradient_l2_norm_before_clip": 1.0975583791732788,
+      "completion_tokens": 118,
+      "examples": 2,
+      "actual_completion_tokens": 118,
+      "supervision_weight_sum": 118,
+      "example_ids": [
+        "mbpp/full/train/630/5f5a1bc48a33dfcfb1ebdf2801cd21de294a613f38b18f84f431b5b35d904dae",
+        "mbpp/full/train/853/c47794c5182b66b206455c9915b41c40f92aeacb8ddaa41314cf5b55236aa30c"
+      ],
+      "step_seconds": 0.3663,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 46,
+      "epoch": 2,
+      "train_loss": 0.02569247968494892,
+      "learning_rate": 4.6832781932649884e-05,
+      "gradient_l2_norm_before_clip": 0.6892874836921692,
+      "completion_tokens": 85,
+      "examples": 2,
+      "actual_completion_tokens": 85,
+      "supervision_weight_sum": 85,
+      "example_ids": [
+        "mbpp/full/train/766/07a75021e6fa9d4d6313a22aab21c748c930224053feecf541a3419e42cd12af",
+        "mbpp/full/train/641/004612cd48b5446719033419ef08ef6bbfc0c450b8b40d7d694a574aafaec824"
+      ],
+      "step_seconds": 0.3012,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 47,
+      "epoch": 2,
+      "train_loss": 0.0396101288497448,
+      "learning_rate": 4.667650765666325e-05,
+      "gradient_l2_norm_before_clip": 0.7201239466667175,
+      "completion_tokens": 70,
+      "examples": 2,
+      "actual_completion_tokens": 70,
+      "supervision_weight_sum": 70,
+      "example_ids": [
+        "mbpp/full/train/634/22f90bfea321c201029e053d5b08c38e05a143cf1b0cbce0663136b372c60584",
+        "mbpp/full/train/754/d3da4f622746a89b80225c33a22878b99ded778c8b17d15e48b98e849e459c03"
+      ],
+      "step_seconds": 0.3021,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 48,
+      "epoch": 2,
+      "train_loss": 0.08055542409420013,
+      "learning_rate": 4.651677692473538e-05,
+      "gradient_l2_norm_before_clip": 3.450899839401245,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/659/244914f9f5b7029bc99660acbebabdaff9b2d568b2e863f0eb2d1c9859481c6c",
+        "mbpp/full/train/637/73d650d1b41f47826ddb117fd491a19a027aac5338564750897eb1b2e4e8a3ef"
+      ],
+      "step_seconds": 0.3019,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 49,
+      "epoch": 2,
+      "train_loss": 0.034205760806798935,
+      "learning_rate": 4.635361852741808e-05,
+      "gradient_l2_norm_before_clip": 0.8575018644332886,
+      "completion_tokens": 82,
+      "examples": 2,
+      "actual_completion_tokens": 82,
+      "supervision_weight_sum": 82,
+      "example_ids": [
+        "mbpp/full/train/629/758cf40d28c4923ee871f339384da09a48109f9a5e8c487f3503c08f4c93f968",
+        "mbpp/full/train/602/2436ec870b4bd21ac7ba56d38fbdfaecd1382f4de4f34336e778c16c056e0d67"
+      ],
+      "step_seconds": 0.2685,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 50,
+      "epoch": 2,
+      "train_loss": 0.1105177253484726,
+      "learning_rate": 4.6187061873080264e-05,
+      "gradient_l2_norm_before_clip": 2.151014566421509,
+      "completion_tokens": 52,
+      "examples": 2,
+      "actual_completion_tokens": 52,
+      "supervision_weight_sum": 52,
+      "example_ids": [
+        "mbpp/full/train/659/d9774f7d2ac283249b4d55c0ac1027d5f044de43c5813a661eddcd05be05aebd",
+        "mbpp/full/train/633/f5d69b29e194be125f14bf7a0b12afd1325d74904052602070785e4dc11fa5b6"
+      ],
+      "step_seconds": 0.3012,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 51,
+      "epoch": 2,
+      "train_loss": 0.01772870123386383,
+      "learning_rate": 4.601713698260727e-05,
+      "gradient_l2_norm_before_clip": 0.41731563210487366,
+      "completion_tokens": 164,
+      "examples": 2,
+      "actual_completion_tokens": 164,
+      "supervision_weight_sum": 164,
+      "example_ids": [
+        "mbpp/full/train/745/c2fa6e716b6bd9cc9fb89c4a94096ac4a9582e16e9210f4df7312c2780479bbe",
+        "mbpp/full/train/962/6072cf9e14d44bf3761c770da2b38fa2e13881399bc40d74a8dee10af7028a70"
+      ],
+      "step_seconds": 0.3299,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 52,
+      "epoch": 2,
+      "train_loss": 0.048863381147384644,
+      "learning_rate": 4.5843874483989746e-05,
+      "gradient_l2_norm_before_clip": 1.417677402496338,
+      "completion_tokens": 66,
+      "examples": 2,
+      "actual_completion_tokens": 66,
+      "supervision_weight_sum": 66,
+      "example_ids": [
+        "mbpp/full/train/853/d0f93cbad57c63c467183e1bdc6d0df84c809ea1a31e399cabc77cb6c695bd94",
+        "mbpp/full/train/625/32dd2dbe1b43906184ad51d7127b11c2386e0eab93124033c912e7759e09c90c"
+      ],
+      "step_seconds": 0.317,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 53,
+      "epoch": 2,
+      "train_loss": 0.054870039224624634,
+      "learning_rate": 4.566730560680316e-05,
+      "gradient_l2_norm_before_clip": 1.132135033607483,
+      "completion_tokens": 64,
+      "examples": 2,
+      "actual_completion_tokens": 64,
+      "supervision_weight_sum": 64,
+      "example_ids": [
+        "mbpp/full/train/700/2c327181c66aecf86a8976fbe57bd2e9191a014f582de3bf43d55d377ec91a1c",
+        "mbpp/full/train/681/347e092af20aea5b8cb11f162fe553bf26047be58593555623870e3955327c85"
+      ],
+      "step_seconds": 0.2946,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 54,
+      "epoch": 2,
+      "train_loss": 0.189161017537117,
+      "learning_rate": 4.548746217657878e-05,
+      "gradient_l2_norm_before_clip": 3.4600706100463867,
+      "completion_tokens": 60,
+      "examples": 2,
+      "actual_completion_tokens": 60,
+      "supervision_weight_sum": 60,
+      "example_ids": [
+        "mbpp/full/train/962/0286135f901a7a70f21dfc990d4de288d3a33938328dfa0c0789e8fa3d2bbf8b",
+        "mbpp/full/train/768/1ba4929629acba6e6bf44b27734a99987d48269f7aa40bba0ca273afe7f6b8f7"
+      ],
+      "step_seconds": 0.2701,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 55,
+      "epoch": 2,
+      "train_loss": 0.04841974005103111,
+      "learning_rate": 4.5304376609067396e-05,
+      "gradient_l2_norm_before_clip": 1.4996782541275024,
+      "completion_tokens": 54,
+      "examples": 2,
+      "actual_completion_tokens": 54,
+      "supervision_weight_sum": 54,
+      "example_ids": [
+        "mbpp/full/train/655/3a859c11b33a9cf2f1180a769da093507093ed567f565e76bf57c7c9d3f4b3c8",
+        "mbpp/full/train/686/1036ad941156c9681e1e3c242b5b9bc97ccff4591b41fc0646518d94117ccbff"
+      ],
+      "step_seconds": 0.3,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 56,
+      "epoch": 2,
+      "train_loss": 0.10259416699409485,
+      "learning_rate": 4.5118081904396504e-05,
+      "gradient_l2_norm_before_clip": 1.6757909059524536,
+      "completion_tokens": 54,
+      "examples": 2,
+      "actual_completion_tokens": 54,
+      "supervision_weight_sum": 54,
+      "example_ids": [
+        "mbpp/full/train/717/9d75d689bcca9242304a20056a40d6ed31175a569eae19bfeece359193f31c0a",
+        "mbpp/full/train/681/683e73c9b7774db26677999a4dc8f43f41bdc916ef859a4427e13628424b17f5"
+      ],
+      "step_seconds": 0.3283,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 57,
+      "epoch": 2,
+      "train_loss": 0.03123701922595501,
+      "learning_rate": 4.4928611641122225e-05,
+      "gradient_l2_norm_before_clip": 0.6213359236717224,
+      "completion_tokens": 72,
+      "examples": 2,
+      "actual_completion_tokens": 72,
+      "supervision_weight_sum": 72,
+      "example_ids": [
+        "mbpp/full/train/602/ae0ac38a227a2d6274cc6f1547d767542a758b501e4b5efcb9ed51ddb04b7521",
+        "mbpp/full/train/685/b73956d3d3f3d85f13818583f79149e6225204f2fa71185911da3a72fb220c56"
+      ],
+      "step_seconds": 0.3013,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 58,
+      "epoch": 2,
+      "train_loss": 0.035959888249635696,
+      "learning_rate": 4.473599997017701e-05,
+      "gradient_l2_norm_before_clip": 0.8244235515594482,
+      "completion_tokens": 62,
+      "examples": 2,
+      "actual_completion_tokens": 62,
+      "supervision_weight_sum": 62,
+      "example_ids": [
+        "mbpp/full/train/716/878f638e856d41e2787c8bb8f1bddb84ea3b4212667e88fa4b9eea7fc101267c",
+        "mbpp/full/train/768/0e149f33a10df21a91710c4695465eb8fa7ded233c4c86f9288448e90e6f116b"
+      ],
+      "step_seconds": 0.2429,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 59,
+      "epoch": 2,
+      "train_loss": 0.066508948802948,
+      "learning_rate": 4.4540281608714053e-05,
+      "gradient_l2_norm_before_clip": 1.924364447593689,
+      "completion_tokens": 70,
+      "examples": 2,
+      "actual_completion_tokens": 70,
+      "supervision_weight_sum": 70,
+      "example_ids": [
+        "mbpp/full/train/641/82d75044b22abc0f111bea3a880590ded847803555e6256a31b567e938218f80",
+        "mbpp/full/train/664/695f4d97fb3a6c6e996f94720203c6b7bb7ab6c9e052d57b4e077955ceb77ce4"
+      ],
+      "step_seconds": 0.2721,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 60,
+      "epoch": 2,
+      "train_loss": 0.017913473770022392,
+      "learning_rate": 4.434149183384977e-05,
+      "gradient_l2_norm_before_clip": 1.0979416370391846,
+      "completion_tokens": 78,
+      "examples": 2,
+      "actual_completion_tokens": 78,
+      "supervision_weight_sum": 78,
+      "example_ids": [
+        "mbpp/full/train/610/8eddb93b40918e33d09626c9f8400b8bd0f3cd84c403b36697923ea4e7a5d3dd",
+        "mbpp/full/train/654/b38ba850cb94325cd1cb9f8e5f26ce7fb499bd3606ce75f85ec6dbb7cae39f71"
+      ],
+      "step_seconds": 0.2666,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 61,
+      "epoch": 2,
+      "train_loss": 0.023245546966791153,
+      "learning_rate": 4.413966647630534e-05,
+      "gradient_l2_norm_before_clip": 0.526989758014679,
+      "completion_tokens": 72,
+      "examples": 2,
+      "actual_completion_tokens": 72,
+      "supervision_weight_sum": 72,
+      "example_ids": [
+        "mbpp/full/train/709/0a5ab0fbecf82a985ed75dc1bf20ea53ef99825ec7e270c8bb44f6bd92319fd3",
+        "mbpp/full/train/633/07719636b8a4fe3d2bf97590c7f02b3f40b7877bf604aaca122e64a64f46910f"
+      ],
+      "step_seconds": 0.331,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 62,
+      "epoch": 2,
+      "train_loss": 0.010669231414794922,
+      "learning_rate": 4.3934841913948323e-05,
+      "gradient_l2_norm_before_clip": 0.3535204529762268,
+      "completion_tokens": 64,
+      "examples": 2,
+      "actual_completion_tokens": 64,
+      "supervision_weight_sum": 64,
+      "example_ids": [
+        "mbpp/full/train/654/aba3b5f15109709905fd314df7abf9e3b59309389921d505fb9d4855a23d1000",
+        "mbpp/full/train/687/71b24e57cf0f15de3e30640b2ab23bafdc3f78b712d93dcc8157cb254a485d8d"
+      ],
+      "step_seconds": 0.274,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 63,
+      "epoch": 2,
+      "train_loss": 0.04596900939941406,
+      "learning_rate": 4.372705506523583e-05,
+      "gradient_l2_norm_before_clip": 1.2179863452911377,
+      "completion_tokens": 52,
+      "examples": 2,
+      "actual_completion_tokens": 52,
+      "supervision_weight_sum": 52,
+      "example_ids": [
+        "mbpp/full/train/685/abd8b7598989dd5156366985d58d4e18886158dfa6931fcf9951331f0a10560b",
+        "mbpp/full/train/765/376564c410714785996d0795e598ba4b835a45cc932b977c0376265c8f526525"
+      ],
+      "step_seconds": 0.289,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 64,
+      "epoch": 2,
+      "train_loss": 0.062394093722105026,
+      "learning_rate": 4.351634338256017e-05,
+      "gradient_l2_norm_before_clip": 1.6317094564437866,
+      "completion_tokens": 76,
+      "examples": 2,
+      "actual_completion_tokens": 76,
+      "supervision_weight_sum": 76,
+      "example_ids": [
+        "mbpp/full/train/656/15fdd3e6177d4ceda50764b86fffd2eab242651d0ce021814892692b70b2be95",
+        "mbpp/full/train/731/07ebeb0326a0846ab526cad68a378c7759e94af1e5c30c6539dc49341c764e78"
+      ],
+      "step_seconds": 0.2761,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 65,
+      "epoch": 2,
+      "train_loss": 0.06220309063792229,
+      "learning_rate": 4.330274484549825e-05,
+      "gradient_l2_norm_before_clip": 1.3943979740142822,
+      "completion_tokens": 72,
+      "examples": 2,
+      "actual_completion_tokens": 72,
+      "supervision_weight_sum": 72,
+      "example_ids": [
+        "mbpp/full/train/701/80a7a1dcbd657b5ae679130037c98d2f583c158952b7f08c5483a40a3062ec1b",
+        "mbpp/full/train/885/7cedc1c125a4b6cea552e2f13e1dc1a361ae11e73b5bb8bb713685bb09d34cef"
+      ],
+      "step_seconds": 0.3053,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 66,
+      "epoch": 2,
+      "train_loss": 0.03278520703315735,
+      "learning_rate": 4.308629795396599e-05,
+      "gradient_l2_norm_before_clip": 1.1772700548171997,
+      "completion_tokens": 82,
+      "examples": 2,
+      "actual_completion_tokens": 82,
+      "supervision_weight_sum": 82,
+      "example_ids": [
+        "mbpp/full/train/739/123b932833e53400fbe64b1d96cfeaec1ab08e98d09c874308d52e06a2c8e3d7",
+        "mbpp/full/train/687/d14537985a1b2f21dc4eac79c4b9cf971fe5f9ecfe292d0a1a9e80b7ec980342"
+      ],
+      "step_seconds": 0.2738,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 67,
+      "epoch": 2,
+      "train_loss": 0.05343036353588104,
+      "learning_rate": 4.286704172127894e-05,
+      "gradient_l2_norm_before_clip": 1.2259559631347656,
+      "completion_tokens": 88,
+      "examples": 2,
+      "actual_completion_tokens": 88,
+      "supervision_weight_sum": 88,
+      "example_ids": [
+        "mbpp/full/train/766/93844857b0af2f574f62b33381f92335b970f10fb6b60aca7f9e40bde7c3d43a",
+        "mbpp/full/train/811/9304c291ed96e9f62eed86da332d0d42224ff247fde4fb27097692b75ba52c56"
+      ],
+      "step_seconds": 0.3079,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 68,
+      "epoch": 2,
+      "train_loss": 0.05280917137861252,
+      "learning_rate": 4.264501566712033e-05,
+      "gradient_l2_norm_before_clip": 1.2305691242218018,
+      "completion_tokens": 70,
+      "examples": 2,
+      "actual_completion_tokens": 70,
+      "supervision_weight_sum": 70,
+      "example_ids": [
+        "mbpp/full/train/663/46a3fcee72a4f791fe02e9f9caf3c5af239174f3830b82be502938e30c68b1cd",
+        "mbpp/full/train/608/532ac53779a830fb948f7c3dd3d944001f48b9ef25a42d8786f1bbc2890ec144"
+      ],
+      "step_seconds": 0.3156,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 69,
+      "epoch": 2,
+      "train_loss": 0.015269109979271889,
+      "learning_rate": 4.2420259810417894e-05,
+      "gradient_l2_norm_before_clip": 0.5153147578239441,
+      "completion_tokens": 90,
+      "examples": 2,
+      "actual_completion_tokens": 90,
+      "supervision_weight_sum": 90,
+      "example_ids": [
+        "mbpp/full/train/796/9d533e9b535ceabf1f4115f76363c5056ed1192bce23fea613d97ccc74447c2a",
+        "mbpp/full/train/883/85c9c5556383bba2a7d070d8d44d0387180fb8ee976b9cea806436f9343f9403"
+      ],
+      "step_seconds": 0.3051,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 70,
+      "epoch": 2,
+      "train_loss": 0.09193234145641327,
+      "learning_rate": 4.219281466213066e-05,
+      "gradient_l2_norm_before_clip": 1.7653578519821167,
+      "completion_tokens": 46,
+      "examples": 2,
+      "actual_completion_tokens": 46,
+      "supervision_weight_sum": 46,
+      "example_ids": [
+        "mbpp/full/train/626/322b0158e762c10f9c68ef823e109ff1ba0b94df3fe1d16fe61764e3949a6c7d",
+        "mbpp/full/train/796/1701d2450c62d76578a7fa9dab4e09c23498c42775eece45822b967b7b979467"
+      ],
+      "step_seconds": 0.2591,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 71,
+      "epoch": 2,
+      "train_loss": 0.033995434641838074,
+      "learning_rate": 4.1962721217947135e-05,
+      "gradient_l2_norm_before_clip": 0.6791898012161255,
+      "completion_tokens": 148,
+      "examples": 2,
+      "actual_completion_tokens": 148,
+      "supervision_weight_sum": 148,
+      "example_ids": [
+        "mbpp/full/train/630/af20a23ecce28fc33284f63c749de7b70f10858ef75a078d1220d645cb0924ad",
+        "mbpp/full/train/739/648e7d24ba000cbf09e16393a35bd14a22b027ba7306cc5e95bee87dd49e8123"
+      ],
+      "step_seconds": 0.3323,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 72,
+      "epoch": 2,
+      "train_loss": 0.055860042572021484,
+      "learning_rate": 4.173002095089599e-05,
+      "gradient_l2_norm_before_clip": 1.3998944759368896,
+      "completion_tokens": 60,
+      "examples": 2,
+      "actual_completion_tokens": 60,
+      "supervision_weight_sum": 60,
+      "example_ids": [
+        "mbpp/full/train/664/73a4db5b60f0e1e108985a29ea37b49c8afa3609e2378c96c13ab58c4604cd1a",
+        "mbpp/full/train/636/0f15db9717ee214f75ccbd1b86ffb8ca4c129c603f6c8434d4338963150da663"
+      ],
+      "step_seconds": 0.2881,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 73,
+      "epoch": 2,
+      "train_loss": 0.12977440655231476,
+      "learning_rate": 4.149475580387084e-05,
+      "gradient_l2_norm_before_clip": 3.296795129776001,
+      "completion_tokens": 96,
+      "examples": 2,
+      "actual_completion_tokens": 96,
+      "supervision_weight_sum": 96,
+      "example_ids": [
+        "mbpp/full/train/697/395a83bc4f94d36d789d241670a4536d277daef44ba610907c8b0c130d81ca4b",
+        "mbpp/full/train/625/87493cfd3ff83e7578c09f13e342bee1260898b5d95fe49846346b939abf195b"
+      ],
+      "step_seconds": 0.2906,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 74,
+      "epoch": 2,
+      "train_loss": 0.07327692955732346,
+      "learning_rate": 4.125696818207027e-05,
+      "gradient_l2_norm_before_clip": 1.5868536233901978,
+      "completion_tokens": 70,
+      "examples": 2,
+      "actual_completion_tokens": 70,
+      "supervision_weight_sum": 70,
+      "example_ids": [
+        "mbpp/full/train/655/0e93e14933262aeea25cb8ce2cdc1c4c6254a2f61cd2342c1850bacd7aa344a6",
+        "mbpp/full/train/701/2d50a52cb420662e15c4bde7808d415400e7320782b6c56b336d804f507951ea"
+      ],
+      "step_seconds": 0.2747,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 75,
+      "epoch": 2,
+      "train_loss": 0.049494411796331406,
+      "learning_rate": 4.101670094535453e-05,
+      "gradient_l2_norm_before_clip": 1.5818727016448975,
+      "completion_tokens": 52,
+      "examples": 2,
+      "actual_completion_tokens": 52,
+      "supervision_weight_sum": 52,
+      "example_ids": [
+        "mbpp/full/train/656/13eb84131137e7dcfb56e9352024bbb68839b53ac73ad0519f44bc0119ed3be8",
+        "mbpp/full/train/626/650dfbc7ffbc5d6b52c2f0fcbbaf0ee5d51f0373816235d070271080b4bfade4"
+      ],
+      "step_seconds": 0.2635,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 76,
+      "epoch": 2,
+      "train_loss": 0.05842243880033493,
+      "learning_rate": 4.077399740052027e-05,
+      "gradient_l2_norm_before_clip": 1.4471561908721924,
+      "completion_tokens": 98,
+      "examples": 2,
+      "actual_completion_tokens": 98,
+      "supervision_weight_sum": 98,
+      "example_ids": [
+        "mbpp/full/train/615/2508dc50aa18c7c9ceab94077178501eec0cbe4f75dd51576d07027fdb089288",
+        "mbpp/full/train/632/c2ca15dc8a2fa74984158b65ae13f21016da9c972fd6370a4e9b5746e84cee5d"
+      ],
+      "step_seconds": 0.3243,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 77,
+      "epoch": 2,
+      "train_loss": 0.010980398394167423,
+      "learning_rate": 4.0528901293494775e-05,
+      "gradient_l2_norm_before_clip": 0.2954651415348053,
+      "completion_tokens": 92,
+      "examples": 2,
+      "actual_completion_tokens": 92,
+      "supervision_weight_sum": 92,
+      "example_ids": [
+        "mbpp/full/train/697/e5aa7bf9f4646848018095c3633b3f88bb4126781f29663023faa98d28a83c13",
+        "mbpp/full/train/629/6c3cb73956e773236f3d2b4b4c2aeeeb331712b01441bae5289ed2ba8d216550"
+      ],
+      "step_seconds": 0.2897,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 78,
+      "epoch": 2,
+      "train_loss": 0.05562276393175125,
+      "learning_rate": 4.0281456801451004e-05,
+      "gradient_l2_norm_before_clip": 0.9799306988716125,
+      "completion_tokens": 98,
+      "examples": 2,
+      "actual_completion_tokens": 98,
+      "supervision_weight_sum": 98,
+      "example_ids": [
+        "mbpp/full/train/627/1e11f6b608577c0e0ec6437668909ded67000fa9ea2a848e659f954063f132fa",
+        "mbpp/full/train/616/ccfb587a504d21b5f24f0fb8f3ba6bf40984f409d2c75c7a93851fe55b71eb73"
+      ],
+      "step_seconds": 0.3206,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 79,
+      "epoch": 2,
+      "train_loss": 0.05208532139658928,
+      "learning_rate": 4.0031708524844884e-05,
+      "gradient_l2_norm_before_clip": 1.6977595090866089,
+      "completion_tokens": 48,
+      "examples": 2,
+      "actual_completion_tokens": 48,
+      "supervision_weight_sum": 48,
+      "example_ids": [
+        "mbpp/full/train/634/4b371dc137c4b2192db90346528f2bd2199e33003c8fdeebec4db0058c34df6b",
+        "mbpp/full/train/700/f6896a489a1b01ad06bf34fc6a32ab3c865e7a0c495b05e8072c64ec7fd099b1"
+      ],
+      "step_seconds": 0.2703,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 80,
+      "epoch": 2,
+      "train_loss": 0.03140563145279884,
+      "learning_rate": 3.977970147937635e-05,
+      "gradient_l2_norm_before_clip": 1.2759795188903809,
+      "completion_tokens": 104,
+      "examples": 2,
+      "actual_completion_tokens": 104,
+      "supervision_weight_sum": 104,
+      "example_ids": [
+        "mbpp/full/train/903/55973d96f37c068d017acbc976789aa7e361b06e72ecf604b5530f5c8fb37fc1",
+        "mbpp/full/train/883/cfe6dbd44be1f72448315ea36b08d8030d15ecebb8ca78b5813d52a67469d54e"
+      ],
+      "step_seconds": 0.3058,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 81,
+      "epoch": 2,
+      "train_loss": 0.02202209271490574,
+      "learning_rate": 3.952548108787553e-05,
+      "gradient_l2_norm_before_clip": 0.6413004994392395,
+      "completion_tokens": 124,
+      "examples": 2,
+      "actual_completion_tokens": 124,
+      "supervision_weight_sum": 124,
+      "example_ids": [
+        "mbpp/full/train/745/5db26bd4d7ca509c5f7d2aa9de36016901ead75a9da06e39191b8bd3261b7d5b",
+        "mbpp/full/train/903/0caeb3b6631aeee5d59d0bdb361d5d21ba28a5b38c2327ec3a8c2803db77ce02"
+      ],
+      "step_seconds": 0.3267,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 82,
+      "epoch": 2,
+      "train_loss": 0.0039029717445373535,
+      "learning_rate": 3.9269093172115496e-05,
+      "gradient_l2_norm_before_clip": 0.8039376735687256,
+      "completion_tokens": 64,
+      "examples": 2,
+      "actual_completion_tokens": 64,
+      "supervision_weight_sum": 64,
+      "example_ids": [
+        "mbpp/full/train/716/963da05e6af4a27225ef5cb6a5a694a529db9727c4be6f08cd14fdda90508a12",
+        "mbpp/full/train/731/14735ed4921bf3de35fa2de810898c94862b22fecbcf42649af157a62dab3ca0"
+      ],
+      "step_seconds": 0.2438,
+      "peak_mlx_memory_bytes": 2538580884
+    },
+    {
+      "step": 83,
+      "epoch": 2,
+      "train_loss": 0.10151704400777817,
+      "learning_rate": 3.901058394455323e-05,
+      "gradient_l2_norm_before_clip": 2.1640522480010986,
+      "completion_tokens": 66,
+      "examples": 2,
+      "actual_completion_tokens": 66,
+      "supervision_weight_sum": 66,
+      "example_ids": [
+        "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61",
+        "mbpp/full/train/783/1d894b53ba90cc85204eb9aa9ee1b285cc600c1f3aa668e97f8542cfaaef3498"
+      ],
+      "step_seconds": 0.3932,
+      "peak_mlx_memory_bytes": 2542370848
+    },
+    {
+      "step": 84,
+      "epoch": 2,
+      "train_loss": 0.03383373096585274,
+      "learning_rate": 3.875e-05,
+      "gradient_l2_norm_before_clip": 1.2776577472686768,
+      "completion_tokens": 76,
+      "examples": 2,
+      "actual_completion_tokens": 76,
+      "supervision_weight_sum": 76,
+      "example_ids": [
+        "mbpp/full/train/765/0d1a98182013d38bfa255fd60261cf2b2b2405d6e95d84bf3704fb14265051da",
+        "mbpp/full/train/783/25aaaf157c6ac45efc7101ae5b5008d5ecb3bba2a10a4052d88c3a92f440b32d"
+      ],
+      "step_seconds": 0.3602,
+      "peak_mlx_memory_bytes": 2542370848
+    },
+    {
+      "step": 85,
+      "epoch": 2,
+      "train_loss": 0.08663534373044968,
+      "learning_rate": 3.8487388307223005e-05,
+      "gradient_l2_norm_before_clip": 2.1120665073394775,
+      "completion_tokens": 54,
+      "examples": 2,
+      "actual_completion_tokens": 54,
+      "supervision_weight_sum": 54,
+      "example_ids": [
+        "mbpp/full/train/717/cd7f1e271be0845cdbfc9a8465a67a11fac3715d97494fbf4650c9ecc5bcd731",
+        "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519"
+      ],
+      "step_seconds": 0.3477,
+      "peak_mlx_memory_bytes": 2542370848
+    },
+    {
+      "step": 86,
+      "epoch": 2,
+      "train_loss": 0.006506309378892183,
+      "learning_rate": 3.822279620047943e-05,
+      "gradient_l2_norm_before_clip": 0.27203255891799927,
+      "completion_tokens": 100,
+      "examples": 2,
+      "actual_completion_tokens": 100,
+      "supervision_weight_sum": 100,
+      "example_ids": [
+        "mbpp/full/train/695/a7b97068518f8787be2b7749a698bd68964665cac21495dd633144ecc5d16ef3",
+        "mbpp/full/train/718/c40c34e044a55b51dcca54b687f4f3608071e41024cf0ba74a18442ad437f368"
+      ],
+      "step_seconds": 0.2872,
+      "peak_mlx_memory_bytes": 2542370848
+    },
+    {
+      "step": 87,
+      "epoch": 2,
+      "train_loss": 0.059670399874448776,
+      "learning_rate": 3.795627137098479e-05,
+      "gradient_l2_norm_before_clip": 1.648704171180725,
+      "completion_tokens": 80,
+      "examples": 2,
+      "actual_completion_tokens": 80,
+      "supervision_weight_sum": 80,
+      "example_ids": [
+        "mbpp/full/train/632/e87b935d2a906ec27a6bf176083b654a51e7bcd21e9a352ab44c11958e2ca6a1",
+        "mbpp/full/train/663/fa9a6df10c412e97107d0a68bbb001615bad68826e713656a0d07322ab4370b7"
+      ],
+      "step_seconds": 0.3068,
+      "peak_mlx_memory_bytes": 2542370848
+    },
+    {
+      "step": 88,
+      "epoch": 2,
+      "train_loss": 0.05471556633710861,
+      "learning_rate": 3.7687861858316844e-05,
+      "gradient_l2_norm_before_clip": 1.9494209289550781,
+      "completion_tokens": 42,
+      "examples": 1,
+      "actual_completion_tokens": 42,
+      "supervision_weight_sum": 42,
+      "example_ids": [
+        "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce"
+      ],
+      "step_seconds": 0.1394,
+      "peak_mlx_memory_bytes": 2542370848
+    },
+    {
+      "step": 89,
+      "epoch": 3,
+      "train_loss": 0.025456571951508522,
+      "learning_rate": 3.741761604175668e-05,
+      "gradient_l2_norm_before_clip": 1.0180476903915405,
+      "completion_tokens": 80,
+      "examples": 2,
+      "actual_completion_tokens": 80,
+      "supervision_weight_sum": 80,
+      "example_ids": [
+        "mbpp/full/train/765/0d1a98182013d38bfa255fd60261cf2b2b2405d6e95d84bf3704fb14265051da",
+        "mbpp/full/train/717/9d75d689bcca9242304a20056a40d6ed31175a569eae19bfeece359193f31c0a"
+      ],
+      "step_seconds": 0.3218,
+      "peak_mlx_memory_bytes": 2542370848
+    },
+    {
+      "step": 90,
+      "epoch": 3,
+      "train_loss": 0.0053515564650297165,
+      "learning_rate": 3.714558263156872e-05,
+      "gradient_l2_norm_before_clip": 0.2771005630493164,
+      "completion_tokens": 74,
+      "examples": 2,
+      "actual_completion_tokens": 74,
+      "supervision_weight_sum": 74,
+      "example_ids": [
+        "mbpp/full/train/731/07ebeb0326a0846ab526cad68a378c7759e94af1e5c30c6539dc49341c764e78",
+        "mbpp/full/train/766/07a75021e6fa9d4d6313a22aab21c748c930224053feecf541a3419e42cd12af"
+      ],
+      "step_seconds": 0.3082,
+      "peak_mlx_memory_bytes": 2542370848
+    },
+    {
+      "step": 91,
+      "epoch": 3,
+      "train_loss": 0.028950978070497513,
+      "learning_rate": 3.6871810660220904e-05,
+      "gradient_l2_norm_before_clip": 1.2654504776000977,
+      "completion_tokens": 60,
+      "examples": 2,
+      "actual_completion_tokens": 60,
+      "supervision_weight_sum": 60,
+      "example_ids": [
+        "mbpp/full/train/716/963da05e6af4a27225ef5cb6a5a694a529db9727c4be6f08cd14fdda90508a12",
+        "mbpp/full/train/783/1d894b53ba90cc85204eb9aa9ee1b285cc600c1f3aa668e97f8542cfaaef3498"
+      ],
+      "step_seconds": 0.3424,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 92,
+      "epoch": 3,
+      "train_loss": 0.15171803534030914,
+      "learning_rate": 3.659634947354686e-05,
+      "gradient_l2_norm_before_clip": 2.6209049224853516,
+      "completion_tokens": 54,
+      "examples": 2,
+      "actual_completion_tokens": 54,
+      "supervision_weight_sum": 54,
+      "example_ids": [
+        "mbpp/full/train/717/cd7f1e271be0845cdbfc9a8465a67a11fac3715d97494fbf4650c9ecc5bcd731",
+        "mbpp/full/train/627/1e11f6b608577c0e0ec6437668909ded67000fa9ea2a848e659f954063f132fa"
+      ],
+      "step_seconds": 0.3495,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 93,
+      "epoch": 3,
+      "train_loss": 0.0038646485190838575,
+      "learning_rate": 3.631924872185169e-05,
+      "gradient_l2_norm_before_clip": 0.36929288506507874,
+      "completion_tokens": 90,
+      "examples": 2,
+      "actual_completion_tokens": 90,
+      "supervision_weight_sum": 90,
+      "example_ids": [
+        "mbpp/full/train/718/c40c34e044a55b51dcca54b687f4f3608071e41024cf0ba74a18442ad437f368",
+        "mbpp/full/train/739/123b932833e53400fbe64b1d96cfeaec1ab08e98d09c874308d52e06a2c8e3d7"
+      ],
+      "step_seconds": 0.2677,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 94,
+      "epoch": 3,
+      "train_loss": 0.0326504111289978,
+      "learning_rate": 3.6040558350962674e-05,
+      "gradient_l2_norm_before_clip": 0.8034647107124329,
+      "completion_tokens": 96,
+      "examples": 2,
+      "actual_completion_tokens": 96,
+      "supervision_weight_sum": 96,
+      "example_ids": [
+        "mbpp/full/train/709/0a5ab0fbecf82a985ed75dc1bf20ea53ef99825ec7e270c8bb44f6bd92319fd3",
+        "mbpp/full/train/697/395a83bc4f94d36d789d241670a4536d277daef44ba610907c8b0c130d81ca4b"
+      ],
+      "step_seconds": 0.342,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 95,
+      "epoch": 3,
+      "train_loss": 0.033920787274837494,
+      "learning_rate": 3.576032859322687e-05,
+      "gradient_l2_norm_before_clip": 1.3675962686538696,
+      "completion_tokens": 92,
+      "examples": 2,
+      "actual_completion_tokens": 92,
+      "supervision_weight_sum": 92,
+      "example_ids": [
+        "mbpp/full/train/695/a7b97068518f8787be2b7749a698bd68964665cac21495dd633144ecc5d16ef3",
+        "mbpp/full/train/765/376564c410714785996d0795e598ba4b835a45cc932b977c0376265c8f526525"
+      ],
+      "step_seconds": 0.2863,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 96,
+      "epoch": 3,
+      "train_loss": 0.01591164991259575,
+      "learning_rate": 3.5478609958457056e-05,
+      "gradient_l2_norm_before_clip": 0.4373703598976135,
+      "completion_tokens": 80,
+      "examples": 2,
+      "actual_completion_tokens": 80,
+      "supervision_weight_sum": 80,
+      "example_ids": [
+        "mbpp/full/train/853/d0f93cbad57c63c467183e1bdc6d0df84c809ea1a31e399cabc77cb6c695bd94",
+        "mbpp/full/train/885/7cedc1c125a4b6cea552e2f13e1dc1a361ae11e73b5bb8bb713685bb09d34cef"
+      ],
+      "step_seconds": 0.3393,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 97,
+      "epoch": 3,
+      "train_loss": 0.0016906738746911287,
+      "learning_rate": 3.519545322482755e-05,
+      "gradient_l2_norm_before_clip": 0.10713621973991394,
+      "completion_tokens": 85,
+      "examples": 2,
+      "actual_completion_tokens": 85,
+      "supervision_weight_sum": 85,
+      "example_ids": [
+        "mbpp/full/train/655/0e93e14933262aeea25cb8ce2cdc1c4c6254a2f61cd2342c1850bacd7aa344a6",
+        "mbpp/full/train/641/004612cd48b5446719033419ef08ef6bbfc0c450b8b40d7d694a574aafaec824"
+      ],
+      "step_seconds": 0.2662,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 98,
+      "epoch": 3,
+      "train_loss": 0.04711858928203583,
+      "learning_rate": 3.491090942972179e-05,
+      "gradient_l2_norm_before_clip": 1.224239468574524,
+      "completion_tokens": 90,
+      "examples": 2,
+      "actual_completion_tokens": 90,
+      "supervision_weight_sum": 90,
+      "example_ids": [
+        "mbpp/full/train/656/15fdd3e6177d4ceda50764b86fffd2eab242651d0ce021814892692b70b2be95",
+        "mbpp/full/train/602/2436ec870b4bd21ac7ba56d38fbdfaecd1382f4de4f34336e778c16c056e0d67"
+      ],
+      "step_seconds": 0.2785,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 99,
+      "epoch": 3,
+      "train_loss": 0.03870995715260506,
+      "learning_rate": 3.4625029860533135e-05,
+      "gradient_l2_norm_before_clip": 1.3019568920135498,
+      "completion_tokens": 66,
+      "examples": 2,
+      "actual_completion_tokens": 66,
+      "supervision_weight_sum": 66,
+      "example_ids": [
+        "mbpp/full/train/610/8eddb93b40918e33d09626c9f8400b8bd0f3cd84c403b36697923ea4e7a5d3dd",
+        "mbpp/full/train/685/b73956d3d3f3d85f13818583f79149e6225204f2fa71185911da3a72fb220c56"
+      ],
+      "step_seconds": 0.3022,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 100,
+      "epoch": 3,
+      "train_loss": 0.02041313238441944,
+      "learning_rate": 3.433786604542056e-05,
+      "gradient_l2_norm_before_clip": 0.6135125160217285,
+      "completion_tokens": 86,
+      "examples": 2,
+      "actual_completion_tokens": 86,
+      "supervision_weight_sum": 86,
+      "example_ids": [
+        "mbpp/full/train/903/55973d96f37c068d017acbc976789aa7e361b06e72ecf604b5530f5c8fb37fc1",
+        "mbpp/full/train/632/c2ca15dc8a2fa74984158b65ae13f21016da9c972fd6370a4e9b5746e84cee5d"
+      ],
+      "step_seconds": 0.299,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 101,
+      "epoch": 3,
+      "train_loss": 0.051281776279211044,
+      "learning_rate": 3.404946974402104e-05,
+      "gradient_l2_norm_before_clip": 1.6927350759506226,
+      "completion_tokens": 50,
+      "examples": 2,
+      "actual_completion_tokens": 50,
+      "supervision_weight_sum": 50,
+      "example_ids": [
+        "mbpp/full/train/626/322b0158e762c10f9c68ef823e109ff1ba0b94df3fe1d16fe61764e3949a6c7d",
+        "mbpp/full/train/659/d9774f7d2ac283249b4d55c0ac1027d5f044de43c5813a661eddcd05be05aebd"
+      ],
+      "step_seconds": 0.2887,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 102,
+      "epoch": 3,
+      "train_loss": 0.015300355851650238,
+      "learning_rate": 3.375989293812019e-05,
+      "gradient_l2_norm_before_clip": 0.42121079564094543,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/659/244914f9f5b7029bc99660acbebabdaff9b2d568b2e863f0eb2d1c9859481c6c",
+        "mbpp/full/train/637/73d650d1b41f47826ddb117fd491a19a027aac5338564750897eb1b2e4e8a3ef"
+      ],
+      "step_seconds": 0.2981,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 103,
+      "epoch": 3,
+      "train_loss": 0.07597970962524414,
+      "learning_rate": 3.3469187822282766e-05,
+      "gradient_l2_norm_before_clip": 2.1843223571777344,
+      "completion_tokens": 52,
+      "examples": 2,
+      "actual_completion_tokens": 52,
+      "supervision_weight_sum": 52,
+      "example_ids": [
+        "mbpp/full/train/783/25aaaf157c6ac45efc7101ae5b5008d5ecb3bba2a10a4052d88c3a92f440b32d",
+        "mbpp/full/train/796/9d533e9b535ceabf1f4115f76363c5056ed1192bce23fea613d97ccc74447c2a"
+      ],
+      "step_seconds": 0.3668,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 104,
+      "epoch": 3,
+      "train_loss": 0.002702535130083561,
+      "learning_rate": 3.317740679444499e-05,
+      "gradient_l2_norm_before_clip": 0.10809695720672607,
+      "completion_tokens": 118,
+      "examples": 2,
+      "actual_completion_tokens": 118,
+      "supervision_weight_sum": 118,
+      "example_ids": [
+        "mbpp/full/train/739/648e7d24ba000cbf09e16393a35bd14a22b027ba7306cc5e95bee87dd49e8123",
+        "mbpp/full/train/883/85c9c5556383bba2a7d070d8d44d0387180fb8ee976b9cea806436f9343f9403"
+      ],
+      "step_seconds": 0.3035,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 105,
+      "epoch": 3,
+      "train_loss": 0.007821623235940933,
+      "learning_rate": 3.2884602446470056e-05,
+      "gradient_l2_norm_before_clip": 0.3447100818157196,
+      "completion_tokens": 60,
+      "examples": 2,
+      "actual_completion_tokens": 60,
+      "supervision_weight_sum": 60,
+      "example_ids": [
+        "mbpp/full/train/654/aba3b5f15109709905fd314df7abf9e3b59309389921d505fb9d4855a23d1000",
+        "mbpp/full/train/796/1701d2450c62d76578a7fa9dab4e09c23498c42775eece45822b967b7b979467"
+      ],
+      "step_seconds": 0.2631,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 106,
+      "epoch": 3,
+      "train_loss": 0.023537738248705864,
+      "learning_rate": 3.259082755466876e-05,
+      "gradient_l2_norm_before_clip": 0.8554043173789978,
+      "completion_tokens": 74,
+      "examples": 2,
+      "actual_completion_tokens": 74,
+      "supervision_weight_sum": 74,
+      "example_ids": [
+        "mbpp/full/train/634/22f90bfea321c201029e053d5b08c38e05a143cf1b0cbce0663136b372c60584",
+        "mbpp/full/train/633/07719636b8a4fe3d2bf97590c7f02b3f40b7877bf604aaca122e64a64f46910f"
+      ],
+      "step_seconds": 0.2805,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 107,
+      "epoch": 3,
+      "train_loss": 0.0028897372540086508,
+      "learning_rate": 3.229613507028686e-05,
+      "gradient_l2_norm_before_clip": 0.13248085975646973,
+      "completion_tokens": 110,
+      "examples": 2,
+      "actual_completion_tokens": 110,
+      "supervision_weight_sum": 110,
+      "example_ids": [
+        "mbpp/full/train/883/cfe6dbd44be1f72448315ea36b08d8030d15ecebb8ca78b5813d52a67469d54e",
+        "mbpp/full/train/641/82d75044b22abc0f111bea3a880590ded847803555e6256a31b567e938218f80"
+      ],
+      "step_seconds": 0.2993,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 108,
+      "epoch": 3,
+      "train_loss": 0.04094918444752693,
+      "learning_rate": 3.2000578109961004e-05,
+      "gradient_l2_norm_before_clip": 1.455090045928955,
+      "completion_tokens": 48,
+      "examples": 2,
+      "actual_completion_tokens": 48,
+      "supervision_weight_sum": 48,
+      "example_ids": [
+        "mbpp/full/train/700/f6896a489a1b01ad06bf34fc6a32ab3c865e7a0c495b05e8072c64ec7fd099b1",
+        "mbpp/full/train/768/1ba4929629acba6e6bf44b27734a99987d48269f7aa40bba0ca273afe7f6b8f7"
+      ],
+      "step_seconds": 0.271,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 109,
+      "epoch": 3,
+      "train_loss": 0.01631566882133484,
+      "learning_rate": 3.1704209946144616e-05,
+      "gradient_l2_norm_before_clip": 0.6349900364875793,
+      "completion_tokens": 128,
+      "examples": 2,
+      "actual_completion_tokens": 128,
+      "supervision_weight_sum": 128,
+      "example_ids": [
+        "mbpp/full/train/629/6c3cb73956e773236f3d2b4b4c2aeeeb331712b01441bae5289ed2ba8d216550",
+        "mbpp/full/train/630/5f5a1bc48a33dfcfb1ebdf2801cd21de294a613f38b18f84f431b5b35d904dae"
+      ],
+      "step_seconds": 0.3351,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 110,
+      "epoch": 3,
+      "train_loss": 0.01167973317205906,
+      "learning_rate": 3.140708399750594e-05,
+      "gradient_l2_norm_before_clip": 0.49089309573173523,
+      "completion_tokens": 68,
+      "examples": 2,
+      "actual_completion_tokens": 68,
+      "supervision_weight_sum": 68,
+      "example_ids": [
+        "mbpp/full/train/625/87493cfd3ff83e7578c09f13e342bee1260898b5d95fe49846346b939abf195b",
+        "mbpp/full/train/686/1036ad941156c9681e1e3c242b5b9bc97ccff4591b41fc0646518d94117ccbff"
+      ],
+      "step_seconds": 0.2927,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 111,
+      "epoch": 3,
+      "train_loss": 0.037662800401449203,
+      "learning_rate": 3.1109253819299606e-05,
+      "gradient_l2_norm_before_clip": 1.195081353187561,
+      "completion_tokens": 52,
+      "examples": 2,
+      "actual_completion_tokens": 52,
+      "supervision_weight_sum": 52,
+      "example_ids": [
+        "mbpp/full/train/903/0caeb3b6631aeee5d59d0bdb361d5d21ba28a5b38c2327ec3a8c2803db77ce02",
+        "mbpp/full/train/687/71b24e57cf0f15de3e30640b2ab23bafdc3f78b712d93dcc8157cb254a485d8d"
+      ],
+      "step_seconds": 0.2745,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 112,
+      "epoch": 3,
+      "train_loss": 0.06974725425243378,
+      "learning_rate": 3.081077309371361e-05,
+      "gradient_l2_norm_before_clip": 1.9583252668380737,
+      "completion_tokens": 54,
+      "examples": 2,
+      "actual_completion_tokens": 54,
+      "supervision_weight_sum": 54,
+      "example_ids": [
+        "mbpp/full/train/655/3a859c11b33a9cf2f1180a769da093507093ed567f565e76bf57c7c9d3f4b3c8",
+        "mbpp/full/train/701/2d50a52cb420662e15c4bde7808d415400e7320782b6c56b336d804f507951ea"
+      ],
+      "step_seconds": 0.2715,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 113,
+      "epoch": 3,
+      "train_loss": 0.013575781136751175,
+      "learning_rate": 3.051169562019339e-05,
+      "gradient_l2_norm_before_clip": 0.5701608657836914,
+      "completion_tokens": 126,
+      "examples": 2,
+      "actual_completion_tokens": 126,
+      "supervision_weight_sum": 126,
+      "example_ids": [
+        "mbpp/full/train/636/0f15db9717ee214f75ccbd1b86ffb8ca4c129c603f6c8434d4338963150da663",
+        "mbpp/full/train/745/5db26bd4d7ca509c5f7d2aa9de36016901ead75a9da06e39191b8bd3261b7d5b"
+      ],
+      "step_seconds": 0.3246,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 114,
+      "epoch": 3,
+      "train_loss": 0.022149085998535156,
+      "learning_rate": 3.021207530574477e-05,
+      "gradient_l2_norm_before_clip": 0.7323178052902222,
+      "completion_tokens": 80,
+      "examples": 2,
+      "actual_completion_tokens": 80,
+      "supervision_weight_sum": 80,
+      "example_ids": [
+        "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61",
+        "mbpp/full/train/632/e87b935d2a906ec27a6bf176083b654a51e7bcd21e9a352ab44c11958e2ca6a1"
+      ],
+      "step_seconds": 0.3146,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 115,
+      "epoch": 3,
+      "train_loss": 0.01093230675905943,
+      "learning_rate": 2.991196615521758e-05,
+      "gradient_l2_norm_before_clip": 0.4001495838165283,
+      "completion_tokens": 62,
+      "examples": 2,
+      "actual_completion_tokens": 62,
+      "supervision_weight_sum": 62,
+      "example_ids": [
+        "mbpp/full/train/681/347e092af20aea5b8cb11f162fe553bf26047be58593555623870e3955327c85",
+        "mbpp/full/train/716/878f638e856d41e2787c8bb8f1bddb84ea3b4212667e88fa4b9eea7fc101267c"
+      ],
+      "step_seconds": 0.2428,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 116,
+      "epoch": 3,
+      "train_loss": 0.020050048828125,
+      "learning_rate": 2.9611422261571536e-05,
+      "gradient_l2_norm_before_clip": 0.642435610294342,
+      "completion_tokens": 124,
+      "examples": 2,
+      "actual_completion_tokens": 124,
+      "supervision_weight_sum": 124,
+      "example_ids": [
+        "mbpp/full/train/754/d3da4f622746a89b80225c33a22878b99ded778c8b17d15e48b98e849e459c03",
+        "mbpp/full/train/630/af20a23ecce28fc33284f63c749de7b70f10858ef75a078d1220d645cb0924ad"
+      ],
+      "step_seconds": 0.3701,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 117,
+      "epoch": 3,
+      "train_loss": 0.04515736550092697,
+      "learning_rate": 2.931049779612634e-05,
+      "gradient_l2_norm_before_clip": 1.2717788219451904,
+      "completion_tokens": 86,
+      "examples": 2,
+      "actual_completion_tokens": 86,
+      "supervision_weight_sum": 86,
+      "example_ids": [
+        "mbpp/full/train/615/2508dc50aa18c7c9ceab94077178501eec0cbe4f75dd51576d07027fdb089288",
+        "mbpp/full/train/768/0e149f33a10df21a91710c4695465eb8fa7ded233c4c86f9288448e90e6f116b"
+      ],
+      "step_seconds": 0.3071,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 118,
+      "epoch": 3,
+      "train_loss": 0.00782200787216425,
+      "learning_rate": 2.9009246998797557e-05,
+      "gradient_l2_norm_before_clip": 0.3648136854171753,
+      "completion_tokens": 66,
+      "examples": 2,
+      "actual_completion_tokens": 66,
+      "supervision_weight_sum": 66,
+      "example_ids": [
+        "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce",
+        "mbpp/full/train/656/13eb84131137e7dcfb56e9352024bbb68839b53ac73ad0519f44bc0119ed3be8"
+      ],
+      "step_seconds": 0.2794,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 119,
+      "epoch": 3,
+      "train_loss": 0.00621936796233058,
+      "learning_rate": 2.8707724168320238e-05,
+      "gradient_l2_norm_before_clip": 0.26142558455467224,
+      "completion_tokens": 100,
+      "examples": 2,
+      "actual_completion_tokens": 100,
+      "supervision_weight_sum": 100,
+      "example_ids": [
+        "mbpp/full/train/616/ccfb587a504d21b5f24f0fb8f3ba6bf40984f409d2c75c7a93851fe55b71eb73",
+        "mbpp/full/train/626/650dfbc7ffbc5d6b52c2f0fcbbaf0ee5d51f0373816235d070271080b4bfade4"
+      ],
+      "step_seconds": 0.2911,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 120,
+      "epoch": 3,
+      "train_loss": 0.07084820419549942,
+      "learning_rate": 2.840598365246184e-05,
+      "gradient_l2_norm_before_clip": 1.512973427772522,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/664/695f4d97fb3a6c6e996f94720203c6b7bb7ab6c9e052d57b4e077955ceb77ce4",
+        "mbpp/full/train/663/fa9a6df10c412e97107d0a68bbb001615bad68826e713656a0d07322ab4370b7"
+      ],
+      "step_seconds": 0.2927,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 121,
+      "epoch": 3,
+      "train_loss": 0.10698281228542328,
+      "learning_rate": 2.8104079838226383e-05,
+      "gradient_l2_norm_before_clip": 3.9247167110443115,
+      "completion_tokens": 56,
+      "examples": 2,
+      "actual_completion_tokens": 56,
+      "supervision_weight_sum": 56,
+      "example_ids": [
+        "mbpp/full/train/685/abd8b7598989dd5156366985d58d4e18886158dfa6931fcf9951331f0a10560b",
+        "mbpp/full/train/625/32dd2dbe1b43906184ad51d7127b11c2386e0eab93124033c912e7759e09c90c"
+      ],
+      "step_seconds": 0.2897,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 122,
+      "epoch": 3,
+      "train_loss": 0.027349581941962242,
+      "learning_rate": 2.7802067142051446e-05,
+      "gradient_l2_norm_before_clip": 0.9787253141403198,
+      "completion_tokens": 52,
+      "examples": 2,
+      "actual_completion_tokens": 52,
+      "supervision_weight_sum": 52,
+      "example_ids": [
+        "mbpp/full/train/687/d14537985a1b2f21dc4eac79c4b9cf971fe5f9ecfe292d0a1a9e80b7ec980342",
+        "mbpp/full/train/681/683e73c9b7774db26677999a4dc8f43f41bdc916ef859a4427e13628424b17f5"
+      ],
+      "step_seconds": 0.2695,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 123,
+      "epoch": 3,
+      "train_loss": 0.061027102172374725,
+      "learning_rate": 2.7500000000000004e-05,
+      "gradient_l2_norm_before_clip": 1.6751744747161865,
+      "completion_tokens": 94,
+      "examples": 2,
+      "actual_completion_tokens": 94,
+      "supervision_weight_sum": 94,
+      "example_ids": [
+        "mbpp/full/train/700/2c327181c66aecf86a8976fbe57bd2e9191a014f582de3bf43d55d377ec91a1c",
+        "mbpp/full/train/962/6072cf9e14d44bf3761c770da2b38fa2e13881399bc40d74a8dee10af7028a70"
+      ],
+      "step_seconds": 0.3185,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 124,
+      "epoch": 3,
+      "train_loss": 0.01086382195353508,
+      "learning_rate": 2.7197932857948566e-05,
+      "gradient_l2_norm_before_clip": 0.3911169469356537,
+      "completion_tokens": 70,
+      "examples": 2,
+      "actual_completion_tokens": 70,
+      "supervision_weight_sum": 70,
+      "example_ids": [
+        "mbpp/full/train/664/73a4db5b60f0e1e108985a29ea37b49c8afa3609e2378c96c13ab58c4604cd1a",
+        "mbpp/full/train/731/14735ed4921bf3de35fa2de810898c94862b22fecbcf42649af157a62dab3ca0"
+      ],
+      "step_seconds": 0.296,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 125,
+      "epoch": 3,
+      "train_loss": 0.0724850445985794,
+      "learning_rate": 2.689592016177363e-05,
+      "gradient_l2_norm_before_clip": 1.8547829389572144,
+      "completion_tokens": 50,
+      "examples": 2,
+      "actual_completion_tokens": 50,
+      "supervision_weight_sum": 50,
+      "example_ids": [
+        "mbpp/full/train/633/f5d69b29e194be125f14bf7a0b12afd1325d74904052602070785e4dc11fa5b6",
+        "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519"
+      ],
+      "step_seconds": 0.2979,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 126,
+      "epoch": 3,
+      "train_loss": 0.003844656515866518,
+      "learning_rate": 2.659401634753817e-05,
+      "gradient_l2_norm_before_clip": 0.21469435095787048,
+      "completion_tokens": 82,
+      "examples": 2,
+      "actual_completion_tokens": 82,
+      "supervision_weight_sum": 82,
+      "example_ids": [
+        "mbpp/full/train/602/ae0ac38a227a2d6274cc6f1547d767542a758b501e4b5efcb9ed51ddb04b7521",
+        "mbpp/full/train/811/9304c291ed96e9f62eed86da332d0d42224ff247fde4fb27097692b75ba52c56"
+      ],
+      "step_seconds": 0.2728,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 127,
+      "epoch": 3,
+      "train_loss": 0.014324875548481941,
+      "learning_rate": 2.6292275831679764e-05,
+      "gradient_l2_norm_before_clip": 0.6784268617630005,
+      "completion_tokens": 136,
+      "examples": 2,
+      "actual_completion_tokens": 136,
+      "supervision_weight_sum": 136,
+      "example_ids": [
+        "mbpp/full/train/745/c2fa6e716b6bd9cc9fb89c4a94096ac4a9582e16e9210f4df7312c2780479bbe",
+        "mbpp/full/train/962/0286135f901a7a70f21dfc990d4de288d3a33938328dfa0c0789e8fa3d2bbf8b"
+      ],
+      "step_seconds": 0.3066,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 128,
+      "epoch": 3,
+      "train_loss": 0.05940350145101547,
+      "learning_rate": 2.5990753001202445e-05,
+      "gradient_l2_norm_before_clip": 1.275475025177002,
+      "completion_tokens": 70,
+      "examples": 2,
+      "actual_completion_tokens": 70,
+      "supervision_weight_sum": 70,
+      "example_ids": [
+        "mbpp/full/train/608/532ac53779a830fb948f7c3dd3d944001f48b9ef25a42d8786f1bbc2890ec144",
+        "mbpp/full/train/663/46a3fcee72a4f791fe02e9f9caf3c5af239174f3830b82be502938e30c68b1cd"
+      ],
+      "step_seconds": 0.3035,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 129,
+      "epoch": 3,
+      "train_loss": 0.0002205016789957881,
+      "learning_rate": 2.5689502203873672e-05,
+      "gradient_l2_norm_before_clip": 0.011634989641606808,
+      "completion_tokens": 94,
+      "examples": 2,
+      "actual_completion_tokens": 94,
+      "supervision_weight_sum": 94,
+      "example_ids": [
+        "mbpp/full/train/654/b38ba850cb94325cd1cb9f8e5f26ce7fb499bd3606ce75f85ec6dbb7cae39f71",
+        "mbpp/full/train/697/e5aa7bf9f4646848018095c3633b3f88bb4126781f29663023faa98d28a83c13"
+      ],
+      "step_seconds": 0.2814,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 130,
+      "epoch": 3,
+      "train_loss": 0.012655225582420826,
+      "learning_rate": 2.538857773842847e-05,
+      "gradient_l2_norm_before_clip": 0.5699948668479919,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/634/4b371dc137c4b2192db90346528f2bd2199e33003c8fdeebec4db0058c34df6b",
+        "mbpp/full/train/629/758cf40d28c4923ee871f339384da09a48109f9a5e8c487f3503c08f4c93f968"
+      ],
+      "step_seconds": 0.2682,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 131,
+      "epoch": 3,
+      "train_loss": 0.048508595675230026,
+      "learning_rate": 2.5088033844782426e-05,
+      "gradient_l2_norm_before_clip": 1.232133150100708,
+      "completion_tokens": 78,
+      "examples": 2,
+      "actual_completion_tokens": 78,
+      "supervision_weight_sum": 78,
+      "example_ids": [
+        "mbpp/full/train/766/93844857b0af2f574f62b33381f92335b970f10fb6b60aca7f9e40bde7c3d43a",
+        "mbpp/full/train/853/c47794c5182b66b206455c9915b41c40f92aeacb8ddaa41314cf5b55236aa30c"
+      ],
+      "step_seconds": 0.3376,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 132,
+      "epoch": 3,
+      "train_loss": 0.013242501765489578,
+      "learning_rate": 2.4787924694255237e-05,
+      "gradient_l2_norm_before_clip": 0.9772410988807678,
+      "completion_tokens": 26,
+      "examples": 1,
+      "actual_completion_tokens": 26,
+      "supervision_weight_sum": 26,
+      "example_ids": [
+        "mbpp/full/train/701/80a7a1dcbd657b5ae679130037c98d2f583c158952b7f08c5483a40a3062ec1b"
+      ],
+      "step_seconds": 0.1392,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 133,
+      "epoch": 4,
+      "train_loss": 0.02746632695198059,
+      "learning_rate": 2.4488304379806627e-05,
+      "gradient_l2_norm_before_clip": 0.8291116952896118,
+      "completion_tokens": 98,
+      "examples": 2,
+      "actual_completion_tokens": 98,
+      "supervision_weight_sum": 98,
+      "example_ids": [
+        "mbpp/full/train/697/e5aa7bf9f4646848018095c3633b3f88bb4126781f29663023faa98d28a83c13",
+        "mbpp/full/train/903/55973d96f37c068d017acbc976789aa7e361b06e72ecf604b5530f5c8fb37fc1"
+      ],
+      "step_seconds": 0.2915,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 134,
+      "epoch": 4,
+      "train_loss": 0.004160773474723101,
+      "learning_rate": 2.4189226906286388e-05,
+      "gradient_l2_norm_before_clip": 0.27254849672317505,
+      "completion_tokens": 124,
+      "examples": 2,
+      "actual_completion_tokens": 124,
+      "supervision_weight_sum": 124,
+      "example_ids": [
+        "mbpp/full/train/745/5db26bd4d7ca509c5f7d2aa9de36016901ead75a9da06e39191b8bd3261b7d5b",
+        "mbpp/full/train/853/c47794c5182b66b206455c9915b41c40f92aeacb8ddaa41314cf5b55236aa30c"
+      ],
+      "step_seconds": 0.3551,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 135,
+      "epoch": 4,
+      "train_loss": 0.00407446501776576,
+      "learning_rate": 2.3890746180700395e-05,
+      "gradient_l2_norm_before_clip": 0.23873047530651093,
+      "completion_tokens": 88,
+      "examples": 2,
+      "actual_completion_tokens": 88,
+      "supervision_weight_sum": 88,
+      "example_ids": [
+        "mbpp/full/train/695/a7b97068518f8787be2b7749a698bd68964665cac21495dd633144ecc5d16ef3",
+        "mbpp/full/train/655/3a859c11b33a9cf2f1180a769da093507093ed567f565e76bf57c7c9d3f4b3c8"
+      ],
+      "step_seconds": 0.2858,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 136,
+      "epoch": 4,
+      "train_loss": 0.028494371101260185,
+      "learning_rate": 2.359291600249407e-05,
+      "gradient_l2_norm_before_clip": 0.8987386226654053,
+      "completion_tokens": 78,
+      "examples": 2,
+      "actual_completion_tokens": 78,
+      "supervision_weight_sum": 78,
+      "example_ids": [
+        "mbpp/full/train/796/1701d2450c62d76578a7fa9dab4e09c23498c42775eece45822b967b7b979467",
+        "mbpp/full/train/766/93844857b0af2f574f62b33381f92335b970f10fb6b60aca7f9e40bde7c3d43a"
+      ],
+      "step_seconds": 0.2993,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 137,
+      "epoch": 4,
+      "train_loss": 0.010141071863472462,
+      "learning_rate": 2.3295790053855392e-05,
+      "gradient_l2_norm_before_clip": 0.4138031303882599,
+      "completion_tokens": 76,
+      "examples": 2,
+      "actual_completion_tokens": 76,
+      "supervision_weight_sum": 76,
+      "example_ids": [
+        "mbpp/full/train/717/9d75d689bcca9242304a20056a40d6ed31175a569eae19bfeece359193f31c0a",
+        "mbpp/full/train/632/e87b935d2a906ec27a6bf176083b654a51e7bcd21e9a352ab44c11958e2ca6a1"
+      ],
+      "step_seconds": 0.3512,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 138,
+      "epoch": 4,
+      "train_loss": 0.0117866899818182,
+      "learning_rate": 2.299942189003901e-05,
+      "gradient_l2_norm_before_clip": 0.6941560506820679,
+      "completion_tokens": 100,
+      "examples": 2,
+      "actual_completion_tokens": 100,
+      "supervision_weight_sum": 100,
+      "example_ids": [
+        "mbpp/full/train/654/aba3b5f15109709905fd314df7abf9e3b59309389921d505fb9d4855a23d1000",
+        "mbpp/full/train/962/6072cf9e14d44bf3761c770da2b38fa2e13881399bc40d74a8dee10af7028a70"
+      ],
+      "step_seconds": 0.2927,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 139,
+      "epoch": 4,
+      "train_loss": 0.03216388449072838,
+      "learning_rate": 2.2703864929713144e-05,
+      "gradient_l2_norm_before_clip": 1.5122119188308716,
+      "completion_tokens": 86,
+      "examples": 2,
+      "actual_completion_tokens": 86,
+      "supervision_weight_sum": 86,
+      "example_ids": [
+        "mbpp/full/train/654/b38ba850cb94325cd1cb9f8e5f26ce7fb499bd3606ce75f85ec6dbb7cae39f71",
+        "mbpp/full/train/765/0d1a98182013d38bfa255fd60261cf2b2b2405d6e95d84bf3704fb14265051da"
+      ],
+      "step_seconds": 0.2668,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 140,
+      "epoch": 4,
+      "train_loss": 0.027568070217967033,
+      "learning_rate": 2.2409172445331257e-05,
+      "gradient_l2_norm_before_clip": 0.8074362277984619,
+      "completion_tokens": 92,
+      "examples": 2,
+      "actual_completion_tokens": 92,
+      "supervision_weight_sum": 92,
+      "example_ids": [
+        "mbpp/full/train/883/cfe6dbd44be1f72448315ea36b08d8030d15ecebb8ca78b5813d52a67469d54e",
+        "mbpp/full/train/717/cd7f1e271be0845cdbfc9a8465a67a11fac3715d97494fbf4650c9ecc5bcd731"
+      ],
+      "step_seconds": 0.3582,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 141,
+      "epoch": 4,
+      "train_loss": 0.004139758180826902,
+      "learning_rate": 2.211539755352996e-05,
+      "gradient_l2_norm_before_clip": 0.18784059584140778,
+      "completion_tokens": 94,
+      "examples": 2,
+      "actual_completion_tokens": 94,
+      "supervision_weight_sum": 94,
+      "example_ids": [
+        "mbpp/full/train/754/d3da4f622746a89b80225c33a22878b99ded778c8b17d15e48b98e849e459c03",
+        "mbpp/full/train/883/85c9c5556383bba2a7d070d8d44d0387180fb8ee976b9cea806436f9343f9403"
+      ],
+      "step_seconds": 0.3308,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 142,
+      "epoch": 4,
+      "train_loss": 0.032573897391557693,
+      "learning_rate": 2.1822593205555016e-05,
+      "gradient_l2_norm_before_clip": 1.2829225063323975,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/783/1d894b53ba90cc85204eb9aa9ee1b285cc600c1f3aa668e97f8542cfaaef3498",
+        "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519"
+      ],
+      "step_seconds": 0.3869,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 143,
+      "epoch": 4,
+      "train_loss": 0.008489291183650494,
+      "learning_rate": 2.1530812177717236e-05,
+      "gradient_l2_norm_before_clip": 0.4732251465320587,
+      "completion_tokens": 48,
+      "examples": 2,
+      "actual_completion_tokens": 48,
+      "supervision_weight_sum": 48,
+      "example_ids": [
+        "mbpp/full/train/681/683e73c9b7774db26677999a4dc8f43f41bdc916ef859a4427e13628424b17f5",
+        "mbpp/full/train/700/f6896a489a1b01ad06bf34fc6a32ab3c865e7a0c495b05e8072c64ec7fd099b1"
+      ],
+      "step_seconds": 0.2666,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 144,
+      "epoch": 4,
+      "train_loss": 0.014212548732757568,
+      "learning_rate": 2.1240107061879815e-05,
+      "gradient_l2_norm_before_clip": 0.9413016438484192,
+      "completion_tokens": 64,
+      "examples": 2,
+      "actual_completion_tokens": 64,
+      "supervision_weight_sum": 64,
+      "example_ids": [
+        "mbpp/full/train/659/d9774f7d2ac283249b4d55c0ac1027d5f044de43c5813a661eddcd05be05aebd",
+        "mbpp/full/train/962/0286135f901a7a70f21dfc990d4de288d3a33938328dfa0c0789e8fa3d2bbf8b"
+      ],
+      "step_seconds": 0.3012,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 145,
+      "epoch": 4,
+      "train_loss": 0.007449377793818712,
+      "learning_rate": 2.095053025597896e-05,
+      "gradient_l2_norm_before_clip": 0.5822893977165222,
+      "completion_tokens": 134,
+      "examples": 2,
+      "actual_completion_tokens": 134,
+      "supervision_weight_sum": 134,
+      "example_ids": [
+        "mbpp/full/train/853/d0f93cbad57c63c467183e1bdc6d0df84c809ea1a31e399cabc77cb6c695bd94",
+        "mbpp/full/train/745/c2fa6e716b6bd9cc9fb89c4a94096ac4a9582e16e9210f4df7312c2780479bbe"
+      ],
+      "step_seconds": 0.3364,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 146,
+      "epoch": 4,
+      "train_loss": 0.0033175547141581774,
+      "learning_rate": 2.066213395457945e-05,
+      "gradient_l2_norm_before_clip": 0.20372696220874786,
+      "completion_tokens": 96,
+      "examples": 2,
+      "actual_completion_tokens": 96,
+      "supervision_weight_sum": 96,
+      "example_ids": [
+        "mbpp/full/train/903/0caeb3b6631aeee5d59d0bdb361d5d21ba28a5b38c2327ec3a8c2803db77ce02",
+        "mbpp/full/train/616/ccfb587a504d21b5f24f0fb8f3ba6bf40984f409d2c75c7a93851fe55b71eb73"
+      ],
+      "step_seconds": 0.2988,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 147,
+      "epoch": 4,
+      "train_loss": 0.0010449824621900916,
+      "learning_rate": 2.0374970139466877e-05,
+      "gradient_l2_norm_before_clip": 0.06100679561495781,
+      "completion_tokens": 78,
+      "examples": 2,
+      "actual_completion_tokens": 78,
+      "supervision_weight_sum": 78,
+      "example_ids": [
+        "mbpp/full/train/602/2436ec870b4bd21ac7ba56d38fbdfaecd1382f4de4f34336e778c16c056e0d67",
+        "mbpp/full/train/637/73d650d1b41f47826ddb117fd491a19a027aac5338564750897eb1b2e4e8a3ef"
+      ],
+      "step_seconds": 0.2692,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 148,
+      "epoch": 4,
+      "train_loss": 0.01678183302283287,
+      "learning_rate": 2.0089090570278213e-05,
+      "gradient_l2_norm_before_clip": 0.7058946490287781,
+      "completion_tokens": 74,
+      "examples": 2,
+      "actual_completion_tokens": 74,
+      "supervision_weight_sum": 74,
+      "example_ids": [
+        "mbpp/full/train/687/d14537985a1b2f21dc4eac79c4b9cf971fe5f9ecfe292d0a1a9e80b7ec980342",
+        "mbpp/full/train/885/7cedc1c125a4b6cea552e2f13e1dc1a361ae11e73b5bb8bb713685bb09d34cef"
+      ],
+      "step_seconds": 0.3031,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 149,
+      "epoch": 4,
+      "train_loss": 0.028720609843730927,
+      "learning_rate": 1.9804546775172457e-05,
+      "gradient_l2_norm_before_clip": 1.481486201286316,
+      "completion_tokens": 62,
+      "examples": 2,
+      "actual_completion_tokens": 62,
+      "supervision_weight_sum": 62,
+      "example_ids": [
+        "mbpp/full/train/731/14735ed4921bf3de35fa2de810898c94862b22fecbcf42649af157a62dab3ca0",
+        "mbpp/full/train/627/1e11f6b608577c0e0ec6437668909ded67000fa9ea2a848e659f954063f132fa"
+      ],
+      "step_seconds": 0.2954,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 150,
+      "epoch": 4,
+      "train_loss": 0.0659637451171875,
+      "learning_rate": 1.9521390041542946e-05,
+      "gradient_l2_norm_before_clip": 1.7220685482025146,
+      "completion_tokens": 80,
+      "examples": 2,
+      "actual_completion_tokens": 80,
+      "supervision_weight_sum": 80,
+      "example_ids": [
+        "mbpp/full/train/634/22f90bfea321c201029e053d5b08c38e05a143cf1b0cbce0663136b372c60584",
+        "mbpp/full/train/655/0e93e14933262aeea25cb8ce2cdc1c4c6254a2f61cd2342c1850bacd7aa344a6"
+      ],
+      "step_seconds": 0.2814,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 151,
+      "epoch": 4,
+      "train_loss": 0.009504182264208794,
+      "learning_rate": 1.923967140677313e-05,
+      "gradient_l2_norm_before_clip": 0.4065949618816376,
+      "completion_tokens": 84,
+      "examples": 2,
+      "actual_completion_tokens": 84,
+      "supervision_weight_sum": 84,
+      "example_ids": [
+        "mbpp/full/train/739/648e7d24ba000cbf09e16393a35bd14a22b027ba7306cc5e95bee87dd49e8123",
+        "mbpp/full/train/663/46a3fcee72a4f791fe02e9f9caf3c5af239174f3830b82be502938e30c68b1cd"
+      ],
+      "step_seconds": 0.279,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 152,
+      "epoch": 4,
+      "train_loss": 0.001445185742340982,
+      "learning_rate": 1.8959441649037335e-05,
+      "gradient_l2_norm_before_clip": 0.1223069578409195,
+      "completion_tokens": 62,
+      "examples": 2,
+      "actual_completion_tokens": 62,
+      "supervision_weight_sum": 62,
+      "example_ids": [
+        "mbpp/full/train/716/963da05e6af4a27225ef5cb6a5a694a529db9727c4be6f08cd14fdda90508a12",
+        "mbpp/full/train/811/9304c291ed96e9f62eed86da332d0d42224ff247fde4fb27097692b75ba52c56"
+      ],
+      "step_seconds": 0.2372,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 153,
+      "epoch": 4,
+      "train_loss": 0.029242103919386864,
+      "learning_rate": 1.868075127814832e-05,
+      "gradient_l2_norm_before_clip": 1.0718878507614136,
+      "completion_tokens": 74,
+      "examples": 2,
+      "actual_completion_tokens": 74,
+      "supervision_weight_sum": 74,
+      "example_ids": [
+        "mbpp/full/train/681/347e092af20aea5b8cb11f162fe553bf26047be58593555623870e3955327c85",
+        "mbpp/full/train/766/07a75021e6fa9d4d6313a22aab21c748c930224053feecf541a3419e42cd12af"
+      ],
+      "step_seconds": 0.3047,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 154,
+      "epoch": 4,
+      "train_loss": 0.024555610492825508,
+      "learning_rate": 1.8403650526453143e-05,
+      "gradient_l2_norm_before_clip": 1.0705636739730835,
+      "completion_tokens": 66,
+      "examples": 2,
+      "actual_completion_tokens": 66,
+      "supervision_weight_sum": 66,
+      "example_ids": [
+        "mbpp/full/train/685/b73956d3d3f3d85f13818583f79149e6225204f2fa71185911da3a72fb220c56",
+        "mbpp/full/train/656/15fdd3e6177d4ceda50764b86fffd2eab242651d0ce021814892692b70b2be95"
+      ],
+      "step_seconds": 0.3065,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 155,
+      "epoch": 4,
+      "train_loss": 0.026120152324438095,
+      "learning_rate": 1.812818933977912e-05,
+      "gradient_l2_norm_before_clip": 1.0618656873703003,
+      "completion_tokens": 56,
+      "examples": 2,
+      "actual_completion_tokens": 56,
+      "supervision_weight_sum": 56,
+      "example_ids": [
+        "mbpp/full/train/636/0f15db9717ee214f75ccbd1b86ffb8ca4c129c603f6c8434d4338963150da663",
+        "mbpp/full/train/700/2c327181c66aecf86a8976fbe57bd2e9191a014f582de3bf43d55d377ec91a1c"
+      ],
+      "step_seconds": 0.2668,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 156,
+      "epoch": 4,
+      "train_loss": 0.03287111967802048,
+      "learning_rate": 1.785441736843128e-05,
+      "gradient_l2_norm_before_clip": 1.4808669090270996,
+      "completion_tokens": 60,
+      "examples": 2,
+      "actual_completion_tokens": 60,
+      "supervision_weight_sum": 60,
+      "example_ids": [
+        "mbpp/full/train/633/07719636b8a4fe3d2bf97590c7f02b3f40b7877bf604aaca122e64a64f46910f",
+        "mbpp/full/train/783/25aaaf157c6ac45efc7101ae5b5008d5ecb3bba2a10a4052d88c3a92f440b32d"
+      ],
+      "step_seconds": 0.3651,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 157,
+      "epoch": 4,
+      "train_loss": 0.0005386396660469472,
+      "learning_rate": 1.7582383958243314e-05,
+      "gradient_l2_norm_before_clip": 0.03502513840794563,
+      "completion_tokens": 87,
+      "examples": 2,
+      "actual_completion_tokens": 87,
+      "supervision_weight_sum": 87,
+      "example_ids": [
+        "mbpp/full/train/610/8eddb93b40918e33d09626c9f8400b8bd0f3cd84c403b36697923ea4e7a5d3dd",
+        "mbpp/full/train/641/004612cd48b5446719033419ef08ef6bbfc0c450b8b40d7d694a574aafaec824"
+      ],
+      "step_seconds": 0.2676,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 158,
+      "epoch": 4,
+      "train_loss": 0.0011185884941369295,
+      "learning_rate": 1.7312138141683164e-05,
+      "gradient_l2_norm_before_clip": 0.07295074313879013,
+      "completion_tokens": 80,
+      "examples": 2,
+      "actual_completion_tokens": 80,
+      "supervision_weight_sum": 80,
+      "example_ids": [
+        "mbpp/full/train/615/2508dc50aa18c7c9ceab94077178501eec0cbe4f75dd51576d07027fdb089288",
+        "mbpp/full/train/716/878f638e856d41e2787c8bb8f1bddb84ea3b4212667e88fa4b9eea7fc101267c"
+      ],
+      "step_seconds": 0.2714,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 159,
+      "epoch": 4,
+      "train_loss": 0.0010448056273162365,
+      "learning_rate": 1.704372862901521e-05,
+      "gradient_l2_norm_before_clip": 0.05837452411651611,
+      "completion_tokens": 86,
+      "examples": 2,
+      "actual_completion_tokens": 86,
+      "supervision_weight_sum": 86,
+      "example_ids": [
+        "mbpp/full/train/687/71b24e57cf0f15de3e30640b2ab23bafdc3f78b712d93dcc8157cb254a485d8d",
+        "mbpp/full/train/697/395a83bc4f94d36d789d241670a4536d277daef44ba610907c8b0c130d81ca4b"
+      ],
+      "step_seconds": 0.3057,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 160,
+      "epoch": 4,
+      "train_loss": 0.003929639235138893,
+      "learning_rate": 1.6777203799520573e-05,
+      "gradient_l2_norm_before_clip": 0.2539622485637665,
+      "completion_tokens": 118,
+      "examples": 2,
+      "actual_completion_tokens": 118,
+      "supervision_weight_sum": 118,
+      "example_ids": [
+        "mbpp/full/train/634/4b371dc137c4b2192db90346528f2bd2199e33003c8fdeebec4db0058c34df6b",
+        "mbpp/full/train/630/5f5a1bc48a33dfcfb1ebdf2801cd21de294a613f38b18f84f431b5b35d904dae"
+      ],
+      "step_seconds": 0.3322,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 161,
+      "epoch": 4,
+      "train_loss": 0.05871208757162094,
+      "learning_rate": 1.6512611692777008e-05,
+      "gradient_l2_norm_before_clip": 2.07235050201416,
+      "completion_tokens": 46,
+      "examples": 2,
+      "actual_completion_tokens": 46,
+      "supervision_weight_sum": 46,
+      "example_ids": [
+        "mbpp/full/train/633/f5d69b29e194be125f14bf7a0b12afd1325d74904052602070785e4dc11fa5b6",
+        "mbpp/full/train/626/322b0158e762c10f9c68ef823e109ff1ba0b94df3fe1d16fe61764e3949a6c7d"
+      ],
+      "step_seconds": 0.2611,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 162,
+      "epoch": 4,
+      "train_loss": 0.02167295664548874,
+      "learning_rate": 1.6250000000000005e-05,
+      "gradient_l2_norm_before_clip": 0.9706761240959167,
+      "completion_tokens": 70,
+      "examples": 2,
+      "actual_completion_tokens": 70,
+      "supervision_weight_sum": 70,
+      "example_ids": [
+        "mbpp/full/train/768/0e149f33a10df21a91710c4695465eb8fa7ded233c4c86f9288448e90e6f116b",
+        "mbpp/full/train/718/c40c34e044a55b51dcca54b687f4f3608071e41024cf0ba74a18442ad437f368"
+      ],
+      "step_seconds": 0.2632,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 163,
+      "epoch": 4,
+      "train_loss": 0.006625284440815449,
+      "learning_rate": 1.598941605544678e-05,
+      "gradient_l2_norm_before_clip": 0.3600175678730011,
+      "completion_tokens": 70,
+      "examples": 2,
+      "actual_completion_tokens": 70,
+      "supervision_weight_sum": 70,
+      "example_ids": [
+        "mbpp/full/train/608/532ac53779a830fb948f7c3dd3d944001f48b9ef25a42d8786f1bbc2890ec144",
+        "mbpp/full/train/686/1036ad941156c9681e1e3c242b5b9bc97ccff4591b41fc0646518d94117ccbff"
+      ],
+      "step_seconds": 0.3222,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 164,
+      "epoch": 4,
+      "train_loss": 0.001352596329525113,
+      "learning_rate": 1.5730906827884506e-05,
+      "gradient_l2_norm_before_clip": 0.10830481350421906,
+      "completion_tokens": 60,
+      "examples": 2,
+      "actual_completion_tokens": 60,
+      "supervision_weight_sum": 60,
+      "example_ids": [
+        "mbpp/full/train/731/07ebeb0326a0846ab526cad68a378c7759e94af1e5c30c6539dc49341c764e78",
+        "mbpp/full/train/701/80a7a1dcbd657b5ae679130037c98d2f583c158952b7f08c5483a40a3062ec1b"
+      ],
+      "step_seconds": 0.2816,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 165,
+      "epoch": 4,
+      "train_loss": 0.010284454561769962,
+      "learning_rate": 1.5474518912124476e-05,
+      "gradient_l2_norm_before_clip": 0.8384553790092468,
+      "completion_tokens": 62,
+      "examples": 2,
+      "actual_completion_tokens": 62,
+      "supervision_weight_sum": 62,
+      "example_ids": [
+        "mbpp/full/train/768/1ba4929629acba6e6bf44b27734a99987d48269f7aa40bba0ca273afe7f6b8f7",
+        "mbpp/full/train/709/0a5ab0fbecf82a985ed75dc1bf20ea53ef99825ec7e270c8bb44f6bd92319fd3"
+      ],
+      "step_seconds": 0.3241,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 166,
+      "epoch": 4,
+      "train_loss": 0.026922889053821564,
+      "learning_rate": 1.5220298520623646e-05,
+      "gradient_l2_norm_before_clip": 0.9065603613853455,
+      "completion_tokens": 92,
+      "examples": 2,
+      "actual_completion_tokens": 92,
+      "supervision_weight_sum": 92,
+      "example_ids": [
+        "mbpp/full/train/641/82d75044b22abc0f111bea3a880590ded847803555e6256a31b567e938218f80",
+        "mbpp/full/train/632/c2ca15dc8a2fa74984158b65ae13f21016da9c972fd6370a4e9b5746e84cee5d"
+      ],
+      "step_seconds": 0.2889,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 167,
+      "epoch": 4,
+      "train_loss": 0.009438022039830685,
+      "learning_rate": 1.4968291475155121e-05,
+      "gradient_l2_norm_before_clip": 0.3836151659488678,
+      "completion_tokens": 120,
+      "examples": 2,
+      "actual_completion_tokens": 120,
+      "supervision_weight_sum": 120,
+      "example_ids": [
+        "mbpp/full/train/796/9d533e9b535ceabf1f4115f76363c5056ed1192bce23fea613d97ccc74447c2a",
+        "mbpp/full/train/630/af20a23ecce28fc33284f63c749de7b70f10858ef75a078d1220d645cb0924ad"
+      ],
+      "step_seconds": 0.3332,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 168,
+      "epoch": 4,
+      "train_loss": 0.010594869032502174,
+      "learning_rate": 1.4718543198548998e-05,
+      "gradient_l2_norm_before_clip": 1.0113946199417114,
+      "completion_tokens": 80,
+      "examples": 2,
+      "actual_completion_tokens": 80,
+      "supervision_weight_sum": 80,
+      "example_ids": [
+        "mbpp/full/train/625/87493cfd3ff83e7578c09f13e342bee1260898b5d95fe49846346b939abf195b",
+        "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce"
+      ],
+      "step_seconds": 0.2754,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 169,
+      "epoch": 4,
+      "train_loss": 0.006677068304270506,
+      "learning_rate": 1.4471098706505227e-05,
+      "gradient_l2_norm_before_clip": 0.49504539370536804,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/664/695f4d97fb3a6c6e996f94720203c6b7bb7ab6c9e052d57b4e077955ceb77ce4",
+        "mbpp/full/train/629/6c3cb73956e773236f3d2b4b4c2aeeeb331712b01441bae5289ed2ba8d216550"
+      ],
+      "step_seconds": 0.2739,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 170,
+      "epoch": 4,
+      "train_loss": 0.04026906564831734,
+      "learning_rate": 1.4226002599479743e-05,
+      "gradient_l2_norm_before_clip": 1.1033152341842651,
+      "completion_tokens": 68,
+      "examples": 2,
+      "actual_completion_tokens": 68,
+      "supervision_weight_sum": 68,
+      "example_ids": [
+        "mbpp/full/train/663/fa9a6df10c412e97107d0a68bbb001615bad68826e713656a0d07322ab4370b7",
+        "mbpp/full/train/629/758cf40d28c4923ee871f339384da09a48109f9a5e8c487f3503c08f4c93f968"
+      ],
+      "step_seconds": 0.2916,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 171,
+      "epoch": 4,
+      "train_loss": 0.0008172427769750357,
+      "learning_rate": 1.3983299054645471e-05,
+      "gradient_l2_norm_before_clip": 0.05642225593328476,
+      "completion_tokens": 102,
+      "examples": 2,
+      "actual_completion_tokens": 102,
+      "supervision_weight_sum": 102,
+      "example_ids": [
+        "mbpp/full/train/602/ae0ac38a227a2d6274cc6f1547d767542a758b501e4b5efcb9ed51ddb04b7521",
+        "mbpp/full/train/739/123b932833e53400fbe64b1d96cfeaec1ab08e98d09c874308d52e06a2c8e3d7"
+      ],
+      "step_seconds": 0.2732,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 172,
+      "epoch": 4,
+      "train_loss": 0.04605553299188614,
+      "learning_rate": 1.3743031817929724e-05,
+      "gradient_l2_norm_before_clip": 2.2251079082489014,
+      "completion_tokens": 66,
+      "examples": 2,
+      "actual_completion_tokens": 66,
+      "supervision_weight_sum": 66,
+      "example_ids": [
+        "mbpp/full/train/625/32dd2dbe1b43906184ad51d7127b11c2386e0eab93124033c912e7759e09c90c",
+        "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61"
+      ],
+      "step_seconds": 0.2921,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 173,
+      "epoch": 4,
+      "train_loss": 0.03722253441810608,
+      "learning_rate": 1.3505244196129164e-05,
+      "gradient_l2_norm_before_clip": 2.089683771133423,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/685/abd8b7598989dd5156366985d58d4e18886158dfa6931fcf9951331f0a10560b",
+        "mbpp/full/train/664/73a4db5b60f0e1e108985a29ea37b49c8afa3609e2378c96c13ab58c4604cd1a"
+      ],
+      "step_seconds": 0.3202,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 174,
+      "epoch": 4,
+      "train_loss": 0.0047214580699801445,
+      "learning_rate": 1.3269979049104014e-05,
+      "gradient_l2_norm_before_clip": 0.2953139841556549,
+      "completion_tokens": 52,
+      "examples": 2,
+      "actual_completion_tokens": 52,
+      "supervision_weight_sum": 52,
+      "example_ids": [
+        "mbpp/full/train/626/650dfbc7ffbc5d6b52c2f0fcbbaf0ee5d51f0373816235d070271080b4bfade4",
+        "mbpp/full/train/656/13eb84131137e7dcfb56e9352024bbb68839b53ac73ad0519f44bc0119ed3be8"
+      ],
+      "step_seconds": 0.2587,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 175,
+      "epoch": 4,
+      "train_loss": 0.02219923585653305,
+      "learning_rate": 1.3037278782052863e-05,
+      "gradient_l2_norm_before_clip": 1.2634847164154053,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/765/376564c410714785996d0795e598ba4b835a45cc932b977c0376265c8f526525",
+        "mbpp/full/train/701/2d50a52cb420662e15c4bde7808d415400e7320782b6c56b336d804f507951ea"
+      ],
+      "step_seconds": 0.2676,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 176,
+      "epoch": 4,
+      "train_loss": 0.0010937282349914312,
+      "learning_rate": 1.2807185337869343e-05,
+      "gradient_l2_norm_before_clip": 0.06451797485351562,
+      "completion_tokens": 28,
+      "examples": 1,
+      "actual_completion_tokens": 28,
+      "supervision_weight_sum": 28,
+      "example_ids": [
+        "mbpp/full/train/659/244914f9f5b7029bc99660acbebabdaff9b2d568b2e863f0eb2d1c9859481c6c"
+      ],
+      "step_seconds": 0.1686,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 177,
+      "epoch": 5,
+      "train_loss": 0.002006517257541418,
+      "learning_rate": 1.2579740189582112e-05,
+      "gradient_l2_norm_before_clip": 0.1288648545742035,
+      "completion_tokens": 142,
+      "examples": 2,
+      "actual_completion_tokens": 142,
+      "supervision_weight_sum": 142,
+      "example_ids": [
+        "mbpp/full/train/602/ae0ac38a227a2d6274cc6f1547d767542a758b501e4b5efcb9ed51ddb04b7521",
+        "mbpp/full/train/630/5f5a1bc48a33dfcfb1ebdf2801cd21de294a613f38b18f84f431b5b35d904dae"
+      ],
+      "step_seconds": 0.3423,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 178,
+      "epoch": 5,
+      "train_loss": 0.002597554586827755,
+      "learning_rate": 1.2354984332879668e-05,
+      "gradient_l2_norm_before_clip": 0.25216320157051086,
+      "completion_tokens": 60,
+      "examples": 2,
+      "actual_completion_tokens": 60,
+      "supervision_weight_sum": 60,
+      "example_ids": [
+        "mbpp/full/train/903/0caeb3b6631aeee5d59d0bdb361d5d21ba28a5b38c2327ec3a8c2803db77ce02",
+        "mbpp/full/train/731/14735ed4921bf3de35fa2de810898c94862b22fecbcf42649af157a62dab3ca0"
+      ],
+      "step_seconds": 0.2808,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 179,
+      "epoch": 5,
+      "train_loss": 0.022053798660635948,
+      "learning_rate": 1.2132958278721064e-05,
+      "gradient_l2_norm_before_clip": 1.8720147609710693,
+      "completion_tokens": 48,
+      "examples": 2,
+      "actual_completion_tokens": 48,
+      "supervision_weight_sum": 48,
+      "example_ids": [
+        "mbpp/full/train/685/abd8b7598989dd5156366985d58d4e18886158dfa6931fcf9951331f0a10560b",
+        "mbpp/full/train/796/1701d2450c62d76578a7fa9dab4e09c23498c42775eece45822b967b7b979467"
+      ],
+      "step_seconds": 0.2983,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 180,
+      "epoch": 5,
+      "train_loss": 0.0003530602843966335,
+      "learning_rate": 1.1913702046034016e-05,
+      "gradient_l2_norm_before_clip": 0.0312630757689476,
+      "completion_tokens": 76,
+      "examples": 2,
+      "actual_completion_tokens": 76,
+      "supervision_weight_sum": 76,
+      "example_ids": [
+        "mbpp/full/train/602/2436ec870b4bd21ac7ba56d38fbdfaecd1382f4de4f34336e778c16c056e0d67",
+        "mbpp/full/train/716/878f638e856d41e2787c8bb8f1bddb84ea3b4212667e88fa4b9eea7fc101267c"
+      ],
+      "step_seconds": 0.245,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 181,
+      "epoch": 5,
+      "train_loss": 0.011333104223012924,
+      "learning_rate": 1.1697255154501756e-05,
+      "gradient_l2_norm_before_clip": 0.8858783841133118,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/633/f5d69b29e194be125f14bf7a0b12afd1325d74904052602070785e4dc11fa5b6",
+        "mbpp/full/train/629/6c3cb73956e773236f3d2b4b4c2aeeeb331712b01441bae5289ed2ba8d216550"
+      ],
+      "step_seconds": 0.267,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 182,
+      "epoch": 5,
+      "train_loss": 0.03539523482322693,
+      "learning_rate": 1.1483656617439842e-05,
+      "gradient_l2_norm_before_clip": 0.9950779676437378,
+      "completion_tokens": 74,
+      "examples": 2,
+      "actual_completion_tokens": 74,
+      "supervision_weight_sum": 74,
+      "example_ids": [
+        "mbpp/full/train/655/0e93e14933262aeea25cb8ce2cdc1c4c6254a2f61cd2342c1850bacd7aa344a6",
+        "mbpp/full/train/731/07ebeb0326a0846ab526cad68a378c7759e94af1e5c30c6539dc49341c764e78"
+      ],
+      "step_seconds": 0.2681,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 183,
+      "epoch": 5,
+      "train_loss": 0.020599596202373505,
+      "learning_rate": 1.1272944934764177e-05,
+      "gradient_l2_norm_before_clip": 1.0833101272583008,
+      "completion_tokens": 66,
+      "examples": 2,
+      "actual_completion_tokens": 66,
+      "supervision_weight_sum": 66,
+      "example_ids": [
+        "mbpp/full/train/634/22f90bfea321c201029e053d5b08c38e05a143cf1b0cbce0663136b372c60584",
+        "mbpp/full/train/627/f877e9d7536b66bdb26aa67e5327fda0daef622940ec5ec60608b486038b7519"
+      ],
+      "step_seconds": 0.3027,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 184,
+      "epoch": 5,
+      "train_loss": 0.01486265379935503,
+      "learning_rate": 1.1065158086051684e-05,
+      "gradient_l2_norm_before_clip": 1.0868346691131592,
+      "completion_tokens": 74,
+      "examples": 2,
+      "actual_completion_tokens": 74,
+      "supervision_weight_sum": 74,
+      "example_ids": [
+        "mbpp/full/train/768/1ba4929629acba6e6bf44b27734a99987d48269f7aa40bba0ca273afe7f6b8f7",
+        "mbpp/full/train/765/0d1a98182013d38bfa255fd60261cf2b2b2405d6e95d84bf3704fb14265051da"
+      ],
+      "step_seconds": 0.2631,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 185,
+      "epoch": 5,
+      "train_loss": 0.007263905368745327,
+      "learning_rate": 1.086033352369467e-05,
+      "gradient_l2_norm_before_clip": 0.37941205501556396,
+      "completion_tokens": 74,
+      "examples": 2,
+      "actual_completion_tokens": 74,
+      "supervision_weight_sum": 74,
+      "example_ids": [
+        "mbpp/full/train/885/7cedc1c125a4b6cea552e2f13e1dc1a361ae11e73b5bb8bb713685bb09d34cef",
+        "mbpp/full/train/659/d9774f7d2ac283249b4d55c0ac1027d5f044de43c5813a661eddcd05be05aebd"
+      ],
+      "step_seconds": 0.3308,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 186,
+      "epoch": 5,
+      "train_loss": 0.012352385558187962,
+      "learning_rate": 1.0658508166150224e-05,
+      "gradient_l2_norm_before_clip": 0.6941896677017212,
+      "completion_tokens": 82,
+      "examples": 2,
+      "actual_completion_tokens": 82,
+      "supervision_weight_sum": 82,
+      "example_ids": [
+        "mbpp/full/train/766/93844857b0af2f574f62b33381f92335b970f10fb6b60aca7f9e40bde7c3d43a",
+        "mbpp/full/train/716/963da05e6af4a27225ef5cb6a5a694a529db9727c4be6f08cd14fdda90508a12"
+      ],
+      "step_seconds": 0.2761,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 187,
+      "epoch": 5,
+      "train_loss": 0.01646321825683117,
+      "learning_rate": 1.0459718391285954e-05,
+      "gradient_l2_norm_before_clip": 1.0268422365188599,
+      "completion_tokens": 62,
+      "examples": 2,
+      "actual_completion_tokens": 62,
+      "supervision_weight_sum": 62,
+      "example_ids": [
+        "mbpp/full/train/608/6f4646b061095f4ffd10e7d621b10cfc2c448005ec5b9758434deee650e73f61",
+        "mbpp/full/train/626/650dfbc7ffbc5d6b52c2f0fcbbaf0ee5d51f0373816235d070271080b4bfade4"
+      ],
+      "step_seconds": 0.2933,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 188,
+      "epoch": 5,
+      "train_loss": 0.0038337192963808775,
+      "learning_rate": 1.0264000029822999e-05,
+      "gradient_l2_norm_before_clip": 0.2041185051202774,
+      "completion_tokens": 74,
+      "examples": 2,
+      "actual_completion_tokens": 74,
+      "supervision_weight_sum": 74,
+      "example_ids": [
+        "mbpp/full/train/718/c40c34e044a55b51dcca54b687f4f3608071e41024cf0ba74a18442ad437f368",
+        "mbpp/full/train/709/0a5ab0fbecf82a985ed75dc1bf20ea53ef99825ec7e270c8bb44f6bd92319fd3"
+      ],
+      "step_seconds": 0.327,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 189,
+      "epoch": 5,
+      "train_loss": 0.018968291580677032,
+      "learning_rate": 1.0071388358877775e-05,
+      "gradient_l2_norm_before_clip": 0.6718129515647888,
+      "completion_tokens": 92,
+      "examples": 2,
+      "actual_completion_tokens": 92,
+      "supervision_weight_sum": 92,
+      "example_ids": [
+        "mbpp/full/train/663/fa9a6df10c412e97107d0a68bbb001615bad68826e713656a0d07322ab4370b7",
+        "mbpp/full/train/697/e5aa7bf9f4646848018095c3633b3f88bb4126781f29663023faa98d28a83c13"
+      ],
+      "step_seconds": 0.3064,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 190,
+      "epoch": 5,
+      "train_loss": 0.0100685004144907,
+      "learning_rate": 9.881918095603501e-06,
+      "gradient_l2_norm_before_clip": 0.5380783081054688,
+      "completion_tokens": 68,
+      "examples": 2,
+      "actual_completion_tokens": 68,
+      "supervision_weight_sum": 68,
+      "example_ids": [
+        "mbpp/full/train/656/15fdd3e6177d4ceda50764b86fffd2eab242651d0ce021814892692b70b2be95",
+        "mbpp/full/train/701/80a7a1dcbd657b5ae679130037c98d2f583c158952b7f08c5483a40a3062ec1b"
+      ],
+      "step_seconds": 0.2813,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 191,
+      "epoch": 5,
+      "train_loss": 0.0028056404553353786,
+      "learning_rate": 9.695623390932612e-06,
+      "gradient_l2_norm_before_clip": 0.2082313597202301,
+      "completion_tokens": 110,
+      "examples": 2,
+      "actual_completion_tokens": 110,
+      "supervision_weight_sum": 110,
+      "example_ids": [
+        "mbpp/full/train/632/e87b935d2a906ec27a6bf176083b654a51e7bcd21e9a352ab44c11958e2ca6a1",
+        "mbpp/full/train/883/85c9c5556383bba2a7d070d8d44d0387180fb8ee976b9cea806436f9343f9403"
+      ],
+      "step_seconds": 0.3221,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 192,
+      "epoch": 5,
+      "train_loss": 0.013673217967152596,
+      "learning_rate": 9.51253782342123e-06,
+      "gradient_l2_norm_before_clip": 0.8103974461555481,
+      "completion_tokens": 71,
+      "examples": 2,
+      "actual_completion_tokens": 71,
+      "supervision_weight_sum": 71,
+      "example_ids": [
+        "mbpp/full/train/641/004612cd48b5446719033419ef08ef6bbfc0c450b8b40d7d694a574aafaec824",
+        "mbpp/full/train/627/1e11f6b608577c0e0ec6437668909ded67000fa9ea2a848e659f954063f132fa"
+      ],
+      "step_seconds": 0.2872,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 193,
+      "epoch": 5,
+      "train_loss": 0.01730136200785637,
+      "learning_rate": 9.332694393196846e-06,
+      "gradient_l2_norm_before_clip": 1.2859455347061157,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/681/683e73c9b7774db26677999a4dc8f43f41bdc916ef859a4427e13628424b17f5",
+        "mbpp/full/train/768/0e149f33a10df21a91710c4695465eb8fa7ded233c4c86f9288448e90e6f116b"
+      ],
+      "step_seconds": 0.2684,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 194,
+      "epoch": 5,
+      "train_loss": 0.014050514437258244,
+      "learning_rate": 9.156125516010256e-06,
+      "gradient_l2_norm_before_clip": 1.2195501327514648,
+      "completion_tokens": 62,
+      "examples": 2,
+      "actual_completion_tokens": 62,
+      "supervision_weight_sum": 62,
+      "example_ids": [
+        "mbpp/full/train/636/0f15db9717ee214f75ccbd1b86ffb8ca4c129c603f6c8434d4338963150da663",
+        "mbpp/full/train/962/0286135f901a7a70f21dfc990d4de288d3a33938328dfa0c0789e8fa3d2bbf8b"
+      ],
+      "step_seconds": 0.2757,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 195,
+      "epoch": 5,
+      "train_loss": 0.013702997006475925,
+      "learning_rate": 8.982863017392733e-06,
+      "gradient_l2_norm_before_clip": 0.7810816168785095,
+      "completion_tokens": 60,
+      "examples": 2,
+      "actual_completion_tokens": 60,
+      "supervision_weight_sum": 60,
+      "example_ids": [
+        "mbpp/full/train/637/73d650d1b41f47826ddb117fd491a19a027aac5338564750897eb1b2e4e8a3ef",
+        "mbpp/full/train/717/9d75d689bcca9242304a20056a40d6ed31175a569eae19bfeece359193f31c0a"
+      ],
+      "step_seconds": 0.3273,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 196,
+      "epoch": 5,
+      "train_loss": 0.008152114227414131,
+      "learning_rate": 8.812938126919738e-06,
+      "gradient_l2_norm_before_clip": 0.60908442735672,
+      "completion_tokens": 90,
+      "examples": 2,
+      "actual_completion_tokens": 90,
+      "supervision_weight_sum": 90,
+      "example_ids": [
+        "mbpp/full/train/697/395a83bc4f94d36d789d241670a4536d277daef44ba610907c8b0c130d81ca4b",
+        "mbpp/full/train/783/1d894b53ba90cc85204eb9aa9ee1b285cc600c1f3aa668e97f8542cfaaef3498"
+      ],
+      "step_seconds": 0.3971,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 197,
+      "epoch": 5,
+      "train_loss": 0.024292616173624992,
+      "learning_rate": 8.646381472581927e-06,
+      "gradient_l2_norm_before_clip": 1.1985870599746704,
+      "completion_tokens": 52,
+      "examples": 2,
+      "actual_completion_tokens": 52,
+      "supervision_weight_sum": 52,
+      "example_ids": [
+        "mbpp/full/train/717/cd7f1e271be0845cdbfc9a8465a67a11fac3715d97494fbf4650c9ecc5bcd731",
+        "mbpp/full/train/634/4b371dc137c4b2192db90346528f2bd2199e33003c8fdeebec4db0058c34df6b"
+      ],
+      "step_seconds": 0.3259,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 198,
+      "epoch": 5,
+      "train_loss": 0.004148090723901987,
+      "learning_rate": 8.483223075264622e-06,
+      "gradient_l2_norm_before_clip": 0.2559067904949188,
+      "completion_tokens": 68,
+      "examples": 2,
+      "actual_completion_tokens": 68,
+      "supervision_weight_sum": 68,
+      "example_ids": [
+        "mbpp/full/train/664/73a4db5b60f0e1e108985a29ea37b49c8afa3609e2378c96c13ab58c4604cd1a",
+        "mbpp/full/train/811/9304c291ed96e9f62eed86da332d0d42224ff247fde4fb27097692b75ba52c56"
+      ],
+      "step_seconds": 0.2847,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 199,
+      "epoch": 5,
+      "train_loss": 0.005352579988539219,
+      "learning_rate": 8.323492343336747e-06,
+      "gradient_l2_norm_before_clip": 0.5939749479293823,
+      "completion_tokens": 92,
+      "examples": 2,
+      "actual_completion_tokens": 92,
+      "supervision_weight_sum": 92,
+      "example_ids": [
+        "mbpp/full/train/765/376564c410714785996d0795e598ba4b835a45cc932b977c0376265c8f526525",
+        "mbpp/full/train/883/cfe6dbd44be1f72448315ea36b08d8030d15ecebb8ca78b5813d52a67469d54e"
+      ],
+      "step_seconds": 0.2961,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 200,
+      "epoch": 5,
+      "train_loss": 0.0010187923908233643,
+      "learning_rate": 8.167218067350122e-06,
+      "gradient_l2_norm_before_clip": 0.055500518530607224,
+      "completion_tokens": 64,
+      "examples": 2,
+      "actual_completion_tokens": 64,
+      "supervision_weight_sum": 64,
+      "example_ids": [
+        "mbpp/full/train/687/d14537985a1b2f21dc4eac79c4b9cf971fe5f9ecfe292d0a1a9e80b7ec980342",
+        "mbpp/full/train/654/b38ba850cb94325cd1cb9f8e5f26ce7fb499bd3606ce75f85ec6dbb7cae39f71"
+      ],
+      "step_seconds": 0.2662,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 201,
+      "epoch": 5,
+      "train_loss": 0.004186827689409256,
+      "learning_rate": 8.01442841485013e-06,
+      "gradient_l2_norm_before_clip": 0.24748754501342773,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/656/13eb84131137e7dcfb56e9352024bbb68839b53ac73ad0519f44bc0119ed3be8",
+        "mbpp/full/train/633/07719636b8a4fe3d2bf97590c7f02b3f40b7877bf604aaca122e64a64f46910f"
+      ],
+      "step_seconds": 0.275,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 202,
+      "epoch": 5,
+      "train_loss": 0.0004197120724711567,
+      "learning_rate": 7.865150925298678e-06,
+      "gradient_l2_norm_before_clip": 0.023981839418411255,
+      "completion_tokens": 80,
+      "examples": 2,
+      "actual_completion_tokens": 80,
+      "supervision_weight_sum": 80,
+      "example_ids": [
+        "mbpp/full/train/629/758cf40d28c4923ee871f339384da09a48109f9a5e8c487f3503c08f4c93f968",
+        "mbpp/full/train/641/82d75044b22abc0f111bea3a880590ded847803555e6256a31b567e938218f80"
+      ],
+      "step_seconds": 0.2687,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 203,
+      "epoch": 5,
+      "train_loss": 0.0022962887305766344,
+      "learning_rate": 7.719412505110375e-06,
+      "gradient_l2_norm_before_clip": 0.20730184018611908,
+      "completion_tokens": 96,
+      "examples": 2,
+      "actual_completion_tokens": 96,
+      "supervision_weight_sum": 96,
+      "example_ids": [
+        "mbpp/full/train/616/ccfb587a504d21b5f24f0fb8f3ba6bf40984f409d2c75c7a93851fe55b71eb73",
+        "mbpp/full/train/664/695f4d97fb3a6c6e996f94720203c6b7bb7ab6c9e052d57b4e077955ceb77ce4"
+      ],
+      "step_seconds": 0.3066,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 204,
+      "epoch": 5,
+      "train_loss": 0.001112970756366849,
+      "learning_rate": 7.57723942280278e-06,
+      "gradient_l2_norm_before_clip": 0.11374460160732269,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/659/244914f9f5b7029bc99660acbebabdaff9b2d568b2e863f0eb2d1c9859481c6c",
+        "mbpp/full/train/686/1036ad941156c9681e1e3c242b5b9bc97ccff4591b41fc0646518d94117ccbff"
+      ],
+      "step_seconds": 0.3222,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 205,
+      "epoch": 5,
+      "train_loss": 0.002454127185046673,
+      "learning_rate": 7.438657304261687e-06,
+      "gradient_l2_norm_before_clip": 0.1867140531539917,
+      "completion_tokens": 118,
+      "examples": 2,
+      "actual_completion_tokens": 118,
+      "supervision_weight_sum": 118,
+      "example_ids": [
+        "mbpp/full/train/695/a7b97068518f8787be2b7749a698bd68964665cac21495dd633144ecc5d16ef3",
+        "mbpp/full/train/739/648e7d24ba000cbf09e16393a35bd14a22b027ba7306cc5e95bee87dd49e8123"
+      ],
+      "step_seconds": 0.2931,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 206,
+      "epoch": 5,
+      "train_loss": 0.021141869947314262,
+      "learning_rate": 7.30369112812219e-06,
+      "gradient_l2_norm_before_clip": 1.204344391822815,
+      "completion_tokens": 56,
+      "examples": 2,
+      "actual_completion_tokens": 56,
+      "supervision_weight_sum": 56,
+      "example_ids": [
+        "mbpp/full/train/783/25aaaf157c6ac45efc7101ae5b5008d5ecb3bba2a10a4052d88c3a92f440b32d",
+        "mbpp/full/train/701/2d50a52cb420662e15c4bde7808d415400e7320782b6c56b336d804f507951ea"
+      ],
+      "step_seconds": 0.3777,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 207,
+      "epoch": 5,
+      "train_loss": 0.01148223876953125,
+      "learning_rate": 7.172365221266403e-06,
+      "gradient_l2_norm_before_clip": 1.0304818153381348,
+      "completion_tokens": 88,
+      "examples": 2,
+      "actual_completion_tokens": 88,
+      "supervision_weight_sum": 88,
+      "example_ids": [
+        "mbpp/full/train/962/6072cf9e14d44bf3761c770da2b38fa2e13881399bc40d74a8dee10af7028a70",
+        "mbpp/full/train/655/3a859c11b33a9cf2f1180a769da093507093ed567f565e76bf57c7c9d3f4b3c8"
+      ],
+      "step_seconds": 0.2961,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 208,
+      "epoch": 5,
+      "train_loss": 0.005420790985226631,
+      "learning_rate": 7.0447032544387154e-06,
+      "gradient_l2_norm_before_clip": 0.3901746869087219,
+      "completion_tokens": 54,
+      "examples": 2,
+      "actual_completion_tokens": 54,
+      "supervision_weight_sum": 54,
+      "example_ids": [
+        "mbpp/full/train/796/9d533e9b535ceabf1f4115f76363c5056ed1192bce23fea613d97ccc74447c2a",
+        "mbpp/full/train/687/71b24e57cf0f15de3e30640b2ab23bafdc3f78b712d93dcc8157cb254a485d8d"
+      ],
+      "step_seconds": 0.2751,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 209,
+      "epoch": 5,
+      "train_loss": 0.0014477265067398548,
+      "learning_rate": 6.920728237979274e-06,
+      "gradient_l2_norm_before_clip": 0.12014712393283844,
+      "completion_tokens": 78,
+      "examples": 2,
+      "actual_completion_tokens": 78,
+      "supervision_weight_sum": 78,
+      "example_ids": [
+        "mbpp/full/train/739/123b932833e53400fbe64b1d96cfeaec1ab08e98d09c874308d52e06a2c8e3d7",
+        "mbpp/full/train/700/f6896a489a1b01ad06bf34fc6a32ab3c865e7a0c495b05e8072c64ec7fd099b1"
+      ],
+      "step_seconds": 0.2798,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 210,
+      "epoch": 5,
+      "train_loss": 0.07100237905979156,
+      "learning_rate": 6.800462517676456e-06,
+      "gradient_l2_norm_before_clip": 3.0252697467803955,
+      "completion_tokens": 46,
+      "examples": 2,
+      "actual_completion_tokens": 46,
+      "supervision_weight_sum": 46,
+      "example_ids": [
+        "mbpp/full/train/626/322b0158e762c10f9c68ef823e109ff1ba0b94df3fe1d16fe61764e3949a6c7d",
+        "mbpp/full/train/685/b73956d3d3f3d85f13818583f79149e6225204f2fa71185911da3a72fb220c56"
+      ],
+      "step_seconds": 0.2941,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 211,
+      "epoch": 5,
+      "train_loss": 0.009947270154953003,
+      "learning_rate": 6.683927770739222e-06,
+      "gradient_l2_norm_before_clip": 0.5582879781723022,
+      "completion_tokens": 64,
+      "examples": 2,
+      "actual_completion_tokens": 64,
+      "supervision_weight_sum": 64,
+      "example_ids": [
+        "mbpp/full/train/853/d0f93cbad57c63c467183e1bdc6d0df84c809ea1a31e399cabc77cb6c695bd94",
+        "mbpp/full/train/663/46a3fcee72a4f791fe02e9f9caf3c5af239174f3830b82be502938e30c68b1cd"
+      ],
+      "step_seconds": 0.3212,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 212,
+      "epoch": 5,
+      "train_loss": 0.0032508987933397293,
+      "learning_rate": 6.571145001889892e-06,
+      "gradient_l2_norm_before_clip": 0.1553821712732315,
+      "completion_tokens": 194,
+      "examples": 2,
+      "actual_completion_tokens": 194,
+      "supervision_weight_sum": 194,
+      "example_ids": [
+        "mbpp/full/train/630/af20a23ecce28fc33284f63c749de7b70f10858ef75a078d1220d645cb0924ad",
+        "mbpp/full/train/745/5db26bd4d7ca509c5f7d2aa9de36016901ead75a9da06e39191b8bd3261b7d5b"
+      ],
+      "step_seconds": 0.4064,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 213,
+      "epoch": 5,
+      "train_loss": 0.0020593598019331694,
+      "learning_rate": 6.46213453957817e-06,
+      "gradient_l2_norm_before_clip": 0.14021918177604675,
+      "completion_tokens": 86,
+      "examples": 2,
+      "actual_completion_tokens": 86,
+      "supervision_weight_sum": 86,
+      "example_ids": [
+        "mbpp/full/train/615/2508dc50aa18c7c9ceab94077178501eec0cbe4f75dd51576d07027fdb089288",
+        "mbpp/full/train/681/347e092af20aea5b8cb11f162fe553bf26047be58593555623870e3955327c85"
+      ],
+      "step_seconds": 0.3064,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 214,
+      "epoch": 5,
+      "train_loss": 0.014532284811139107,
+      "learning_rate": 6.356916032317063e-06,
+      "gradient_l2_norm_before_clip": 0.9057180285453796,
+      "completion_tokens": 78,
+      "examples": 2,
+      "actual_completion_tokens": 78,
+      "supervision_weight_sum": 78,
+      "example_ids": [
+        "mbpp/full/train/625/87493cfd3ff83e7578c09f13e342bee1260898b5d95fe49846346b939abf195b",
+        "mbpp/full/train/608/532ac53779a830fb948f7c3dd3d944001f48b9ef25a42d8786f1bbc2890ec144"
+      ],
+      "step_seconds": 0.3,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 215,
+      "epoch": 5,
+      "train_loss": 0.014236520044505596,
+      "learning_rate": 6.255508445141349e-06,
+      "gradient_l2_norm_before_clip": 0.8288775682449341,
+      "completion_tokens": 82,
+      "examples": 2,
+      "actual_completion_tokens": 82,
+      "supervision_weight_sum": 82,
+      "example_ids": [
+        "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce",
+        "mbpp/full/train/766/07a75021e6fa9d4d6313a22aab21c748c930224053feecf541a3419e42cd12af"
+      ],
+      "step_seconds": 0.3055,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 216,
+      "epoch": 5,
+      "train_loss": 0.027046624571084976,
+      "learning_rate": 6.157930056189228e-06,
+      "gradient_l2_norm_before_clip": 1.0711132287979126,
+      "completion_tokens": 86,
+      "examples": 2,
+      "actual_completion_tokens": 86,
+      "supervision_weight_sum": 86,
+      "example_ids": [
+        "mbpp/full/train/903/55973d96f37c068d017acbc976789aa7e361b06e72ecf604b5530f5c8fb37fc1",
+        "mbpp/full/train/632/c2ca15dc8a2fa74984158b65ae13f21016da9c972fd6370a4e9b5746e84cee5d"
+      ],
+      "step_seconds": 0.2992,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 217,
+      "epoch": 5,
+      "train_loss": 0.0004520416259765625,
+      "learning_rate": 6.064198453407796e-06,
+      "gradient_l2_norm_before_clip": 0.0728072002530098,
+      "completion_tokens": 60,
+      "examples": 2,
+      "actual_completion_tokens": 60,
+      "supervision_weight_sum": 60,
+      "example_ids": [
+        "mbpp/full/train/853/c47794c5182b66b206455c9915b41c40f92aeacb8ddaa41314cf5b55236aa30c",
+        "mbpp/full/train/654/aba3b5f15109709905fd314df7abf9e3b59309389921d505fb9d4855a23d1000"
+      ],
+      "step_seconds": 0.297,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 218,
+      "epoch": 5,
+      "train_loss": 0.0014528128085657954,
+      "learning_rate": 5.974330531382935e-06,
+      "gradient_l2_norm_before_clip": 0.08331369608640671,
+      "completion_tokens": 130,
+      "examples": 2,
+      "actual_completion_tokens": 130,
+      "supervision_weight_sum": 130,
+      "example_ids": [
+        "mbpp/full/train/745/c2fa6e716b6bd9cc9fb89c4a94096ac4a9582e16e9210f4df7312c2780479bbe",
+        "mbpp/full/train/754/d3da4f622746a89b80225c33a22878b99ded778c8b17d15e48b98e849e459c03"
+      ],
+      "step_seconds": 0.3391,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 219,
+      "epoch": 5,
+      "train_loss": 0.004841115791350603,
+      "learning_rate": 5.888342488294125e-06,
+      "gradient_l2_norm_before_clip": 0.322380393743515,
+      "completion_tokens": 72,
+      "examples": 2,
+      "actual_completion_tokens": 72,
+      "supervision_weight_sum": 72,
+      "example_ids": [
+        "mbpp/full/train/610/8eddb93b40918e33d09626c9f8400b8bd0f3cd84c403b36697923ea4e7a5d3dd",
+        "mbpp/full/train/700/2c327181c66aecf86a8976fbe57bd2e9191a014f582de3bf43d55d377ec91a1c"
+      ],
+      "step_seconds": 0.286,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 220,
+      "epoch": 5,
+      "train_loss": 0.04047572612762451,
+      "learning_rate": 5.806249822994849e-06,
+      "gradient_l2_norm_before_clip": 3.6434147357940674,
+      "completion_tokens": 32,
+      "examples": 1,
+      "actual_completion_tokens": 32,
+      "supervision_weight_sum": 32,
+      "example_ids": [
+        "mbpp/full/train/625/32dd2dbe1b43906184ad51d7127b11c2386e0eab93124033c912e7759e09c90c"
+      ],
+      "step_seconds": 0.1348,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 221,
+      "epoch": 6,
+      "train_loss": 0.0002031413750955835,
+      "learning_rate": 5.728067332218994e-06,
+      "gradient_l2_norm_before_clip": 0.011917060241103172,
+      "completion_tokens": 109,
+      "examples": 2,
+      "actual_completion_tokens": 109,
+      "supervision_weight_sum": 109,
+      "example_ids": [
+        "mbpp/full/train/641/004612cd48b5446719033419ef08ef6bbfc0c450b8b40d7d694a574aafaec824",
+        "mbpp/full/train/883/85c9c5556383bba2a7d070d8d44d0387180fb8ee976b9cea806436f9343f9403"
+      ],
+      "step_seconds": 0.2991,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 222,
+      "epoch": 6,
+      "train_loss": 0.0038394927978515625,
+      "learning_rate": 5.65380910791383e-06,
+      "gradient_l2_norm_before_clip": 0.2360759973526001,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/754/d3da4f622746a89b80225c33a22878b99ded778c8b17d15e48b98e849e459c03",
+        "mbpp/full/train/626/650dfbc7ffbc5d6b52c2f0fcbbaf0ee5d51f0373816235d070271080b4bfade4"
+      ],
+      "step_seconds": 0.2997,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 223,
+      "epoch": 6,
+      "train_loss": 0.00010791984823299572,
+      "learning_rate": 5.583488534700022e-06,
+      "gradient_l2_norm_before_clip": 0.006089779082685709,
+      "completion_tokens": 74,
+      "examples": 2,
+      "actual_completion_tokens": 74,
+      "supervision_weight_sum": 74,
+      "example_ids": [
+        "mbpp/full/train/716/878f638e856d41e2787c8bb8f1bddb84ea3b4212667e88fa4b9eea7fc101267c",
+        "mbpp/full/train/641/82d75044b22abc0f111bea3a880590ded847803555e6256a31b567e938218f80"
+      ],
+      "step_seconds": 0.2403,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 224,
+      "epoch": 6,
+      "train_loss": 0.0025422326289117336,
+      "learning_rate": 5.517118287459118e-06,
+      "gradient_l2_norm_before_clip": 0.24934114515781403,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/853/c47794c5182b66b206455c9915b41c40f92aeacb8ddaa41314cf5b55236aa30c",
+        "mbpp/full/train/853/d0f93cbad57c63c467183e1bdc6d0df84c809ea1a31e399cabc77cb6c695bd94"
+      ],
+      "step_seconds": 0.3466,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 225,
+      "epoch": 6,
+      "train_loss": 0.0076769692823290825,
+      "learning_rate": 5.454710329048978e-06,
+      "gradient_l2_norm_before_clip": 0.5773254632949829,
+      "completion_tokens": 70,
+      "examples": 2,
+      "actual_completion_tokens": 70,
+      "supervision_weight_sum": 70,
+      "example_ids": [
+        "mbpp/full/train/632/e87b935d2a906ec27a6bf176083b654a51e7bcd21e9a352ab44c11958e2ca6a1",
+        "mbpp/full/train/768/1ba4929629acba6e6bf44b27734a99987d48269f7aa40bba0ca273afe7f6b8f7"
+      ],
+      "step_seconds": 0.2944,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 226,
+      "epoch": 6,
+      "train_loss": 0.004411755129694939,
+      "learning_rate": 5.3962759081475436e-06,
+      "gradient_l2_norm_before_clip": 0.5307049751281738,
+      "completion_tokens": 66,
+      "examples": 2,
+      "actual_completion_tokens": 66,
+      "supervision_weight_sum": 66,
+      "example_ids": [
+        "mbpp/full/train/633/f5d69b29e194be125f14bf7a0b12afd1325d74904052602070785e4dc11fa5b6",
+        "mbpp/full/train/610/ce2708f73430600ad905b4a1146de1602e95b110b4248ab88a83df0558baf9ce"
+      ],
+      "step_seconds": 0.2753,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 227,
+      "epoch": 6,
+      "train_loss": 0.015683820471167564,
+      "learning_rate": 5.341825557225321e-06,
+      "gradient_l2_norm_before_clip": 0.9822891354560852,
+      "completion_tokens": 62,
+      "examples": 2,
+      "actual_completion_tokens": 62,
+      "supervision_weight_sum": 62,
+      "example_ids": [
+        "mbpp/full/train/700/2c327181c66aecf86a8976fbe57bd2e9191a014f582de3bf43d55d377ec91a1c",
+        "mbpp/full/train/783/1d894b53ba90cc85204eb9aa9ee1b285cc600c1f3aa668e97f8542cfaaef3498"
+      ],
+      "step_seconds": 0.3717,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 228,
+      "epoch": 6,
+      "train_loss": 0.03346922993659973,
+      "learning_rate": 5.291369090646961e-06,
+      "gradient_l2_norm_before_clip": 1.3400179147720337,
+      "completion_tokens": 66,
+      "examples": 2,
+      "actual_completion_tokens": 66,
+      "supervision_weight_sum": 66,
+      "example_ids": [
+        "mbpp/full/train/783/25aaaf157c6ac45efc7101ae5b5008d5ecb3bba2a10a4052d88c3a92f440b32d",
+        "mbpp/full/train/655/0e93e14933262aeea25cb8ce2cdc1c4c6254a2f61cd2342c1850bacd7aa344a6"
+      ],
+      "step_seconds": 0.3612,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 229,
+      "epoch": 6,
+      "train_loss": 0.010954453609883785,
+      "learning_rate": 5.244915602902289e-06,
+      "gradient_l2_norm_before_clip": 0.6959803104400635,
+      "completion_tokens": 104,
+      "examples": 2,
+      "actual_completion_tokens": 104,
+      "supervision_weight_sum": 104,
+      "example_ids": [
+        "mbpp/full/train/695/a7b97068518f8787be2b7749a698bd68964665cac21495dd633144ecc5d16ef3",
+        "mbpp/full/train/766/07a75021e6fa9d4d6313a22aab21c748c930224053feecf541a3419e42cd12af"
+      ],
+      "step_seconds": 0.3283,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 230,
+      "epoch": 6,
+      "train_loss": 0.007030717097222805,
+      "learning_rate": 5.20247346696706e-06,
+      "gradient_l2_norm_before_clip": 0.8828961253166199,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/765/376564c410714785996d0795e598ba4b835a45cc932b977c0376265c8f526525",
+        "mbpp/full/train/637/73d650d1b41f47826ddb117fd491a19a027aac5338564750897eb1b2e4e8a3ef"
+      ],
+      "step_seconds": 0.2732,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 231,
+      "epoch": 6,
+      "train_loss": 0.004999937489628792,
+      "learning_rate": 5.164050332793787e-06,
+      "gradient_l2_norm_before_clip": 0.23010988533496857,
+      "completion_tokens": 140,
+      "examples": 2,
+      "actual_completion_tokens": 140,
+      "supervision_weight_sum": 140,
+      "example_ids": [
+        "mbpp/full/train/885/7cedc1c125a4b6cea552e2f13e1dc1a361ae11e73b5bb8bb713685bb09d34cef",
+        "mbpp/full/train/630/af20a23ecce28fc33284f63c749de7b70f10858ef75a078d1220d645cb0924ad"
+      ],
+      "step_seconds": 0.3721,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 232,
+      "epoch": 6,
+      "train_loss": 0.009978569112718105,
+      "learning_rate": 5.129653125932873e-06,
+      "gradient_l2_norm_before_clip": 0.9285166263580322,
+      "completion_tokens": 104,
+      "examples": 2,
+      "actual_completion_tokens": 104,
+      "supervision_weight_sum": 104,
+      "example_ids": [
+        "mbpp/full/train/616/ccfb587a504d21b5f24f0fb8f3ba6bf40984f409d2c75c7a93851fe55b71eb73",
+        "mbpp/full/train/625/32dd2dbe1b43906184ad51d7127b11c2386e0eab93124033c912e7759e09c90c"
+      ],
+      "step_seconds": 0.3002,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 233,
+      "epoch": 6,
+      "train_loss": 0.013812737539410591,
+      "learning_rate": 5.099288046284329e-06,
+      "gradient_l2_norm_before_clip": 0.7891844511032104,
+      "completion_tokens": 122,
+      "examples": 2,
+      "actual_completion_tokens": 122,
+      "supervision_weight_sum": 122,
+      "example_ids": [
+        "mbpp/full/train/745/c2fa6e716b6bd9cc9fb89c4a94096ac4a9582e16e9210f4df7312c2780479bbe",
+        "mbpp/full/train/626/322b0158e762c10f9c68ef823e109ff1ba0b94df3fe1d16fe61764e3949a6c7d"
+      ],
+      "step_seconds": 0.2988,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 234,
+      "epoch": 6,
+      "train_loss": 0.022518645972013474,
+      "learning_rate": 5.072960566980277e-06,
+      "gradient_l2_norm_before_clip": 1.0132999420166016,
+      "completion_tokens": 86,
+      "examples": 2,
+      "actual_completion_tokens": 86,
+      "supervision_weight_sum": 86,
+      "example_ids": [
+        "mbpp/full/train/632/c2ca15dc8a2fa74984158b65ae13f21016da9c972fd6370a4e9b5746e84cee5d",
+        "mbpp/full/train/903/55973d96f37c068d017acbc976789aa7e361b06e72ecf604b5530f5c8fb37fc1"
+      ],
+      "step_seconds": 0.3025,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 235,
+      "epoch": 6,
+      "train_loss": 0.009064002893865108,
+      "learning_rate": 5.050675433398435e-06,
+      "gradient_l2_norm_before_clip": 0.8605509400367737,
+      "completion_tokens": 88,
+      "examples": 2,
+      "actual_completion_tokens": 88,
+      "supervision_weight_sum": 88,
+      "example_ids": [
+        "mbpp/full/train/664/695f4d97fb3a6c6e996f94720203c6b7bb7ab6c9e052d57b4e077955ceb77ce4",
+        "mbpp/full/train/962/6072cf9e14d44bf3761c770da2b38fa2e13881399bc40d74a8dee10af7028a70"
+      ],
+      "step_seconds": 0.306,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 236,
+      "epoch": 6,
+      "train_loss": 0.0005571431247517467,
+      "learning_rate": 5.032436662306811e-06,
+      "gradient_l2_norm_before_clip": 0.06725933402776718,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/681/683e73c9b7774db26677999a4dc8f43f41bdc916ef859a4427e13628424b17f5",
+        "mbpp/full/train/731/07ebeb0326a0846ab526cad68a378c7759e94af1e5c30c6539dc49341c764e78"
+      ],
+      "step_seconds": 0.2754,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 237,
+      "epoch": 6,
+      "train_loss": 0.011904798448085785,
+      "learning_rate": 5.018247541139684e-06,
+      "gradient_l2_norm_before_clip": 1.2313491106033325,
+      "completion_tokens": 70,
+      "examples": 2,
+      "actual_completion_tokens": 70,
+      "supervision_weight_sum": 70,
+      "example_ids": [
+        "mbpp/full/train/811/9304c291ed96e9f62eed86da332d0d42224ff247fde4fb27097692b75ba52c56",
+        "mbpp/full/train/962/0286135f901a7a70f21dfc990d4de288d3a33938328dfa0c0789e8fa3d2bbf8b"
+      ],
+      "step_seconds": 0.2749,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 238,
+      "epoch": 6,
+      "train_loss": 0.018789192661643028,
+      "learning_rate": 5.00811062740508e-06,
+      "gradient_l2_norm_before_clip": 1.672243595123291,
+      "completion_tokens": 58,
+      "examples": 2,
+      "actual_completion_tokens": 58,
+      "supervision_weight_sum": 58,
+      "example_ids": [
+        "mbpp/full/train/629/758cf40d28c4923ee871f339384da09a48109f9a5e8c487f3503c08f4c93f968",
+        "mbpp/full/train/685/b73956d3d3f3d85f13818583f79149e6225204f2fa71185911da3a72fb220c56"
+      ],
+      "step_seconds": 0.3002,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 239,
+      "epoch": 6,
+      "train_loss": 0.001193359261378646,
+      "learning_rate": 5.002027748223778e-06,
+      "gradient_l2_norm_before_clip": 0.0937107652425766,
+      "completion_tokens": 122,
+      "examples": 2,
+      "actual_completion_tokens": 122,
+      "supervision_weight_sum": 122,
+      "example_ids": [
+        "mbpp/full/train/630/5f5a1bc48a33dfcfb1ebdf2801cd21de294a613f38b18f84f431b5b35d904dae",
+        "mbpp/full/train/659/244914f9f5b7029bc99660acbebabdaff9b2d568b2e863f0eb2d1c9859481c6c"
+      ],
+      "step_seconds": 0.3798,
+      "peak_mlx_memory_bytes": 2542450208
+    },
+    {
+      "step": 240,
+      "epoch": 6,
+      "train_loss": 0.0073262848891317844,
+      "learning_rate": 5e-06,
+      "gradient_l2_norm_before_clip": 0.6743289828300476,
+      "completion_tokens": 60,
+      "examples": 2,
+      "actual_completion_tokens": 60,
+      "supervision_weight_sum": 60,
+      "example_ids": [
+        "mbpp/full/train/768/0e149f33a10df21a91710c4695465eb8fa7ded233c4c86f9288448e90e6f116b",
+        "mbpp/full/train/636/0f15db9717ee214f75ccbd1b86ffb8ca4c129c603f6c8434d4338963150da663"
+      ],
+      "step_seconds": 0.2709,
+      "peak_mlx_memory_bytes": 2542450208
+    }
+  ],
+  "checkpoint_selection": "final fixed-budget checkpoint, selected before training; no generation-based checkpoint search",
+  "quality_claim": "Loss changes are diagnostic; compare independently generated repairs with the frozen development baseline.",
+  "adapter_sha256": "c202dc70daa9183afe3ec14916ca83b1f1e7c51704d52117f5cae12f96253f5e",
+  "adapter_bytes": 5281601,
+  "final_reload_probe_loss_error": 0.0
+}

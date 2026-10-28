@@ -1,0 +1,34 @@
+{
+  "representative_seed": 42,
+  "seed_results": {
+    "42": {
+      "adapter_path": "adapters/edit_sft_coverage_C_42",
+      "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+      "training_protocol_sha256": "4c3cea52143cf76390de4ead6ad868f84400eb906c2cabc8c2eb809b48ac2bf2",
+      "development_passed": [
+        17,
+        13
+      ]
+    },
+    "7": {
+      "adapter_path": "adapters/edit_sft_selected_7",
+      "adapter_sha256": "b7717d8c65d25f323a6528446ae12bc5c0bddd36d6b33f86df8f5cb449b970e6",
+      "training_protocol_sha256": "664a6d5f7082b410eb3a07e7de439428d51dfb53807717536102e8f71da4524a",
+      "development_passed": [
+        16,
+        14
+      ]
+    },
+    "2026": {
+      "adapter_path": "adapters/edit_sft_selected_2026",
+      "adapter_sha256": "b0da447a41631f246894f9ea7f0bf535789c2841f56a265fa7243d1c1f951f77",
+      "training_protocol_sha256": "9a3442c532d2b2c2487a268bf90e8ece808446d1577292d1f74eb0f42fdbc5cb",
+      "development_passed": [
+        15,
+        14
+      ]
+    }
+  },
+  "external_data_sha256": "ef1a2737fec32e83635855386d498f25db9bd1a44d1e57d432ce3b98ac3a6998",
+  "external_outputs_read": false
+}

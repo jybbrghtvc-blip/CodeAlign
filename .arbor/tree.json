@@ -1,0 +1,135 @@
+{
+  "_counter": 7,
+  "root": "n0",
+  "nodes": {
+    "n0": {
+      "id": "n0",
+      "parent": null,
+      "depth": 0,
+      "status": "root",
+      "hypothesis": "Improve code repair SFT with controlled minimal-edit supervision and independently frozen external evaluation",
+      "insight": "[from n2] Output-contract matched baselines are essential: a large improvement over a weak edit-format baseline can coexist with inferior absolute repair accuracy.\n[from n6] Preserving base behavior and matching training budgets matter; do not select on training loss after near-perfect fitting.\n[from n4] Training-data correctness and coverage must be audited separately from volume; more eligible examples are not automatically better supervision.",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "",
+        "branch_ref": null
+      },
+      "created_at": 1793166064,
+      "updated_at": 1793168509
+    },
+    "n1": {
+      "id": "n1",
+      "parent": "n0",
+      "depth": 1,
+      "status": "pending",
+      "hypothesis": "Full-module repair supervision wastes capacity on unchanged code and permits collateral rewrites; local edit supervision improves transfer",
+      "insight": "[from n2] Output-contract matched baselines are essential: a large improvement over a weak edit-format baseline can coexist with inferior absolute repair accuracy.",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "",
+        "branch_ref": null
+      },
+      "created_at": 1793166064,
+      "updated_at": 1793166952
+    },
+    "n2": {
+      "id": "n2",
+      "parent": "n1",
+      "depth": 2,
+      "status": "pruned",
+      "hypothesis": "Train exact Search/Replace JSON targets with uniform completion loss on the identical 87 examples and 240 optimizer updates",
+      "insight": "Learning JSON format helps its weak matched baseline, but copying exact old spans creates new failure modes; local editing is not sufficient evidence of superior repair.",
+      "metadata": {
+        "dev_score": 47.5,
+        "test_score": null,
+        "result": "Exact-edit SFT: pilot9/20 confirmation10/20; same-contract base5/20+7/20. Uniform-module SFT16/20+12/20 versus module-base14/20+10/20. JSON edit remains much worse than full-module alternative.",
+        "branch_ref": "codex/sft-exact-edit-core",
+        "prune_reason": "19/40 development successes trails module-SFT28/40 and module-base24/40; keep negative result, do not spend external test on it"
+      },
+      "created_at": 1793166064,
+      "updated_at": 1793166952
+    },
+    "n3": {
+      "id": "n3",
+      "parent": "n0",
+      "depth": 1,
+      "status": "pending",
+      "hypothesis": "49 unique training tasks constrain transfer; independently reviewed task diversity improves uniform-loss full-module SFT at matched update budget",
+      "insight": "[from n4] Training-data correctness and coverage must be audited separately from volume; more eligible examples are not automatically better supervision.",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "",
+        "branch_ref": null
+      },
+      "created_at": 1793166835,
+      "updated_at": 1793168509
+    },
+    "n4": {
+      "id": "n4",
+      "parent": "n3",
+      "depth": 2,
+      "status": "executed",
+      "hypothesis": "Review the fixed first80 unused training-source tasks, add validated mutations, compare against old87 examples at480 updates without touching external test",
+      "insight": "Limited reviewed task expansion adds one development success over equal480-step control; evidence is small and needs independent transfer, not a scaling law.",
+      "metadata": {
+        "dev_score": 75.0,
+        "test_score": null,
+        "result": "C expands source task pool under unchanged arithmetic mutation family:60tasks107examples at480steps,17/20+13/20 vsA49tasks87examples16/20+13/20 andbase14/20+10/20",
+        "branch_ref": "/Users/jybbrightvc/workplace/intern/adapters/edit_sft_coverage_C_42"
+      },
+      "created_at": 1793166835,
+      "updated_at": 1793168509
+    },
+    "n5": {
+      "id": "n5",
+      "parent": "n0",
+      "depth": 1,
+      "status": "pending",
+      "hypothesis": "Rapid memorization with rising dev CE suggests excessive parameter drift; lower learning rate can preserve base repair ability",
+      "insight": "[from n6] Preserving base behavior and matching training budgets matter; do not select on training loss after near-perfect fitting.",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "",
+        "branch_ref": null
+      },
+      "created_at": 1793167318,
+      "updated_at": 1793167755
+    },
+    "n6": {
+      "id": "n6",
+      "parent": "n5",
+      "depth": 2,
+      "status": "executed",
+      "hypothesis": "Lower peakLR from5e-5 to1e-5, keeping same87examples/240updates/fullmodule uniform loss and final checkpoint",
+      "insight": "Lower learning rate achieves the same observed development count with half the updates; reduced CE does not by itself prove external transfer.",
+      "metadata": {
+        "dev_score": 72.5,
+        "test_score": null,
+        "result": "LowerLR1e-5 uniform-module final240:16/20 pilot13/20 confirmation, same29/40 as originalLR480 and+5 vsbase24/40",
+        "branch_ref": "/Users/jybbrightvc/workplace/intern/adapters/edit_sft_v1_lowlr_42"
+      },
+      "created_at": 1793167318,
+      "updated_at": 1793167755
+    },
+    "n7": {
+      "id": "n7",
+      "parent": "n3",
+      "depth": 2,
+      "status": "executed",
+      "hypothesis": "New task coverage is bottlenecked by numeric-only corruptions; broaden defect APIs in a frozen2x2 task/defect-coverage comparison at480 updates",
+      "insight": "API/controlflow mutants unlock more source tasks but do not improve this development score. Four-arm bundlecomparison doesnotisolateindependenttaskcount fromdefectcoverage.",
+      "metadata": {
+        "dev_score": 72.5,
+        "test_score": null,
+        "result": "B49tasks127examples29/40; correctedD81tasks184examples29/40; both480updates. Broader mutationcoverage doesnotoutperformC30/40.",
+        "branch_ref": "/Users/jybbrightvc/workplace/intern/adapters/edit_sft_coverage_D_42"
+      },
+      "created_at": 1793167755,
+      "updated_at": 1793168509
+    }
+  }
+}

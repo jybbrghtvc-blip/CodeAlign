@@ -1,0 +1,33 @@
+{
+  "purpose": "Frozen2x2 coverage factor C matched480 updates",
+  "model_source": "configs/model_smoke.json",
+  "data_dir": "data/coverage_sft_v1/C",
+  "dev_dir": "data/edit_dev/pilot/module",
+  "baseline_report": "outputs/edit_v1_pilot_module_base/report.json",
+  "seed": 42,
+  "epochs": 12,
+  "micro_batch_size": 1,
+  "gradient_accumulation_steps": 2,
+  "learning_rate": 5e-05,
+  "warmup_steps": 5,
+  "end_learning_rate_ratio": 0.1,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0,
+  "max_gradient_norm": 1.0,
+  "max_seq_length": 1024,
+  "num_layers": 4,
+  "lora_parameters": {
+    "rank": 8,
+    "scale": 16.0,
+    "dropout": 0.0
+  },
+  "memory_limit_gib": 8,
+  "checkpoint_every_steps": 60,
+  "report_every_steps": 20,
+  "checkpoint_selection": "final fixed-budget checkpoint, selected before training; no generation-based checkpoint search",
+  "repair_token_weight": 1,
+  "completion_format": "python_fence",
+  "max_optimizer_steps": 480,
+  "source_layout": "verbatim",
+  "response_mode": "module"
+}

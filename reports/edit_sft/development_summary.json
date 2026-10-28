@@ -1,0 +1,348 @@
+{
+  "development_tasks": 40,
+  "base_module_successes": 24,
+  "candidates": {
+    "module240": {
+      "config_path": "configs/edit_sft_v1_module_42.json",
+      "adapter_path": "adapters/edit_sft_v1_module_42",
+      "training_protocol_sha256": "d336c265fc0630dafdb0a5957a11c1f1866e59e1c834d0547e63ed1cbb23a932",
+      "adapter_sha256": "84c6236fb068b4fe331e9b8da3a6f1fdb3788bc65dba1b22009391d0e5ff564a",
+      "training_tasks": 49,
+      "training_examples": 87,
+      "updates": 240,
+      "learning_rate": 5e-05,
+      "actual_supervised_tokens": 30898,
+      "example_exposures": 475,
+      "splits": {
+        "pilot": {
+          "baseline_passed": 14,
+          "candidate_passed": 16,
+          "improved_task_ids": [
+            "mbpp/full/train/706",
+            "mbpp/full/train/741",
+            "mbpp/full/train/760"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/691"
+          ],
+          "unchanged_task_count": 16,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 10,
+          "candidate_passed": 12,
+          "improved_task_ids": [
+            "mbpp/full/train/849",
+            "mbpp/full/train/861",
+            "mbpp/full/train/964"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/751"
+          ],
+          "unchanged_task_count": 16,
+          "total_tasks": 20
+        }
+      },
+      "development_successes": 28,
+      "evaluation_report_sha256": {
+        "outputs/edit_v1_pilot_module_sft42": "9eb0b53ab9cbe5203cea2d54bc34d59e6f7d8262e994977eb2e80e3c8ae861b9",
+        "outputs/edit_v1_confirmation_module_sft42": "c82e35f7ad16b0614b91a2358833bf42be2590ba789071ef3a4f1e1af7605118"
+      }
+    },
+    "lowlr240": {
+      "config_path": "configs/edit_sft_v1_lowlr_42.json",
+      "adapter_path": "adapters/edit_sft_v1_lowlr_42",
+      "training_protocol_sha256": "0c75f42bf3d3a4e0ca3b79507c10d7c2ce7f5c2d4e0519d0ca3ac23137c83671",
+      "adapter_sha256": "094f64451ae4f4b7abd5fe46e2e6a437f7938aafc6671d0aaf2d603b85550bca",
+      "training_tasks": 49,
+      "training_examples": 87,
+      "updates": 240,
+      "learning_rate": 1e-05,
+      "actual_supervised_tokens": 30898,
+      "example_exposures": 475,
+      "splits": {
+        "pilot": {
+          "baseline_passed": 14,
+          "candidate_passed": 16,
+          "improved_task_ids": [
+            "mbpp/full/train/706",
+            "mbpp/full/train/707",
+            "mbpp/full/train/741",
+            "mbpp/full/train/760"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/691",
+            "mbpp/full/train/711"
+          ],
+          "unchanged_task_count": 14,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 10,
+          "candidate_passed": 13,
+          "improved_task_ids": [
+            "mbpp/full/train/849",
+            "mbpp/full/train/861",
+            "mbpp/full/train/964",
+            "mbpp/full/train/921"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/751"
+          ],
+          "unchanged_task_count": 15,
+          "total_tasks": 20
+        }
+      },
+      "development_successes": 29,
+      "evaluation_report_sha256": {
+        "outputs/edit_v1_pilot_lowlr_42": "33c1ae797da4864c6ac38e5772eb7b022101a57d4b8a3244bc6f45e60f0c39fa",
+        "outputs/edit_v1_confirmation_lowlr_42": "b09d8f04cd86c369b41339998a63946a1c0d7698d8db17bb8701b81c9333ff21"
+      }
+    },
+    "A_old480": {
+      "config_path": "configs/edit_sft_v2_old87_42.json",
+      "adapter_path": "adapters/edit_sft_v2_old87_42",
+      "training_protocol_sha256": "d8834a74e98a76361f750766a849935fd7f3db62110af62d949d682bf2c9cd8a",
+      "adapter_sha256": "1325d3753c589316e9cc8c3ef434897e9436da65b1f2b30d890a77db106eab40",
+      "training_tasks": 49,
+      "training_examples": 87,
+      "updates": 480,
+      "learning_rate": 5e-05,
+      "actual_supervised_tokens": 61607,
+      "example_exposures": 950,
+      "splits": {
+        "pilot": {
+          "baseline_passed": 14,
+          "candidate_passed": 16,
+          "improved_task_ids": [
+            "mbpp/full/train/706",
+            "mbpp/full/train/741",
+            "mbpp/full/train/760"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/691"
+          ],
+          "unchanged_task_count": 16,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 10,
+          "candidate_passed": 13,
+          "improved_task_ids": [
+            "mbpp/full/train/849",
+            "mbpp/full/train/861",
+            "mbpp/full/train/964",
+            "mbpp/full/train/921"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/751"
+          ],
+          "unchanged_task_count": 15,
+          "total_tasks": 20
+        }
+      },
+      "development_successes": 29,
+      "evaluation_report_sha256": {
+        "outputs/edit_v2_pilot_old87_42": "12cb5267eab63101cf1b2ce72eb8c0cff4af1b6399c5f9b9bc868aaf329a8984",
+        "outputs/edit_v2_confirmation_old87_42": "897ade45839df09514850a173883a4b0a82c26b2213e6399bd64883318dfb3c1"
+      }
+    },
+    "B_coverage480": {
+      "config_path": "configs/edit_sft_coverage_B_42.json",
+      "adapter_path": "adapters/edit_sft_coverage_B_42",
+      "training_protocol_sha256": "6dad7f51c0116d7883b18cea0318d55e518f3140163100c5262c8146c7222f23",
+      "adapter_sha256": "4f7309cda2969bddd045bbb026e07c01aff24eb16409c22bc50df66644755886",
+      "training_tasks": 49,
+      "training_examples": 127,
+      "updates": 480,
+      "learning_rate": 5e-05,
+      "actual_supervised_tokens": 66039,
+      "example_exposures": 953,
+      "splits": {
+        "pilot": {
+          "baseline_passed": 14,
+          "candidate_passed": 16,
+          "improved_task_ids": [
+            "mbpp/full/train/706",
+            "mbpp/full/train/707",
+            "mbpp/full/train/741",
+            "mbpp/full/train/760"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/691",
+            "mbpp/full/train/711"
+          ],
+          "unchanged_task_count": 14,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 10,
+          "candidate_passed": 13,
+          "improved_task_ids": [
+            "mbpp/full/train/861",
+            "mbpp/full/train/964",
+            "mbpp/full/train/963",
+            "mbpp/full/train/921"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/751"
+          ],
+          "unchanged_task_count": 15,
+          "total_tasks": 20
+        }
+      },
+      "development_successes": 29,
+      "evaluation_report_sha256": {
+        "outputs/edit_coverage_B_pilot_42": "a26ff174f03b752ee8b509db7d580a1ecd6e6de8ca29323fd9717fff2320c066",
+        "outputs/edit_coverage_B_confirmation_42": "27bc729bd0de7f15e385e280cfc5449ae4bbd0d56290aae1eafc8c3cad180955"
+      }
+    },
+    "C_coverage480": {
+      "config_path": "configs/edit_sft_coverage_C_42.json",
+      "adapter_path": "adapters/edit_sft_coverage_C_42",
+      "training_protocol_sha256": "4c3cea52143cf76390de4ead6ad868f84400eb906c2cabc8c2eb809b48ac2bf2",
+      "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+      "training_tasks": 60,
+      "training_examples": 107,
+      "updates": 480,
+      "learning_rate": 5e-05,
+      "actual_supervised_tokens": 67927,
+      "example_exposures": 952,
+      "splits": {
+        "pilot": {
+          "baseline_passed": 14,
+          "candidate_passed": 17,
+          "improved_task_ids": [
+            "mbpp/full/train/706",
+            "mbpp/full/train/707",
+            "mbpp/full/train/741",
+            "mbpp/full/train/760"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/691"
+          ],
+          "unchanged_task_count": 15,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 10,
+          "candidate_passed": 13,
+          "improved_task_ids": [
+            "mbpp/full/train/869",
+            "mbpp/full/train/861",
+            "mbpp/full/train/964",
+            "mbpp/full/train/921"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/751"
+          ],
+          "unchanged_task_count": 15,
+          "total_tasks": 20
+        }
+      },
+      "development_successes": 30,
+      "evaluation_report_sha256": {
+        "outputs/edit_coverage_C_pilot_42": "0d34b1d0e8750ec5fd444d4c7db4ed7ead5cdd7bedb8b45ab14a5d15105b5c56",
+        "outputs/edit_coverage_C_confirmation_42": "a981b5135a27e12dd54e8817f43cf136999fca50a646e7fb005ebd9fa686957f"
+      }
+    },
+    "D_coverage480": {
+      "config_path": "configs/edit_sft_coverage_D_42.json",
+      "adapter_path": "adapters/edit_sft_coverage_D_42",
+      "training_protocol_sha256": "1e7e3d3491ceac84d70d31cc560b0eee12638d4e59aa08b3f8f444bdf684a62f",
+      "adapter_sha256": "ff1df38998751850e306319896a15ed43e42b2566d0ed0ba736e5c8121492d1b",
+      "training_tasks": 81,
+      "training_examples": 184,
+      "updates": 480,
+      "learning_rate": 5e-05,
+      "actual_supervised_tokens": 68320,
+      "example_exposures": 960,
+      "splits": {
+        "pilot": {
+          "baseline_passed": 14,
+          "candidate_passed": 16,
+          "improved_task_ids": [
+            "mbpp/full/train/706",
+            "mbpp/full/train/741",
+            "mbpp/full/train/760"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/691"
+          ],
+          "unchanged_task_count": 16,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 10,
+          "candidate_passed": 13,
+          "improved_task_ids": [
+            "mbpp/full/train/849",
+            "mbpp/full/train/869",
+            "mbpp/full/train/861",
+            "mbpp/full/train/921"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/751"
+          ],
+          "unchanged_task_count": 15,
+          "total_tasks": 20
+        }
+      },
+      "development_successes": 29,
+      "evaluation_report_sha256": {
+        "outputs/edit_coverage_D_pilot_42": "2c6f194e6b12bcc0adb63cec7317972752f9c2e38d521df6a8e1f9651bcc5122",
+        "outputs/edit_coverage_D_confirmation_42": "e721c9d4931be4b46bbc244286eb7980202640e1f529a7735bfd1804ca1e7408"
+      }
+    }
+  },
+  "ranking": [
+    "C_coverage480",
+    "lowlr240",
+    "A_old480",
+    "B_coverage480",
+    "D_coverage480",
+    "module240"
+  ],
+  "selected_recipe": "C_coverage480",
+  "selection_rule": "Maximize pilot+confirmation successes; ties fewer updates, fewer training examples, lower LR, stable name.",
+  "exact_edit_negative_control": {
+    "pilot": {
+      "baseline_passed": 5,
+      "candidate_passed": 9,
+      "improved_task_ids": [
+        "mbpp/full/train/618",
+        "mbpp/full/train/649",
+        "mbpp/full/train/817",
+        "mbpp/full/train/711",
+        "mbpp/full/train/772",
+        "mbpp/full/train/782"
+      ],
+      "regressed_task_ids": [
+        "mbpp/full/train/706",
+        "mbpp/full/train/707"
+      ],
+      "unchanged_task_count": 12,
+      "total_tasks": 20
+    },
+    "confirmation": {
+      "baseline_passed": 7,
+      "candidate_passed": 10,
+      "improved_task_ids": [
+        "mbpp/full/train/907",
+        "mbpp/full/train/849",
+        "mbpp/full/train/963",
+        "mbpp/full/train/921"
+      ],
+      "regressed_task_ids": [
+        "mbpp/full/train/886"
+      ],
+      "unchanged_task_count": 15,
+      "total_tasks": 20
+    }
+  },
+  "limitations": [
+    "All40 internal tasks have been used repeatedly for development and selection.",
+    "Problem919 and925 share a known semantic family;40 tasks do not imply40 independent families.",
+    "This selection uses no QuixBugs model outputs. External transfer remains unmeasured at recipe selection."
+  ]
+}
