@@ -1,0 +1,15 @@
+{
+  "objective": "Test whether deeper LoRA adaptation improves heldout code repair without reusing QuixBugs as final test",
+  "metric_direction": "max",
+  "dev_eval": "python scripts/evaluate_edit_repairs.py --config configs/depth_eval_pilot_28_42.json",
+  "test_eval": "python scripts/evaluate_edit_repairs.py --config configs/eval_mbpp_validation_selected.json",
+  "material": ".",
+  "branching": 3,
+  "max_depth": 2,
+  "budget_cycles": 4,
+  "cycles_used": 2,
+  "best_node": null,
+  "best_test_score": null,
+  "best_branch_ref": null,
+  "created_at": 1793170517
+}

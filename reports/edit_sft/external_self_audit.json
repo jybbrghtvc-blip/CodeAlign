@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "all_required_checks_passed": true,
+  "scope": "Frozen SFT provenance, optimizer state, independent prompt tokenization, cache/journal integrity, no-op resumes, and optional unchanged-runner replay",
+  "docker_replay_requested": true,
+  "evaluations": [
+    {
+      "evaluation_dir": "outputs/edit_quixbugs_base",
+      "tasks": 40,
+      "protocol_sha256": "70d16aa8b75dfb46b07f56072916c64a12372c16a437dfdbba850f0a2e640e1e",
+      "results_sha256": "94363aba802d016547da2764299953942c2f8da3507e5fe835218257dde7c75e",
+      "dataset_sha256": "ef1a2737fec32e83635855386d498f25db9bd1a44d1e57d432ce3b98ac3a6998",
+      "all_prompt_token_hashes_recomputed_offline": true,
+      "all_caches_journals_extraction_execution_checks_and_flags_valid": true,
+      "tasks_with_additional_suite": 0,
+      "additional_suite_evidence": "not_applicable",
+      "extra_suite_warning": "Empty additional suites are vacuously true in legacy summaries and supply no independent quality evidence.",
+      "docker_replay": {
+        "cached_executions_replayed": 31,
+        "all_status_and_check_sequences_identical": true,
+        "invalid_or_generation_timeout_outputs_not_executed": 9
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "b50c174b4785304cd02bf2f0fd9e1fb69341acf03ac6adfec2716d54ff31e3d4"
+      }
+    },
+    {
+      "evaluation_dir": "outputs/edit_quixbugs_seed42",
+      "tasks": 40,
+      "protocol_sha256": "f9ffc0bd0b3d7b246ce2f3e0f76e1afdc0c6c93b9d64ba1a4f6c6b248329dee3",
+      "results_sha256": "a6e30951ed28c4c41f8e99760e52ae11628494e316965102c3ee5641adeed795",
+      "dataset_sha256": "ef1a2737fec32e83635855386d498f25db9bd1a44d1e57d432ce3b98ac3a6998",
+      "all_prompt_token_hashes_recomputed_offline": true,
+      "all_caches_journals_extraction_execution_checks_and_flags_valid": true,
+      "tasks_with_additional_suite": 0,
+      "additional_suite_evidence": "not_applicable",
+      "extra_suite_warning": "Empty additional suites are vacuously true in legacy summaries and supply no independent quality evidence.",
+      "docker_replay": {
+        "cached_executions_replayed": 40,
+        "all_status_and_check_sequences_identical": true,
+        "invalid_or_generation_timeout_outputs_not_executed": 0
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "b50c174b4785304cd02bf2f0fd9e1fb69341acf03ac6adfec2716d54ff31e3d4"
+      }
+    },
+    {
+      "evaluation_dir": "outputs/edit_quixbugs_seed7",
+      "tasks": 40,
+      "protocol_sha256": "b0cd1744fc8357ced2fc44856986ae4a88f99b2e32a5424e3e99721b2de5c6fb",
+      "results_sha256": "3e05ef5880ee6c324e2469b3dc44e1b503d8bc0bbef4ea20c5f55b8b7a3db05c",
+      "dataset_sha256": "ef1a2737fec32e83635855386d498f25db9bd1a44d1e57d432ce3b98ac3a6998",
+      "all_prompt_token_hashes_recomputed_offline": true,
+      "all_caches_journals_extraction_execution_checks_and_flags_valid": true,
+      "tasks_with_additional_suite": 0,
+      "additional_suite_evidence": "not_applicable",
+      "extra_suite_warning": "Empty additional suites are vacuously true in legacy summaries and supply no independent quality evidence.",
+      "docker_replay": {
+        "cached_executions_replayed": 40,
+        "all_status_and_check_sequences_identical": true,
+        "invalid_or_generation_timeout_outputs_not_executed": 0
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "b50c174b4785304cd02bf2f0fd9e1fb69341acf03ac6adfec2716d54ff31e3d4"
+      }
+    },
+    {
+      "evaluation_dir": "outputs/edit_quixbugs_seed2026",
+      "tasks": 40,
+      "protocol_sha256": "ec6d1c8ef9e3cd9c943a449249cb9a2820e5ccb5df37dc222c182f6ddef4c414",
+      "results_sha256": "2cb673f64d31a4877d884ce0a658e6a178175ba9c20771d2bbbf75bf3923cff4",
+      "dataset_sha256": "ef1a2737fec32e83635855386d498f25db9bd1a44d1e57d432ce3b98ac3a6998",
+      "all_prompt_token_hashes_recomputed_offline": true,
+      "all_caches_journals_extraction_execution_checks_and_flags_valid": true,
+      "tasks_with_additional_suite": 0,
+      "additional_suite_evidence": "not_applicable",
+      "extra_suite_warning": "Empty additional suites are vacuously true in legacy summaries and supply no independent quality evidence.",
+      "docker_replay": {
+        "cached_executions_replayed": 40,
+        "all_status_and_check_sequences_identical": true,
+        "invalid_or_generation_timeout_outputs_not_executed": 0
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "b50c174b4785304cd02bf2f0fd9e1fb69341acf03ac6adfec2716d54ff31e3d4"
+      }
+    }
+  ],
+  "adapters": [
+    {
+      "adapter_dir": "adapters/edit_sft_coverage_C_42",
+      "seed": 42,
+      "optimizer_updates": 480,
+      "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+      "training_protocol_sha256": "4c3cea52143cf76390de4ead6ad868f84400eb906c2cabc8c2eb809b48ac2bf2",
+      "final_checkpoint_cursor_weights_config_and_optimizer_match": true,
+      "dataset": {
+        "dataset_dir": "data/coverage_sft_v1/C",
+        "dataset_sha256": "91e676c989831d17cc93e48df7c154743ec07e3a2b46f0d3b14c283fb094eb81",
+        "examples": 107,
+        "unique_tasks": 60,
+        "unique_groups": 60,
+        "all_gold_asts_equal_pinned_source": true,
+        "all_mutations_in_declared_first24": true,
+        "known_exclusion_union_respected": true,
+        "original87_records_present": 87,
+        "original_records_preserved_before_output_transform": true
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "a1f66ba49910e1ed349ed65f92ecfc8a7a52a82525ec8c1b13c04e007fa65f64"
+      }
+    },
+    {
+      "adapter_dir": "adapters/edit_sft_selected_7",
+      "seed": 7,
+      "optimizer_updates": 480,
+      "adapter_sha256": "b7717d8c65d25f323a6528446ae12bc5c0bddd36d6b33f86df8f5cb449b970e6",
+      "training_protocol_sha256": "664a6d5f7082b410eb3a07e7de439428d51dfb53807717536102e8f71da4524a",
+      "final_checkpoint_cursor_weights_config_and_optimizer_match": true,
+      "dataset": {
+        "dataset_dir": "data/coverage_sft_v1/C",
+        "dataset_sha256": "91e676c989831d17cc93e48df7c154743ec07e3a2b46f0d3b14c283fb094eb81",
+        "examples": 107,
+        "unique_tasks": 60,
+        "unique_groups": 60,
+        "all_gold_asts_equal_pinned_source": true,
+        "all_mutations_in_declared_first24": true,
+        "known_exclusion_union_respected": true,
+        "original87_records_present": 87,
+        "original_records_preserved_before_output_transform": true
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "a1f66ba49910e1ed349ed65f92ecfc8a7a52a82525ec8c1b13c04e007fa65f64"
+      }
+    },
+    {
+      "adapter_dir": "adapters/edit_sft_selected_2026",
+      "seed": 2026,
+      "optimizer_updates": 480,
+      "adapter_sha256": "b0da447a41631f246894f9ea7f0bf535789c2841f56a265fa7243d1c1f951f77",
+      "training_protocol_sha256": "9a3442c532d2b2c2487a268bf90e8ece808446d1577292d1f74eb0f42fdbc5cb",
+      "final_checkpoint_cursor_weights_config_and_optimizer_match": true,
+      "dataset": {
+        "dataset_dir": "data/coverage_sft_v1/C",
+        "dataset_sha256": "91e676c989831d17cc93e48df7c154743ec07e3a2b46f0d3b14c283fb094eb81",
+        "examples": 107,
+        "unique_tasks": 60,
+        "unique_groups": 60,
+        "all_gold_asts_equal_pinned_source": true,
+        "all_mutations_in_declared_first24": true,
+        "known_exclusion_union_respected": true,
+        "original87_records_present": 87,
+        "original_records_preserved_before_output_transform": true
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "a1f66ba49910e1ed349ed65f92ecfc8a7a52a82525ec8c1b13c04e007fa65f64"
+      }
+    }
+  ],
+  "tamper_refusal": {
+    "one_task_positive_control_accepted": true,
+    "tampered_variants_rejected": [
+      "journal_response",
+      "cached_response",
+      "code_hash",
+      "pass_status",
+      "prompt_tokens_hash"
+    ],
+    "publication_checksums_refreshed_in_tampered_fixtures": true,
+    "joint_cache_and_journal_prompt_hash_forgery_rejected_by_retokenization": true
+  },
+  "model_files": [
+    {
+      "model_revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+      "model_files_sha256": {
+        "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "config.json": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "model.safetensors.index.json": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "tokenizer_config.json": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "model.safetensors": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58"
+      },
+      "verified_base_weights_and_tokenizer_files": true
+    }
+  ],
+  "published_raw_modules_or_prompts": false,
+  "new_generations_or_optimizer_updates_requested": false,
+  "full_execution_replay_completed": true
+}

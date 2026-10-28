@@ -1,0 +1,55 @@
+{
+  "_counter": 2,
+  "root": "n0",
+  "nodes": {
+    "n0": {
+      "id": "n0",
+      "parent": null,
+      "depth": 0,
+      "status": "root",
+      "hypothesis": "Test whether deeper LoRA adaptation improves heldout code repair without reusing QuixBugs as final test",
+      "insight": "",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "",
+        "branch_ref": null
+      },
+      "created_at": 1793170517,
+      "updated_at": 1793170517
+    },
+    "n1": {
+      "id": "n1",
+      "parent": "n0",
+      "depth": 1,
+      "status": "executed",
+      "hypothesis": "Last4-layer adaptation limits contextual repair; expand LoRA to all28layers atsameCdata/lowerLR/final480",
+      "insight": "Adaptingfirstattentionlayer introduces a numericalfailure absentatlast4layers; freezeit rather than skipproblematicdata or ignoreNaNs.",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "Native28layer firstbatch hasfinite loss butlayer0qkv6LoRAarraysNaN; allother27layers gradientsfinite. Refused beforefirstoptimizerupdate, peak3.62GB.",
+        "branch_ref": "/Users/jybbrightvc/workplace/intern/adapters/depth_sft_28_42"
+      },
+      "created_at": 1793170517,
+      "updated_at": 1793170840
+    },
+    "n2": {
+      "id": "n2",
+      "parent": "n0",
+      "depth": 1,
+      "status": "pruned",
+      "hypothesis": "Freezefirstlayer, comparelast4vslast27 atfixed240updates, sameC107 andLR1e-5 beforefreshMBPPvalidationoutputs",
+      "insight": "More trainabledepth and checkpoint selection do not repair thegeneralizationlimit inthissmall-data setting. Keep originalC; freshconfirmationmustdecide scope.",
+      "metadata": {
+        "dev_score": 72.5,
+        "test_score": null,
+        "result": "Stable27 and4layer at240/LR1e-5 both29/40, beloworiginalC30/40. Fixed16checkpoint searchmax30/40, below32admission.",
+        "branch_ref": "1aab4b46237488f3bd5c55574726c93da061a180",
+        "prune_reason": "Depth and boundedcheckpoint search fail32/40 admission; preserveallnegatives and frozenoriginalC"
+      },
+      "created_at": 1793170840,
+      "updated_at": 1793172720
+    }
+  }
+}

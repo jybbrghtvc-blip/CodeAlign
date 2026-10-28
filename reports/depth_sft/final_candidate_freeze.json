@@ -1,0 +1,40 @@
+{
+  "decision": "retain predeclared C full-budget recipe; no checkpoint/depth candidate reached32/40 admission threshold",
+  "checkpoint_search_sha256": "0abc4e0f36a5c0b96d0927563b0212f627841a22816632aa82e19d6cbff752d0",
+  "representative_seed": 42,
+  "seed_results": {
+    "42": {
+      "adapter_path": "adapters/edit_sft_coverage_C_42",
+      "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+      "training_protocol_sha256": "4c3cea52143cf76390de4ead6ad868f84400eb906c2cabc8c2eb809b48ac2bf2",
+      "development_passed": [
+        17,
+        13
+      ]
+    },
+    "7": {
+      "adapter_path": "adapters/edit_sft_selected_7",
+      "adapter_sha256": "b7717d8c65d25f323a6528446ae12bc5c0bddd36d6b33f86df8f5cb449b970e6",
+      "training_protocol_sha256": "664a6d5f7082b410eb3a07e7de439428d51dfb53807717536102e8f71da4524a",
+      "development_passed": [
+        16,
+        14
+      ]
+    },
+    "2026": {
+      "adapter_path": "adapters/edit_sft_selected_2026",
+      "adapter_sha256": "b0da447a41631f246894f9ea7f0bf535789c2841f56a265fa7243d1c1f951f77",
+      "training_protocol_sha256": "9a3442c532d2b2c2487a268bf90e8ece808446d1577292d1f74eb0f42fdbc5cb",
+      "development_passed": [
+        15,
+        14
+      ]
+    }
+  },
+  "data_sha256": "dcb5a435fd237b779d8885840001c276a2877b3824707b60e0469ff2bd1a7b6d",
+  "manifest_sha256": "630f26c932cabad6c5db6f7ba090242138a0ef58cb3f5a628f8b7af61fda6590",
+  "tasks": 27,
+  "max_prompt_tokens": 287,
+  "validation_model_outputs_read": false,
+  "no_further_training_or_selection_on_validation": true
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "all_required_checks_passed": true,
+  "scope": "Frozen SFT provenance, optimizer state, independent prompt tokenization, cache/journal integrity, no-op resumes, and optional unchanged-runner replay",
+  "docker_replay_requested": false,
+  "evaluations": [],
+  "adapters": [
+    {
+      "adapter_dir": "adapters/depth_sft_27_42",
+      "seed": 42,
+      "optimizer_updates": 240,
+      "adapter_sha256": "4ee3c2da236b3c17a4e2f93dce35edd13552d8b5f8a4c6864a6cb4cbe270415a",
+      "training_protocol_sha256": "c0251e0bd667d2dc135f4792ea334c0e5a6a971ac94a052f255235fcdbc13cad",
+      "final_checkpoint_cursor_weights_config_and_optimizer_match": true,
+      "dataset": {
+        "dataset_dir": "data/coverage_sft_v1/C",
+        "dataset_sha256": "91e676c989831d17cc93e48df7c154743ec07e3a2b46f0d3b14c283fb094eb81",
+        "examples": 107,
+        "unique_tasks": 60,
+        "unique_groups": 60,
+        "all_gold_asts_equal_pinned_source": true,
+        "all_mutations_in_declared_first24": true,
+        "known_exclusion_union_respected": true,
+        "original87_records_present": 87,
+        "original_records_preserved_before_output_transform": true
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "1c2d367f6132adf9d0709ffefd07e7e7b1eacc71530e5f5c0519338c1320f34b"
+      }
+    },
+    {
+      "adapter_dir": "adapters/depth_sft_4_42",
+      "seed": 42,
+      "optimizer_updates": 240,
+      "adapter_sha256": "0640b51e4cf405531e4988d4272695bf392c46dcab3c57494160ee24a469cc84",
+      "training_protocol_sha256": "ddc175319aba24142111cf965212e389ba765bf339b22773ee6f623755f6fad4",
+      "final_checkpoint_cursor_weights_config_and_optimizer_match": true,
+      "dataset": {
+        "dataset_dir": "data/coverage_sft_v1/C",
+        "dataset_sha256": "91e676c989831d17cc93e48df7c154743ec07e3a2b46f0d3b14c283fb094eb81",
+        "examples": 107,
+        "unique_tasks": 60,
+        "unique_groups": 60,
+        "all_gold_asts_equal_pinned_source": true,
+        "all_mutations_in_declared_first24": true,
+        "known_exclusion_union_respected": true,
+        "original87_records_present": 87,
+        "original_records_preserved_before_output_transform": true
+      },
+      "resume": {
+        "already_complete_resume_preserved_all_artifacts": true,
+        "resume_log_sha256": "1c2d367f6132adf9d0709ffefd07e7e7b1eacc71530e5f5c0519338c1320f34b"
+      }
+    }
+  ],
+  "model_files": [
+    {
+      "model_revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+      "model_files_sha256": {
+        "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "config.json": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "model.safetensors.index.json": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "tokenizer_config.json": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "model.safetensors": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58"
+      },
+      "verified_base_weights_and_tokenizer_files": true
+    }
+  ],
+  "published_raw_modules_or_prompts": false,
+  "new_generations_or_optimizer_updates_requested": false,
+  "full_execution_replay_completed": false
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "all_required_checks_passed": false,
+  "scope": "Frozen SFT provenance, optimizer state, independent prompt tokenization, cache/journal integrity, no-op resumes, and optional unchanged-runner replay",
+  "docker_replay_requested": false,
+  "evaluations": [],
+  "adapters": [],
+  "failure_stage": "adapter:adapters/depth_sft_27_42",
+  "failure_type": "ValueError",
+  "failure_log_sha256": "accdc6cb22913351d4c411f5517caff1227bb6a6757c79bb58d1b86cd6f5d0ba"
+}

@@ -1,0 +1,20 @@
+{
+  "repo_id": "google-research-datasets/mbpp",
+  "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+  "filename": "full/validation-00000-of-00001.parquet",
+  "sha256": "3f0ec060987432d99fe8fb409d31e6c67445b208a01741c5583517c80a10fe80",
+  "byte_size": 25144,
+  "expected_rows": 90,
+  "upstream_config": "full",
+  "upstream_split": "validation",
+  "source_url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+  "license": "cc-by-4.0",
+  "attribution": "MBPP dataset, Google Research contributors",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "metadata_verified": {
+    "commit_hash": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "etag": "3f0ec060987432d99fe8fb409d31e6c67445b208a01741c5583517c80a10fe80",
+    "size": 25144,
+    "verification": "Public Hugging Face hf_hub_url/get_hf_file_metadata with token=False; downloaded SHA256 equals the pinned LFS etag"
+  }
+}

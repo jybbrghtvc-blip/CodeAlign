@@ -1,0 +1,373 @@
+{
+  "protocol_sha256": "cf9acd37359eaa5e617374eb82632283a90a7871cdfd7ea72c8412379d0ca81d",
+  "protocol": {
+    "plan_sha256": "c69d3a6e69999f103b047024bb4ac8c7dda9c357b233a7e837d85b6570af923f",
+    "script_sha256": "d726b8119582813440ec0e3294187a3541127251ba48474663fd90afa30b661b",
+    "sources": {
+      "C": {
+        "directory": "adapters/edit_sft_coverage_C_42",
+        "config_path": "configs/edit_sft_coverage_C_42.json",
+        "training_protocol_sha256": "4c3cea52143cf76390de4ead6ad868f84400eb906c2cabc8c2eb809b48ac2bf2",
+        "final_adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+        "steps": [
+          60,
+          120,
+          180,
+          240,
+          300,
+          360,
+          420,
+          480
+        ]
+      },
+      "depth4": {
+        "directory": "adapters/depth_sft_4_42",
+        "config_path": "configs/depth_sft_4_42.json",
+        "training_protocol_sha256": "ddc175319aba24142111cf965212e389ba765bf339b22773ee6f623755f6fad4",
+        "final_adapter_sha256": "0640b51e4cf405531e4988d4272695bf392c46dcab3c57494160ee24a469cc84",
+        "steps": [
+          60,
+          120,
+          180,
+          240
+        ]
+      },
+      "depth27": {
+        "directory": "adapters/depth_sft_27_42",
+        "config_path": "configs/depth_sft_27_42.json",
+        "training_protocol_sha256": "c0251e0bd667d2dc135f4792ea334c0e5a6a971ac94a052f255235fcdbc13cad",
+        "final_adapter_sha256": "4ee3c2da236b3c17a4e2f93dce35edd13552d8b5f8a4c6864a6cb4cbe270415a",
+        "steps": [
+          60,
+          120,
+          180,
+          240
+        ]
+      }
+    },
+    "evaluation_implementation_sha256": "a25e3737d2d5106936523f1175e88ac672217a88bf7ff475bfa2570753742776",
+    "development_datasets": {
+      "pilot": "73b70a69888b37304b34761970d31bd716502586eaebe25e26cd8c5b4c0c17cd",
+      "confirmation": "76a127cff42add00e3c32061c4809da331c8a804e8986c8ad268d65b10b2cab3"
+    },
+    "criterion": "all-check pass count across40 internaldevelopment tasks; ties fewerlayers,earlierstep,lowerLR,name",
+    "admission_minimum": 32,
+    "external_outputs_used": false
+  },
+  "candidates": [
+    {
+      "name": "depth4",
+      "source_adapter": "adapters/depth_sft_4_42",
+      "step": 120,
+      "num_layers": 4,
+      "learning_rate": 1e-05,
+      "adapter_sha256": "9ca70b26fa107796c51d66deeb34aca87966e17a08254d93075af5a584208c3e",
+      "scores": {
+        "pilot": 17,
+        "confirmation": 13
+      },
+      "development_successes": 30,
+      "evaluation_folders": {
+        "pilot": "outputs/checkpoint_search/depth4_120_pilot",
+        "confirmation": "outputs/checkpoint_search/depth4_120_confirmation"
+      },
+      "existing_final_results_reused": false
+    },
+    {
+      "name": "depth4",
+      "source_adapter": "adapters/depth_sft_4_42",
+      "step": 180,
+      "num_layers": 4,
+      "learning_rate": 1e-05,
+      "adapter_sha256": "cf002b7e1e9a915178a2205ea602cddc61ea04e31d9112d8a9f46543990c8818",
+      "scores": {
+        "pilot": 17,
+        "confirmation": 13
+      },
+      "development_successes": 30,
+      "evaluation_folders": {
+        "pilot": "outputs/checkpoint_search/depth4_180_pilot",
+        "confirmation": "outputs/checkpoint_search/depth4_180_confirmation"
+      },
+      "existing_final_results_reused": false
+    },
+    {
+      "name": "C",
+      "source_adapter": "adapters/edit_sft_coverage_C_42",
+      "step": 300,
+      "num_layers": 4,
+      "learning_rate": 5e-05,
+      "adapter_sha256": "af1a77b0e645ce3f547ca92ca331d6fa8df342b9545822972e3252a2908968da",
+      "scores": {
+        "pilot": 17,
+        "confirmation": 13
+      },
+      "development_successes": 30,
+      "evaluation_folders": {
+        "pilot": "outputs/checkpoint_search/C_300_pilot",
+        "confirmation": "outputs/checkpoint_search/C_300_confirmation"
+      },
+      "existing_final_results_reused": false
+    },
+    {
+      "name": "C",
+      "source_adapter": "adapters/edit_sft_coverage_C_42",
+      "step": 360,
+      "num_layers": 4,
+      "learning_rate": 5e-05,
+      "adapter_sha256": "dacba3908e13e6dfeab756e5d6ba221cd40902db8fbc87ec5533fce561b097f1",
+      "scores": {
+        "pilot": 17,
+        "confirmation": 13
+      },
+      "development_successes": 30,
+      "evaluation_folders": {
+        "pilot": "outputs/checkpoint_search/C_360_pilot",
+        "confirmation": "outputs/checkpoint_search/C_360_confirmation"
+      },
+      "existing_final_results_reused": false
+    },
+    {
+      "name": "C",
+      "source_adapter": "adapters/edit_sft_coverage_C_42",
+      "step": 420,
+      "num_layers": 4,
+      "learning_rate": 5e-05,
+      "adapter_sha256": "96a1a2b8bafb60260ff10ab1606ac91baaf129a06493697f8a81257b7d57f1fd",
+      "scores": {
+        "pilot": 17,
+        "confirmation": 13
+      },
+      "development_successes": 30,
+      "evaluation_folders": {
+        "pilot": "outputs/checkpoint_search/C_420_pilot",
+        "confirmation": "outputs/checkpoint_search/C_420_confirmation"
+      },
+      "existing_final_results_reused": false
+    },
+    {
+      "name": "C",
+      "source_adapter": "adapters/edit_sft_coverage_C_42",
+      "step": 480,
+      "num_layers": 4,
+      "learning_rate": 5e-05,
+      "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+      "scores": {
+        "pilot": 17,
+        "confirmation": 13
+      },
+      "development_successes": 30,
+      "evaluation_folders": {
+        "pilot": "outputs/edit_coverage_C_pilot_42",
+        "confirmation": "outputs/edit_coverage_C_confirmation_42"
+      },
+      "existing_final_results_reused": true
+    },
+    {
+      "name": "C",
+      "source_adapter": "adapters/edit_sft_coverage_C_42",
+      "step": 180,
+      "num_layers": 4,
+      "learning_rate": 5e-05,
+      "adapter_sha256": "3a2f1deb63c9e130483b1ef6949067e30f7abd9c246a8c4af4cba5356987de4f",
+      "scores": {
+        "pilot": 17,
+        "confirmation": 12
+      },
+      "development_successes": 29,
+      "evaluation_folders": {
+        "pilot": "outputs/checkpoint_search/C_180_pilot",
+        "confirmation": "outputs/checkpoint_search/C_180_confirmation"
+      },
+      "existing_final_results_reused": false
+    },
+    {
+      "name": "depth4",
+      "source_adapter": "adapters/depth_sft_4_42",
+      "step": 240,
+      "num_layers": 4,
+      "learning_rate": 1e-05,
+      "adapter_sha256": "0640b51e4cf405531e4988d4272695bf392c46dcab3c57494160ee24a469cc84",
+      "scores": {
+        "pilot": 16,
+        "confirmation": 13
+      },
+      "development_successes": 29,
+      "evaluation_folders": {
+        "pilot": "outputs/depth_pilot_4_42",
+        "confirmation": "outputs/depth_confirmation_4_42"
+      },
+      "existing_final_results_reused": true
+    },
+    {
+      "name": "C",
+      "source_adapter": "adapters/edit_sft_coverage_C_42",
+      "step": 240,
+      "num_layers": 4,
+      "learning_rate": 5e-05,
+      "adapter_sha256": "33a01862c86731b620299dc7f37d20d85e350acedc6bec2a93574b035e3d12e4",
+      "scores": {
+        "pilot": 16,
+        "confirmation": 13
+      },
+      "development_successes": 29,
+      "evaluation_folders": {
+        "pilot": "outputs/checkpoint_search/C_240_pilot",
+        "confirmation": "outputs/checkpoint_search/C_240_confirmation"
+      },
+      "existing_final_results_reused": false
+    },
+    {
+      "name": "depth27",
+      "source_adapter": "adapters/depth_sft_27_42",
+      "step": 60,
+      "num_layers": 27,
+      "learning_rate": 1e-05,
+      "adapter_sha256": "46de327a7ba89389acbea386d416717bf3624ee64587cae844f6c8d51d61c002",
+      "scores": {
+        "pilot": 14,
+        "confirmation": 15
+      },
+      "development_successes": 29,
+      "evaluation_folders": {
+        "pilot": "outputs/checkpoint_search/depth27_60_pilot",
+        "confirmation": "outputs/checkpoint_search/depth27_60_confirmation"
+      },
+      "existing_final_results_reused": false
+    },
+    {
+      "name": "depth27",
+      "source_adapter": "adapters/depth_sft_27_42",
+      "step": 120,
+      "num_layers": 27,
+      "learning_rate": 1e-05,
+      "adapter_sha256": "d2814a5354305b7fc9d30f48e7bf5745539bffad029f39cb4b18f4fb8e8e13d3",
+      "scores": {
+        "pilot": 14,
+        "confirmation": 15
+      },
+      "development_successes": 29,
+      "evaluation_folders": {
+        "pilot": "outputs/checkpoint_search/depth27_120_pilot",
+        "confirmation": "outputs/checkpoint_search/depth27_120_confirmation"
+      },
+      "existing_final_results_reused": false
+    },
+    {
+      "name": "depth27",
+      "source_adapter": "adapters/depth_sft_27_42",
+      "step": 180,
+      "num_layers": 27,
+      "learning_rate": 1e-05,
+      "adapter_sha256": "d1e835568bcc492f7c63946f5b7633b1edf78b9beea4a5bc9b28029dda918bfc",
+      "scores": {
+        "pilot": 14,
+        "confirmation": 15
+      },
+      "development_successes": 29,
+      "evaluation_folders": {
+        "pilot": "outputs/checkpoint_search/depth27_180_pilot",
+        "confirmation": "outputs/checkpoint_search/depth27_180_confirmation"
+      },
+      "existing_final_results_reused": false
+    },
+    {
+      "name": "depth27",
+      "source_adapter": "adapters/depth_sft_27_42",
+      "step": 240,
+      "num_layers": 27,
+      "learning_rate": 1e-05,
+      "adapter_sha256": "4ee3c2da236b3c17a4e2f93dce35edd13552d8b5f8a4c6864a6cb4cbe270415a",
+      "scores": {
+        "pilot": 14,
+        "confirmation": 15
+      },
+      "development_successes": 29,
+      "evaluation_folders": {
+        "pilot": "outputs/depth_pilot_27_42",
+        "confirmation": "outputs/depth_confirmation_27_42"
+      },
+      "existing_final_results_reused": true
+    },
+    {
+      "name": "depth4",
+      "source_adapter": "adapters/depth_sft_4_42",
+      "step": 60,
+      "num_layers": 4,
+      "learning_rate": 1e-05,
+      "adapter_sha256": "ce81a7f3d176ed38a506ebe5d6cae16afe2d113a25410b189fece3ccff2ed918",
+      "scores": {
+        "pilot": 16,
+        "confirmation": 12
+      },
+      "development_successes": 28,
+      "evaluation_folders": {
+        "pilot": "outputs/checkpoint_search/depth4_60_pilot",
+        "confirmation": "outputs/checkpoint_search/depth4_60_confirmation"
+      },
+      "existing_final_results_reused": false
+    },
+    {
+      "name": "C",
+      "source_adapter": "adapters/edit_sft_coverage_C_42",
+      "step": 60,
+      "num_layers": 4,
+      "learning_rate": 5e-05,
+      "adapter_sha256": "9d7d3a26563237bf2306a2cfe2f3596734994f04cbb0d24459eb3ea7fd16c34d",
+      "scores": {
+        "pilot": 17,
+        "confirmation": 11
+      },
+      "development_successes": 28,
+      "evaluation_folders": {
+        "pilot": "outputs/checkpoint_search/C_60_pilot",
+        "confirmation": "outputs/checkpoint_search/C_60_confirmation"
+      },
+      "existing_final_results_reused": false
+    },
+    {
+      "name": "C",
+      "source_adapter": "adapters/edit_sft_coverage_C_42",
+      "step": 120,
+      "num_layers": 4,
+      "learning_rate": 5e-05,
+      "adapter_sha256": "eb11d5005c2f9a6e3c06dedc0a8f83441fe8ab58eea66817414e961e7f21cfb4",
+      "scores": {
+        "pilot": 16,
+        "confirmation": 11
+      },
+      "development_successes": 27,
+      "evaluation_folders": {
+        "pilot": "outputs/checkpoint_search/C_120_pilot",
+        "confirmation": "outputs/checkpoint_search/C_120_confirmation"
+      },
+      "existing_final_results_reused": false
+    }
+  ],
+  "selected": {
+    "name": "depth4",
+    "source_adapter": "adapters/depth_sft_4_42",
+    "step": 120,
+    "num_layers": 4,
+    "learning_rate": 1e-05,
+    "adapter_sha256": "9ca70b26fa107796c51d66deeb34aca87966e17a08254d93075af5a584208c3e",
+    "scores": {
+      "pilot": 17,
+      "confirmation": 13
+    },
+    "development_successes": 30,
+    "evaluation_folders": {
+      "pilot": "outputs/checkpoint_search/depth4_120_pilot",
+      "confirmation": "outputs/checkpoint_search/depth4_120_confirmation"
+    },
+    "existing_final_results_reused": false
+  },
+  "admitted": false,
+  "original_C_final_successes": 30,
+  "unique_development_tasks": 40,
+  "limitations": [
+    "Selected using repeated internal development; only fresh confirmation can support transfer.",
+    "16checkpoints are dependent candidates, not16 independent experiments.",
+    "The same fixed selectedstep will be used for alltrainingseeds; no bestseed selection."
+  ]
+}

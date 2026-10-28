@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "recipe_freeze_sha256": "da0d9bb2c255d968a062220b3037b543236e50d833bcc7a8bf8bf0d66a9ef857",
+  "representative_seed": 42,
+  "selected_recipe": "C_coverage480",
+  "source_training_tasks": 60,
+  "training_examples": 107,
+  "training_updates_per_seed": 480,
+  "internal_development": {
+    "unique_tasks": 40,
+    "baseline_passed": 24,
+    "selected_before_external": true,
+    "selection_used_these_tasks": true,
+    "three_seed_mean_passed": 29.666666666666668,
+    "baseline_family_macro": {
+      "declared_family_count": 39,
+      "macro_success_rate": 0.5897435897435898,
+      "definition": "Explicit known919/925 duplicate contract collapsed; other task IDs separate, not a proof of semantic independence."
+    }
+  },
+  "external": {
+    "benchmark": "QuixBugs Python, pinned converted retained upstream suite",
+    "unique_algorithms": 40,
+    "source_cases_retained": 276,
+    "upstream_slow_cases_skipped": 2,
+    "baseline_passed": 7,
+    "three_seed_mean_passed": 8,
+    "three_seed_passed_range": [
+      7,
+      9
+    ],
+    "three_seed_mean_rate": 0.2,
+    "all_seeds_strictly_above_baseline": false,
+    "additional_independent_suite": "not_applicable; no independent extra tests on this external benchmark",
+    "novel_subset_task_ids": [
+      "quixbugs/bitcount",
+      "quixbugs/breadth_first_search",
+      "quixbugs/bucketsort",
+      "quixbugs/depth_first_search",
+      "quixbugs/detect_cycle",
+      "quixbugs/find_first_in_sorted",
+      "quixbugs/find_in_sorted",
+      "quixbugs/flatten",
+      "quixbugs/gcd",
+      "quixbugs/get_factors",
+      "quixbugs/hanoi",
+      "quixbugs/is_valid_parenthesization",
+      "quixbugs/kheapsort",
+      "quixbugs/knapsack",
+      "quixbugs/kth",
+      "quixbugs/lcs_length",
+      "quixbugs/levenshtein",
+      "quixbugs/lis",
+      "quixbugs/longest_common_subsequence",
+      "quixbugs/max_sublist_sum",
+      "quixbugs/mergesort",
+      "quixbugs/minimum_spanning_tree",
+      "quixbugs/next_palindrome",
+      "quixbugs/next_permutation",
+      "quixbugs/pascal",
+      "quixbugs/possible_change",
+      "quixbugs/powerset",
+      "quixbugs/quicksort",
+      "quixbugs/reverse_linked_list",
+      "quixbugs/rpn_eval",
+      "quixbugs/shortest_path_length",
+      "quixbugs/shortest_path_lengths",
+      "quixbugs/shortest_paths",
+      "quixbugs/shunting_yard",
+      "quixbugs/sieve",
+      "quixbugs/sqrt",
+      "quixbugs/subsequences",
+      "quixbugs/to_base",
+      "quixbugs/topological_ordering",
+      "quixbugs/wrap"
+    ]
+  },
+  "per_seed": {
+    "42": {
+      "adapter_path": "adapters/edit_sft_coverage_C_42",
+      "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+      "training_protocol_sha256": "4c3cea52143cf76390de4ead6ad868f84400eb906c2cabc8c2eb809b48ac2bf2",
+      "internal_development": {
+        "pilot": {
+          "baseline_passed": 14,
+          "candidate_passed": 17,
+          "improved_task_ids": [
+            "mbpp/full/train/706",
+            "mbpp/full/train/707",
+            "mbpp/full/train/741",
+            "mbpp/full/train/760"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/691"
+          ],
+          "unchanged_task_count": 15,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 10,
+          "candidate_passed": 13,
+          "improved_task_ids": [
+            "mbpp/full/train/869",
+            "mbpp/full/train/861",
+            "mbpp/full/train/964",
+            "mbpp/full/train/921"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/751"
+          ],
+          "unchanged_task_count": 15,
+          "total_tasks": 20
+        }
+      },
+      "internal_total_passed": 30,
+      "internal_family_macro": {
+        "declared_family_count": 39,
+        "macro_success_rate": 0.7435897435897436,
+        "definition": "Explicit known919/925 duplicate contract collapsed; other task IDs separate, not a proof of semantic independence."
+      },
+      "external": {
+        "baseline_passed": 7,
+        "candidate_passed": 8,
+        "improved_task_ids": [
+          "quixbugs/get_factors",
+          "quixbugs/reverse_linked_list"
+        ],
+        "regressed_task_ids": [
+          "quixbugs/sieve"
+        ],
+        "unchanged_task_count": 37,
+        "total_tasks": 40,
+        "paired_exact_binomial_two_sided_p": 1.0,
+        "p_value_scope": "Exploratory paired discordance statistic per seed, not evidence of independent repeated tasks or corrected multiple comparisons."
+      },
+      "external_status_counts": {
+        "pass": 8,
+        "runtime_error": 9,
+        "resource_limit": 2,
+        "test_failure": 21
+      },
+      "evaluation_reports_sha256": {
+        "outputs/edit_coverage_C_pilot_42": "067dc15bb121064a54a57e08fd97ed49215a4791b224d7b919bd031ef411e63b",
+        "outputs/edit_coverage_C_confirmation_42": "0d7fd13413b8735a9c2e6d07002ca727dd966a922525a81ddd5e71e3087eb29a",
+        "outputs/edit_quixbugs_seed42": "35eb373e0d868157679ea92eaa9406f2392cf8d243e4937ced88c5371965628a"
+      }
+    },
+    "7": {
+      "adapter_path": "adapters/edit_sft_selected_7",
+      "adapter_sha256": "b7717d8c65d25f323a6528446ae12bc5c0bddd36d6b33f86df8f5cb449b970e6",
+      "training_protocol_sha256": "664a6d5f7082b410eb3a07e7de439428d51dfb53807717536102e8f71da4524a",
+      "internal_development": {
+        "pilot": {
+          "baseline_passed": 14,
+          "candidate_passed": 16,
+          "improved_task_ids": [
+            "mbpp/full/train/706",
+            "mbpp/full/train/707",
+            "mbpp/full/train/741",
+            "mbpp/full/train/760"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/691",
+            "mbpp/full/train/711"
+          ],
+          "unchanged_task_count": 14,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 10,
+          "candidate_passed": 14,
+          "improved_task_ids": [
+            "mbpp/full/train/849",
+            "mbpp/full/train/869",
+            "mbpp/full/train/861",
+            "mbpp/full/train/964",
+            "mbpp/full/train/920",
+            "mbpp/full/train/921"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/888",
+            "mbpp/full/train/751"
+          ],
+          "unchanged_task_count": 12,
+          "total_tasks": 20
+        }
+      },
+      "internal_total_passed": 30,
+      "internal_family_macro": {
+        "declared_family_count": 39,
+        "macro_success_rate": 0.7435897435897436,
+        "definition": "Explicit known919/925 duplicate contract collapsed; other task IDs separate, not a proof of semantic independence."
+      },
+      "external": {
+        "baseline_passed": 7,
+        "candidate_passed": 9,
+        "improved_task_ids": [
+          "quixbugs/get_factors",
+          "quixbugs/reverse_linked_list"
+        ],
+        "regressed_task_ids": [],
+        "unchanged_task_count": 38,
+        "total_tasks": 40,
+        "paired_exact_binomial_two_sided_p": 0.5,
+        "p_value_scope": "Exploratory paired discordance statistic per seed, not evidence of independent repeated tasks or corrected multiple comparisons."
+      },
+      "external_status_counts": {
+        "pass": 9,
+        "runtime_error": 9,
+        "resource_limit": 2,
+        "test_failure": 20
+      },
+      "evaluation_reports_sha256": {
+        "outputs/edit_selected_pilot_7": "3f3b9226214784e77008801ef5d9c27641264919a374832281c707798319f8b2",
+        "outputs/edit_selected_confirmation_7": "059dc33e9f7d8d793eb0e55a38592e602439d6e761d44e166e24f47d33ee2f00",
+        "outputs/edit_quixbugs_seed7": "1e16a84aa0e514960780f8e47e44c14f3db7f58bd510421d4b00c593421b061d"
+      }
+    },
+    "2026": {
+      "adapter_path": "adapters/edit_sft_selected_2026",
+      "adapter_sha256": "b0da447a41631f246894f9ea7f0bf535789c2841f56a265fa7243d1c1f951f77",
+      "training_protocol_sha256": "9a3442c532d2b2c2487a268bf90e8ece808446d1577292d1f74eb0f42fdbc5cb",
+      "internal_development": {
+        "pilot": {
+          "baseline_passed": 14,
+          "candidate_passed": 15,
+          "improved_task_ids": [
+            "mbpp/full/train/706",
+            "mbpp/full/train/741",
+            "mbpp/full/train/760"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/691",
+            "mbpp/full/train/711"
+          ],
+          "unchanged_task_count": 15,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 10,
+          "candidate_passed": 14,
+          "improved_task_ids": [
+            "mbpp/full/train/849",
+            "mbpp/full/train/869",
+            "mbpp/full/train/861",
+            "mbpp/full/train/964",
+            "mbpp/full/train/921"
+          ],
+          "regressed_task_ids": [
+            "mbpp/full/train/751"
+          ],
+          "unchanged_task_count": 14,
+          "total_tasks": 20
+        }
+      },
+      "internal_total_passed": 29,
+      "internal_family_macro": {
+        "declared_family_count": 39,
+        "macro_success_rate": 0.717948717948718,
+        "definition": "Explicit known919/925 duplicate contract collapsed; other task IDs separate, not a proof of semantic independence."
+      },
+      "external": {
+        "baseline_passed": 7,
+        "candidate_passed": 7,
+        "improved_task_ids": [
+          "quixbugs/is_valid_parenthesization",
+          "quixbugs/reverse_linked_list"
+        ],
+        "regressed_task_ids": [
+          "quixbugs/bitcount",
+          "quixbugs/sieve"
+        ],
+        "unchanged_task_count": 36,
+        "total_tasks": 40,
+        "paired_exact_binomial_two_sided_p": 1.0,
+        "p_value_scope": "Exploratory paired discordance statistic per seed, not evidence of independent repeated tasks or corrected multiple comparisons."
+      },
+      "external_status_counts": {
+        "resource_limit": 3,
+        "runtime_error": 10,
+        "pass": 7,
+        "test_failure": 20
+      },
+      "evaluation_reports_sha256": {
+        "outputs/edit_selected_pilot_2026": "9899c3297ef1084b5903896e1a741e8ecfe3c8cbbdd1a6796b38fdd62e941e61",
+        "outputs/edit_selected_confirmation_2026": "0e7fc090b570ae37fa4229a7a8a4dbf2a8b2f13f423ed4fb7f0077f289a0aa27",
+        "outputs/edit_quixbugs_seed2026": "9d9ae06b6dcee4cf88ee87461513080936d64aa06d4b26cdd10d122dc1fd721d"
+      }
+    }
+  },
+  "external_gate_passed": true,
+  "external_gate_rule": "Representative42 and mean of3 predeclaredseeds bothstrictly exceed baseline; all regressions retained.",
+  "acceptance_complete": false,
+  "limitations": [
+    "Internal40 used repeatedly for search; their gains are development evidence.",
+    "External40 algorithms and3trainingseeds do not become120 independent testproblems.",
+    "Public benchmark may occur in pretraining; finite tests and clone heuristics do not prove universal correctness or decontamination.",
+    "Four coverage arms change realized taskcount and exampleexposures; not a taskcount-fixed orthogonal causalexperiment.",
+    "No DPO training or real repository patch benchmark result is claimed."
+  ]
+}

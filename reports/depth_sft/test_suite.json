@@ -1,0 +1,32 @@
+{
+  "command": "CODEALIGN_RUN_CONTAINER_TESTS=1 .venv/bin/python -m unittest discover -s tests -q",
+  "tests": 132,
+  "skipped": 0,
+  "exit_code": 0,
+  "observed_stdout": "Ran 132 tests in 4.467s; OK",
+  "subsequent_audit_false_negative": "Audit expected old completion message; attempt1 preserved and exact new message matched before rerun. Artifact snapshot checks had passed.",
+  "test_files_sha256": {
+    "tests/test_acceptance.py": "00bbfc4faf2ef97e0c348e4075855b9dc8fd88d440fcc40d6ee86d16d27cc21f",
+    "tests/test_comparison.py": "453aecf6a938c4d57c8167fa39ee55cbe2b8b1730bb5059ef22bd0050b0b8edb",
+    "tests/test_confirmation.py": "ddbcdc2f504418b5ea8763916595c34b6e300879856f433202e194eb408b463f",
+    "tests/test_data.py": "07cb75e637343e1b745ef697c3c5d65dc8e6f3d79eade97527cd5a84f3349cb2",
+    "tests/test_diverse_mutations.py": "6857843ea519c85eae8b9861b0dd53dc9b936698e8bc1e43b51b90ad03052fba",
+    "tests/test_evaluation.py": "772d6e0c8db43f3318ceef0389abc00b82b971dd28815b71c1379d4f57435246",
+    "tests/test_exact_edit.py": "591516354585c1356e392cf07ac19c963df47ed1272fed980f31c12746f46d09",
+    "tests/test_import_audit.py": "3052ae615cbc310b310810a36115560b84cec951edeca4b98510dd8076aa9355",
+    "tests/test_mutations.py": "c2d5823ded020b1517002292d5d0803520864defaad9c37bddf921ca20908314",
+    "tests/test_objectives.py": "5d5b89c5d623275edfb87e5220b86fc8b50b1f1d2dcf9fee9e436ac2d86b4bb9",
+    "tests/test_preferences.py": "34ccdf61a94bcb4dee2c0af8d48b03721a22b58bfd13a98e45c291409241da4e",
+    "tests/test_public_reports.py": "f4333f0c22474cfc68bb401b803942bfa4ccad88a45085d68439a2e1dfa1ca1c",
+    "tests/test_quixbugs_builder.py": "aec891bd86b493e8beaaa2c7595cdcd6ff6615fca16bbae77c988848bcdb0faa",
+    "tests/test_repair_focus.py": "c7821fc904b27bbb4331fdd6a978b05ca2f5954e913491c1df0fe5de3ae2fc79",
+    "tests/test_repair_request.py": "292d3c54ca80f785bba637636460286db10679d93ea24583535546281322cf4f",
+    "tests/test_repair_weighting.py": "33e48ce39d6e7afe33d16e731645d9df07bfce1896d74cd355e9c5c3e708f19e",
+    "tests/test_review.py": "432d7b15618c4bbc7ead426d5bbf6a447c5638ce87c31febb255168159bec3cf",
+    "tests/test_runner.py": "9d9c9d36a8fa985ff41a059494a48be7eb24de772ca8c08c877a5ad500773719",
+    "tests/test_sft.py": "adcbf699857fca2a80b35131885e04af464a8dd5db8dc5368408fbc8f996b15a",
+    "tests/test_sft_artifacts.py": "433fc5f4371252ab2eb19f93146bdf22496a89667498334930198174441c3efd",
+    "tests/test_source_format.py": "30fd96ca685491b65d1962805b68cfdced076c8a61e3e860316f34eb26439756",
+    "tests/test_training_data.py": "eb1a9d6b05246a6020a2497a01229e401f67c90b777f3c671df1862f6771fb75"
+  }
+}

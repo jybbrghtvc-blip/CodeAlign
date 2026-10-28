@@ -11,12 +11,12 @@
       "insight": "[from n2] Output-contract matched baselines are essential: a large improvement over a weak edit-format baseline can coexist with inferior absolute repair accuracy.\n[from n6] Preserving base behavior and matching training budgets matter; do not select on training loss after near-perfect fitting.\n[from n4] Training-data correctness and coverage must be audited separately from volume; more eligible examples are not automatically better supervision.",
       "metadata": {
         "dev_score": null,
-        "test_score": null,
+        "test_score": 17.5,
         "result": "",
-        "branch_ref": null
+        "branch_ref": "cd6a52e6f35b2b0f405ee3c04dd5215d0fe56201"
       },
       "created_at": 1793166064,
-      "updated_at": 1793168509
+      "updated_at": 1793170374
     },
     "n1": {
       "id": "n1",
@@ -71,17 +71,17 @@
       "id": "n4",
       "parent": "n3",
       "depth": 2,
-      "status": "executed",
+      "status": "merged",
       "hypothesis": "Review the fixed first80 unused training-source tasks, add validated mutations, compare against old87 examples at480 updates without touching external test",
       "insight": "Limited reviewed task expansion adds one development success over equal480-step control; evidence is small and needs independent transfer, not a scaling law.",
       "metadata": {
         "dev_score": 75.0,
-        "test_score": null,
+        "test_score": 20.0,
         "result": "C expands source task pool under unchanged arithmetic mutation family:60tasks107examples at480steps,17/20+13/20 vsA49tasks87examples16/20+13/20 andbase14/20+10/20",
-        "branch_ref": "/Users/jybbrightvc/workplace/intern/adapters/edit_sft_coverage_C_42"
+        "branch_ref": "4ade02ee424fe3caabde1de88c041fe9d8c2c4c2"
       },
       "created_at": 1793166835,
-      "updated_at": 1793168509
+      "updated_at": 1793170374
     },
     "n5": {
       "id": "n5",

@@ -366,7 +366,7 @@ def resume_check(folder, kind, log_dir):
         paths += [folder / n for n in ('latest.json', 'adapters.safetensors', 'adapter_config.json', 'curve.jsonl')]
         checkpoint = folder / load(folder / 'latest.json')['checkpoint']
         paths += [p for p in checkpoint.iterdir() if p.is_file()]
-        script = 'scripts/train_edit_sft.py'
+        script = 'scripts/train_edit_sft_v2.py' if 'scripts/train_edit_sft_v2.py' in saved['protocol']['implementation_sha256'] else 'scripts/train_edit_sft.py'
     require(script in saved['protocol']['implementation_sha256'], 'Resume script was not part of the frozen protocol')
     before, report_before = snapshot(paths), load(folder / 'report.json')
     cache_inventory = sorted(p.name for p in (folder / 'generations').glob('*.json')) if kind == 'evaluation' else None
@@ -381,7 +381,7 @@ def resume_check(folder, kind, log_dir):
     if cache_inventory is not None:
         require(cache_inventory == sorted(p.name for p in (folder / 'generations').glob('*.json')), 'Resume added generations')
     require(('Already complete; no generations repeated.' if kind == 'evaluation' else
-             'Training already complete; no updates repeated.') in result.stdout, 'Resume did not explicitly confirm no work repeated')
+             ('Training and finalization already complete; no files or updates repeated.' if script.endswith('_v2.py') else 'Training already complete; no updates repeated.')) in result.stdout, 'Resume did not explicitly confirm no work repeated')
     log = log_dir / (kind + '-' + fingerprint(str(folder))[:16] + '.txt')
     log.write_text(result.stdout + result.stderr)
     return {'already_complete_resume_preserved_all_artifacts': True, 'resume_log_sha256': file_sha256(log)}

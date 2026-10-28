@@ -1,0 +1,21 @@
+{
+  "trial": "28layer_native_fp16",
+  "optimizer_updates": 0,
+  "outcome": "refused_nonfinite_gradients_before_first_update",
+  "finite_completion_losses": [
+    0.02677701786160469,
+    0.04163981229066849
+  ],
+  "nonfinite_parameters_per_example": [
+    "model.layers.0.self_attn.q_proj.lora_a",
+    "model.layers.0.self_attn.q_proj.lora_b",
+    "model.layers.0.self_attn.k_proj.lora_a",
+    "model.layers.0.self_attn.k_proj.lora_b",
+    "model.layers.0.self_attn.v_proj.lora_a",
+    "model.layers.0.self_attn.v_proj.lora_b"
+  ],
+  "all_other_27_layer_gradient_arrays_finite": true,
+  "grad_dtype": "float32",
+  "peak_memory_bytes": 3624729348,
+  "next_control": "Keep layer0 frozen, compare last4 vs last27. Both240steps andLR1e-5 before anynewdevelopmentgeneration. Preserve failed28 trial."
+}
