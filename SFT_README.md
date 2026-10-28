@@ -1,60 +1,77 @@
-# SFT 阶段入口
+# SFT v2 使用与复验
 
-本阶段交付的是可复验的小模型代码修复实验。先看 `MODEL_CARD.md` 的结果与限制，完整验收结论见 `docs/lessons/12-sft-completion.md`。DPO 没有启动。
+当前保留C配方：60题、107样本、3种子各480更新。独立同分布确认中，原模型13/27，SFT为16/27、17/27、16/27；QuixBugs分别7/40与8/40、9/40、7/40。前者有可重复改善，后者迁移仍弱。边界见 [模型说明](MODEL_CARD.md)、[机器汇总](reports/sft_improvement_summary.json)。
 
-## 使用已完成的本地模型
+## 使用已导出的适配器
 
-```sh
-.venv/bin/python scripts/repair_with_sft.py --request examples/sft_repair_request.json --adapter outputs/sft_release_v1 --output outputs/my_repair.json --verify
-```
-
-基座在 `models/qwen2.5-coder-1.5b-instruct-4bit/`，代表适配器在 `outputs/sft_release_v1/`，便携压缩包为 `outputs/sft_release_v1.zip`。压缩包只含 LoRA、配置、模型说明和验收证据，不含基座或原始数据。
-
-示例为已见训练题，目的是验证加载、生成与隔离执行链路。换题时修改 JSON 的需求、缺陷代码与公开失败检查；`checks` 是生成后的验证器输入。结果文件保存响应、提取代码、协议指纹和验证结果。已有输出只有在内容与协议匹配时才复用，否则需要新文件名。
-
-## 本机完整复验
+在仓库根目录，确认固定基座、`.venv`、Docker可用后运行：
 
 ```sh
-.venv/bin/python scripts/run_sft_acceptance.py --stage all --report-dir reports
-.venv/bin/python scripts/analyze_sft_acceptance.py
-.venv/bin/python scripts/audit_sft_acceptance.py
-.venv/bin/python scripts/export_sft_release.py
+.venv/bin/python scripts/repair_with_sft.py \
+  --request examples/sft_repair_request.json \
+  --adapter outputs/sft_release_v2 \
+  --output outputs/my_repair.json --verify
 ```
 
-已完成的训练、生成和审查自动续跑，不重复更新模型或更换候选答案；任何模型、数据、解码或实现协议改变都拒绝混用旧输出。入口分为 `data`、`train`、`evaluate`、`fit` 四个阶段，也可只运行其中一个。默认报告目录是 `outputs/sft_acceptance_reports`；上面的显式 `reports` 用于本阶段已冻结记录的复验。
-
-代表权重始终使用事先指定的 seed 42。seed 7、2026 用于复训检查，不能用新题结果挑最好种子。全部种子各 240 次更新、475 条样本暴露；实际 token 数因顺序不同略有差别。
-
-## 在干净环境重建
-
-在新的仓库副本中使用 Python 3.13 与 `requirements-train.txt` / `requirements-lock.txt`，确认 Metal 和 Docker 可用。基础模型与数据下载都固定 revision；需要联网下载时运行既有下载脚本。
+示例属于训练题，只验证便携包、推理及隔离检查能运行，不是泛化证据。修改请求时指定新的输出文件；不同请求、权重或协议不能复用已有缓存。`--verify`在生成后检查，不把额外断言放入提示。
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-train.txt
-.venv/bin/python scripts/prepare_mbpp.py
-.venv/bin/python scripts/download_smoke_model.py
-.venv/bin/python scripts/build_dev_pilot.py
-.venv/bin/python scripts/build_sft_data.py --config configs/train_curated_v1.json
-.venv/bin/python scripts/prepare_sft_expansion_review.py
-mkdir -p outputs
-.venv/bin/python scripts/audit_sft_expansion.py --report outputs/reference_audit_replay.json
-.venv/bin/python scripts/build_sft_data.py --config configs/train_curated_v2.json
-.venv/bin/python scripts/run_sft_acceptance.py --stage all --report-dir reports
-.venv/bin/python scripts/analyze_sft_acceptance.py
+.venv/bin/python scripts/export_sft_improvement_release.py
+.venv/bin/python scripts/audit_sft_improvement_delivery.py
 ```
 
-不要覆盖 Git 中冻结的 `reports/sft_expansion_review.json`：v2 数据配置用其 SHA256 固定审核清单。重跑审核的执行报告另存到 `outputs`，数据构建器仍会实际重验每条参考解和变异。
+包为 `outputs/sft_release_v2.zip`，固定代表seed42，不含原始数据或基座；权重与全部元数据有指纹，重复导出须逐字节相同。旧包 `outputs/sft_release_v1.zip` 和历史记录保留。
 
-冻结数据目录不会被覆盖。重新执行容器检查会产生不同耗时，清单和协议指纹可能随之改变；应比较同一轮重建数据下的原模型与三个 SFT 权重。历史报告保留在 Git，不把新指纹与旧缓存混用。`run_sft_acceptance.py` 会将当前轮训练和评测报告写入所指定目录；固定路径的汇总脚本使用 `reports` 下同一轮记录。
+## 在当前工作区复验
 
-## 自审与文件
+```sh
+CODEALIGN_RUN_CONTAINER_TESTS=1 .venv/bin/python -m unittest discover -s tests -q
+.venv/bin/python scripts/summarize_sft_project.py
+.venv/bin/python scripts/audit_sft_improvement.py \
+  --evaluation outputs/mbpp_validation_base \
+  --evaluation outputs/mbpp_validation_seed42 \
+  --evaluation outputs/mbpp_validation_seed7 \
+  --evaluation outputs/mbpp_validation_seed2026 \
+  --report reports/depth_sft/validation_self_audit.json
+```
 
-- `reports/sft_acceptance_summary.json`：三种子、原确认题、补充题、合并题和语义族汇总。
-- `reports/sft_self_audit.json`：测试、权重/协议完整性、续跑、错误配置拒绝和发布范围检查。
-- `reports/sft_release_verification.json`：本地交付包文件与压缩包校验。
-- `reports/sft_delivery_smoke.json`：从交付包实际加载生成及 Docker 检查。
-- `configs/sft_confirmation_review.json`：53 道候选的输入契约、纳入/排除理由和独立检查。
-- `data/sft_confirmation_*`：完整本地候选、参考实现、检查与原始执行记录；Git 报告只保留审查结果和指纹。
+审核会验证基座、权重、检查点、数据来源和缓存，离线重算提示指纹，容器回放既有候选，并确认完成后续跑没有新生成或优化更新。不能用单独的“Already complete”输出代替自审。
 
-本阶段的确认数据只用于确认，不因失败而回填本轮训练。后续若研究 DPO，应重新冻结相应参考策略、偏好数据和独立评测安排。
+## 从干净副本重建
+
+使用Python3.13和固定的 `requirements-train.txt` / `requirements-lock.txt`，确认Metal与Docker可访问。原始300/74源分区、旧开发40题和49题/87样本的基础构造见 [历史SFT入口](https://github.com/jybbrghtvc-blip/CodeAlign/blob/cd6a52e6f35b2b0f405ee3c04dd5215d0fe56201/SFT_README.md)。新阶段依次运行：
+
+```sh
+.venv/bin/python scripts/prepare_edit_expansion_candidates.py
+.venv/bin/python scripts/build_edit_data.py
+.venv/bin/python scripts/build_coverage_data.py
+.venv/bin/python scripts/correct_coverage_selection.py
+.venv/bin/python scripts/evaluate_edit_repairs.py \
+  --config configs/edit_eval_pilot_module_base.json --output outputs/edit_v1_pilot_module_base
+.venv/bin/python scripts/train_edit_sft_v2.py \
+  --config configs/edit_sft_coverage_C_42.json --output adapters/reproduced_C_42
+```
+
+同样使用 `configs/edit_sft_selected_7.json`、`configs/edit_sft_selected_2026.json` 重训，输出到各自新目录。维护版v2已通过旧版四步数值一致性及中断恢复检查；原实验的无操作续跑仍由审核器使用其冻结的旧训练器，不能跨实现复用训练协议。
+
+独立源数据与资格准备：
+
+```sh
+.venv/bin/python scripts/fetch_quixbugs.py
+.venv/bin/python scripts/build_quixbugs_eval.py \
+  --output data/quixbugs_eval_v2 --report reports/quixbugs_eligibility_v2.json --workers 4
+.venv/bin/python scripts/prepare_mbpp_validation_source.py
+.venv/bin/python scripts/build_mbpp_validation_confirmation.py
+```
+
+评测配置为 `configs/edit_eval_quixbugs_*.json`、`configs/eval_mbpp_validation_*.json`，重建模型时将 `adapter_path`明确指向对应新目录，再使用新的输出目录。保留旧报告，不覆盖旧结果。下载只访问固定源版本；官方test500不在本流程中。
+
+## 实验记录
+
+- [本轮逐步说明](docs/lessons/13-sft-improvement.md)：公平输出对照、四组数据覆盖及跨种子验证。
+- [外部分布计划](docs/experiments/frozen-sft-external-plan.md)：两种分布分开报告。
+- [深度计划](docs/experiments/sft-depth-plan.md)：全28层首层NaN定位、27层与4层负结果。
+- [检查点计划](docs/experiments/sft-checkpoint-selection-plan.md)：固定16候选搜索，未达晋级线。
+- [最终自审](reports/depth_sft/validation_self_audit.json)、[恢复验证](reports/edit_sft/finalization_validation.json)、[全部结果](reports/sft_improvement_summary.json)。
+
+这些是小样本实验结果，不能宣称统计显著或通用代码能力全面提高。DPO尚未训练，后续若开展须重新保留未用于开发的最终评测数据。

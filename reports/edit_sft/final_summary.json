@@ -142,7 +142,7 @@
       "evaluation_reports_sha256": {
         "outputs/edit_coverage_C_pilot_42": "067dc15bb121064a54a57e08fd97ed49215a4791b224d7b919bd031ef411e63b",
         "outputs/edit_coverage_C_confirmation_42": "0d7fd13413b8735a9c2e6d07002ca727dd966a922525a81ddd5e71e3087eb29a",
-        "outputs/edit_quixbugs_seed42": "35eb373e0d868157679ea92eaa9406f2392cf8d243e4937ced88c5371965628a"
+        "outputs/edit_quixbugs_seed42": "3bb60ebf4a67dd2836c27101f3dabb363c34eb7e947302e537bc7ebccc8a6854"
       }
     },
     "7": {
@@ -213,7 +213,7 @@
       "evaluation_reports_sha256": {
         "outputs/edit_selected_pilot_7": "3f3b9226214784e77008801ef5d9c27641264919a374832281c707798319f8b2",
         "outputs/edit_selected_confirmation_7": "059dc33e9f7d8d793eb0e55a38592e602439d6e761d44e166e24f47d33ee2f00",
-        "outputs/edit_quixbugs_seed7": "1e16a84aa0e514960780f8e47e44c14f3db7f58bd510421d4b00c593421b061d"
+        "outputs/edit_quixbugs_seed7": "f94581ae4e897365a2ee147818e9c6cd5d652435a7d08259f834c30008cd4bda"
       }
     },
     "2026": {
@@ -284,13 +284,14 @@
       "evaluation_reports_sha256": {
         "outputs/edit_selected_pilot_2026": "9899c3297ef1084b5903896e1a741e8ecfe3c8cbbdd1a6796b38fdd62e941e61",
         "outputs/edit_selected_confirmation_2026": "0e7fc090b570ae37fa4229a7a8a4dbf2a8b2f13f423ed4fb7f0077f289a0aa27",
-        "outputs/edit_quixbugs_seed2026": "9d9ae06b6dcee4cf88ee87461513080936d64aa06d4b26cdd10d122dc1fd721d"
+        "outputs/edit_quixbugs_seed2026": "7f44945100f429dce4b7a026ef0f0ed73080330941006af83b16cc2638a3043f"
       }
     }
   },
   "external_gate_passed": true,
   "external_gate_rule": "Representative42 and mean of3 predeclaredseeds bothstrictly exceed baseline; all regressions retained.",
-  "acceptance_complete": false,
+  "phase_metrics_complete": true,
+  "project_acceptance_summary": "reports/sft_improvement_summary.json",
   "limitations": [
     "Internal40 used repeatedly for search; their gains are development evidence.",
     "External40 algorithms and3trainingseeds do not become120 independent testproblems.",

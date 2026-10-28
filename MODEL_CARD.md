@@ -1,65 +1,43 @@
-# CodeAlign SFT v7 — seed 42
+# CodeAlign SFT v2 模型说明
 
-本地 Python 代码修复研究适配器。代表权重固定为 seed 42，选择发生在额外种子和确认成绩产生前，没有挑最好种子。
+基于固定版本 `mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit` 的本地 LoRA 修复实验。输入为题意、缺陷 Python 模块和一条公开失败断言，输出完整修复模块；只生成一次 greedy 候选，最多512 token。DPO尚未训练。
 
-## 模型与训练
+## 结果及适用范围
 
-| 项目 | 固定设置 |
-|---|---|
-| 基座 | mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit |
-| 基座 revision | b3252a2f97102b1fb1571fec2c9b27219a8536be |
-| 基座权重 SHA256 | daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58 |
-| 代表适配器 SHA256 | dfab08839cd8383ae7be24c71e79f2f63887b0ea20360dc3af0a13086a449ddf |
-| 输入 / 输出 | 需求、缺陷模块、一条公开失败检查 → 完整修复模块 |
-| 训练数据 | 49 道原问题，87 条单处 AST 缺陷修复输入 |
-| 目标格式 | AST 保真的统一正文排版，外加 Python 代码块 |
-| SFT 目标 | completion-only CE；已知合成缺陷对应 token 权重 20，其余答案 token 为 1 |
-| LoRA | 末 4 层，rank 8，scale 16，dropout 0；1,318,912 个训练参数 |
-| 优化 | AdamW，240 次更新，microbatch 1、累积 2，梯度裁剪 1 |
-| 学习率 | 5 步 warmup，峰值 5e-5，余弦下降到 5e-6 |
-| 代表训练暴露 | 475 条样本暴露、30,898 个实际 completion token |
-| 环境 | Apple silicon Metal；Python 3.13、MLX 0.32.4、MLX-LM 0.31.3 |
+| 模型 | 反复使用的开发40题 | 新同分布确认27题 | QuixBugs迁移40题 |
+|---|---:|---:|---:|
+| 原模型 | 24 | 13 | 7 |
+| SFT seed42（固定代表） | 30 | 16 | 8 |
+| SFT seed7 | 30 | 17 | 9 |
+| SFT seed2026 | 29 | 16 | 7 |
 
-各轮从同一固定基座新起。训练代码、数据、模板、顺序、优化器及适配器校验值均记录在训练报告和协议中。没有把确认题或其模型输出来回填训练。
+新同分布确认的原模型通过率为48.1%，三个预定种子的均值为60.5%，增加12.35个百分点。三个种子均有改善，但代表seed42也有两道回归题；完整逐题清单见 [汇总](reports/sft_improvement_summary.json)。这些配对差异不足以宣称统计显著。
 
-## 验证结果
+QuixBugs均值仅20.0%（原模型17.5%），对自然算法缺陷的迁移仍弱。不能称为通用代码能力超过原模型，也不宜用于无人工复核的实际代码变更。
 
-每题贪心生成一次，最多 512 token，必须通过全部 3 条源检查和 3 条事前独立检查；所有代码执行在固定 Docker 镜像中。
+## 训练配方
 
-| 数据 | 原模型 | seed 42 | seed 7 | seed 2026 |
-|---|---:|---:|---:|---:|
-| 已反复调参的开发集 | 14/20 | 15/20 | 15/20 | 15/20 |
-| 原冻结 12 题中通过审核的确认题 | 5/6 | 4/6 | 3/6 | 4/6 |
-| 全部剩余未用簇中通过审核的补充题 | 5/14 | 9/14 | 8/14 | 9/14 |
-| 无重叠合并确认题 | 10/20 | 13/20 | 11/20 | 13/20 |
-| 已见训练输入 | 未作此轮拟合验收 | 87/87 | 87/87 | 87/87 |
+- 固定基座revision：`b3252a2f97102b1fb1571fec2c9b27219a8536be`；模型与分词器逐文件SHA校验。
+- MBPP原始训练部分按问题簇划分300/74；最终监督只来自源训练300中的60题、107个已验证缺陷输入。
+- 最后4层LoRA，rank8、scale16、dropout0，共1,318,912个可训练参数；基座冻结。
+- 每种子480次AdamW更新，微批1、累积2、学习率5e-5及固定余弦衰减、completion-only均匀损失，每种子952次样本曝光。
+- 参考模块经AST等价格式统一并包裹Python围栏；不截断超预算样本。
+- seed42在看确认结果前固定为代表。权重SHA256：`1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474`。
 
-确认集从 53 个新候选簇中事前审核：29 道参考解通过，24 道保守排除；其中 9 道没有可识别 AST 变异，最终 20 道确认题覆盖 19 个语义族。原 12 题与补充覆盖在模型输出前分别冻结，没有因模型失败换题。
+额外深度对照与16个检查点搜索未达到预定晋级线，因此保留原C配方，没有根据新确认成绩更换模型。
 
-三个种子在同一 20 道确认题上的平均通过率为 61.7%，范围 55%–65%，原模型为 50%。它们不是 60 道独立题目。按语义族等权统计，代表权重为 63.2%，原模型为 47.4%；这只是描述性汇总，不作显著性宣称。
+## 评测边界
 
-合并确认题上观察到改善，原 6 道确认题却在所有 SFT 种子上回退。数据很少且有相关性，不能推广为广泛、稳定或官方基准性能提升。这些题来自 MBPP 原训练部分的内部划分，官方 validation/test 未用于本阶段，预训练污染也无法排除。
+新确认源于此前未读的MBPP官方validation90：32题静态审核排除、7题训练近重复排除、24题没有合格可检测缺陷，全部27题进入评测。包含81条原断言和110条额外边界断言。模型只接收第一条失败的原断言；其他断言在生成后执行。它是衍生修复任务，**不是官方MBPP pass@1**。官方test500保持未读。
 
-## 已观察到的限制
+QuixBugs使用固定提交 `4257f44b0ff1181dedaedee6a447e133219fcebf` 的40个Python算法，按上游默认策略跳过两个慢用例，保留276个检查。它没有独立额外测试套件，空额外测试指标不提供质量证据。转换器曾遗漏Hanoi的元组预处理，在任何模型输出前修正并保留失败审计。
 
-- seed 7 将原接口 `mutiple_tuple` 改成 `multiple_tuple`，导致 NameError。
-- 堆修复漏掉一支递归，出现逻辑错误和边界 IndexError。
-- seed 7 的螺旋矩阵循环边界错误触发既定资源限制，该失败仍计入成绩。
-- 缺陷类型限于合成的算术、比较和小整数改动。自然缺陷、多文件仓库、长上下文及通用代码能力没有得到本阶段验证。
-- 有限检查通过不证明语义完全正确。推理工具仅按原样提取代码，不自动改接口、补 import 或修补答案。
+格式、接口、运行、资源和超时失败全部计入分母。额外测试、有限样本、代码近重复过滤不能证明语义正确性或预训练去污染。三次训练复用同一27/40道题，不构成81/120个独立样本。
 
-## 本地使用
+## 可靠性与交付
 
-基座权重不包含在适配器交付包中。仓库内已有固定下载脚本与配置，使用同一 revision 和校验值。解压交付包到 `outputs/sft_release_v1/` 后：
+132项测试通过，包含真实Docker和Metal检查；完成候选容器回放、提示token指纹重算、五种缓存篡改拒绝及无操作续跑。维护版训练器验证了最后检查点后的零更新导出恢复与四步数值一致性。所有生成代码只在固定、无网络、非root、无宿主挂载的受限Docker中执行。
 
-```sh
-.venv/bin/python scripts/repair_with_sft.py --request examples/sft_repair_request.json --adapter outputs/sft_release_v1 --output outputs/my_repair.json --verify
-```
+本地适配器包：`outputs/sft_release_v2.zip`，不含基座或原始数据。命令见 [使用与复验](SFT_README.md)。旧v1包保留，旧说明见 [历史模型卡](docs/archive/MODEL_CARD_v1.md)。
 
-输入 JSON 包含 `instruction`、`buggy_code`、`public_test`。可选 `checks` 和 `test_setup_code` 只用于生成之后的 Docker 验证，不传给模型。示例来自已见训练题 602，只验证调用链，不计入泛化成绩。执行结果与原始模型响应保存在指定 JSON 中。
-
-完整复验、数据重建及报告入口见 `SFT_README.md`。证据包括 `reports/sft_acceptance_summary.json`、`reports/sft_self_audit.json` 和各模型逐题报告。交付包记录每个文件的 SHA256，并拒绝加载不匹配的基座、分词器或适配器。
-
-## 来源与许可记录
-
-基础模型的[上游模型页](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct)标注 Apache-2.0；固定 MLX 转换版本的本地 README 也保留这一标注和来源。训练与确认数据来自 [Google Research MBPP](https://huggingface.co/datasets/google-research-datasets/mbpp)，固定 revision 为 `4bb6404fdc6cacfda99d4ac4205087b89d32030c`，来源清单记录 CC-BY-4.0。模型、数据、框架及本项目实现的贡献分别记录，不将本实验称为上游论文指标复现。
+来源：[MBPP](https://huggingface.co/datasets/google-research-datasets/mbpp)，CC-BY-4.0，保留Google Research MBPP归属；[QuixBugs](https://github.com/jkoppel/QuixBugs)，MIT，Copyright2017–2019 James Koppel，许可副本见 [第三方声明](docs/third-party/QuixBugs-LICENSE.txt)。实验流程使用Arbor假设树及 [Scientific Agent Skills](https://doi.org/10.48550/arXiv.2609.00065)，Kassis等，2026；未复现其论文性能声明。

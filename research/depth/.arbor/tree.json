@@ -8,31 +8,32 @@
       "depth": 0,
       "status": "root",
       "hypothesis": "Test whether deeper LoRA adaptation improves heldout code repair without reusing QuixBugs as final test",
-      "insight": "",
+      "insight": "[from n2] More adaptation depth and checkpoint search did not improve this small supervised task pool; untouched confirmation supports only modest domain-specific gains, not broad repair ability.",
       "metadata": {
         "dev_score": null,
-        "test_score": null,
+        "test_score": 59.25925925925926,
         "result": "",
-        "branch_ref": null
+        "branch_ref": "2246f1f6d82069d1c80f1ce097603683041ed58e"
       },
       "created_at": 1793170517,
-      "updated_at": 1793170517
+      "updated_at": 1793174991
     },
     "n1": {
       "id": "n1",
       "parent": "n0",
       "depth": 1,
-      "status": "executed",
+      "status": "pruned",
       "hypothesis": "Last4-layer adaptation limits contextual repair; expand LoRA to all28layers atsameCdata/lowerLR/final480",
       "insight": "Adaptingfirstattentionlayer introduces a numericalfailure absentatlast4layers; freezeit rather than skipproblematicdata or ignoreNaNs.",
       "metadata": {
         "dev_score": null,
         "test_score": null,
         "result": "Native28layer firstbatch hasfinite loss butlayer0qkv6LoRAarraysNaN; allother27layers gradientsfinite. Refused beforefirstoptimizerupdate, peak3.62GB.",
-        "branch_ref": "/Users/jybbrightvc/workplace/intern/adapters/depth_sft_28_42"
+        "branch_ref": "/Users/jybbrightvc/workplace/intern/adapters/depth_sft_28_42",
+        "prune_reason": "All28 firstlayer gradientsnonfinite; zerooptimizerupdates, retainfailednumericaltrial"
       },
       "created_at": 1793170517,
-      "updated_at": 1793170840
+      "updated_at": 1793174991
     },
     "n2": {
       "id": "n2",

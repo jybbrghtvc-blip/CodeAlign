@@ -1,0 +1,10 @@
+{
+  "directory": "outputs/sft_release_v2",
+  "archive": "outputs/sft_release_v2.zip",
+  "archive_sha256": "3ad0e34a654505e8275b0986c26ad60554d9283c2c3cfe0c20cb8dd3931a76fe",
+  "archive_bytes": 4952623,
+  "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+  "all_files_verified": true,
+  "base_weights_included": false,
+  "raw_dataset_included": false
+}

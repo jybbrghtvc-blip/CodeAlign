@@ -21,8 +21,10 @@ C 以 30/40 胜出后固定配方，并独立训练 seed 7、2026；三个种子
 
 外部检验使用固定版本 QuixBugs 的 40 个 Python 算法。参考、缺陷、用例转换先经过 Docker 检查，再冻结模型配方与三份权重，最后才生成外部答案。保留上游默认跳过的两个慢用例，共 276 个检查。该基准没有额外独立编写的测试，不能将空额外测试集的 `all([])` 当成验证成功。
 
-独立结果、逐题回归与晋级决定统一写入 `reports/edit_sft/final_summary.json`。如果外部检验没有改善，就不能把开发集提升包装成泛化提升。对公开算法基准的结果也不能证明代码未见于基座预训练。
+独立结果、逐题回归与晋级决定已统一写入 `reports/edit_sft/final_summary.json`。如果外部检验没有改善，就不能把开发集提升包装成泛化提升。对公开算法基准的结果也不能证明代码未见于基座预训练。
 
-本轮额外核查了完成后无操作续跑、缓存与日志交叉指纹、真实容器回放及五类篡改拒绝。维护版训练器 `scripts/train_edit_sft_v2.py` 还解决了最后检查点保存后、根目录权重导出前中断的问题；四步旧/新训练数值一致性和零更新恢复会记录到 `reports/edit_sft/finalization_validation.json`。
+本轮额外核查了完成后无操作续跑、缓存与日志交叉指纹、真实容器回放及五类篡改拒绝。维护版训练器 `scripts/train_edit_sft_v2.py` 还解决了最后检查点保存后、根目录权重导出前中断的问题；四步旧/新训练数值一致性和零更新恢复已记录到 `reports/edit_sft/finalization_validation.json`。
 
 参考：[QuixBugs](https://github.com/jkoppel/QuixBugs)，MIT 许可副本见 [第三方声明](../third-party/QuixBugs-LICENSE.txt)；实验假设和排除证据见 [第一阶段计划](../experiments/edit-sft-plan.md)、[第二阶段计划](../experiments/edit-sft-expansion-plan.md)。
+
+最终新确认结果：原模型13/27，预定三种子16/27、17/27、16/27，平均60.5%对48.1%。代表种子仍是42，保留其两道回归；未使用最高分种子替代。QuixBugs为7/40对8/40、9/40、7/40，均值20%，迁移仍弱。132项测试、全部最终候选容器回放和便携包实际推理均通过；模型包为 `outputs/sft_release_v2.zip`。

@@ -8,8 +8,8 @@
   "max_depth": 2,
   "budget_cycles": 4,
   "cycles_used": 2,
-  "best_node": null,
-  "best_test_score": null,
-  "best_branch_ref": null,
+  "best_node": "n0",
+  "best_test_score": 59.25925925925926,
+  "best_branch_ref": "2246f1f6d82069d1c80f1ce097603683041ed58e",
   "created_at": 1793170517
 }

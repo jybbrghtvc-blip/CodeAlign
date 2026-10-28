@@ -1,0 +1,13 @@
+{
+  "cause": "Completed evaluation resume preserved outcomes but changed error-dictionary JSON key order;3 transfer report byte-hash references became stale.",
+  "correction": "Re-audit current referenced reports and verify transfer outcomes unchanged before refreshing their byte hashes; rebuild v2 package without changing model weights.",
+  "affected_reports": [
+    "outputs/edit_quixbugs_seed42/report.json",
+    "outputs/edit_quixbugs_seed7/report.json",
+    "outputs/edit_quixbugs_seed2026/report.json"
+  ],
+  "all_numeric_results_unchanged": true,
+  "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+  "superseded_v2_archive_sha256": "2d530f34fc1b356b3e8d853ab3cdaedcdc78c42000d687b0b4893a856c4e0a14",
+  "v1_unchanged": true
+}

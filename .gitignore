@@ -10,6 +10,12 @@ data/
 models/
 adapters/
 outputs/
+# Also ignore cache-directory symlinks in isolated evaluation worktrees.
+/.venv
+/data
+/models
+/adapters
+/outputs
 *.safetensors
 *.docx
 *.pdf

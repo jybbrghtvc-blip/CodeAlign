@@ -32,7 +32,7 @@ def main():
                'adapter_config.json': adapter / 'adapter_config.json',
                'training_protocol.json': adapter / 'protocol.json',
                'training_report.json': adapter / 'report.json',
-               'MODEL_CARD.md': Path('MODEL_CARD.md'),
+               'MODEL_CARD.md': Path('docs/archive/MODEL_CARD_v1.md'),
                'acceptance_summary.json': Path('reports/sft_acceptance_summary.json'),
                'self_audit.json': Path('reports/sft_self_audit.json')}
     args.output.parent.mkdir(parents=True, exist_ok=True)
