@@ -1,0 +1,7 @@
+{
+  "local_implementation_commit": "a19c7eb753fae1052caa0d06d98441eff89dcc1d",
+  "published_implementation_commit": "0bdccfed44b713d3708641459163b422ce89a5ee",
+  "identical_git_tree": "f62b25dbcf0f989cee786370f7fedb7e222542db",
+  "repository": "https://github.com/jybbrghtvc-blip/CodeAlign",
+  "explanation": "Training was frozen against the local commit before repository confirmation; the published commit contains the identical entire source tree. Model/evaluator/data files are additionally pinned individually in experiment_protocol.json."
+}

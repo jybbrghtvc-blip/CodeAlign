@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "status": "pass_with_stated_limits",
+  "review_type": "Independent computational provenance and finite-test audit of real training preferences; not a human expert review",
+  "scope": {
+    "real_training_inputs": 27,
+    "original_training_problems": 25,
+    "four_files_checked": [
+      "weak_all",
+      "enhanced_all",
+      "weak_matched",
+      "enhanced_matched"
+    ],
+    "model_or_GPU_runs": 0,
+    "new_Docker_runs": 0,
+    "final79_model_outputs_read": false,
+    "root_files_modified": false
+  },
+  "frozen_experiment_prepare_sha256": "35c3635f82057e173ad52fab6b618cc2c2e75f78cae3e8c37424f4d2066c1bcb",
+  "final_pair_protocol_sha256": "4a8022e5b1b0db9acb2f46b3d11272cf50b3f16c9fa9d774b62fd2e6e40fbc97",
+  "gate": {
+    "minimum_inputs": 20,
+    "minimum_original_problems": 15,
+    "actual_inputs": 27,
+    "actual_original_problems": 25,
+    "met": true,
+    "meaning": "Engineering data-availability threshold; no statistical power or model-quality claim"
+  },
+  "source_and_overlap": {
+    "source_training_sha256": "e3e81c369e1eb9e292e71d81f302a20d1c2adb1046ba3c3144fd7425de796f50",
+    "source_training_problems": 300,
+    "all_final_tasks_in_source_training": true,
+    "source_record_hash_and_group_matches": 27,
+    "sampling": {
+      "old_unique_tasks": 81,
+      "old_inputs": 184,
+      "old_candidate_slots": 2944,
+      "new_unique_tasks": 25,
+      "new_inputs": 25,
+      "new_candidate_slots": 200,
+      "old_new_source_task_overlap": 0,
+      "total_unique_source_tasks": 106,
+      "total_repair_inputs": 209,
+      "total_candidate_slots": 3144
+    },
+    "retained_SFT": {
+      "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+      "training_protocol_sha256": "4c3cea52143cf76390de4ead6ad868f84400eb906c2cabc8c2eb809b48ac2bf2",
+      "training_rows": 107,
+      "original_problems": 60
+    },
+    "final_original_problems_previously_in_SFT": 12,
+    "final_original_problems_not_in_SFT": 13,
+    "final_inputs_from_SFT_seen_problems": 14,
+    "exact_example_id_overlap_with_SFT": 0,
+    "exact_prompt_overlap_with_SFT": 0,
+    "exact_buggy_module_byte_overlap_with_SFT": 0,
+    "buggy_module_AST_overlap_with_SFT": 0,
+    "repeated_original_problems": {
+      "mbpp/full/train/659": 2,
+      "mbpp/full/train/687": 2
+    }
+  },
+  "pair_conditions": {
+    "all_four_file_counts": {
+      "weak_all": 27,
+      "enhanced_all": 27,
+      "weak_matched": 27,
+      "enhanced_matched": 27
+    },
+    "all_four_unique_task_counts": {
+      "weak_all": 25,
+      "enhanced_all": 25,
+      "weak_matched": 25,
+      "enhanced_matched": 25
+    },
+    "same_prompts_and_source_identity": true,
+    "fixed_old_then_novel_concatenation": true,
+    "changed_example_ids": [
+      "mbpp/full/train/942/15bedafbfc71689b69c18af0695b7bb2a54f3eefbd779f8fbf8266c58f8a3bb0"
+    ],
+    "changed_task_ids": [
+      "mbpp/full/train/942"
+    ],
+    "chosen_TEXT_differences": 1,
+    "rejected_TEXT_differences": 0,
+    "identical_chosen_TEXT_pairs": 26,
+    "identical_rejected_TEXT_pairs": 27,
+    "condition_comparison_limit": "Weak and enhanced data differ in one chosen completion only; a downstream comparison cannot establish a broad effect across many independent labeling changes."
+  },
+  "actual_model_origin": {
+    "selected_distinct_candidate_ids": 55,
+    "selected_raw_generation_counts_by_pool": {
+      "outputs/dpo_preferences_novel": 21,
+      "outputs/dpo_preferences_v1": 31,
+      "outputs/dpo_preferences_temperature1": 3
+    },
+    "raw_envelopes_journal_and_individual_caches_match": true,
+    "raw_response_AST_interface_and_canonical_pair_text_match": true,
+    "full_novel_200_candidate_integrity_receipt": "reports/dpo/novel_preferences_integrity.json",
+    "full_novel_receipt_sha256": "bd598c25b5f854b8213265d6d2897038e8b4309b6e9a568f92cdd95cb24b350b",
+    "full_novel_receipt_current_bindings_verified": true,
+    "old_2944_slots_bound_to_unchanged_original_pool_core_files_and_cache_inventories": true,
+    "gold_reference_constructed_candidates": 0,
+    "note": "A model may naturally generate reference-equivalent code; every selected body was checked against an actual sampled response rather than substituted from reference."
+  },
+  "label_and_audit_separation": {
+    "weak_label_suite": "Exactly the public first failing source assertion, executed as its own request",
+    "enhanced_label_suite": "All original source assertions plus frozen extra label assertions, executed independently",
+    "selected_candidates_with_distinct_weak_and_enhanced_request_keys": 55,
+    "distinct_selected_label_requests_by_pool_and_key": 106,
+    "source_pair_selection_reconstructed_without_any_audit_outcomes": true,
+    "candidate_audit_execution_timing": "After pair files and manifest freeze; independent audit does not filter, replace, relabel, weight, or change selection",
+    "reference_audit_role_before_generation": "Only predeclared reference/source-contract validity; mutant qualification uses original and extra label checks, not candidate audit outcomes",
+    "old_audit_binds_frozen_pair_manifest": true,
+    "novel_audit_binds_frozen_pair_protocol": true,
+    "audit_suites_per_selected_candidate": {
+      "3": 49,
+      "4": 6
+    },
+    "independently_authored_assertions_are_not_all_disjoint": {
+      "qualified_new_inputs": {
+        "inputs": 25,
+        "audit_assertions": 89,
+        "audit_assertions_AST_equal_to_extra_labels": 32
+      },
+      "paired_new_inputs": {
+        "inputs": 10,
+        "audit_assertions": 33,
+        "audit_assertions_AST_equal_to_extra_labels": 10
+      }
+    },
+    "overlap_caveat": "Independent authorship is not complete assertion disjointness. Exact AST overlap is reported and never used to remove or alter pairs."
+  },
+  "postfreeze_training_data_diagnostics": {
+    "recomputed_from_cached_results": {
+      "weak_matched": {
+        "chosen": {
+          "pass": 26,
+          "test_failure": 1
+        },
+        "rejected": {
+          "test_failure": 27
+        }
+      },
+      "enhanced_matched": {
+        "chosen": {
+          "pass": 27
+        },
+        "rejected": {
+          "test_failure": 27
+        }
+      }
+    },
+    "denominator": "27 paired training repair inputs, representing25 original source-training problems",
+    "not_held_out_quality": true,
+    "not_human_expert_review": true,
+    "all_rejected_audit_outcomes_are_assertion_failures": true
+  },
+  "case_942": {
+    "task_id": "mbpp/full/train/942",
+    "example_id": "mbpp/full/train/942/15bedafbfc71689b69c18af0695b7bb2a54f3eefbd779f8fbf8266c58f8a3bb0",
+    "weak_chosen_candidate_id": "mbpp/full/train/942/15bedafbfc71689b69c18af0695b7bb2a54f3eefbd779f8fbf8266c58f8a3bb0/sample-01",
+    "enhanced_chosen_candidate_id": "mbpp/full/train/942/15bedafbfc71689b69c18af0695b7bb2a54f3eefbd779f8fbf8266c58f8a3bb0/sample-03",
+    "same_rejected_candidate_id": true,
+    "observed_difference": "Weak chosen requires every check-list item to be present (all); enhanced chosen correctly checks whether any item is present (any).",
+    "public_source_check_index_zero_based": 2,
+    "public_check_semantics": "No overlapping element, expected false; both any and all implementations return false on this nonempty disjoint case.",
+    "weak_chosen_failed_existing_source_check_indices_zero_based": [
+      0,
+      1
+    ],
+    "weak_chosen_failed_extra_label_indices_zero_based": [
+      2
+    ],
+    "additional_empty_checklist_semantics": "The all-style answer returns true for an empty candidate list, whereas existential membership should be false.",
+    "attribution_limit": "Existing positive partial-overlap source checks0 and1 already reject the all-style answer. The chosen-text difference cannot be attributed uniquely to the newly added empty-list boundary assertion; this is one concrete weak-versus-full-suite example, not an isolated test-ablation result."
+  },
+  "preserved_negative_evidence": [
+    {
+      "pool": "outputs/dpo_preferences_v1",
+      "matched_pairs": 14,
+      "original_problems": 13,
+      "gate_met": false
+    },
+    {
+      "pool": "outputs/dpo_preferences_temperature1",
+      "matched_pairs": 16,
+      "original_problems": 15,
+      "gate_met": false
+    },
+    {
+      "pool": "outputs/dpo_preferences_combined",
+      "matched_pairs": 17,
+      "original_problems": 15,
+      "gate_met": false
+    },
+    {
+      "pool": "outputs/dpo_preferences_novel",
+      "matched_pairs": 10,
+      "original_problems": 10,
+      "gate_met": false
+    }
+  ],
+  "prior_integrity_gap": {
+    "initial_review": "reports/dpo/novel_pipeline_audit.json",
+    "finding": "Concatenator originally lacked independent raw-response-to-graded reconstruction",
+    "status": "closed_before_frozen_experiment_prepare",
+    "closure": "Independent novel validator passes on all200 slots; concatenator now invokes both complete old-pool union validation and novel validation, and pins the immutable receipt."
+  },
+  "files_sha256": {
+    "reports/dpo/novel_preferences_integrity.json": "bd598c25b5f854b8213265d6d2897038e8b4309b6e9a568f92cdd95cb24b350b",
+    "outputs/dpo_preferences_combined/protocol.json": "c217dc9af0d73cddeb927adb5c8648f1721280bae5a2c04af146bb959690b139",
+    "outputs/dpo_preferences_combined/report.json": "a70ca5fbc9c6ded35c4c307cd028aae80b88ed911c82ee5f2513a6f34b6ae234",
+    "outputs/dpo_preferences_combined/pair_audit.json": "3340702514623848d3266a83ff46751da4825d32ca41d23fb21cce69e7ce4fe0",
+    "outputs/dpo_preferences_combined/pairs/protocol.json": "c217dc9af0d73cddeb927adb5c8648f1721280bae5a2c04af146bb959690b139",
+    "outputs/dpo_preferences_combined/pairs/manifest.json": "899b8a5a3937a855cb460d2bd1cd4ebb46f08ec6317fde50db45b709cdd0f915",
+    "outputs/dpo_preferences_combined/pairs/weak_all.jsonl": "b9e92092497c665db51253334518c4b561f5a098fa0d805b2326a4176bb1b9e2",
+    "outputs/dpo_preferences_combined/pairs/enhanced_all.jsonl": "ae17dc990a9a47834b9e1895a23d6112a66251b5e5a9330f86cdc1d23202e6af",
+    "outputs/dpo_preferences_combined/pairs/weak_matched.jsonl": "b9e92092497c665db51253334518c4b561f5a098fa0d805b2326a4176bb1b9e2",
+    "outputs/dpo_preferences_combined/pairs/enhanced_matched.jsonl": "ae17dc990a9a47834b9e1895a23d6112a66251b5e5a9330f86cdc1d23202e6af",
+    "outputs/dpo_preferences_combined/combined_candidates.jsonl": "278b25bef66313f03c4af4bc1a25f5519abfab8a041f960f2390067c9f0fb608",
+    "data/coverage_sft_v1/D_review_corrected/train.jsonl": "6ccda2e1b37dc53f98ace744d64c51edfc521e3d0af112bfeccabd16b5070eac",
+    "outputs/dpo_preferences_novel/protocol.json": "8d699326c3918af33d18ca56a8dc0e333acc903d296da29e806a426983fd6cb0",
+    "outputs/dpo_preferences_novel/report.json": "3f76b932abfb2e559a8cad893c9806ec9b391f3517725a8bf425ed0675169a28",
+    "outputs/dpo_preferences_novel/pair_audit.json": "f6f02c75c78b29b115dc7f0f84a585859f586ad94f8f14e1c003ec0a1fda7412",
+    "outputs/dpo_preferences_novel/pairs/protocol.json": "14c35f91a27043d3d87ec61deacb8b3e0a33aac7e20db618514c2f960fd5ef89",
+    "outputs/dpo_preferences_novel/pairs/manifest.json": "2050f67eb21fc9f1270b24d98ccb78d4b67796d87ea46a2fe1414fb41a23f606",
+    "outputs/dpo_preferences_novel/pairs/weak_all.jsonl": "5286a05bd48f56937d2c6ced064f65503c8bd86d26f728086ce655d128d729a8",
+    "outputs/dpo_preferences_novel/pairs/enhanced_all.jsonl": "6b29c5a31ff3fadb4a17a7b3469f0e5779c0b3052e959147912f47d662cb1f16",
+    "outputs/dpo_preferences_novel/pairs/weak_matched.jsonl": "5286a05bd48f56937d2c6ced064f65503c8bd86d26f728086ce655d128d729a8",
+    "outputs/dpo_preferences_novel/pairs/enhanced_matched.jsonl": "6b29c5a31ff3fadb4a17a7b3469f0e5779c0b3052e959147912f47d662cb1f16",
+    "outputs/dpo_preferences_novel/graded_candidates.jsonl": "4990c3a92b254b1be5f898d409219af3fad856885137acbba9b6ae172f418783",
+    "outputs/dpo_preferences_novel/generations.jsonl": "5bd3e378969efe17b2fc75b75588528b7c29fb07877400149283ed0a706788fc",
+    "data/dpo_novel_training_v1/train.jsonl": "cb908f69879c9afc2788a2231d46f20316a2897a69738825cd02eb6c4c5db8fa",
+    "outputs/dpo_preferences_training/protocol.json": "e6e60b349c72bf04125bd33e1d1755d8359c3a0a3e226a13ade9084af59cbfb0",
+    "outputs/dpo_preferences_training/report.json": "f400bf8c6608d4f72a09df9e0d6c353580fa4dbbcd5bf773a615478dc92af5ea",
+    "outputs/dpo_preferences_training/pairs/protocol.json": "e6e60b349c72bf04125bd33e1d1755d8359c3a0a3e226a13ade9084af59cbfb0",
+    "outputs/dpo_preferences_training/pairs/manifest.json": "18f0f2da89b9540a0b06ff1574fe86acbd0fe6e2b65f521f56f03c7c9eb48ca1",
+    "outputs/dpo_preferences_training/pairs/weak_all.jsonl": "3f4bd17483d3465dfc0e03b2ae166c541acf598c543f17ffcbd2b2401bca9019",
+    "outputs/dpo_preferences_training/pairs/enhanced_all.jsonl": "c0079e9d73b4c82fc02bd2d1d252ed205ad2537c819af6bbba82b9227e435da5",
+    "outputs/dpo_preferences_training/pairs/weak_matched.jsonl": "3f4bd17483d3465dfc0e03b2ae166c541acf598c543f17ffcbd2b2401bca9019",
+    "outputs/dpo_preferences_training/pairs/enhanced_matched.jsonl": "c0079e9d73b4c82fc02bd2d1d252ed205ad2537c819af6bbba82b9227e435da5",
+    "reports/dpo/preferences_training.json": "f400bf8c6608d4f72a09df9e0d6c353580fa4dbbcd5bf773a615478dc92af5ea",
+    "reports/dpo/experiment_protocol.json": "d953cf4d8444634d2ba1175ea580279c1ab66b21911d31eff48d51620ba20f59",
+    "data/mbpp_source/train.jsonl": "e3e81c369e1eb9e292e71d81f302a20d1c2adb1046ba3c3144fd7425de796f50",
+    "data/coverage_sft_v1/C/train.jsonl": "91e676c989831d17cc93e48df7c154743ec07e3a2b46f0d3b14c283fb094eb81",
+    "adapters/edit_sft_coverage_C_42/protocol.json": "ef47785dba1500ec00ccc79ad64bce08506bb06c83e3cdf054dfcd092030a42b",
+    "docs/experiments/dpo-v1-plan.md": "e33d3c0f4e1385f836bc2e5c3696d67514c0aa4670c94b8676a1897d141a4962",
+    "docs/experiments/dpo-novel-coverage-plan.md": "1dbb3714fe9a8b46ae3b5aac3b9875736619d74c084bc816151b113e22b9e2f3",
+    "scripts/concatenate_dpo_pairsets.py": "252a153502a561247c27a5a1498ca6194db376726b1c25e43259f3c2222bca3e",
+    "data/dpo_novel_source/records.jsonl": "55d6442019f224a280ea998849e8fa7002f3ae5c0d90370b5ab35bd33742b3aa",
+    "configs/dpo_novel_selection.json": "71135ed30f29b20d017d8c5fa5929548e8ead0ed79cf58b62cc3a92ed0156595",
+    "configs/dpo_novel_label_review.json": "4e1251bc6ff5fda7288075f0e79ed83be481fc253af918dda0ad9cf9e639047c",
+    "configs/dpo_novel_audit.json": "a3ed535fa9f2a4f79cb13fa27a65ed683eb1988cb8d4da231320a7c0a73eb0e4",
+    "data/dpo_novel_training_v1/protocol.json": "4799e1bb9072fad988c6f8e87c94f5149a0786b00023dde5eeac2619bdd85124",
+    "data/dpo_novel_training_v1/manifest.json": "0fd4d572e2c159e8e4d7fe2f0e14302ab088eae9214eeccc73fe6768d44c58e5",
+    "data/dpo_novel_training_v1/execution_audit.jsonl": "1c0e35acd717bc2ca415608fb6072242a83d1d96a22fce6cf8baea4885247ab3",
+    "configs/dpo_novel_sampling_audit.json": "ea9cc9c7e3e12d813703af7bf281a60c9e20c43127fce08519f6cd695a890a24",
+    "configs/dpo_sampling_novel.json": "af81990661747dcd51edc479bf84f7ffb4a075ab49f75255ac065bda7e88b244",
+    "configs/model_smoke.json": "b4a244b77fbc80de49d637c011bb787fe9e087ce800a8a8fb3851f2c946d1c73",
+    "adapters/edit_sft_coverage_C_42/report.json": "cc6d21a7d4ec6b9c6644ffca41d2b8ef6938f5fa630764946a07a121e8c94870",
+    "adapters/edit_sft_coverage_C_42/adapter_config.json": "9ead15558ec087cbd19d4b5f3115c12ab9429599e0009a4e488f59b35328bc62",
+    "adapters/edit_sft_coverage_C_42/adapters.safetensors": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+    "codealign/confirmation.py": "4d6fcb5e3a947e745c54e4945eee4e160b5c64ed43555ed67f271c7ebd2c6537",
+    "codealign/diverse_mutations.py": "57b356c0e913bc7b63c3ac8db2ec1577b3e79655915ab6941400e55c3c89c91b",
+    "codealign/evaluation.py": "3f585d4358bb15f4320507ea730f230d19b7b72ae92bc449de611a8539db1885",
+    "codealign/exact_edit.py": "7f2bdab5a2f2323369b3025d4e9b16629efbf05a17d9f0cde7d8ce3faf9796f9",
+    "codealign/mutations.py": "74fb57c56f6744f239d7950e9dcfc8e16d21b0f02676c6285cc65434828d5b51",
+    "codealign/preferences.py": "8b80e526a3a41458be70e9f262fff24137b63d71cfc6d768bba1b6fb75365d39",
+    "codealign/runner.py": "b39194d3cfd58cf6840c29bf4d6a6964e8595db9c74d445f0a59a94e7e8e43b9",
+    "codealign/sft_artifacts.py": "fd1a486cb52df3135af0297a1e820448b22cb1b2eb9418f5af4f1aa7456a1fb5",
+    "codealign/training_data.py": "f1631e042580d8e6cb42f9d0068ca6336d471e72ec9402e653006f988c7a7aad",
+    "scripts/build_dpo_novel_training.py": "4d3ae05ff24ae7d47e73d8a687f0225867a55c4c1db6d54f430808e319f5c586",
+    "scripts/combine_sft_preferences.py": "12f401833422d69a1524a9bcbc1b3ee07fa9461822b20643e5487a4c0adf5f26",
+    "scripts/sample_sft_preferences_novel.py": "176fbd4fe4e59f0d2fa72a77f287664b830982b65203cea22d6d87cc16204d54",
+    "scripts/validate_novel_preferences.py": "5208ea450cb0c7a7b4b877c03bb5dd385a0e1320aefb9f56e5f639f34ed141c1",
+    "outputs/dpo_preferences_novel/sampling_summary.json": "dda35108b46743e539653f1dbcf884cb6edcc643b9a9787803e1dfe8bb5440ab",
+    "outputs/dpo_preferences_novel/reference_preflight.json": "50afeedaa5ab4fcb06c5e63afb64b0a16bd01266f06d9d189508ca4cebb280b3",
+    "outputs/dpo_preferences_v1/protocol.json": "40eca0849ed3b95412f706c810b7c512ef179ca557a892faf40ebe919d81f55e",
+    "outputs/dpo_preferences_v1/sampling_summary.json": "76d816d0604bab82531fd38073c0b9ad2e4fd1fcf61431cb03f70a0728a68f75",
+    "outputs/dpo_preferences_v1/reference_preflight.json": "9443fa44f9b2706a9ec7522a82a73326ebbd7d33a6159668c7a8bdd130b3dbea",
+    "outputs/dpo_preferences_v1/generations.jsonl": "2120a4d5734cdeaefb237715f869451de5d209a0a14e24251f6ba47bd806f70e",
+    "outputs/dpo_preferences_v1/graded_candidates.jsonl": "2aace2c0b95821270fc06f35d522523cdeedd2d2a7f310b4a7957c27b46f185e",
+    "outputs/dpo_preferences_v1/pairs/protocol.json": "bd7e4a32e6f4c561a7849131844f25b41f8667e453b775b47a8a7cca00e60413",
+    "outputs/dpo_preferences_v1/pairs/manifest.json": "4a48efdc7e0e41bb972b6a457a1210402d538d24bb4d23c052d74209e6de7045",
+    "outputs/dpo_preferences_v1/pair_audit.json": "fcbf97cff70bafe56008fc1d0b4c1e3925422344fe476230891eea062d89d8be",
+    "outputs/dpo_preferences_v1/report.json": "ca9f9410a6005d2e32c688928f10a96eacfb54e4a81378158fb2be665d0a46b1",
+    "outputs/dpo_preferences_v1/pairs/weak_all.jsonl": "c07304086d05a70e77f0aaf08c2abe33ec305a0cf06fb2f45e2b37730069b3bd",
+    "outputs/dpo_preferences_v1/pairs/enhanced_all.jsonl": "e8a730f487482f89fa1db20ec8eac263247f9fed3fcd5d07e8aaf9a47734fe59",
+    "outputs/dpo_preferences_v1/pairs/weak_matched.jsonl": "c07304086d05a70e77f0aaf08c2abe33ec305a0cf06fb2f45e2b37730069b3bd",
+    "outputs/dpo_preferences_v1/pairs/enhanced_matched.jsonl": "e8a730f487482f89fa1db20ec8eac263247f9fed3fcd5d07e8aaf9a47734fe59",
+    "outputs/dpo_preferences_temperature1/protocol.json": "663c2837e5f883d1247b5f27386433057ac03d102de467c07802b274e6e2af7e",
+    "outputs/dpo_preferences_temperature1/sampling_summary.json": "7bb39c50ae63a0d6a71bfb1a72981f3522ff0b0058eaa38cbd41e89d9081eca2",
+    "outputs/dpo_preferences_temperature1/reference_preflight.json": "bbf22026a66a52cd80cfacd137b95f40655adf99beab8c30cff525e0669ec793",
+    "outputs/dpo_preferences_temperature1/generations.jsonl": "2c4ef4a494b9b4f227b358c3379e4ca35124893aa7f5a9513369b7820b7045af",
+    "outputs/dpo_preferences_temperature1/graded_candidates.jsonl": "73e831f0dce5a4b56d8512476c6f75fcce51cace610f5f4fde6f61857dffffae",
+    "outputs/dpo_preferences_temperature1/pairs/protocol.json": "1e15b922f2f130804ed0d36dad18e4413f2228501fe13be9f077abb66a005582",
+    "outputs/dpo_preferences_temperature1/pairs/manifest.json": "1152df965b73d9780416305f8447bdbd173b74b004a946bd56884b18d3dd055a",
+    "outputs/dpo_preferences_temperature1/pair_audit.json": "51ea70a54f6e812f93523d6867a7b135b9c524a946f85b91d22e3027704aacb7",
+    "outputs/dpo_preferences_temperature1/report.json": "19b2cc48b583a8f5f31b08fb430dd493fe3e49a53b7ded772761b1ecdc3d287a",
+    "outputs/dpo_preferences_temperature1/pairs/weak_all.jsonl": "86bc6b43cdd35e551de6eac49c851f14d4c9c58e6ac2ffe9c90fea3f9cd50ed4",
+    "outputs/dpo_preferences_temperature1/pairs/enhanced_all.jsonl": "b1da24c3ad0fe5cc35b091e3ba16191615077601e5420db50d3e014920dccd52",
+    "outputs/dpo_preferences_temperature1/pairs/weak_matched.jsonl": "86bc6b43cdd35e551de6eac49c851f14d4c9c58e6ac2ffe9c90fea3f9cd50ed4",
+    "outputs/dpo_preferences_temperature1/pairs/enhanced_matched.jsonl": "b1da24c3ad0fe5cc35b091e3ba16191615077601e5420db50d3e014920dccd52"
+  },
+  "cache_inventory_sha256": {
+    "outputs/dpo_preferences_v1/generations": "36dde512c80ba8a9dda59629daba3cc1b8ee5c02e9907b4cfb0e42d80400e47b",
+    "outputs/dpo_preferences_v1/execution_cache": "39828e6c2c3c3f733c741371e471d693ea5870796a0260e266fe50edb50a97a8",
+    "outputs/dpo_preferences_temperature1/generations": "e85b8cb05e00b902123f9a7ebad70f2b3916f5d4e2bb3913af5a4e1bc23603a9",
+    "outputs/dpo_preferences_temperature1/execution_cache": "db064452b4c4e805c1d6e887cb57cd265feb6ab80990a7c0d6cd84d0275245b4",
+    "outputs/dpo_preferences_novel/generations": "29e370c9733d09f6b7a160d96e2a9230cd2758ed0b84498dfc2b79d7f38f1ae3",
+    "outputs/dpo_preferences_novel/execution_cache": "9af7488fdf1229b42af96786cb39cc6d7d6a4aa82181d41a8d7255ab7f98493a",
+    "data/dpo_novel_training_v1/checks": "6faf61ec93e81cc0c95fcc40407a3a572d2dc4e4272dd8b6ce1aeb96861d61fa",
+    "outputs/dpo_preferences_combined/execution_cache": "dec6b6a70e02258d9415a372560a59cf3165b2c7f00cfed11d5cad9e4abe0740"
+  },
+  "limitations": [
+    "These are training-data availability and label-diagnostic results, not held-out model accuracy, pass@1, or generalization.",
+    "Source-task overlap with the SFT60 is material even though these exact prompts and buggy modules were not present in SFT.",
+    "Automated finite checks and independent agent review do not establish semantic correctness or substitute for human expert review.",
+    "Only one chosen completion differs between weak and enhanced conditions, limiting claims about labeling strategy.",
+    "Some independent audit assertions overlap exact extra-label assertions; audit pass counts cannot be portrayed as entirely unseen-test performance.",
+    "No final79 model output, new model run, or new Docker execution was used by this audit."
+  ]
+}

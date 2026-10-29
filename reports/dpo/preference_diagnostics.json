@@ -1,0 +1,270 @@
+{
+  "complete": true,
+  "scope": "Post-freeze training-data description; no new model output or model selection",
+  "repair_inputs": 27,
+  "source_problems": 25,
+  "starting_sft_greedy_enhanced_status_counts": {
+    "pass": 14,
+    "test_failure": 13
+  },
+  "strong_chosen_greedy_count": 14,
+  "per_input": [
+    {
+      "example_id": "mbpp/full/train/632/0690acee7fda61e0b51d95d1edc97464c8e11fa38c8227201305ace831947d20",
+      "task_id": "mbpp/full/train/632",
+      "starting_sft_greedy_enhanced_status": "pass",
+      "strong_chosen_sample_index": 0,
+      "weak_chosen_sample_index": 0,
+      "strong_rejected_sample_index": 1,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/636/20b0303fffaf9087921b9dd41024efe9d9e03654a043bcaa4cfa4a0c40b733de",
+      "task_id": "mbpp/full/train/636",
+      "starting_sft_greedy_enhanced_status": "test_failure",
+      "strong_chosen_sample_index": 3,
+      "weak_chosen_sample_index": 3,
+      "strong_rejected_sample_index": 0,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/659/6a37d57aa822eeaff9a1dabbaf9365d3e205e33a0d7a24bfa19d94f9063e370b",
+      "task_id": "mbpp/full/train/659",
+      "starting_sft_greedy_enhanced_status": "pass",
+      "strong_chosen_sample_index": 0,
+      "weak_chosen_sample_index": 0,
+      "strong_rejected_sample_index": 3,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/659/1622b91d60e375da6405746375b2753f8e1190f545b36420f942ea58375e3c93",
+      "task_id": "mbpp/full/train/659",
+      "starting_sft_greedy_enhanced_status": "pass",
+      "strong_chosen_sample_index": 0,
+      "weak_chosen_sample_index": 0,
+      "strong_rejected_sample_index": 2,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/663/e4f202aab5ac37acf1eb9757364f15ecc8fb3a1ccf88b7470ee67dc6e2b2849c",
+      "task_id": "mbpp/full/train/663",
+      "starting_sft_greedy_enhanced_status": "pass",
+      "strong_chosen_sample_index": 0,
+      "weak_chosen_sample_index": 0,
+      "strong_rejected_sample_index": 5,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/681/835d2576c0ae0fc36cb7bb5a63cb763be28f2624281f93958c9663358757e7e1",
+      "task_id": "mbpp/full/train/681",
+      "starting_sft_greedy_enhanced_status": "pass",
+      "strong_chosen_sample_index": 0,
+      "weak_chosen_sample_index": 0,
+      "strong_rejected_sample_index": 1,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/685/e3c3dba9552f826e5b38d8acc43bc16f3cb16ad9efb892c19c800772df2a30ad",
+      "task_id": "mbpp/full/train/685",
+      "starting_sft_greedy_enhanced_status": "test_failure",
+      "strong_chosen_sample_index": 2,
+      "weak_chosen_sample_index": 2,
+      "strong_rejected_sample_index": 0,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/687/e4afbbaf117d20b2ef7b76a1cb0cea65d77eb78d5352c65608d2443d543bfb54",
+      "task_id": "mbpp/full/train/687",
+      "starting_sft_greedy_enhanced_status": "pass",
+      "strong_chosen_sample_index": 0,
+      "weak_chosen_sample_index": 0,
+      "strong_rejected_sample_index": 2,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/687/9449f1f2aae1c425389b6c7db25ed74ef5ef25c749f6752a86face1b659df2e5",
+      "task_id": "mbpp/full/train/687",
+      "starting_sft_greedy_enhanced_status": "test_failure",
+      "strong_chosen_sample_index": 4,
+      "weak_chosen_sample_index": 4,
+      "strong_rejected_sample_index": 0,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/766/63e19035c9c9860cd794f35b0f1149cadc23688e6738b9829a30645d03c67ed5",
+      "task_id": "mbpp/full/train/766",
+      "starting_sft_greedy_enhanced_status": "pass",
+      "strong_chosen_sample_index": 0,
+      "weak_chosen_sample_index": 0,
+      "strong_rejected_sample_index": 1,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/768/cb54421c86fcd13bf4b0c146e131cdf2eb090e39d46841606402947c4ef7c896",
+      "task_id": "mbpp/full/train/768",
+      "starting_sft_greedy_enhanced_status": "pass",
+      "strong_chosen_sample_index": 0,
+      "weak_chosen_sample_index": 0,
+      "strong_rejected_sample_index": 2,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/745/0d36f572d019dc16c6d9f685e5a60affc9fed43d5e9b96bd2bfc76e47277b934",
+      "task_id": "mbpp/full/train/745",
+      "starting_sft_greedy_enhanced_status": "test_failure",
+      "strong_chosen_sample_index": 1,
+      "weak_chosen_sample_index": 1,
+      "strong_rejected_sample_index": 0,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/708/1e0a8d6910f3ae2e89c2fca5c2370dfb16ee70ba523857c457965affa4e7f7d8",
+      "task_id": "mbpp/full/train/708",
+      "starting_sft_greedy_enhanced_status": "test_failure",
+      "strong_chosen_sample_index": 4,
+      "weak_chosen_sample_index": 4,
+      "strong_rejected_sample_index": 0,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/720/889736171774ab178f18a21bc672e7148f4db326c2f1134c20d1c57235058da4",
+      "task_id": "mbpp/full/train/720",
+      "starting_sft_greedy_enhanced_status": "test_failure",
+      "strong_chosen_sample_index": 5,
+      "weak_chosen_sample_index": 5,
+      "strong_rejected_sample_index": 0,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/721/7aabde9e4aaaa2408692a4a2cd397e0dd82833cb1cb6daa26490080619f159cc",
+      "task_id": "mbpp/full/train/721",
+      "starting_sft_greedy_enhanced_status": "pass",
+      "strong_chosen_sample_index": 0,
+      "weak_chosen_sample_index": 0,
+      "strong_rejected_sample_index": 2,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/722/cad3281fe581de940ecee5c52d75b429f308220d9b925594f7df699e0f26fde3",
+      "task_id": "mbpp/full/train/722",
+      "starting_sft_greedy_enhanced_status": "test_failure",
+      "strong_chosen_sample_index": 2,
+      "weak_chosen_sample_index": 2,
+      "strong_rejected_sample_index": 0,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/744/e64c84a21e1474b4b12d52c8b4bfa42c9cfdd20ab70fe967d014774778f350bd",
+      "task_id": "mbpp/full/train/744",
+      "starting_sft_greedy_enhanced_status": "test_failure",
+      "strong_chosen_sample_index": 2,
+      "weak_chosen_sample_index": 2,
+      "strong_rejected_sample_index": 0,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/810/004a8525fdf03406484155a8c8959b08edf096694e390e922ca085689ab9452f",
+      "task_id": "mbpp/full/train/810",
+      "starting_sft_greedy_enhanced_status": "pass",
+      "strong_chosen_sample_index": 0,
+      "weak_chosen_sample_index": 0,
+      "strong_rejected_sample_index": 4,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/791/b115a852d0354a6d23587698aa5576be0ce3ebf29162fb62b4003a1ab8b1baac",
+      "task_id": "mbpp/full/train/791",
+      "starting_sft_greedy_enhanced_status": "test_failure",
+      "strong_chosen_sample_index": 1,
+      "weak_chosen_sample_index": 1,
+      "strong_rejected_sample_index": 0,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/890/e24380cf4251c20ebad31d2877275227954acaccc2eeefc8a495abb0521d1b73",
+      "task_id": "mbpp/full/train/890",
+      "starting_sft_greedy_enhanced_status": "pass",
+      "strong_chosen_sample_index": 0,
+      "weak_chosen_sample_index": 0,
+      "strong_rejected_sample_index": 1,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/942/15bedafbfc71689b69c18af0695b7bb2a54f3eefbd779f8fbf8266c58f8a3bb0",
+      "task_id": "mbpp/full/train/942",
+      "starting_sft_greedy_enhanced_status": "test_failure",
+      "strong_chosen_sample_index": 3,
+      "weak_chosen_sample_index": 1,
+      "strong_rejected_sample_index": 0,
+      "weak_strong_chosen_text_differs": true
+    },
+    {
+      "example_id": "mbpp/full/train/859/cf4e341a13165a66204e61a0fea534dd2dc95e7a45f7c6e721881fedc912a7da",
+      "task_id": "mbpp/full/train/859",
+      "starting_sft_greedy_enhanced_status": "test_failure",
+      "strong_chosen_sample_index": 1,
+      "weak_chosen_sample_index": 1,
+      "strong_rejected_sample_index": 0,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/924/870104d02431a8e5eb24a2888dbbbcfa14723eb871759e5cc37fc72a40a53e67",
+      "task_id": "mbpp/full/train/924",
+      "starting_sft_greedy_enhanced_status": "pass",
+      "strong_chosen_sample_index": 0,
+      "weak_chosen_sample_index": 0,
+      "strong_rejected_sample_index": 4,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/955/30b9bc00662fc8804d707a6b5d91a3e32ea746674b87658b8c674644c011f1a4",
+      "task_id": "mbpp/full/train/955",
+      "starting_sft_greedy_enhanced_status": "pass",
+      "strong_chosen_sample_index": 0,
+      "weak_chosen_sample_index": 0,
+      "strong_rejected_sample_index": 5,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/844/e1470ca7bf09cacaa47a20240f9d56fc221ca9881cd8474220968df65cbd6b44",
+      "task_id": "mbpp/full/train/844",
+      "starting_sft_greedy_enhanced_status": "test_failure",
+      "strong_chosen_sample_index": 3,
+      "weak_chosen_sample_index": 3,
+      "strong_rejected_sample_index": 0,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/839/cccac11355fbd4bdfa28cc207a57c3696b9ee0fbe42eef19290a28d363d41a72",
+      "task_id": "mbpp/full/train/839",
+      "starting_sft_greedy_enhanced_status": "pass",
+      "strong_chosen_sample_index": 0,
+      "weak_chosen_sample_index": 0,
+      "strong_rejected_sample_index": 5,
+      "weak_strong_chosen_text_differs": false
+    },
+    {
+      "example_id": "mbpp/full/train/814/1ac1b13f1e215c9bcd055e3069d96d2fe2b7c127f68d091d8ab9d6927945e207",
+      "task_id": "mbpp/full/train/814",
+      "starting_sft_greedy_enhanced_status": "test_failure",
+      "strong_chosen_sample_index": 1,
+      "weak_chosen_sample_index": 1,
+      "strong_rejected_sample_index": 0,
+      "weak_strong_chosen_text_differs": false
+    }
+  ],
+  "files_sha256": {
+    "outputs/dpo_preferences_combined/combined_candidates.jsonl": "278b25bef66313f03c4af4bc1a25f5519abfab8a041f960f2390067c9f0fb608",
+    "outputs/dpo_preferences_novel/graded_candidates.jsonl": "4990c3a92b254b1be5f898d409219af3fad856885137acbba9b6ae172f418783",
+    "data/coverage_sft_v1/D_review_corrected/train.jsonl": "6ccda2e1b37dc53f98ace744d64c51edfc521e3d0af112bfeccabd16b5070eac",
+    "data/dpo_novel_training_v1/train.jsonl": "cb908f69879c9afc2788a2231d46f20316a2897a69738825cd02eb6c4c5db8fa",
+    "outputs/dpo_preferences_training/pairs/weak_matched.jsonl": "3f4bd17483d3465dfc0e03b2ae166c541acf598c543f17ffcbd2b2401bca9019",
+    "outputs/dpo_preferences_training/pairs/enhanced_matched.jsonl": "c0079e9d73b4c82fc02bd2d1d252ed205ad2537c819af6bbba82b9227e435da5"
+  },
+  "limitations": [
+    "These selected inputs require both a passing and an assertion-failing candidate by design.",
+    "A sampled negative may be low probability even when the starting greedy response is correct.",
+    "Training optimization of such pairs need not change unseen greedy decoding.",
+    "These are27repair inputs/25original source problems, not independent held-out outcomes."
+  ]
+}
