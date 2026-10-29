@@ -1,0 +1,1435 @@
+{
+  "schema_version": 1,
+  "status": "pass_for_saved_evidence_and_analysis",
+  "scope": "Independent agent/programmatic review of every declared saved final result,cache,tokenization,hash,execution record and statistic. No new model generation,model forward,GPU work,Docker execution or result-subset selection. This is not human expert review.",
+  "experiment_protocol_sha256": "35c3635f82057e173ad52fab6b618cc2c2e75f78cae3e8c37424f4d2066c1bcb",
+  "final_freeze_protocol_sha256": "02f5e98aa3f94e2bce6ae934600d797eea5b65c7bb60ae660bf2187275659028",
+  "published_results_sha256": "d6aba4353828d55426e5e59b377a7272c75e7e42ee387d0b8170764a57ac9a32",
+  "checks": [
+    {
+      "check": "Complete prepared/final freeze/result dependency inventories",
+      "status": "pass",
+      "evidence": {
+        "experiment_protocol_sha256": "35c3635f82057e173ad52fab6b618cc2c2e75f78cae3e8c37424f4d2066c1bcb",
+        "final_freeze_protocol_sha256": "02f5e98aa3f94e2bce6ae934600d797eea5b65c7bb60ae660bf2187275659028",
+        "prepared_inventory_counts": {
+          "implementation_sha256": 30,
+          "input_files_sha256": 4253,
+          "config_files_sha256": 43
+        },
+        "freeze_inventory_counts": {
+          "training_artifacts_sha256": 204,
+          "prerequisite_evaluations_sha256": 752
+        },
+        "required_final_training_paths": 99,
+        "required_nonfinal_evaluation_paths": 84,
+        "published_result_artifacts_rehashed": 154
+      }
+    },
+    {
+      "check": "Frozen isolated gate source/config identity and current setup remnants",
+      "status": "pass",
+      "evidence": {
+        "execution_worktree_recorded": "/Users/jybbrightvc/.codex/worktrees/sft-external-gate/intern",
+        "current_gate_HEAD": "4eb894915b74709b5119f603a8ba362fbd488a97",
+        "all_frozen_implementation_blobs_match_gate_commit": true,
+        "all_prepared_configs_match_gate": true,
+        "allowed_asset_links": {
+          "models": "/Users/jybbrightvc/workplace/intern/models",
+          "adapters": "/Users/jybbrightvc/workplace/intern/adapters",
+          ".venv": "/Users/jybbrightvc/workplace/intern/.venv",
+          "data": "/Users/jybbrightvc/workplace/intern/data",
+          "outputs": "/Users/jybbrightvc/workplace/intern/outputs"
+        },
+        "original_standalone_outputs_present": false,
+        "planned_standalone_backup_present": false,
+        "original_source_records_byte_unchanged": true,
+        "historical_cwd_and_pre_model_setup_failures": "Operator/tool-record provenance; current filesystem cannot independently prove the historical negative statement that no process ever ran."
+      }
+    },
+    {
+      "check": "All790 final results and790 generation caches independently reconciled",
+      "status": "pass",
+      "evidence": {
+        "evaluated_models": 10,
+        "original_problems_per_model": 79,
+        "results_checked": 790,
+        "generation_cache_files_checked": 790,
+        "execution_check_records_validated": 5130,
+        "all_prompt_tokens_retokenized": true,
+        "strict_module_extraction_and_interface_reproduced": true,
+        "response_and_code_sha256_verified": true,
+        "all_failures_retained_in_denominator": true,
+        "fixed_seed": 42,
+        "temperature": 0.0,
+        "attempts": 1,
+        "max_generation_tokens": 512,
+        "maximum_prompt_tokens": 272,
+        "all_protocols_equal_except_adapter": true,
+        "all_declared_checkpoint_weights_unchanged": true
+      }
+    },
+    {
+      "check": "All published scores,paired deltas,uncertainty and promotion independently recomputed",
+      "status": "pass",
+      "evidence": {
+        "baseline": 43,
+        "DPO_scores": {
+          "strong": [
+            45,
+            45,
+            45
+          ],
+          "weak": [
+            45,
+            45,
+            45
+          ]
+        },
+        "chosen_SFT_scores": [
+          44,
+          44,
+          44
+        ],
+        "strong_vs_C42": {
+          "mean_delta_percentage_points": 2.5316455696202533,
+          "paired_problem_bootstrap95_percentage_points": [
+            0.0,
+            6.329113924050633
+          ],
+          "original_problems": 79,
+          "replications": 10000,
+          "bootstrap_seed": 20261028,
+          "unit": "original problem; average optimization seeds within each problem before resampling"
+        },
+        "strong_vs_chosen_SFT": {
+          "mean_delta_percentage_points": 1.2658227848101267,
+          "paired_problem_bootstrap95_percentage_points": [
+            0.0,
+            3.79746835443038
+          ],
+          "original_problems": 79,
+          "replications": 10000,
+          "bootstrap_seed": 20261028,
+          "unit": "original problem; average optimization seeds within each problem before resampling"
+        },
+        "promotion_checks": {
+          "each_seed_at_least_retained_sft": true,
+          "mean_strictly_above_retained_sft": true,
+          "paired_interval_lower_above_zero": false,
+          "mean_strictly_above_chosen_sft": true
+        },
+        "promoted": false,
+        "recommended_adapter": "adapters/edit_sft_coverage_C_42",
+        "all_development_and_declared_regression_comparisons_recomputed": true
+      }
+    },
+    {
+      "check": "Weak/strong same score correctly separated from output identity",
+      "status": "pass",
+      "evidence": {
+        "training_pair_text_differences": 1,
+        "same_seed_comparisons": [
+          {
+            "seed": 42,
+            "pass_vector_difference_count": 0,
+            "status_difference_count": 0,
+            "response_hash_difference_count": 2,
+            "code_hash_difference_count": 2,
+            "per_check_status_difference_count": 0,
+            "response_differences": [
+              {
+                "task_id": "mbpp/full/test/224",
+                "strong_status": "pass",
+                "weak_status": "pass",
+                "strong_response_sha256": "2532239d0783a2bb551df1d72eeece984bb7504abef5ab74f63727b3a5834614",
+                "weak_response_sha256": "6b52c6fe2d70c717ef18031cd167f0e529c2a95ae7fe7626f875e553d2d712d8",
+                "strong_code_sha256": "1207cc47d5359d4c45d9ce20bd839a6c347c95a1efbcface638ebb0c78132f55",
+                "weak_code_sha256": "f68b706a61da230b2ce70606addfb56ff04901db9294e93002c48f574c6c981f"
+              },
+              {
+                "task_id": "mbpp/full/test/414",
+                "strong_status": "pass",
+                "weak_status": "pass",
+                "strong_response_sha256": "bc14cabcd9686ad2c01075693aa7e5083edd9b4adc36762cd7972d182803a8a4",
+                "weak_response_sha256": "9bf513c09f85e06c71b2e24126c1fad135610c1af117182cf18ae0dd86a70229",
+                "strong_code_sha256": "9047d9a1b646c2fc978167e9c5c71f8aa329e15e75fe6b6cb36b9de3679953ae",
+                "weak_code_sha256": "3cd43dabf1e91752ca6c53f0f30f5d321ea0e60ff62a28e38780ec77f230b3d9"
+              }
+            ]
+          },
+          {
+            "seed": 7,
+            "pass_vector_difference_count": 0,
+            "status_difference_count": 0,
+            "response_hash_difference_count": 1,
+            "code_hash_difference_count": 1,
+            "per_check_status_difference_count": 0,
+            "response_differences": [
+              {
+                "task_id": "mbpp/full/test/414",
+                "strong_status": "pass",
+                "weak_status": "pass",
+                "strong_response_sha256": "bc14cabcd9686ad2c01075693aa7e5083edd9b4adc36762cd7972d182803a8a4",
+                "weak_response_sha256": "9bf513c09f85e06c71b2e24126c1fad135610c1af117182cf18ae0dd86a70229",
+                "strong_code_sha256": "9047d9a1b646c2fc978167e9c5c71f8aa329e15e75fe6b6cb36b9de3679953ae",
+                "weak_code_sha256": "3cd43dabf1e91752ca6c53f0f30f5d321ea0e60ff62a28e38780ec77f230b3d9"
+              }
+            ]
+          },
+          {
+            "seed": 2026,
+            "pass_vector_difference_count": 0,
+            "status_difference_count": 0,
+            "response_hash_difference_count": 2,
+            "code_hash_difference_count": 2,
+            "per_check_status_difference_count": 0,
+            "response_differences": [
+              {
+                "task_id": "mbpp/full/test/301",
+                "strong_status": "test_failure",
+                "weak_status": "test_failure",
+                "strong_response_sha256": "16da545fa3f8157e0d4837c1054fb917d4bec82ea1179c66236532aed7ec3eb2",
+                "weak_response_sha256": "ce659ab47e6eac134a4d4407b9d1a689f8eb8e440fc1e564ca2a315ced67d770",
+                "strong_code_sha256": "8a8348ed92856cfe1ff7d7f19169f0782e99b966be09f019a4847159133f06d7",
+                "weak_code_sha256": "deafe0231cbbd980379fd34fe257ef2eea2995a67f007ae63d92993aa5b91968"
+              },
+              {
+                "task_id": "mbpp/full/test/414",
+                "strong_status": "pass",
+                "weak_status": "pass",
+                "strong_response_sha256": "bc14cabcd9686ad2c01075693aa7e5083edd9b4adc36762cd7972d182803a8a4",
+                "weak_response_sha256": "9bf513c09f85e06c71b2e24126c1fad135610c1af117182cf18ae0dd86a70229",
+                "strong_code_sha256": "9047d9a1b646c2fc978167e9c5c71f8aa329e15e75fe6b6cb36b9de3679953ae",
+                "weak_code_sha256": "3cd43dabf1e91752ca6c53f0f30f5d321ea0e60ff62a28e38780ec77f230b3d9"
+              }
+            ]
+          }
+        ],
+        "within_condition_seed_comparisons": {
+          "strong_dpo": [
+            {
+              "seed_a": 42,
+              "seed_b": 7,
+              "pass_vector_differences": 0,
+              "response_hash_differences": 0
+            },
+            {
+              "seed_a": 42,
+              "seed_b": 2026,
+              "pass_vector_differences": 0,
+              "response_hash_differences": 1
+            }
+          ],
+          "weak_dpo": [
+            {
+              "seed_a": 42,
+              "seed_b": 7,
+              "pass_vector_differences": 0,
+              "response_hash_differences": 1
+            },
+            {
+              "seed_a": 42,
+              "seed_b": 2026,
+              "pass_vector_differences": 0,
+              "response_hash_differences": 1
+            }
+          ],
+          "chosen_sft": [
+            {
+              "seed_a": 42,
+              "seed_b": 7,
+              "pass_vector_differences": 0,
+              "response_hash_differences": 1
+            },
+            {
+              "seed_a": 42,
+              "seed_b": 2026,
+              "pass_vector_differences": 0,
+              "response_hash_differences": 1
+            }
+          ]
+        },
+        "interpretation": "Observed pass/status vectors coincide on79 tasks, but response/code hashes differ on2,1,2 tasks. Equal scores do not show that preference labels had no effect on model outputs; only one of27 training pairs differs."
+      }
+    },
+    {
+      "check": "Completed-final no-op and exact ordered successful execution journal",
+      "status": "pass",
+      "evidence": {
+        "resume_check_report_sha256": "9bb10772eb053faa24d84902e7417141388423bdccb809547e5eecb3b96ed6bb",
+        "all_snapshot_files_rehashed": 821,
+        "generation_caches_covered": 790,
+        "no_op_log": "outputs/dpo_actual_final_noop.log",
+        "no_op_log_sha256": "33055fa466befbf3b8362821af293ffc3b362e6b2ef75045b460b5b41b047803",
+        "already_complete_messages": 10,
+        "driver_events_total": 52,
+        "final_success_events": 10,
+        "final_event_order_matches_frozen_order": true,
+        "new_model_or_Docker_calls_during_this_audit": 0
+      }
+    }
+  ],
+  "ordered_original_task_ids": [
+    "mbpp/full/test/14",
+    "mbpp/full/test/19",
+    "mbpp/full/test/26",
+    "mbpp/full/test/32",
+    "mbpp/full/test/46",
+    "mbpp/full/test/50",
+    "mbpp/full/test/51",
+    "mbpp/full/test/54",
+    "mbpp/full/test/61",
+    "mbpp/full/test/72",
+    "mbpp/full/test/79",
+    "mbpp/full/test/82",
+    "mbpp/full/test/93",
+    "mbpp/full/test/100",
+    "mbpp/full/test/106",
+    "mbpp/full/test/109",
+    "mbpp/full/test/127",
+    "mbpp/full/test/135",
+    "mbpp/full/test/142",
+    "mbpp/full/test/148",
+    "mbpp/full/test/151",
+    "mbpp/full/test/153",
+    "mbpp/full/test/163",
+    "mbpp/full/test/168",
+    "mbpp/full/test/169",
+    "mbpp/full/test/176",
+    "mbpp/full/test/187",
+    "mbpp/full/test/196",
+    "mbpp/full/test/200",
+    "mbpp/full/test/205",
+    "mbpp/full/test/213",
+    "mbpp/full/test/224",
+    "mbpp/full/test/242",
+    "mbpp/full/test/253",
+    "mbpp/full/test/255",
+    "mbpp/full/test/258",
+    "mbpp/full/test/259",
+    "mbpp/full/test/273",
+    "mbpp/full/test/279",
+    "mbpp/full/test/288",
+    "mbpp/full/test/293",
+    "mbpp/full/test/297",
+    "mbpp/full/test/299",
+    "mbpp/full/test/301",
+    "mbpp/full/test/308",
+    "mbpp/full/test/318",
+    "mbpp/full/test/322",
+    "mbpp/full/test/325",
+    "mbpp/full/test/326",
+    "mbpp/full/test/332",
+    "mbpp/full/test/335",
+    "mbpp/full/test/338",
+    "mbpp/full/test/340",
+    "mbpp/full/test/351",
+    "mbpp/full/test/352",
+    "mbpp/full/test/359",
+    "mbpp/full/test/366",
+    "mbpp/full/test/370",
+    "mbpp/full/test/379",
+    "mbpp/full/test/383",
+    "mbpp/full/test/388",
+    "mbpp/full/test/389",
+    "mbpp/full/test/394",
+    "mbpp/full/test/414",
+    "mbpp/full/test/417",
+    "mbpp/full/test/424",
+    "mbpp/full/test/432",
+    "mbpp/full/test/434",
+    "mbpp/full/test/445",
+    "mbpp/full/test/455",
+    "mbpp/full/test/467",
+    "mbpp/full/test/485",
+    "mbpp/full/test/488",
+    "mbpp/full/test/492",
+    "mbpp/full/test/498",
+    "mbpp/full/test/502",
+    "mbpp/full/test/503",
+    "mbpp/full/test/504",
+    "mbpp/full/test/506"
+  ],
+  "status_vector_legend": {
+    "pass": "P",
+    "test_failure": "F",
+    "runtime_error": "R",
+    "unsupported_dependency": "U",
+    "timeout": "T",
+    "resource_limit": "L",
+    "output_limit": "O",
+    "process_error": "X",
+    "invalid_output": "V",
+    "format_error": "M",
+    "empty_output": "E",
+    "syntax_error": "S",
+    "interface_error": "I",
+    "generation_timeout": "G"
+  },
+  "models": [
+    {
+      "condition": "retained_C42",
+      "seed": null,
+      "output": "outputs/dpo_v1/retained_C42/final",
+      "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+      "protocol_sha256": "27e88a339d0681f11bc757b10c1976df22cc29fac1f190676969f71d9b95ba61",
+      "results_sha256": "c1f3b395d97a9e4225393fac786df8bb71cdf4576f04fb09db896ff2a6d95e2d",
+      "report_sha256": "e4ca0f6f0189c5a9015e461bdb2ebecce906c5218842c0ed3c1de2ec801f272b",
+      "summary": {
+        "planned_tasks": 79,
+        "evaluated_tasks": 79,
+        "complete": true,
+        "all_checks_passed": 43,
+        "single_attempt_success_rate": 0.5443037974683544,
+        "status_counts": {
+          "test_failure": 33,
+          "pass": 43,
+          "runtime_error": 3
+        },
+        "source_checks_passed": 44,
+        "extra_checks_passed": 44,
+        "public_check_passed": 48,
+        "length_limited_outputs": 0,
+        "denominator_policy": "Every attempted task, including format/syntax/runtime errors and timeouts, counts in the denominator."
+      },
+      "status_vector": "FPFFPPFPPFFFPPFPPFPPPFFPFPPPPFFPPPFPFFFPPRPRPFPPPPFFPPPFPFPFPPPPFFPFFFFPFPFPFPR",
+      "public_pass_vector": "0100110111001101101110010111100111010001111111111100111110101111001000010101010",
+      "source_pass_vector": "0100110110001101101110010111100111010001111010111100111010101111001000010101010",
+      "extra_pass_vector": "0100110110001101101110010111100111110001101010111100111010101111001000010101010",
+      "defect_families": {
+        "legacy": {
+          "problems": 42,
+          "passed": 27
+        },
+        "diverse": {
+          "problems": 37,
+          "passed": 16
+        }
+      }
+    },
+    {
+      "condition": "strong_dpo",
+      "seed": 42,
+      "output": "outputs/dpo_v1/strong_dpo_42/final",
+      "adapter_sha256": "02f058b079625c4bbcbb194053b49ce13a390ae5d1b61ec84d97c281d51dc7c0",
+      "protocol_sha256": "87ad18fb74defbf1f7b61c9eb0f336b444947430fa51ec0196ab2aa939aa156b",
+      "results_sha256": "367af752fa50dbee0954e2eadf9618a452251b98163bc20ee1284d4606b29b34",
+      "report_sha256": "d3c3b44fce96dda9797b3f1001a4d700d9840c9c81bef81ea5df66acffc46938",
+      "summary": {
+        "planned_tasks": 79,
+        "evaluated_tasks": 79,
+        "complete": true,
+        "all_checks_passed": 45,
+        "single_attempt_success_rate": 0.569620253164557,
+        "status_counts": {
+          "test_failure": 32,
+          "pass": 45,
+          "runtime_error": 2
+        },
+        "source_checks_passed": 47,
+        "extra_checks_passed": 46,
+        "public_check_passed": 49,
+        "length_limited_outputs": 0,
+        "denominator_policy": "Every attempted task, including format/syntax/runtime errors and timeouts, counts in the denominator."
+      },
+      "status_vector": "FPFPPPPPPFFFPPFPPFPPPFFPFPPPPFFPPPFPFFFPPRPFPFPPPPFFPPPFPFPFPPPPFFPFFFFPFPFPFPR",
+      "public_pass_vector": "0101111111001101101110010111100111010001111011111100111010101111001000010111010",
+      "source_pass_vector": "0101111110001101101110010111100111010001111010111100111010101111001000010111010",
+      "extra_pass_vector": "0101111110001101101110010111100111110001101010111100111010101111001000010101010",
+      "defect_families": {
+        "legacy": {
+          "problems": 42,
+          "passed": 27
+        },
+        "diverse": {
+          "problems": 37,
+          "passed": 18
+        }
+      }
+    },
+    {
+      "condition": "strong_dpo",
+      "seed": 7,
+      "output": "outputs/dpo_v1/strong_dpo_7/final",
+      "adapter_sha256": "59131b31d7a6d9f08cd2d8b7ebcf8d0709028b8e05e0d12dc69f5ae7991f4aef",
+      "protocol_sha256": "8d0856177b5cb00a561a22db434d5e096484d76b98f74d9a6ca814d982308934",
+      "results_sha256": "1f1abe82e7bfad5b27c18c190a3c23192f8152b6157cd962e264ca629ecd949b",
+      "report_sha256": "126b9edc0d72b7d679531529607025418273e14d606193340b40861ec3a2bb05",
+      "summary": {
+        "planned_tasks": 79,
+        "evaluated_tasks": 79,
+        "complete": true,
+        "all_checks_passed": 45,
+        "single_attempt_success_rate": 0.569620253164557,
+        "status_counts": {
+          "test_failure": 32,
+          "pass": 45,
+          "runtime_error": 2
+        },
+        "source_checks_passed": 47,
+        "extra_checks_passed": 46,
+        "public_check_passed": 49,
+        "length_limited_outputs": 0,
+        "denominator_policy": "Every attempted task, including format/syntax/runtime errors and timeouts, counts in the denominator."
+      },
+      "status_vector": "FPFPPPPPPFFFPPFPPFPPPFFPFPPPPFFPPPFPFFFPPRPFPFPPPPFFPPPFPFPFPPPPFFPFFFFPFPFPFPR",
+      "public_pass_vector": "0101111111001101101110010111100111010001111011111100111010101111001000010111010",
+      "source_pass_vector": "0101111110001101101110010111100111010001111010111100111010101111001000010111010",
+      "extra_pass_vector": "0101111110001101101110010111100111110001101010111100111010101111001000010101010",
+      "defect_families": {
+        "legacy": {
+          "problems": 42,
+          "passed": 27
+        },
+        "diverse": {
+          "problems": 37,
+          "passed": 18
+        }
+      }
+    },
+    {
+      "condition": "strong_dpo",
+      "seed": 2026,
+      "output": "outputs/dpo_v1/strong_dpo_2026/final",
+      "adapter_sha256": "2dbba936c7636007f7a742c934d9fb7c553c9b16357d187f2aef5c0f5aed7057",
+      "protocol_sha256": "02ddea3ea0a47db28a35b04b838b6bd6d9b002a9714571c9a7019f4fa6aefba6",
+      "results_sha256": "29d89d79b890cce9b8cce73c189e5925e9daff4801fc45c7d7f84a56f8816b8a",
+      "report_sha256": "318712f492e65120fc5e559948f832a0f89bdeb5a79a27ba8a5433b13eabcc98",
+      "summary": {
+        "planned_tasks": 79,
+        "evaluated_tasks": 79,
+        "complete": true,
+        "all_checks_passed": 45,
+        "single_attempt_success_rate": 0.569620253164557,
+        "status_counts": {
+          "test_failure": 32,
+          "pass": 45,
+          "runtime_error": 2
+        },
+        "source_checks_passed": 47,
+        "extra_checks_passed": 46,
+        "public_check_passed": 49,
+        "length_limited_outputs": 0,
+        "denominator_policy": "Every attempted task, including format/syntax/runtime errors and timeouts, counts in the denominator."
+      },
+      "status_vector": "FPFPPPPPPFFFPPFPPFPPPFFPFPPPPFFPPPFPFFFPPRPFPFPPPPFFPPPFPFPFPPPPFFPFFFFPFPFPFPR",
+      "public_pass_vector": "0101111111001101101110010111100111010001111011111100111010101111001000010111010",
+      "source_pass_vector": "0101111110001101101110010111100111010001111010111100111010101111001000010111010",
+      "extra_pass_vector": "0101111110001101101110010111100111110001101010111100111010101111001000010101010",
+      "defect_families": {
+        "legacy": {
+          "problems": 42,
+          "passed": 27
+        },
+        "diverse": {
+          "problems": 37,
+          "passed": 18
+        }
+      }
+    },
+    {
+      "condition": "weak_dpo",
+      "seed": 42,
+      "output": "outputs/dpo_v1/weak_dpo_42/final",
+      "adapter_sha256": "12b7212523df6ff6fb4518d31b72dd858c2172b7f62b711d82d4ae04cbbe3a40",
+      "protocol_sha256": "c6138dd1e01ded842d43d26fcc94ec28dd9914c8c2c0bdb12728c514d1b75286",
+      "results_sha256": "4c047becf1713de32b77632f2d38b779f98b839343dbb820a7dbf44c927dbbfb",
+      "report_sha256": "df0823609e822c063a1c27e1dc36efa4fd7ec7ae703771e19c985feb9783c000",
+      "summary": {
+        "planned_tasks": 79,
+        "evaluated_tasks": 79,
+        "complete": true,
+        "all_checks_passed": 45,
+        "single_attempt_success_rate": 0.569620253164557,
+        "status_counts": {
+          "test_failure": 32,
+          "pass": 45,
+          "runtime_error": 2
+        },
+        "source_checks_passed": 47,
+        "extra_checks_passed": 46,
+        "public_check_passed": 49,
+        "length_limited_outputs": 0,
+        "denominator_policy": "Every attempted task, including format/syntax/runtime errors and timeouts, counts in the denominator."
+      },
+      "status_vector": "FPFPPPPPPFFFPPFPPFPPPFFPFPPPPFFPPPFPFFFPPRPFPFPPPPFFPPPFPFPFPPPPFFPFFFFPFPFPFPR",
+      "public_pass_vector": "0101111111001101101110010111100111010001111011111100111010101111001000010111010",
+      "source_pass_vector": "0101111110001101101110010111100111010001111010111100111010101111001000010111010",
+      "extra_pass_vector": "0101111110001101101110010111100111110001101010111100111010101111001000010101010",
+      "defect_families": {
+        "legacy": {
+          "problems": 42,
+          "passed": 27
+        },
+        "diverse": {
+          "problems": 37,
+          "passed": 18
+        }
+      }
+    },
+    {
+      "condition": "weak_dpo",
+      "seed": 7,
+      "output": "outputs/dpo_v1/weak_dpo_7/final",
+      "adapter_sha256": "40e6b3f1d6482874a29efc19d06caed38950dc7e92f10fccc53133ab964fcbea",
+      "protocol_sha256": "fa6bb2c3d5a134aa134d6b70d69fb5ab59ca1bd419a313f337ee063d0b8a5c33",
+      "results_sha256": "ac301b4cf2e4da3de2325bdbd12757250c82e34e2905204885de7cf270da35c4",
+      "report_sha256": "a2f47b62f53573aa071ca663583186f9606de67711ca372a7b80bd4510f1ef79",
+      "summary": {
+        "planned_tasks": 79,
+        "evaluated_tasks": 79,
+        "complete": true,
+        "all_checks_passed": 45,
+        "single_attempt_success_rate": 0.569620253164557,
+        "status_counts": {
+          "test_failure": 32,
+          "pass": 45,
+          "runtime_error": 2
+        },
+        "source_checks_passed": 47,
+        "extra_checks_passed": 46,
+        "public_check_passed": 49,
+        "length_limited_outputs": 0,
+        "denominator_policy": "Every attempted task, including format/syntax/runtime errors and timeouts, counts in the denominator."
+      },
+      "status_vector": "FPFPPPPPPFFFPPFPPFPPPFFPFPPPPFFPPPFPFFFPPRPFPFPPPPFFPPPFPFPFPPPPFFPFFFFPFPFPFPR",
+      "public_pass_vector": "0101111111001101101110010111100111010001111011111100111010101111001000010111010",
+      "source_pass_vector": "0101111110001101101110010111100111010001111010111100111010101111001000010111010",
+      "extra_pass_vector": "0101111110001101101110010111100111110001101010111100111010101111001000010101010",
+      "defect_families": {
+        "legacy": {
+          "problems": 42,
+          "passed": 27
+        },
+        "diverse": {
+          "problems": 37,
+          "passed": 18
+        }
+      }
+    },
+    {
+      "condition": "weak_dpo",
+      "seed": 2026,
+      "output": "outputs/dpo_v1/weak_dpo_2026/final",
+      "adapter_sha256": "8d70f1f0c5595840ad0f3bc5820d8bea5dee25045d278eee2df167fb2bb0a69e",
+      "protocol_sha256": "c613fa4f2459d4ca93c61e059bb1aadb8d83ddc7528ccaea09beeb7c96c7b373",
+      "results_sha256": "fc20f4fb124d9fa1c03b89070679cbf6151dbc91e62e6c8e058aa6e1790cdeb6",
+      "report_sha256": "d56be6287e86fe28737e51741dfc0d622cda8e955f6b2b0a8cd4806fd77c3ca1",
+      "summary": {
+        "planned_tasks": 79,
+        "evaluated_tasks": 79,
+        "complete": true,
+        "all_checks_passed": 45,
+        "single_attempt_success_rate": 0.569620253164557,
+        "status_counts": {
+          "test_failure": 32,
+          "pass": 45,
+          "runtime_error": 2
+        },
+        "source_checks_passed": 47,
+        "extra_checks_passed": 46,
+        "public_check_passed": 49,
+        "length_limited_outputs": 0,
+        "denominator_policy": "Every attempted task, including format/syntax/runtime errors and timeouts, counts in the denominator."
+      },
+      "status_vector": "FPFPPPPPPFFFPPFPPFPPPFFPFPPPPFFPPPFPFFFPPRPFPFPPPPFFPPPFPFPFPPPPFFPFFFFPFPFPFPR",
+      "public_pass_vector": "0101111111001101101110010111100111010001111011111100111010101111001000010111010",
+      "source_pass_vector": "0101111110001101101110010111100111010001111010111100111010101111001000010111010",
+      "extra_pass_vector": "0101111110001101101110010111100111110001101010111100111010101111001000010101010",
+      "defect_families": {
+        "legacy": {
+          "problems": 42,
+          "passed": 27
+        },
+        "diverse": {
+          "problems": 37,
+          "passed": 18
+        }
+      }
+    },
+    {
+      "condition": "chosen_sft",
+      "seed": 42,
+      "output": "outputs/dpo_v1/chosen_sft_42/final",
+      "adapter_sha256": "5d61e3e52cb94efa9c8332fedbeff8ecd4e0574bff9bdb0c7bb7998dc4731991",
+      "protocol_sha256": "b39fe157468356e04523dc3d5fa2be09f3872ed23b220f6f94befdfa004098d2",
+      "results_sha256": "c8f485da15d4c27ed206c6cd62984316a7625e57ec46b1063be8ed74e95b2395",
+      "report_sha256": "125d93b84728a12fc6246a41a93b6df8e583b9777b6296e678d92fcd67621f0c",
+      "summary": {
+        "planned_tasks": 79,
+        "evaluated_tasks": 79,
+        "complete": true,
+        "all_checks_passed": 44,
+        "single_attempt_success_rate": 0.5569620253164557,
+        "status_counts": {
+          "test_failure": 33,
+          "pass": 44,
+          "runtime_error": 2
+        },
+        "source_checks_passed": 45,
+        "extra_checks_passed": 45,
+        "public_check_passed": 47,
+        "length_limited_outputs": 0,
+        "denominator_policy": "Every attempted task, including format/syntax/runtime errors and timeouts, counts in the denominator."
+      },
+      "status_vector": "FPFFPPPPPFFFPPFPPFPPPFFPFPPPPFFPPPFPFFFPPRPFPFPPPPFFPPPFPFPFPPPPFFPFFFFPFPFPFPR",
+      "public_pass_vector": "0100111110001101101110010111100111010001111011111100111110101111001000010101010",
+      "source_pass_vector": "0100111110001101101110010111100111010001111010111100111010101111001000010101010",
+      "extra_pass_vector": "0100111110001101101110010111100111110001101010111100111010101111001000010101010",
+      "defect_families": {
+        "legacy": {
+          "problems": 42,
+          "passed": 27
+        },
+        "diverse": {
+          "problems": 37,
+          "passed": 17
+        }
+      }
+    },
+    {
+      "condition": "chosen_sft",
+      "seed": 7,
+      "output": "outputs/dpo_v1/chosen_sft_7/final",
+      "adapter_sha256": "633074d1daedafc5ff53bdb55d95e61895f786e66f73c3a32742c16abab38adb",
+      "protocol_sha256": "5b9e5204627e7f42ab489d2b39829b2701ce9d39ecdfa6b5e103b5ce8c2a5f62",
+      "results_sha256": "cf917f8af396ef3673b334f1e23dc0db49442cd1573ae46b92c28a98f3aa2d3a",
+      "report_sha256": "5589f0b739d2a577fb037d87c442614e161601d1e690c6092e617ba19b60c7b3",
+      "summary": {
+        "planned_tasks": 79,
+        "evaluated_tasks": 79,
+        "complete": true,
+        "all_checks_passed": 44,
+        "single_attempt_success_rate": 0.5569620253164557,
+        "status_counts": {
+          "test_failure": 33,
+          "pass": 44,
+          "runtime_error": 2
+        },
+        "source_checks_passed": 45,
+        "extra_checks_passed": 45,
+        "public_check_passed": 47,
+        "length_limited_outputs": 0,
+        "denominator_policy": "Every attempted task, including format/syntax/runtime errors and timeouts, counts in the denominator."
+      },
+      "status_vector": "FPFFPPPPPFFFPPFPPFPPPFFPFPPPPFFPPPFPFFFPPRPFPFPPPPFFPPPFPFPFPPPPFFPFFFFPFPFPFPR",
+      "public_pass_vector": "0100111110001101101110010111100111010001111011111100111110101111001000010101010",
+      "source_pass_vector": "0100111110001101101110010111100111010001111010111100111010101111001000010101010",
+      "extra_pass_vector": "0100111110001101101110010111100111110001101010111100111010101111001000010101010",
+      "defect_families": {
+        "legacy": {
+          "problems": 42,
+          "passed": 27
+        },
+        "diverse": {
+          "problems": 37,
+          "passed": 17
+        }
+      }
+    },
+    {
+      "condition": "chosen_sft",
+      "seed": 2026,
+      "output": "outputs/dpo_v1/chosen_sft_2026/final",
+      "adapter_sha256": "f3845d5d1a71a0513ce3a2f9ee4ad1dfabb63f665bbb19017e307d5e91d7c557",
+      "protocol_sha256": "9657701aa23e4804a399e7a5f6b6b7d768f55429bd342c7adbe63cc155d6ffe7",
+      "results_sha256": "0341087da3ae2f9aa89f94d3ff9aac34830aa0d1d87e558355a8c8c9bb726332",
+      "report_sha256": "a153b42a62a14114bc6a49245b79b52d26c36cddfb398d93328a50c3e1ea79d2",
+      "summary": {
+        "planned_tasks": 79,
+        "evaluated_tasks": 79,
+        "complete": true,
+        "all_checks_passed": 44,
+        "single_attempt_success_rate": 0.5569620253164557,
+        "status_counts": {
+          "test_failure": 33,
+          "pass": 44,
+          "runtime_error": 2
+        },
+        "source_checks_passed": 45,
+        "extra_checks_passed": 45,
+        "public_check_passed": 47,
+        "length_limited_outputs": 0,
+        "denominator_policy": "Every attempted task, including format/syntax/runtime errors and timeouts, counts in the denominator."
+      },
+      "status_vector": "FPFFPPPPPFFFPPFPPFPPPFFPFPPPPFFPPPFPFFFPPRPFPFPPPPFFPPPFPFPFPPPPFFPFFFFPFPFPFPR",
+      "public_pass_vector": "0100111110001101101110010111100111010001111011111100111110101111001000010101010",
+      "source_pass_vector": "0100111110001101101110010111100111010001111010111100111010101111001000010101010",
+      "extra_pass_vector": "0100111110001101101110010111100111110001101010111100111010101111001000010101010",
+      "defect_families": {
+        "legacy": {
+          "problems": 42,
+          "passed": 27
+        },
+        "diverse": {
+          "problems": 37,
+          "passed": 17
+        }
+      }
+    }
+  ],
+  "independently_recomputed_conditions": {
+    "strong_dpo": {
+      "seed_order": [
+        42,
+        7,
+        2026
+      ],
+      "final_passed": [
+        45,
+        45,
+        45
+      ],
+      "problems_per_seed": 79,
+      "mean_passed": 45,
+      "mean_pass_rate": 0.569620253164557,
+      "sample_std_passed": 0.0,
+      "development_passed": [
+        29,
+        29,
+        29
+      ],
+      "versus_retained_sft": {
+        "mean_delta_percentage_points": 2.5316455696202533,
+        "paired_problem_bootstrap95_percentage_points": [
+          0.0,
+          6.329113924050633
+        ],
+        "original_problems": 79,
+        "replications": 10000,
+        "bootstrap_seed": 20261028,
+        "unit": "original problem; average optimization seeds within each problem before resampling"
+      },
+      "versus_chosen_sft": {
+        "mean_delta_percentage_points": 1.2658227848101267,
+        "paired_problem_bootstrap95_percentage_points": [
+          0.0,
+          3.79746835443038
+        ],
+        "original_problems": 79,
+        "replications": 10000,
+        "bootstrap_seed": 20261028,
+        "unit": "original problem; average optimization seeds within each problem before resampling"
+      }
+    },
+    "weak_dpo": {
+      "seed_order": [
+        42,
+        7,
+        2026
+      ],
+      "final_passed": [
+        45,
+        45,
+        45
+      ],
+      "problems_per_seed": 79,
+      "mean_passed": 45,
+      "mean_pass_rate": 0.569620253164557,
+      "sample_std_passed": 0.0,
+      "development_passed": [
+        29,
+        29,
+        29
+      ],
+      "versus_retained_sft": {
+        "mean_delta_percentage_points": 2.5316455696202533,
+        "paired_problem_bootstrap95_percentage_points": [
+          0.0,
+          6.329113924050633
+        ],
+        "original_problems": 79,
+        "replications": 10000,
+        "bootstrap_seed": 20261028,
+        "unit": "original problem; average optimization seeds within each problem before resampling"
+      }
+    },
+    "chosen_sft": {
+      "seed_order": [
+        42,
+        7,
+        2026
+      ],
+      "final_passed": [
+        44,
+        44,
+        44
+      ],
+      "problems_per_seed": 79,
+      "mean_passed": 44,
+      "mean_pass_rate": 0.5569620253164557,
+      "sample_std_passed": 0.0,
+      "development_passed": [
+        28,
+        28,
+        28
+      ],
+      "versus_retained_sft": {
+        "mean_delta_percentage_points": 1.2658227848101267,
+        "paired_problem_bootstrap95_percentage_points": [
+          0.0,
+          3.79746835443038
+        ],
+        "original_problems": 79,
+        "replications": 10000,
+        "bootstrap_seed": 20261028,
+        "unit": "original problem; average optimization seeds within each problem before resampling"
+      }
+    }
+  },
+  "per_run_paired_comparisons_including_negative_development_and_regression_results": [
+    {
+      "condition": "strong_dpo",
+      "seed": 42,
+      "development_passed": 29,
+      "final_comparison": {
+        "baseline_passed": 43,
+        "candidate_passed": 45,
+        "improved_task_ids": [
+          "mbpp/full/test/32",
+          "mbpp/full/test/51"
+        ],
+        "regressed_task_ids": [],
+        "unchanged_task_count": 77,
+        "total_tasks": 79
+      },
+      "regression_comparisons": {
+        "mbpp_regression": {
+          "baseline_passed": 16,
+          "candidate_passed": 15,
+          "improved_task_ids": [],
+          "regressed_task_ids": [
+            "mbpp/full/validation/577"
+          ],
+          "unchanged_task_count": 26,
+          "total_tasks": 27
+        },
+        "quixbugs_regression": {
+          "baseline_passed": 8,
+          "candidate_passed": 8,
+          "improved_task_ids": [
+            "quixbugs/is_valid_parenthesization"
+          ],
+          "regressed_task_ids": [
+            "quixbugs/to_base"
+          ],
+          "unchanged_task_count": 38,
+          "total_tasks": 40
+        }
+      },
+      "development_comparisons": {
+        "pilot": {
+          "baseline_passed": 17,
+          "candidate_passed": 16,
+          "improved_task_ids": [],
+          "regressed_task_ids": [
+            "mbpp/full/train/707"
+          ],
+          "unchanged_task_count": 19,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 13,
+          "candidate_passed": 13,
+          "improved_task_ids": [],
+          "regressed_task_ids": [],
+          "unchanged_task_count": 20,
+          "total_tasks": 20
+        }
+      }
+    },
+    {
+      "condition": "strong_dpo",
+      "seed": 7,
+      "development_passed": 29,
+      "final_comparison": {
+        "baseline_passed": 43,
+        "candidate_passed": 45,
+        "improved_task_ids": [
+          "mbpp/full/test/32",
+          "mbpp/full/test/51"
+        ],
+        "regressed_task_ids": [],
+        "unchanged_task_count": 77,
+        "total_tasks": 79
+      },
+      "regression_comparisons": {},
+      "development_comparisons": {
+        "pilot": {
+          "baseline_passed": 17,
+          "candidate_passed": 16,
+          "improved_task_ids": [],
+          "regressed_task_ids": [
+            "mbpp/full/train/707"
+          ],
+          "unchanged_task_count": 19,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 13,
+          "candidate_passed": 13,
+          "improved_task_ids": [],
+          "regressed_task_ids": [],
+          "unchanged_task_count": 20,
+          "total_tasks": 20
+        }
+      }
+    },
+    {
+      "condition": "strong_dpo",
+      "seed": 2026,
+      "development_passed": 29,
+      "final_comparison": {
+        "baseline_passed": 43,
+        "candidate_passed": 45,
+        "improved_task_ids": [
+          "mbpp/full/test/32",
+          "mbpp/full/test/51"
+        ],
+        "regressed_task_ids": [],
+        "unchanged_task_count": 77,
+        "total_tasks": 79
+      },
+      "regression_comparisons": {},
+      "development_comparisons": {
+        "pilot": {
+          "baseline_passed": 17,
+          "candidate_passed": 16,
+          "improved_task_ids": [],
+          "regressed_task_ids": [
+            "mbpp/full/train/707"
+          ],
+          "unchanged_task_count": 19,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 13,
+          "candidate_passed": 13,
+          "improved_task_ids": [],
+          "regressed_task_ids": [],
+          "unchanged_task_count": 20,
+          "total_tasks": 20
+        }
+      }
+    },
+    {
+      "condition": "weak_dpo",
+      "seed": 42,
+      "development_passed": 29,
+      "final_comparison": {
+        "baseline_passed": 43,
+        "candidate_passed": 45,
+        "improved_task_ids": [
+          "mbpp/full/test/32",
+          "mbpp/full/test/51"
+        ],
+        "regressed_task_ids": [],
+        "unchanged_task_count": 77,
+        "total_tasks": 79
+      },
+      "regression_comparisons": {
+        "mbpp_regression": {
+          "baseline_passed": 16,
+          "candidate_passed": 15,
+          "improved_task_ids": [],
+          "regressed_task_ids": [
+            "mbpp/full/validation/577"
+          ],
+          "unchanged_task_count": 26,
+          "total_tasks": 27
+        },
+        "quixbugs_regression": {
+          "baseline_passed": 8,
+          "candidate_passed": 8,
+          "improved_task_ids": [
+            "quixbugs/is_valid_parenthesization"
+          ],
+          "regressed_task_ids": [
+            "quixbugs/to_base"
+          ],
+          "unchanged_task_count": 38,
+          "total_tasks": 40
+        }
+      },
+      "development_comparisons": {
+        "pilot": {
+          "baseline_passed": 17,
+          "candidate_passed": 16,
+          "improved_task_ids": [],
+          "regressed_task_ids": [
+            "mbpp/full/train/707"
+          ],
+          "unchanged_task_count": 19,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 13,
+          "candidate_passed": 13,
+          "improved_task_ids": [],
+          "regressed_task_ids": [],
+          "unchanged_task_count": 20,
+          "total_tasks": 20
+        }
+      }
+    },
+    {
+      "condition": "weak_dpo",
+      "seed": 7,
+      "development_passed": 29,
+      "final_comparison": {
+        "baseline_passed": 43,
+        "candidate_passed": 45,
+        "improved_task_ids": [
+          "mbpp/full/test/32",
+          "mbpp/full/test/51"
+        ],
+        "regressed_task_ids": [],
+        "unchanged_task_count": 77,
+        "total_tasks": 79
+      },
+      "regression_comparisons": {},
+      "development_comparisons": {
+        "pilot": {
+          "baseline_passed": 17,
+          "candidate_passed": 16,
+          "improved_task_ids": [],
+          "regressed_task_ids": [
+            "mbpp/full/train/707"
+          ],
+          "unchanged_task_count": 19,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 13,
+          "candidate_passed": 13,
+          "improved_task_ids": [],
+          "regressed_task_ids": [],
+          "unchanged_task_count": 20,
+          "total_tasks": 20
+        }
+      }
+    },
+    {
+      "condition": "weak_dpo",
+      "seed": 2026,
+      "development_passed": 29,
+      "final_comparison": {
+        "baseline_passed": 43,
+        "candidate_passed": 45,
+        "improved_task_ids": [
+          "mbpp/full/test/32",
+          "mbpp/full/test/51"
+        ],
+        "regressed_task_ids": [],
+        "unchanged_task_count": 77,
+        "total_tasks": 79
+      },
+      "regression_comparisons": {},
+      "development_comparisons": {
+        "pilot": {
+          "baseline_passed": 17,
+          "candidate_passed": 16,
+          "improved_task_ids": [],
+          "regressed_task_ids": [
+            "mbpp/full/train/707"
+          ],
+          "unchanged_task_count": 19,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 13,
+          "candidate_passed": 13,
+          "improved_task_ids": [],
+          "regressed_task_ids": [],
+          "unchanged_task_count": 20,
+          "total_tasks": 20
+        }
+      }
+    },
+    {
+      "condition": "chosen_sft",
+      "seed": 42,
+      "development_passed": 28,
+      "final_comparison": {
+        "baseline_passed": 43,
+        "candidate_passed": 44,
+        "improved_task_ids": [
+          "mbpp/full/test/51"
+        ],
+        "regressed_task_ids": [],
+        "unchanged_task_count": 78,
+        "total_tasks": 79
+      },
+      "regression_comparisons": {
+        "mbpp_regression": {
+          "baseline_passed": 16,
+          "candidate_passed": 16,
+          "improved_task_ids": [],
+          "regressed_task_ids": [],
+          "unchanged_task_count": 27,
+          "total_tasks": 27
+        },
+        "quixbugs_regression": {
+          "baseline_passed": 8,
+          "candidate_passed": 9,
+          "improved_task_ids": [
+            "quixbugs/is_valid_parenthesization"
+          ],
+          "regressed_task_ids": [],
+          "unchanged_task_count": 39,
+          "total_tasks": 40
+        }
+      },
+      "development_comparisons": {
+        "pilot": {
+          "baseline_passed": 17,
+          "candidate_passed": 16,
+          "improved_task_ids": [],
+          "regressed_task_ids": [
+            "mbpp/full/train/707"
+          ],
+          "unchanged_task_count": 19,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 13,
+          "candidate_passed": 12,
+          "improved_task_ids": [],
+          "regressed_task_ids": [
+            "mbpp/full/train/921"
+          ],
+          "unchanged_task_count": 19,
+          "total_tasks": 20
+        }
+      }
+    },
+    {
+      "condition": "chosen_sft",
+      "seed": 7,
+      "development_passed": 28,
+      "final_comparison": {
+        "baseline_passed": 43,
+        "candidate_passed": 44,
+        "improved_task_ids": [
+          "mbpp/full/test/51"
+        ],
+        "regressed_task_ids": [],
+        "unchanged_task_count": 78,
+        "total_tasks": 79
+      },
+      "regression_comparisons": {},
+      "development_comparisons": {
+        "pilot": {
+          "baseline_passed": 17,
+          "candidate_passed": 16,
+          "improved_task_ids": [],
+          "regressed_task_ids": [
+            "mbpp/full/train/707"
+          ],
+          "unchanged_task_count": 19,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 13,
+          "candidate_passed": 12,
+          "improved_task_ids": [],
+          "regressed_task_ids": [
+            "mbpp/full/train/921"
+          ],
+          "unchanged_task_count": 19,
+          "total_tasks": 20
+        }
+      }
+    },
+    {
+      "condition": "chosen_sft",
+      "seed": 2026,
+      "development_passed": 28,
+      "final_comparison": {
+        "baseline_passed": 43,
+        "candidate_passed": 44,
+        "improved_task_ids": [
+          "mbpp/full/test/51"
+        ],
+        "regressed_task_ids": [],
+        "unchanged_task_count": 78,
+        "total_tasks": 79
+      },
+      "regression_comparisons": {},
+      "development_comparisons": {
+        "pilot": {
+          "baseline_passed": 17,
+          "candidate_passed": 16,
+          "improved_task_ids": [],
+          "regressed_task_ids": [
+            "mbpp/full/train/707"
+          ],
+          "unchanged_task_count": 19,
+          "total_tasks": 20
+        },
+        "confirmation": {
+          "baseline_passed": 13,
+          "candidate_passed": 12,
+          "improved_task_ids": [],
+          "regressed_task_ids": [
+            "mbpp/full/train/921"
+          ],
+          "unchanged_task_count": 19,
+          "total_tasks": 20
+        }
+      }
+    }
+  ],
+  "promotion_checks": {
+    "each_seed_at_least_retained_sft": true,
+    "mean_strictly_above_retained_sft": true,
+    "paired_interval_lower_above_zero": false,
+    "mean_strictly_above_chosen_sft": true
+  },
+  "strong_DPO_promoted": false,
+  "recommended_adapter": "adapters/edit_sft_coverage_C_42",
+  "weak_strong_output_comparison": [
+    {
+      "seed": 42,
+      "pass_vector_difference_count": 0,
+      "status_difference_count": 0,
+      "response_hash_difference_count": 2,
+      "code_hash_difference_count": 2,
+      "per_check_status_difference_count": 0,
+      "response_differences": [
+        {
+          "task_id": "mbpp/full/test/224",
+          "strong_status": "pass",
+          "weak_status": "pass",
+          "strong_response_sha256": "2532239d0783a2bb551df1d72eeece984bb7504abef5ab74f63727b3a5834614",
+          "weak_response_sha256": "6b52c6fe2d70c717ef18031cd167f0e529c2a95ae7fe7626f875e553d2d712d8",
+          "strong_code_sha256": "1207cc47d5359d4c45d9ce20bd839a6c347c95a1efbcface638ebb0c78132f55",
+          "weak_code_sha256": "f68b706a61da230b2ce70606addfb56ff04901db9294e93002c48f574c6c981f"
+        },
+        {
+          "task_id": "mbpp/full/test/414",
+          "strong_status": "pass",
+          "weak_status": "pass",
+          "strong_response_sha256": "bc14cabcd9686ad2c01075693aa7e5083edd9b4adc36762cd7972d182803a8a4",
+          "weak_response_sha256": "9bf513c09f85e06c71b2e24126c1fad135610c1af117182cf18ae0dd86a70229",
+          "strong_code_sha256": "9047d9a1b646c2fc978167e9c5c71f8aa329e15e75fe6b6cb36b9de3679953ae",
+          "weak_code_sha256": "3cd43dabf1e91752ca6c53f0f30f5d321ea0e60ff62a28e38780ec77f230b3d9"
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "pass_vector_difference_count": 0,
+      "status_difference_count": 0,
+      "response_hash_difference_count": 1,
+      "code_hash_difference_count": 1,
+      "per_check_status_difference_count": 0,
+      "response_differences": [
+        {
+          "task_id": "mbpp/full/test/414",
+          "strong_status": "pass",
+          "weak_status": "pass",
+          "strong_response_sha256": "bc14cabcd9686ad2c01075693aa7e5083edd9b4adc36762cd7972d182803a8a4",
+          "weak_response_sha256": "9bf513c09f85e06c71b2e24126c1fad135610c1af117182cf18ae0dd86a70229",
+          "strong_code_sha256": "9047d9a1b646c2fc978167e9c5c71f8aa329e15e75fe6b6cb36b9de3679953ae",
+          "weak_code_sha256": "3cd43dabf1e91752ca6c53f0f30f5d321ea0e60ff62a28e38780ec77f230b3d9"
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "pass_vector_difference_count": 0,
+      "status_difference_count": 0,
+      "response_hash_difference_count": 2,
+      "code_hash_difference_count": 2,
+      "per_check_status_difference_count": 0,
+      "response_differences": [
+        {
+          "task_id": "mbpp/full/test/301",
+          "strong_status": "test_failure",
+          "weak_status": "test_failure",
+          "strong_response_sha256": "16da545fa3f8157e0d4837c1054fb917d4bec82ea1179c66236532aed7ec3eb2",
+          "weak_response_sha256": "ce659ab47e6eac134a4d4407b9d1a689f8eb8e440fc1e564ca2a315ced67d770",
+          "strong_code_sha256": "8a8348ed92856cfe1ff7d7f19169f0782e99b966be09f019a4847159133f06d7",
+          "weak_code_sha256": "deafe0231cbbd980379fd34fe257ef2eea2995a67f007ae63d92993aa5b91968"
+        },
+        {
+          "task_id": "mbpp/full/test/414",
+          "strong_status": "pass",
+          "weak_status": "pass",
+          "strong_response_sha256": "bc14cabcd9686ad2c01075693aa7e5083edd9b4adc36762cd7972d182803a8a4",
+          "weak_response_sha256": "9bf513c09f85e06c71b2e24126c1fad135610c1af117182cf18ae0dd86a70229",
+          "strong_code_sha256": "9047d9a1b646c2fc978167e9c5c71f8aa329e15e75fe6b6cb36b9de3679953ae",
+          "weak_code_sha256": "3cd43dabf1e91752ca6c53f0f30f5d321ea0e60ff62a28e38780ec77f230b3d9"
+        }
+      ]
+    }
+  ],
+  "within_condition_seed_output_comparison": {
+    "strong_dpo": [
+      {
+        "seed_a": 42,
+        "seed_b": 7,
+        "pass_vector_differences": 0,
+        "response_hash_differences": 0
+      },
+      {
+        "seed_a": 42,
+        "seed_b": 2026,
+        "pass_vector_differences": 0,
+        "response_hash_differences": 1
+      }
+    ],
+    "weak_dpo": [
+      {
+        "seed_a": 42,
+        "seed_b": 7,
+        "pass_vector_differences": 0,
+        "response_hash_differences": 1
+      },
+      {
+        "seed_a": 42,
+        "seed_b": 2026,
+        "pass_vector_differences": 0,
+        "response_hash_differences": 1
+      }
+    ],
+    "chosen_sft": [
+      {
+        "seed_a": 42,
+        "seed_b": 7,
+        "pass_vector_differences": 0,
+        "response_hash_differences": 1
+      },
+      {
+        "seed_a": 42,
+        "seed_b": 2026,
+        "pass_vector_differences": 0,
+        "response_hash_differences": 1
+      }
+    ]
+  },
+  "findings": [],
+  "conclusions": [
+    "C42 passes43/79; both DPO label arms pass45/79 for each of three seeds; chosen-SFT passes44/79 for each seed.",
+    "Strong DPO improves by2.5316 percentage points versus C42, with paired task-bootstrap95% interval[0,6.3291]. The strictly positive-lower-bound promotion requirement fails, so the retained C42 remains recommended.",
+    "Weak/strong pass vectors coincide, but response and code hashes differ on2,1,2 tasks across matched seeds. A one-pair label contrast is limited evidence and does not establish that label quality has no effect.",
+    "The full denominator includes all test failures and runtime errors. Development and regression losses are retained, with no best-seed or favorable-subset selection."
+  ],
+  "execution_history_evidence_boundaries": {
+    "current_isolated_source_commit_and_all_frozen_bytes_verified": true,
+    "recorded_execution_context": "reports/dpo/final_execution_context.json",
+    "relative_driver_commands_do_not_independently_attest_historical_cwd": true,
+    "three_prior_setup_failures": "Operator-reported parent tool records: shell redirection failure before Python start; standalone source-cache comparison failure before move; unexpected HF-cache symlink failure before move/model command. No standalone setup logs were invented.",
+    "current_standalone_worktree_has_no_outputs_and_source_cache_is_unchanged": true,
+    "filesystem_cannot_independently_prove_historical_never_executed": true
+  },
+  "limitations": [
+    "Saved execution JSON and hashes establish internal consistency, not an independently signed attestation or a fresh container replay.",
+    "Finite test passing is an operational repair metric and does not establish semantic correctness; reference/test review has not been replaced by human expert evaluation.",
+    "The curated79 synthetic repair tasks are not the complete official MBPP500, and may retain semantic-family or base-model pretraining dependence.",
+    "Three optimization seeds reuse the same79 task units;237 outcomes are not237 independent problems. The task bootstrap does not cover task selection or all seed/family uncertainty.",
+    "Greedy512-token evaluation estimates this fixed one-attempt setting only; no pass@k or broad production/generalization claim is supported."
+  ]
+}

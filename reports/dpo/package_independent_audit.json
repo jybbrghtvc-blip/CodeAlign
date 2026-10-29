@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "scope": "Independent agent/programmatic read-only package audit. ZIP members read in memory and existing unpacked files hashed; no archive extraction,model loading,candidate-code execution,GPU,Docker or package rebuild. This is not independent human expert review.",
+  "archive": "outputs/dpo_experiment_v1.zip",
+  "archive_sha256": "608e4d1d06a09d1c2ae853d461bee6ded70af2004685859d33847e814072c65c",
+  "archive_bytes": 50213316,
+  "release_manifest_sha256": "908b65e44d1f0e650ca474ef2b12b45ab91ddd6cc90e14229e04dac20408e264",
+  "checks": [
+    {
+      "check": "ZIP,unpacked directory and wrapped manifest exactly agree",
+      "status": "pass",
+      "evidence": {
+        "archive": "outputs/dpo_experiment_v1.zip",
+        "archive_sha256": "608e4d1d06a09d1c2ae853d461bee6ded70af2004685859d33847e814072c65c",
+        "archive_bytes": 50213316,
+        "manifest_sha256": "908b65e44d1f0e650ca474ef2b12b45ab91ddd6cc90e14229e04dac20408e264",
+        "manifest_body_fingerprint": "e7e58a73100e64bbb70e1d3041dc4d4c4376f92a1c7c7dfcc54f43839af82609",
+        "all_member_hashes_checked": 196,
+        "sorted_unique_members": true,
+        "fixed_ZIP_timestamp": "1980-01-01T00:00:00",
+        "member_modes": [
+          "0o100644"
+        ],
+        "unsafe_paths_encryption_symlinks": false,
+        "no_archive_extraction_performed": true
+      }
+    },
+    {
+      "check": "All ten genuine model directories match their source runs",
+      "status": "pass",
+      "evidence": {
+        "models": [
+          {
+            "condition": "retained_sft",
+            "seed": 42,
+            "directory": "models/retained_sft",
+            "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+            "all_four_files_equal_source": true
+          },
+          {
+            "condition": "strong_dpo",
+            "seed": 42,
+            "directory": "models/strong_dpo_seed42",
+            "adapter_sha256": "02f058b079625c4bbcbb194053b49ce13a390ae5d1b61ec84d97c281d51dc7c0",
+            "all_four_files_equal_source": true
+          },
+          {
+            "condition": "strong_dpo",
+            "seed": 7,
+            "directory": "models/strong_dpo_seed7",
+            "adapter_sha256": "59131b31d7a6d9f08cd2d8b7ebcf8d0709028b8e05e0d12dc69f5ae7991f4aef",
+            "all_four_files_equal_source": true
+          },
+          {
+            "condition": "strong_dpo",
+            "seed": 2026,
+            "directory": "models/strong_dpo_seed2026",
+            "adapter_sha256": "2dbba936c7636007f7a742c934d9fb7c553c9b16357d187f2aef5c0f5aed7057",
+            "all_four_files_equal_source": true
+          },
+          {
+            "condition": "weak_dpo",
+            "seed": 42,
+            "directory": "models/weak_dpo_seed42",
+            "adapter_sha256": "12b7212523df6ff6fb4518d31b72dd858c2172b7f62b711d82d4ae04cbbe3a40",
+            "all_four_files_equal_source": true
+          },
+          {
+            "condition": "weak_dpo",
+            "seed": 7,
+            "directory": "models/weak_dpo_seed7",
+            "adapter_sha256": "40e6b3f1d6482874a29efc19d06caed38950dc7e92f10fccc53133ab964fcbea",
+            "all_four_files_equal_source": true
+          },
+          {
+            "condition": "weak_dpo",
+            "seed": 2026,
+            "directory": "models/weak_dpo_seed2026",
+            "adapter_sha256": "8d70f1f0c5595840ad0f3bc5820d8bea5dee25045d278eee2df167fb2bb0a69e",
+            "all_four_files_equal_source": true
+          },
+          {
+            "condition": "chosen_sft",
+            "seed": 42,
+            "directory": "models/chosen_sft_seed42",
+            "adapter_sha256": "5d61e3e52cb94efa9c8332fedbeff8ecd4e0574bff9bdb0c7bb7998dc4731991",
+            "all_four_files_equal_source": true
+          },
+          {
+            "condition": "chosen_sft",
+            "seed": 7,
+            "directory": "models/chosen_sft_seed7",
+            "adapter_sha256": "633074d1daedafc5ff53bdb55d95e61895f786e66f73c3a32742c16abab38adb",
+            "all_four_files_equal_source": true
+          },
+          {
+            "condition": "chosen_sft",
+            "seed": 2026,
+            "directory": "models/chosen_sft_seed2026",
+            "adapter_sha256": "f3845d5d1a71a0513ce3a2f9ee4ad1dfabb63f665bbb19017e307d5e91d7c557",
+            "all_four_files_equal_source": true
+          }
+        ],
+        "all_predeclared_conditions_and_seeds_present": true,
+        "model_files_verified": 40,
+        "LoRA_arrays_per_model": 56,
+        "LoRA_parameters_per_model": 1318912,
+        "base_weights_present": false
+      }
+    },
+    {
+      "check": "Explicit public preference code and source provenance exception",
+      "status": "pass",
+      "evidence": {
+        "public_preference_files": [
+          "weak_all.jsonl",
+          "enhanced_all.jsonl",
+          "weak_matched.jsonl",
+          "enhanced_matched.jsonl"
+        ],
+        "all_four_byte_equal_source": true,
+        "pairs_per_file": 27,
+        "original_questions": 25,
+        "weak_strong_matched_input_identity": true,
+        "chosen_rejected_text_differences": 1,
+        "manifest_and_protocol_match_source": true,
+        "raw_candidate_journals_are_not_these_selected_pairs": true
+      }
+    },
+    {
+      "check": "Metadata guard and allowed publication contents",
+      "status": "pass",
+      "evidence": {
+        "metadata_JSON_files_recursively_checked": 170,
+        "legal_nonnegative_integer_role_count_maps_accepted": 3,
+        "raw_or_invalid_role_maps_rejected": 10,
+        "bool_float_negative_unexpected_empty_maps_rejected": true,
+        "JSONL_exceptions_exactly_four_public_preference_files": true,
+        "raw_generations_base_optimizer_private_documents_absent": true,
+        "no_code_from_the_archive_executed": true,
+        "package_audit_and_external_release_receipt_not_inside_ZIP": true
+      }
+    },
+    {
+      "check": "Final results,recommendation,aliases and receipt references remain consistent",
+      "status": "pass",
+      "evidence": {
+        "C42": 43,
+        "strong_and_weak_DPO_seeds": [
+          45,
+          45,
+          45
+        ],
+        "chosen_SFT_seeds": [
+          44,
+          44,
+          44
+        ],
+        "paired_interval_percentage_points": [
+          0.0,
+          6.329113924050633
+        ],
+        "strictly_positive_lower_bound_gate_met": false,
+        "recommended_model": "models/retained_sft",
+        "final_model_evaluation_sets_checked": 10,
+        "freeze_summary_inventories_and_alias_files_equal": true
+      }
+    },
+    {
+      "check": "Documentation,figure and declared source-only link boundaries",
+      "status": "pass",
+      "evidence": {
+        "resolved_local_markdown_links": 19,
+        "explicit_source_repository_only_links": [
+          {
+            "source": "DPO_README.md",
+            "target": "SFT_README.md"
+          }
+        ],
+        "unexpected_missing_links": [],
+        "external_links_not_network_validated": 11,
+        "figure_matches_published_results_SHA": true,
+        "figure_and_plan_original_task_unit": 79,
+        "agent_programmatic_review_not_human_expert_review_stated": true
+      }
+    },
+    {
+      "check": "Published/local equivalent source objects and preserved release history",
+      "status": "pass",
+      "evidence": {
+        "source_mapping_receipt": "reports/dpo/published_source_commit.json",
+        "source_mapping_receipt_sha256": "8c63594bb2c3495ecff21f8631cc51abb2748b4fce1ebf335ea2602a30a3b3c1",
+        "tree_equivalence": [
+          {
+            "scope": "implementation",
+            "local_commit": "a19c7eb753fae1052caa0d06d98441eff89dcc1d",
+            "published_equivalent_commit": "0bdccfed44b713d3708641459163b422ce89a5ee",
+            "identical_entire_Git_tree": "f62b25dbcf0f989cee786370f7fedb7e222542db",
+            "locally_available_objects_verified": true
+          },
+          {
+            "scope": "sealed_gate",
+            "local_commit": "4eb894915b74709b5119f603a8ba362fbd488a97",
+            "published_equivalent_commit": "2512d2af98e59e37aa0e94dec8df4471069ff837",
+            "identical_entire_Git_tree": "505c8355046b29559a46fb864ab1df7ebf660334",
+            "locally_available_objects_verified": true
+          }
+        ],
+        "gate_upload_after_evaluation_explicitly_recorded": true,
+        "no_online_preregistration_claim": true,
+        "GitHub_repository": "https://github.com/jybbrghtvc-blip/CodeAlign",
+        "network_query_performed": false,
+        "pre_final_audit_archive_and_pre_linkfix_archive_retained_with_original_hashes": true,
+        "latest_archive_two_byte_identical_exports": "Recorded by operator; this audit independently checked the final saved ZIP once and did not rerun exporter."
+      }
+    }
+  ],
+  "history": [
+    {
+      "archive_sha256": "9cbd4e04bb087e89ebc10fba827a5982e108c1f393af6af7bd4b91e91dd04e34",
+      "archive": "outputs/dpo_experiment_v1.pre_final_audit.zip",
+      "reason": "Add terminal audit receipts and resolve model-card source-mapping link before final delivery",
+      "model_preference_and_score_files_verified_unchanged": 48
+    },
+    {
+      "archive_sha256": "4dcd44dc8f03f7231a46f169ff70debd9a8914952b4273a3b0420c9a6ce2e423",
+      "archive_bytes": 50210273,
+      "member_count": 195,
+      "finding": "Packaged public-test-miss case linked to absent reports/dpo/preferences_novel.json; explicitly missing historical SFT_README was already documented as source-only."
+    },
+    {
+      "archive_sha256": "608e4d1d06a09d1c2ae853d461bee6ded70af2004685859d33847e814072c65c",
+      "member_count": 196,
+      "model_pair_score_card_figure_files_unchanged_from_pre_linkfix": 50,
+      "missing_case_summary_link_resolved": true
+    }
+  ],
+  "source_copy_file_count": 192,
+  "model_count": 10,
+  "recommended_model": "models/retained_sft",
+  "findings": [],
+  "metadata_filter_scope": "Only the trusted local metadata_only boundary function was invoked. Candidate completions in four explicit public preference files were treated as inert data.",
+  "prior_SFTv2_archive_unchanged": true,
+  "no_self_hash_cycle": "This new audit is kept outside the ZIP and is not part of the wrapped package inventory.",
+  "limitations": [
+    "Hash and protocol matching establish integrity of this saved snapshot; they do not independently certify program semantics or expert scientific validity.",
+    "The package is an adapter/evidence snapshot and intentionally requires the separate fixed base model and source repository to train or replay execution.",
+    "Allowed public preference files contain selected derived prompts and candidate code, not the complete raw candidate logs; do not describe the package as containing no code at all.",
+    "External URLs were inspected as links only, not checked over the network.",
+    "Any GitHub equivalent-source mapping was published after evaluation as documentary provenance, not as a claim of prior online registration."
+  ],
+  "resolved_finding": {
+    "kind": "packaged_relative_link",
+    "prior_archive_sha256": "4dcd44dc8f03f7231a46f169ff70debd9a8914952b4273a3b0420c9a6ce2e423",
+    "source": "docs/audits/dpo-public-test-miss.md",
+    "target": "../../reports/dpo/preferences_novel.json",
+    "fix": "Added the existing metadata-only summary through the explicit allowlist; it now resolves inside the196-member canonical ZIP.",
+    "model_weights_pair_files_scores_model_card_figure_unchanged": true
+  }
+}

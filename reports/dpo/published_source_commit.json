@@ -3,5 +3,10 @@
   "published_implementation_commit": "0bdccfed44b713d3708641459163b422ce89a5ee",
   "identical_git_tree": "f62b25dbcf0f989cee786370f7fedb7e222542db",
   "repository": "https://github.com/jybbrghtvc-blip/CodeAlign",
-  "explanation": "Training was frozen against the local commit before repository confirmation; the published commit contains the identical entire source tree. Model/evaluator/data files are additionally pinned individually in experiment_protocol.json."
+  "explanation": "Training was frozen against the local commit before repository confirmation; the published commit contains the identical entire source tree. Model/evaluator/data files are additionally pinned individually in experiment_protocol.json.",
+  "local_gate_commit": "4eb894915b74709b5119f603a8ba362fbd488a97",
+  "published_equivalent_gate_commit": "2512d2af98e59e37aa0e94dec8df4471069ff837",
+  "identical_gate_git_tree": "505c8355046b29559a46fb864ab1df7ebf660334",
+  "gate_upload_occurred_after_evaluation": true,
+  "gate_provenance_note": "The public upload timestamp is not the local freezing timestamp. This commit reproduces the entire locally sealed pre-evaluation tree byte-for-byte; no later model selection or final-score tuning is implied."
 }

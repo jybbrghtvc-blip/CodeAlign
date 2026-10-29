@@ -1,0 +1,6 @@
+{
+  "complete": true,
+  "numeric_audit_status_maps_accepted": true,
+  "raw_or_malformed_metadata_rejected": 6,
+  "model_or_score_changes": false
+}

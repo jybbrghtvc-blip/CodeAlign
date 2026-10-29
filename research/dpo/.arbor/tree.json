@@ -8,15 +8,15 @@
       "depth": 0,
       "status": "root",
       "hypothesis": "Test whether execution-derived DPO improves retained SFT and whether test strength changes preference quality and transfer",
-      "insight": "[from n1] Candidate availability must be measured in unique source problems and AST-distinct logical pairs; repeated high-confidence SFT completions do not provide additional preference evidence.\n[from n3] Two full temperature pools still fail the input coverage gate; unseen source-training problems, rather than more duplicate responses, are the next falsifiable coverage intervention.",
+      "insight": "[from n1] Candidate availability must be measured in unique source problems and AST-distinct logical pairs; repeated high-confidence SFT completions do not provide additional preference evidence.\n[from n3] Two full temperature pools still fail the input coverage gate; unseen source-training problems, rather than more duplicate responses, are the next falsifiable coverage intervention.\n[from n2] Small observed gains need paired held-out uncertainty and broad distribution checks; optimization progress and replicated seeds on the same problems do not replace independent task coverage.",
       "metadata": {
         "dev_score": null,
-        "test_score": null,
+        "test_score": 43.0,
         "result": "",
-        "branch_ref": null
+        "branch_ref": "main"
       },
       "created_at": 1793191859,
-      "updated_at": 1793247852
+      "updated_at": 1793268734
     },
     "n1": {
       "id": "n1",
@@ -38,17 +38,18 @@
       "id": "n2",
       "parent": "n0",
       "depth": 1,
-      "status": "running",
+      "status": "pruned",
       "hypothesis": "Enhanced execution labels improve DPO over weak labels and response-forward-matched chosen-only SFT",
-      "insight": "",
+      "insight": "Execution DPO improves two new derived repairs here, but narrow25problem data and one contrasted label pair do not establish robust transfer or a test-strength advantage. Keep all models, retain C42 by the frozen uncertainty gate.",
       "metadata": {
-        "dev_score": null,
+        "dev_score": 29.0,
         "test_score": null,
-        "result": "",
-        "branch_ref": null
+        "result": "All9fixedbudget runs complete. New79: retainedC42=43; enhancedDPO=45/45/45; weakDPO=45/45/45; chosenSFT=44/44/44. DPO vsC42 +2.5316pp pairedCI[0,6.3291]. Lower bound does not exceed0, so predeclared promotion fails. All790attempts and negative dev/regressions audited.",
+        "branch_ref": "main",
+        "prune_reason": "Fixed candidate fails predeclared uncertainty gate: paired interval includes0. Weak/strong have identical pass vectors despite code differences; only1of27 training pairs differs. No final-driven retuning."
       },
       "created_at": 1793191859,
-      "updated_at": 1793248829
+      "updated_at": 1793268734
     },
     "n3": {
       "id": "n3",

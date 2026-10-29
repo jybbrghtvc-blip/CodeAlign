@@ -1,0 +1,14 @@
+{
+  "reason": "Add terminal audit receipts and resolve model-card source-mapping link before final delivery",
+  "preserved_archive": "outputs/dpo_experiment_v1.pre_final_audit.zip",
+  "preserved_archive_sha256": "9cbd4e04bb087e89ebc10fba827a5982e108c1f393af6af7bd4b91e91dd04e34",
+  "final_destination": "outputs/dpo_experiment_v1.zip",
+  "model_weights_or_scores_changed": false,
+  "earlier_verification": "reports/dpo/release_verification_pre_final_audit.json",
+  "linkfix_refresh": {
+    "preserved_archive": "outputs/dpo_experiment_v1.pre_linkfix.zip",
+    "preserved_archive_sha256": "4dcd44dc8f03f7231a46f169ff70debd9a8914952b4273a3b0420c9a6ce2e423",
+    "reason": "Include the public-test case metadata link target and the exact public/local sealed-gate source mapping",
+    "model_weights_or_scores_changed": false
+  }
+}

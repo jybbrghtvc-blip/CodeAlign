@@ -49,6 +49,15 @@ OPTIONAL_EVIDENCE = (
     'reports/figures/dpo_v1.svg',
     'docs/audits/dpo-public-test-miss.md',
     'reports/dpo/preference_diagnostics.json',
+    'reports/dpo/preferences_novel.json',
+    'reports/dpo/published_source_commit.json',
+    'reports/dpo/final_execution_context.json',
+    'reports/dpo/actual_training_audit.json',
+    'reports/dpo/actual_training_resume_check.json',
+    'reports/dpo/actual_final_resume_check.json',
+    'reports/dpo/preference_dataset_audit.json',
+    'reports/dpo/final_experiment_audit.json',
+    'reports/dpo/figure_verification.json',
 )
 
 
@@ -108,6 +117,13 @@ def metadata_only(value):
     forbidden = {'response', 'code', 'reference_code', 'prompt', 'completion', 'old', 'new',
                  'chosen', 'rejected', 'source_tests', 'extra_tests', 'reviewed_checks', 'audit_tests'}
     if isinstance(value, dict):
+        # Audit summaries use these role names for numeric outcome counts.
+        # Completion strings and arbitrary mappings remain forbidden.
+        for role in ('chosen', 'rejected'):
+            counts = value.get(role)
+            if (isinstance(counts, dict) and counts and set(counts) <= {'pass', 'test_failure'}
+                    and all(type(count) is int and count >= 0 for count in counts.values())):
+                forbidden.remove(role)
         require(not set(value) & forbidden, 'Raw program/generation field in metadata package source')
         for item in value.values():
             metadata_only(item)

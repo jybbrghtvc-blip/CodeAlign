@@ -1,0 +1,10 @@
+{
+  "frozen_code_commit": "4eb894915b74709b5119f603a8ba362fbd488a97",
+  "execution_worktree": "/Users/jybbrightvc/.codex/worktrees/sft-external-gate/intern",
+  "shared_assets_root": "/Users/jybbrightvc/workplace/intern",
+  "experiment_protocol_sha256": "35c3635f82057e173ad52fab6b618cc2c2e75f78cae3e8c37424f4d2066c1bcb",
+  "final_freeze_protocol_sha256": "02f5e98aa3f94e2bce6ae934600d797eea5b65c7bb60ae660bf2187275659028",
+  "evaluation_rule": "One frozen baseline followed by all nine predeclared final checkpoints; each task one greedy attempt",
+  "baseline_recorded_at_gate_after_all_training": "Final baseline43/79 recorded only after all policies/recipes were frozen; no final score used during training/data search",
+  "shared_asset_links": "Only the five allowed top-level cache links; code and configuration checked out from frozen commit; all referenced bytes verified"
+}
