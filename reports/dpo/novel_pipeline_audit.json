@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "status": "changes_required",
+  "scope": "Independent CPU source review before novel candidates; no candidate outputs or other executor audit assertions read",
+  "sources_sha256": {
+    "scripts/build_dpo_novel_training.py": "4d3ae05ff24ae7d47e73d8a687f0225867a55c4c1db6d54f430808e319f5c586",
+    "scripts/sample_sft_preferences_novel.py": "2e77e26f78db3dda09a02444eb130a68eaebf7443c6e6770ab316f8dd78e7680",
+    "scripts/concatenate_dpo_pairsets.py": "9ad3784608f4b866fe6ad4f3ab73d234dc3c0046cc446699c39de81433e9c8f2",
+    "docs/experiments/dpo-novel-coverage-plan.md": "1dbb3714fe9a8b46ae3b5aac3b9875736619d74c084bc816151b113e22b9e2f3"
+  },
+  "checks": {
+    "selection": {
+      "status": "pass",
+      "source_population": 300,
+      "previous_tasks": 81,
+      "known_excluded": 40,
+      "eligible": 179,
+      "selected": 60,
+      "old_task_overlap": 0,
+      "method": "Recomputed SHA256 prefix ordering from pinned training-only source and historical exclusion union"
+    },
+    "builder": {
+      "status": "pass_by_source_review",
+      "findings": [
+        "Both static-review include decisions and both reference suites must pass before mutation selection.",
+        "All supplied code execution routes through unchanged run_code Docker isolation.",
+        "All three source checks precede extra label checks; first source assertion failure determines public check.",
+        "SHA256 family priority,24 candidates per family, first qualifying source assertion failure, combined runtime exclusion, and no replacement agree with plan.",
+        "Audit assertions validate references only and are not used to qualify mutants."
+      ]
+    },
+    "sampler": {
+      "status": "pass_by_diff_review",
+      "findings": [
+        "Copy differs from historical sampler only in source cardinality/SHA guard, implementation path, docstring, and limitation.",
+        "Raw response extraction, AST/interface canonicalization, no truncation, separate weak/enhanced executions, AST-first selection, and post-freeze candidate audit remain unchanged."
+      ]
+    },
+    "formal_gate": {
+      "status": "resolved_by_formal_entrypoint",
+      "initial_observation": "Concatenation publishes negative availability evidence even when its gate flag is false; low-level trainer supports tiny implementation fixtures.",
+      "resolution": "Parent identified newly added run_posttraining_experiment.py prepare/train phases with actual row/task20/15 rejection; direct low-level trainer intentionally retains synthetic-fixture support."
+    }
+  },
+  "findings": [
+    {
+      "id": "novel-raw-to-graded-integrity",
+      "priority": "P1",
+      "status": "assigned_fix_before_concatenation",
+      "file": "scripts/concatenate_dpo_pairsets.py",
+      "description": "Concatenator verifies inline graded candidate labels and pair text, but does not reconstruct normalized code/eligibility/first AST-unique pairs from raw generation journal and cached responses.",
+      "cpu_reproduction": {
+        "type": "synthetic fixture in temporary directory only",
+        "raw_response_return": 999,
+        "graded_code_return": 1,
+        "result": "accepted",
+        "input_artifacts_are_real_project_outputs": false
+      },
+      "required_resolution": "Independent read-only validator must reconstruct every novel generation/graded candidate and pair from protocol, original response, tokenizer, and execution-cache evidence; invoke it before concatenation and pin its integrity report."
+    }
+  ],
+  "limits": [
+    "No actual candidate mismatch or data leakage was observed; the CPU fixture demonstrates missing refusal checks.",
+    "No model/GPU or Docker execution occurred during this review.",
+    "No actual new candidates, separate blind audit contents, or final evaluation outputs were inspected."
+  ],
+  "root_files_modified": false
+}

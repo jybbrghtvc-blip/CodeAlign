@@ -38,7 +38,7 @@
       "id": "n2",
       "parent": "n0",
       "depth": 1,
-      "status": "pending",
+      "status": "running",
       "hypothesis": "Enhanced execution labels improve DPO over weak labels and response-forward-matched chosen-only SFT",
       "insight": "",
       "metadata": {
@@ -48,7 +48,7 @@
         "branch_ref": null
       },
       "created_at": 1793191859,
-      "updated_at": 1793191859
+      "updated_at": 1793248829
     },
     "n3": {
       "id": "n3",
@@ -70,17 +70,17 @@
       "id": "n4",
       "parent": "n0",
       "depth": 1,
-      "status": "running",
+      "status": "executed",
       "hypothesis": "ID-selected unseen-by-current-SFT source-training problems provide additional genuine sampled preference pairs without consuming final holdout",
-      "insight": "",
+      "insight": "Unseen-by-SFT training problems supply genuine candidate diversity and expose one public-test false positive. Test-quality contrast exists but only1of27pairs differs, limiting causal and statistical conclusions.",
       "metadata": {
         "dev_score": null,
         "test_score": null,
-        "result": "",
-        "branch_ref": null
+        "result": "Fixed60 source-training newproblems:21staticexcluded,14noqualifiedmutant,25eligible;200genuine C42 candidates yield10matched pairs. Independent raw replay passes. Disjoint concatenation gives27matched repairinputs/25originalQs,1weak/strong textdifference; weakchosen independentaudit26/27pass vsstrong27/27.",
+        "branch_ref": "outputs/dpo_preferences_training"
       },
       "created_at": 1793247559,
-      "updated_at": 1793247852
+      "updated_at": 1793248829
     }
   }
 }

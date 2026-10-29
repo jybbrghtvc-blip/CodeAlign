@@ -1,0 +1,381 @@
+{
+  "complete": true,
+  "sampling_protocol_sha256": "32c5e18f69bd4847bfe01f1159e6e79f847b7e88eeb6573694bd623cdafb0286",
+  "pair_protocol_sha256": "dc98f37a1abb7f361e93aea5d04bc0704b49b2b3ad8e6dc3c5ae37c79299dac6",
+  "source_adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+  "candidate_slots": 200,
+  "source_problems": 25,
+  "repair_inputs": 25,
+  "unique_asts_per_prompt_total": 61,
+  "unique_label_execution_requests": 122,
+  "pair_manifest": {
+    "schema_version": 1,
+    "protocol_sha256": "dc98f37a1abb7f361e93aea5d04bc0704b49b2b3ad8e6dc3c5ae37c79299dac6",
+    "source_training_sha256": "e3e81c369e1eb9e292e71d81f302a20d1c2adb1046ba3c3144fd7425de796f50",
+    "source_adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+    "counts": {
+      "weak_all": 10,
+      "enhanced_all": 10,
+      "weak_matched": 10,
+      "enhanced_matched": 10
+    },
+    "unique_tasks": {
+      "weak_all": 10,
+      "enhanced_all": 10,
+      "weak_matched": 10,
+      "enhanced_matched": 10
+    },
+    "file_sha256": {
+      "weak_all.jsonl": "5286a05bd48f56937d2c6ced064f65503c8bd86d26f728086ce655d128d729a8",
+      "enhanced_all.jsonl": "6b29c5a31ff3fadb4a17a7b3469f0e5779c0b3052e959147912f47d662cb1f16",
+      "weak_matched.jsonl": "5286a05bd48f56937d2c6ced064f65503c8bd86d26f728086ce655d128d729a8",
+      "enhanced_matched.jsonl": "6b29c5a31ff3fadb4a17a7b3469f0e5779c0b3052e959147912f47d662cb1f16"
+    },
+    "matched_example_ids": [
+      "mbpp/full/train/810/004a8525fdf03406484155a8c8959b08edf096694e390e922ca085689ab9452f",
+      "mbpp/full/train/791/b115a852d0354a6d23587698aa5576be0ce3ebf29162fb62b4003a1ab8b1baac",
+      "mbpp/full/train/890/e24380cf4251c20ebad31d2877275227954acaccc2eeefc8a495abb0521d1b73",
+      "mbpp/full/train/942/15bedafbfc71689b69c18af0695b7bb2a54f3eefbd779f8fbf8266c58f8a3bb0",
+      "mbpp/full/train/859/cf4e341a13165a66204e61a0fea534dd2dc95e7a45f7c6e721881fedc912a7da",
+      "mbpp/full/train/924/870104d02431a8e5eb24a2888dbbbcfa14723eb871759e5cc37fc72a40a53e67",
+      "mbpp/full/train/955/30b9bc00662fc8804d707a6b5d91a3e32ea746674b87658b8c674644c011f1a4",
+      "mbpp/full/train/844/e1470ca7bf09cacaa47a20240f9d56fc221ca9881cd8474220968df65cbd6b44",
+      "mbpp/full/train/839/cccac11355fbd4bdfa28cc207a57c3696b9ee0fbe42eef19290a28d363d41a72",
+      "mbpp/full/train/814/1ac1b13f1e215c9bcd055e3069d96d2fe2b7c127f68d091d8ab9d6927945e207"
+    ]
+  },
+  "matched_pair_content_differences": 1,
+  "different_example_ids": [
+    "mbpp/full/train/942/15bedafbfc71689b69c18af0695b7bb2a54f3eefbd779f8fbf8266c58f8a3bb0"
+  ],
+  "matched_pair_tasks": 10,
+  "engineering_training_gate_met": false,
+  "audit_summary": {
+    "weak_all": {
+      "chosen_audited_pass": 9,
+      "rejected_audited_pass": 0,
+      "pairs": 10
+    },
+    "enhanced_all": {
+      "chosen_audited_pass": 10,
+      "rejected_audited_pass": 0,
+      "pairs": 10
+    },
+    "weak_matched": {
+      "chosen_audited_pass": 9,
+      "rejected_audited_pass": 0,
+      "pairs": 10
+    },
+    "enhanced_matched": {
+      "chosen_audited_pass": 10,
+      "rejected_audited_pass": 0,
+      "pairs": 10
+    }
+  },
+  "per_input": [
+    {
+      "task_id": "mbpp/full/train/810",
+      "example_id": "mbpp/full/train/810/004a8525fdf03406484155a8c8959b08edf096694e390e922ca085689ab9452f",
+      "unique_completed_asts": 3,
+      "weak_grades": {
+        "pass": 1,
+        "test_failure": 2
+      },
+      "enhanced_grades": {
+        "pass": 1,
+        "test_failure": 2
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/871",
+      "example_id": "mbpp/full/train/871/d6c1988d507b6b3518dbce073757c3cb1bcb79afe939468c37599705c5b89e3c",
+      "unique_completed_asts": 2,
+      "weak_grades": {
+        "pass": 2
+      },
+      "enhanced_grades": {
+        "pass": 2
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/762",
+      "example_id": "mbpp/full/train/762/4a4f7704e27a92b0fb5d707b503f7a78fdb4ee0e6971ad639b6bfea1b7308f0c",
+      "unique_completed_asts": 1,
+      "weak_grades": {
+        "test_failure": 1
+      },
+      "enhanced_grades": {
+        "test_failure": 1
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/933",
+      "example_id": "mbpp/full/train/933/274b94c49ec4d21033e7303499c41d0a66664a1252e819c8fa789465d51a1bac",
+      "unique_completed_asts": 1,
+      "weak_grades": {
+        "test_failure": 1
+      },
+      "enhanced_grades": {
+        "test_failure": 1
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/910",
+      "example_id": "mbpp/full/train/910/46cee111c855333c1403aca30e1e8172560fbc57f23ca9d0342e78486bc8b977",
+      "unique_completed_asts": 1,
+      "weak_grades": {
+        "pass": 1
+      },
+      "enhanced_grades": {
+        "pass": 1
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/791",
+      "example_id": "mbpp/full/train/791/b115a852d0354a6d23587698aa5576be0ce3ebf29162fb62b4003a1ab8b1baac",
+      "unique_completed_asts": 3,
+      "weak_grades": {
+        "test_failure": 2,
+        "pass": 1
+      },
+      "enhanced_grades": {
+        "test_failure": 2,
+        "pass": 1
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/904",
+      "example_id": "mbpp/full/train/904/0ca16139cbaae30bc1d23aa12a6c59422f2d7578113c4dc2c360f9add9596e10",
+      "unique_completed_asts": 1,
+      "weak_grades": {
+        "pass": 1
+      },
+      "enhanced_grades": {
+        "pass": 1
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/875",
+      "example_id": "mbpp/full/train/875/2eabc5d183c3891bf4443b50e6d94f64ff374d25cc5b28b3379be20efa5b0762",
+      "unique_completed_asts": 1,
+      "weak_grades": {
+        "test_failure": 1
+      },
+      "enhanced_grades": {
+        "test_failure": 1
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/890",
+      "example_id": "mbpp/full/train/890/e24380cf4251c20ebad31d2877275227954acaccc2eeefc8a495abb0521d1b73",
+      "unique_completed_asts": 2,
+      "weak_grades": {
+        "pass": 1,
+        "test_failure": 1
+      },
+      "enhanced_grades": {
+        "pass": 1,
+        "test_failure": 1
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/942",
+      "example_id": "mbpp/full/train/942/15bedafbfc71689b69c18af0695b7bb2a54f3eefbd779f8fbf8266c58f8a3bb0",
+      "unique_completed_asts": 3,
+      "weak_grades": {
+        "test_failure": 1,
+        "pass": 2
+      },
+      "enhanced_grades": {
+        "test_failure": 2,
+        "pass": 1
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/887",
+      "example_id": "mbpp/full/train/887/b60c7402d3f17da443b6e93b254fae4f4af768d5faee5a54893ff5aa02183dca",
+      "unique_completed_asts": 5,
+      "weak_grades": {
+        "pass": 5
+      },
+      "enhanced_grades": {
+        "pass": 5
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/859",
+      "example_id": "mbpp/full/train/859/cf4e341a13165a66204e61a0fea534dd2dc95e7a45f7c6e721881fedc912a7da",
+      "unique_completed_asts": 2,
+      "weak_grades": {
+        "test_failure": 1,
+        "pass": 1
+      },
+      "enhanced_grades": {
+        "test_failure": 1,
+        "pass": 1
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/922",
+      "example_id": "mbpp/full/train/922/366f3a385a9646d838bd1e1282a882a82cbbfd1ec1e8b514f950864a0169f010",
+      "unique_completed_asts": 2,
+      "weak_grades": {
+        "pass": 2
+      },
+      "enhanced_grades": {
+        "pass": 2
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/924",
+      "example_id": "mbpp/full/train/924/870104d02431a8e5eb24a2888dbbbcfa14723eb871759e5cc37fc72a40a53e67",
+      "unique_completed_asts": 3,
+      "weak_grades": {
+        "pass": 2,
+        "test_failure": 1
+      },
+      "enhanced_grades": {
+        "pass": 2,
+        "test_failure": 1
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/955",
+      "example_id": "mbpp/full/train/955/30b9bc00662fc8804d707a6b5d91a3e32ea746674b87658b8c674644c011f1a4",
+      "unique_completed_asts": 2,
+      "weak_grades": {
+        "pass": 1,
+        "test_failure": 1
+      },
+      "enhanced_grades": {
+        "pass": 1,
+        "test_failure": 1
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/844",
+      "example_id": "mbpp/full/train/844/e1470ca7bf09cacaa47a20240f9d56fc221ca9881cd8474220968df65cbd6b44",
+      "unique_completed_asts": 6,
+      "weak_grades": {
+        "test_failure": 4,
+        "pass": 2
+      },
+      "enhanced_grades": {
+        "test_failure": 2,
+        "runtime_error": 2,
+        "pass": 2
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/839",
+      "example_id": "mbpp/full/train/839/cccac11355fbd4bdfa28cc207a57c3696b9ee0fbe42eef19290a28d363d41a72",
+      "unique_completed_asts": 2,
+      "weak_grades": {
+        "pass": 1,
+        "test_failure": 1
+      },
+      "enhanced_grades": {
+        "pass": 1,
+        "test_failure": 1
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/901",
+      "example_id": "mbpp/full/train/901/fac5a4bbf433e42a5d9c064971d80ee8933f655e802b771bd2bd277dde4d9854",
+      "unique_completed_asts": 5,
+      "weak_grades": {
+        "test_failure": 5
+      },
+      "enhanced_grades": {
+        "test_failure": 5
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/918",
+      "example_id": "mbpp/full/train/918/9b50bb4565c70a6fb8b5dbb4070905d359601566bc3adc691317760c48a3acfc",
+      "unique_completed_asts": 1,
+      "weak_grades": {
+        "pass": 1
+      },
+      "enhanced_grades": {
+        "pass": 1
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/784",
+      "example_id": "mbpp/full/train/784/8b2d016ea6179fa172cef27b990fb64ac492355f264dc55f6057c72a8190b363",
+      "unique_completed_asts": 6,
+      "weak_grades": {
+        "pass": 6
+      },
+      "enhanced_grades": {
+        "pass": 6
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/841",
+      "example_id": "mbpp/full/train/841/be28b6232d134002c6149f08c7532c80b7f464c9002aaa9e96de41ab4859d34d",
+      "unique_completed_asts": 1,
+      "weak_grades": {
+        "pass": 1
+      },
+      "enhanced_grades": {
+        "pass": 1
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/814",
+      "example_id": "mbpp/full/train/814/1ac1b13f1e215c9bcd055e3069d96d2fe2b7c127f68d091d8ab9d6927945e207",
+      "unique_completed_asts": 4,
+      "weak_grades": {
+        "test_failure": 2,
+        "pass": 2
+      },
+      "enhanced_grades": {
+        "test_failure": 2,
+        "pass": 2
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/941",
+      "example_id": "mbpp/full/train/941/dac0dbbd314e508c38aa9537cb8e2264115b0b667fd67b177e29681e33dfe8fd",
+      "unique_completed_asts": 1,
+      "weak_grades": {
+        "pass": 1
+      },
+      "enhanced_grades": {
+        "pass": 1
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/787",
+      "example_id": "mbpp/full/train/787/6f66d9b0b2b3ee6607fc6da0fd7d7da45e75141074552bd83564f08dbb033517",
+      "unique_completed_asts": 2,
+      "weak_grades": {
+        "test_failure": 2
+      },
+      "enhanced_grades": {
+        "test_failure": 2
+      }
+    },
+    {
+      "task_id": "mbpp/full/train/930",
+      "example_id": "mbpp/full/train/930/59af1fa31c45739eb762f0edf5f56f3038aa2932a3caa0abf8013310f56644b4",
+      "unique_completed_asts": 1,
+      "weak_grades": {
+        "test_failure": 1
+      },
+      "enhanced_grades": {
+        "test_failure": 1
+      }
+    }
+  ],
+  "candidate_journal_sha256": "5bd3e378969efe17b2fc75b75588528b7c29fb07877400149283ed0a706788fc",
+  "graded_candidates_sha256": "4990c3a92b254b1be5f898d409219af3fad856885137acbba9b6ae172f418783",
+  "pair_audit_sha256": "f6f02c75c78b29b115dc7f0f84a585859f586ad94f8f14e1c003ec0a1fda7412",
+  "limitations": [
+    "Training-only pair availability, not generalization.",
+    "This new source-training pool was ID-selected before review and candidate outputs; it is not held-out evaluation.",
+    "Independent audit never filters frozen pairs; finite tests do not establish correctness."
+  ]
+}

@@ -51,8 +51,8 @@ def jsonl(rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config', type=Path, default=Path('configs/dpo_sampling_v1.json'))
-    parser.add_argument('--output', type=Path, default=Path('outputs/dpo_preferences_v1'))
+    parser.add_argument('--config', type=Path, default=Path('configs/dpo_sampling_novel.json'))
+    parser.add_argument('--output', type=Path, default=Path('outputs/dpo_preferences_novel'))
     parser.add_argument('--phase', choices=('sample', 'pairs', 'all'), default='all')
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--max-new-candidates', type=int)

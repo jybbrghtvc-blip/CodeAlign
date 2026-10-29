@@ -1,6 +1,7 @@
 """Join disjoint frozen old/new training pairsets without relabeling or reselecting."""
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -41,8 +42,14 @@ def freeze(path, value, raw=False):
 
 
 def main():
+    # These validators reconstruct raw generations and fixed pair choices.
+    # Their immutable reruns preserve both source datasets before concatenation.
+    subprocess.run([sys.executable, 'scripts/combine_sft_preferences.py'], check=True)
+    subprocess.run([sys.executable, 'scripts/validate_novel_preferences.py'], check=True)
     folders = [Path('outputs/dpo_preferences_combined'), Path('outputs/dpo_preferences_novel')]
-    source_files, groups, inputs, candidate_slots, audits = {}, [], [], 0, []
+    integrity_report = 'reports/dpo/novel_preferences_integrity.json'
+    require(Path(integrity_report).is_file(), 'Novel raw-generation integrity report is missing')
+    source_files, groups, inputs, candidate_slots, audits = {integrity_report: file_sha256(integrity_report)}, [], [], 0, []
     for index, folder in enumerate(folders):
         saved, report, manifest = load(folder / 'protocol.json'), load(folder / 'report.json'), load(folder / 'pairs/manifest.json')
         require(fingerprint(saved['protocol']) == saved['sha256'] and report['complete'] is True, 'Incomplete candidate evidence')
@@ -117,6 +124,7 @@ def main():
                 'source_files_sha256': source_files, 'ordered_source_pools': [str(p) for p in folders],
                 'selection': 'Concatenate unchanged frozen disjoint old union then novel pairsets; no new pair choice or audit filtering',
                 'implementation_sha256': {p: file_sha256(p) for p in ('scripts/concatenate_dpo_pairsets.py',
+                    'scripts/validate_novel_preferences.py', 'scripts/combine_sft_preferences.py',
                     'codealign/preferences.py', 'codealign/evaluation.py', 'codealign/training_data.py')}}
     protocol_sha = fingerprint(protocol)
     output = Path('outputs/dpo_preferences_training')

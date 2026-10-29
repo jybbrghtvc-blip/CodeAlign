@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "source_file_sha256": "55d6442019f224a280ea998849e8fa7002f3ae5c0d90370b5ab35bd33742b3aa",
+  "source_training_sha256": "e3e81c369e1eb9e292e71d81f302a20d1c2adb1046ba3c3144fd7425de796f50",
+  "selection_sha256": "71135ed30f29b20d017d8c5fa5929548e8ead0ed79cf58b62cc3a92ed0156595",
+  "attribution": {
+    "source": "MBPP dataset, Google Research contributors",
+    "license": "cc-by-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+    "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "note": "Source instructions/references/tests reviewed statically only. New expected values were hand-derived before new model candidate outputs; no reference code was executed or repaired. Parent retains all three source assertions and validates references in Docker. Separate blind audit ledger and candidate outputs were not read."
+  },
+  "tasks": {
+    "mbpp/full/train/810": {
+      "decision": "include",
+      "reason": "Counter.elements implements the stated repetition; source examples fix the label order and treatment of zero/negative counts.",
+      "domain": "Four integer counts for p, q, r, s in that order; nonpositive counts contribute no elements, as demonstrated by the source negative-count example.",
+      "extra_tests": [
+        "assert count_variable(0, 0, 0, 0) == []",
+        "assert count_variable(-1, 2, 1, 0) == ['q', 'q', 'r']",
+        "assert count_variable(1, 0, 0, 2) == ['p', 's', 's']"
+      ]
+    },
+    "mbpp/full/train/676": {
+      "decision": "include",
+      "reason": "The regex removes non-word characters and explicitly underscore; selected Unicode letters and decimal digits are alphanumeric.",
+      "domain": "Strings; preserve alphanumeric characters and remove punctuation, whitespace, and underscore.",
+      "extra_tests": [
+        "assert remove_extra_char('') == ''",
+        "assert remove_extra_char('a_b-90!') == 'ab90'",
+        "assert remove_extra_char('é 中_2') == 'é中2'"
+      ]
+    },
+    "mbpp/full/train/871": {
+      "decision": "include",
+      "reason": "Equal lengths plus containment in the doubled first string is the cyclic-rotation criterion.",
+      "domain": "Pairs of strings; cyclic rotation preserves length, including the empty string.",
+      "extra_tests": [
+        "assert are_Rotations('', '') == True",
+        "assert are_Rotations('a', 'aa') == False",
+        "assert are_Rotations('aabb', 'bbaa') == True"
+      ]
+    },
+    "mbpp/full/train/937": {
+      "decision": "exclude",
+      "reason": "Instruction asks to count, while reference and all source tests return a character. Empty input also raises and ties use encounter order without a stated tie rule; exclude rather than invent a narrower contract.",
+      "domain": "General strings; instruction says to count the most common character but return type and tie/empty behavior are unspecified.",
+      "extra_tests": []
+    },
+    "mbpp/full/train/762": {
+      "decision": "include",
+      "reason": "Exactly April, June, September, and November have 30 days.",
+      "domain": "Integer Gregorian month numbers 1 through 12.",
+      "extra_tests": [
+        "assert check_monthnumber_number(4) == True",
+        "assert check_monthnumber_number(9) == True",
+        "assert check_monthnumber_number(1) == False"
+      ]
+    },
+    "mbpp/full/train/786": {
+      "decision": "include",
+      "reason": "bisect_right returns the insertion index after all equal values.",
+      "domain": "Nondecreasing lists of comparable numbers and a comparable insertion value.",
+      "extra_tests": [
+        "assert right_insertion([], 0) == 0",
+        "assert right_insertion([1, 2, 2, 4], 2) == 3",
+        "assert right_insertion([-3, -1, 2], -4) == 0"
+      ]
+    },
+    "mbpp/full/train/927": {
+      "decision": "include",
+      "reason": "Recursive maximum child height plus one matches the source node-height convention.",
+      "domain": "Finite acyclic binary trees built from Node; height counts nodes, with None height zero, consistent with source tests.",
+      "extra_tests": [
+        "assert max_height(None) == 0",
+        "assert max_height(Node(7)) == 1",
+        "assert (lambda n: (setattr(n, 'right', Node(0)), max_height(n))[1])(Node(0)) == 2"
+      ]
+    },
+    "mbpp/full/train/667": {
+      "decision": "include",
+      "reason": "The explicit vowel argument and source mixed-case vowel alphabet define membership; repeated vowels count separately.",
+      "domain": "Strings and a supplied collection/string of vowel characters; count matching character occurrences case-sensitively.",
+      "extra_tests": [
+        "assert Check_Vow('', 'AaEeIiOoUu') == 0",
+        "assert Check_Vow('AEIOUaeiou', 'AaEeIiOoUu') == 10",
+        "assert Check_Vow('rhythms', 'AaEeIiOoUu') == 0"
+      ]
+    },
+    "mbpp/full/train/933": {
+      "decision": "include",
+      "reason": "The two regex boundaries separate a capitalized word after an acronym and lower-to-upper transitions; lowercasing produces snake case.",
+      "domain": "ASCII camel/Pascal case identifiers, including a conventional uppercase acronym and the empty string.",
+      "extra_tests": [
+        "assert camel_to_snake('simpleTest') == 'simple_test'",
+        "assert camel_to_snake('HTTPServer') == 'http_server'",
+        "assert camel_to_snake('') == ''"
+      ]
+    },
+    "mbpp/full/train/764": {
+      "decision": "include",
+      "reason": "The character range test counts ASCII digits individually and leaves nondigits uncounted; tests do not claim a Unicode numeric contract.",
+      "domain": "ASCII strings; numeric characters are decimal digits 0 through 9.",
+      "extra_tests": [
+        "assert number_ctr('a0b9c') == 2",
+        "assert number_ctr('no digits!') == 0",
+        "assert number_ctr('007') == 3"
+      ]
+    },
+    "mbpp/full/train/951": {
+      "decision": "include",
+      "reason": "The comprehension takes a coordinatewise maximum for each pair at the same list index.",
+      "domain": "Two equal-length lists of two-element numeric tuples.",
+      "extra_tests": [
+        "assert max_similar_indices([(-2, 5), (8, -4)], [(-1, 3), (2, -8)]) == [(-1, 5), (8, -4)]",
+        "assert max_similar_indices([], []) == []",
+        "assert max_similar_indices([(0, 0)], [(0, -1)]) == [(0, 0)]"
+      ]
+    },
+    "mbpp/full/train/910": {
+      "decision": "include",
+      "reason": "Constructing a Gregorian date rejects impossible day/month combinations and follows the divisible-by-400 century leap-year rule.",
+      "domain": "Integer month/day/year fields, or their integer-string forms demonstrated in source tests; proleptic Gregorian years within datetime.date's documented range.",
+      "extra_tests": [
+        "assert check_date(2, 29, 2000) == True",
+        "assert check_date(2, 29, 1900) == False",
+        "assert check_date(4, 31, 2024) == False"
+      ]
+    },
+    "mbpp/full/train/791": {
+      "decision": "include",
+      "reason": "The top-level isinstance check matches removal of nested tuple records without flattening other values.",
+      "domain": "Tuples; remove top-level elements that are tuples and preserve the order and identity of other elements.",
+      "extra_tests": [
+        "assert remove_nested(((1, 2), 0, (), ('x',), None)) == (0, None)",
+        "assert remove_nested(()) == ()",
+        "assert remove_nested((1, 'a', False)) == (1, 'a', False)"
+      ]
+    },
+    "mbpp/full/train/749": {
+      "decision": "include",
+      "reason": "Parsing before sorting gives numeric order and preserves duplicate values.",
+      "domain": "Lists of strings accepted as base-10 integers; return an ascending list of integers, as specified by source outputs.",
+      "extra_tests": [
+        "assert sort_numeric_strings(['10', '2', '-3', '2']) == [-3, 2, 2, 10]",
+        "assert sort_numeric_strings([]) == []",
+        "assert sort_numeric_strings(['000', '-0', '+4']) == [0, 0, 4]"
+      ]
+    },
+    "mbpp/full/train/914": {
+      "decision": "exclude",
+      "reason": "Reference indexes s[0] and s[1] unconditionally. Empty and one-character strings should fail the two-distinct-alternating-character predicate, but instead raise IndexError; no unstated length restriction is imposed.",
+      "domain": "Strings, with no minimum length stated.",
+      "extra_tests": []
+    },
+    "mbpp/full/train/904": {
+      "decision": "include",
+      "reason": "Remainder modulo two correctly identifies even integers.",
+      "domain": "Integers (including zero and negative values); the source also demonstrates that a nonintegral value is not even.",
+      "extra_tests": [
+        "assert even_num(-4) == True",
+        "assert even_num(11) == False",
+        "assert even_num(10) == True"
+      ]
+    },
+    "mbpp/full/train/875": {
+      "decision": "include",
+      "reason": "Absolute difference inside each pair followed by minimum is the stated minimum pair difference; a minimum needs at least one pair.",
+      "domain": "Nonempty lists of numeric two-element tuples.",
+      "extra_tests": [
+        "assert min_difference([(5, 5), (-2, 3)]) == 0",
+        "assert min_difference([(-5, -1), (7, 2)]) == 4",
+        "assert min_difference([(10, -2)]) == 12"
+      ]
+    },
+    "mbpp/full/train/890": {
+      "decision": "include",
+      "reason": "The first mismatch is the extra element's zero-based index; if all n elements agree it is the final element.",
+      "domain": "Two increasing arrays with the first containing exactly one extra value; n is the second array length, as in all source tests.",
+      "extra_tests": [
+        "assert find_Extra([0, 2, 4], [2, 4], 2) == 0",
+        "assert find_Extra([1, 2, 3, 5], [1, 2, 5], 3) == 2",
+        "assert find_Extra([7], [], 0) == 0"
+      ]
+    },
+    "mbpp/full/train/736": {
+      "decision": "include",
+      "reason": "bisect_left returns the insertion index before all equal values.",
+      "domain": "Nondecreasing lists of comparable numbers and a comparable insertion value.",
+      "extra_tests": [
+        "assert left_insertion([], 0) == 0",
+        "assert left_insertion([1, 2, 2, 4], 2) == 1",
+        "assert left_insertion([-2, 0, 3], 4) == 3"
+      ]
+    },
+    "mbpp/full/train/942": {
+      "decision": "include",
+      "reason": "The early-exit membership loop implements an existential intersection and returns false when either side is empty.",
+      "domain": "A tuple/list of values and a candidate list; compare using ordinary Python equality.",
+      "extra_tests": [
+        "assert check_element((), [1]) == False",
+        "assert check_element((2, 2), [2, 2]) == True",
+        "assert check_element((1, 2), []) == False"
+      ]
+    },
+    "mbpp/full/train/799": {
+      "decision": "exclude",
+      "reason": "Reference fails to mask shifted bits back to 32 bits. For n=2147483648,d=1 the correct 32-bit left rotation is 1, while the written expression contains an extra bit above bit31. The instruction also omits width; do not silently repair it.",
+      "domain": "A 32-bit integer rotation suggested by INT_BITS = 32, with general rotation distances.",
+      "extra_tests": []
+    },
+    "mbpp/full/train/887": {
+      "decision": "include",
+      "reason": "Toggling the least significant bit subtracts one exactly for odd integers, also under Python's negative-integer bitwise representation.",
+      "domain": "Integers, including negative odd/even values and zero.",
+      "extra_tests": [
+        "assert is_odd(-3) == True",
+        "assert is_odd(-2) == False",
+        "assert is_odd(0) == False"
+      ]
+    },
+    "mbpp/full/train/859": {
+      "decision": "include",
+      "reason": "Combinations at each length reproduce the source-defined enumeration; duplicate input positions produce duplicate-valued sublists.",
+      "domain": "Lists; source tests define all order-preserving subsequences/powerset entries ordered by increasing size and positional combinations, rather than contiguous slices.",
+      "extra_tests": [
+        "assert sub_lists([]) == [[]]",
+        "assert sub_lists([1]) == [[], [1]]",
+        "assert sub_lists([1, 1]) == [[], [1], [1], [1, 1]]"
+      ]
+    },
+    "mbpp/full/train/732": {
+      "decision": "include",
+      "reason": "The regex character class performs precisely the three stated single-character substitutions.",
+      "domain": "Strings; replace each literal space, comma, or period with one colon, preserving all other characters.",
+      "extra_tests": [
+        "assert replace_specialchar('') == ''",
+        "assert replace_specialchar(' ,.') == ':::'",
+        "assert replace_specialchar('\\ta.b,,c\\n') == '\\ta:b::c\\n'"
+      ]
+    },
+    "mbpp/full/train/922": {
+      "decision": "include",
+      "reason": "The nested loops inspect every distinct index pair, including two negative values and duplicate values; assertions avoid imposing a tie or pair-order rule.",
+      "domain": "Integer arrays containing at least two entries; any pair attaining the highest product is acceptable, and source output keeps input order.",
+      "extra_tests": [
+        "assert set(max_product([-9, -8, 5, 6])) == {-9, -8}",
+        "assert set(max_product([0, 2, 7, -1])) == {2, 7}",
+        "assert max_product([3, 3, 1]) == (3, 3)"
+      ]
+    },
+    "mbpp/full/train/800": {
+      "decision": "include",
+      "reason": "The whitespace regex removes each whitespace run while preserving all non-whitespace characters.",
+      "domain": "Strings, including tabs and line breaks.",
+      "extra_tests": [
+        "assert remove_all_spaces('') == ''",
+        "assert remove_all_spaces(' \\t\\n\\r ') == ''",
+        "assert remove_all_spaces('a\\tb\\nc d') == 'abcd'"
+      ]
+    },
+    "mbpp/full/train/924": {
+      "decision": "include",
+      "reason": "A direct comparison returns the greater value; equality returns an equal maximum.",
+      "domain": "Two comparable finite real numbers.",
+      "extra_tests": [
+        "assert max_of_two(0, 0) == 0",
+        "assert max_of_two(0, -5) == 0",
+        "assert max_of_two(-2.5, -1.5) == -1.5"
+      ]
+    },
+    "mbpp/full/train/955": {
+      "decision": "include",
+      "reason": "The divisor enumeration excludes n and uses strict greater-than, correctly distinguishing perfect numbers from abundant numbers.",
+      "domain": "Positive integers; abundance means the sum of positive proper divisors strictly exceeds the number.",
+      "extra_tests": [
+        "assert is_abundant(1) == False",
+        "assert is_abundant(6) == False",
+        "assert is_abundant(18) == True"
+      ]
+    },
+    "mbpp/full/train/812": {
+      "decision": "exclude",
+      "reason": "Reference replaces only case-sensitive 'Road' at end of string. It leaves literal lowercase 'road' and nonfinal occurrences unchanged despite the instruction, so the source examples do not establish the broader stated behavior.",
+      "domain": "General strings containing 'road'; capitalization and location are not restricted by the instruction.",
+      "extra_tests": []
+    },
+    "mbpp/full/train/844": {
+      "decision": "include",
+      "reason": "The two loops enumerate each number in 1..n once in the stipulated parity order.",
+      "domain": "Positive integer n and 1<=k<=n; the source examples define the array as 1..n with odd numbers first, followed by even numbers, and k is one-based.",
+      "extra_tests": [
+        "assert get_Number(1, 1) == 1",
+        "assert get_Number(6, 3) == 5",
+        "assert get_Number(6, 4) == 2"
+      ]
+    },
+    "mbpp/full/train/900": {
+      "decision": "include",
+      "reason": "An anchored 5 regex implements the source-defined prefix check; a leading space is not the digit.",
+      "domain": "Strings; source examples and fixed one-argument signature pin the specific starting number to the literal digit 5.",
+      "extra_tests": [
+        "assert match_num('') == False",
+        "assert match_num('5') == True",
+        "assert match_num(' 5') == False"
+      ]
+    },
+    "mbpp/full/train/850": {
+      "decision": "exclude",
+      "reason": "Reference tests nonzero rather than positive, and its second disjunction is insufficient. For (-10,90,100), it returns true despite a negative angle. Exclude the erroneous reference instead of limiting tests to already-valid angles.",
+      "domain": "Three supplied angles in degrees; a triangle of positive area requires every angle positive and the sum180.",
+      "extra_tests": []
+    },
+    "mbpp/full/train/851": {
+      "decision": "exclude",
+      "reason": "Reference merely divides supplied Sum by N and rounds; it does not compute divisors. Source test N=1,Sum=4 expects4 although the inverse-divisor sum for1 is1. Cannot justify new labels without inventing a supplied-sum contract that conflicts with that example.",
+      "domain": "Sum of reciprocal divisors of N; the extra Sum parameter has no defined contract in the instruction.",
+      "extra_tests": []
+    },
+    "mbpp/full/train/761": {
+      "decision": "exclude",
+      "reason": "Reference hardcodes pi=22/7 and returns None for all angles>=360, including a full-circle angle with a defined circumference. Source tests require these undocumented choices; exclude rather than create a mathematical accuracy/range contract.",
+      "domain": "Circle arc length; argument roles, approximation/tolerance, and range behavior are not specified.",
+      "extra_tests": []
+    },
+    "mbpp/full/train/839": {
+      "decision": "include",
+      "reason": "Bubble sort compares only the first component and preserves order among equal keys.",
+      "domain": "Lists of nonempty tuples whose first items are comparable strings; sort ascending by first item.",
+      "extra_tests": [
+        "assert sort_tuple([]) == []",
+        "assert [t[0] for t in sort_tuple([('b', 2), ('a', 1), ('a', 3)])] == ['a', 'a', 'b']",
+        "assert sort_tuple([('z', 0)]) == [('z', 0)]"
+      ]
+    },
+    "mbpp/full/train/775": {
+      "decision": "exclude",
+      "reason": "Reference additionally enforces every even index to hold an even number. For [1,3], odd index1 contains odd3 and satisfies the instruction, but reference returns false. Source examples do not justify adding the unstated even-index rule.",
+      "domain": "Integer lists; instruction requires odd-index positions to contain odd values, with no constraint on even-index positions.",
+      "extra_tests": []
+    },
+    "mbpp/full/train/936": {
+      "decision": "include",
+      "reason": "Dictionary lookup reconstructs entries in requested-key order and repeats requested keys as demonstrated in source tests.",
+      "domain": "Lists of unique-key two-element tuples and an ordered key list containing only existing keys; duplicate requested keys are allowed by a source test.",
+      "extra_tests": [
+        "assert re_arrange_tuples([], []) == []",
+        "assert re_arrange_tuples([(2, 'b'), (1, 'a')], [1, 2]) == [(1, 'a'), (2, 'b')]",
+        "assert re_arrange_tuples([(1, 7), (2, 9)], [2, 2, 1]) == [(2, 9), (2, 9), (1, 7)]"
+      ]
+    },
+    "mbpp/full/train/802": {
+      "decision": "exclude",
+      "reason": "First descent is a pivot count only for a rotated sorted array. Source example [3,2,1] is not a rotation of any ascending sorted array, yet expects1. The supplied oracle therefore conflicts with the stated sorting-by-rotation task.",
+      "domain": "Arrays for which a number of rotations to a sorted order is requested; rotation direction and invalid-array behavior are unspecified.",
+      "extra_tests": []
+    },
+    "mbpp/full/train/901": {
+      "decision": "include",
+      "reason": "Checking the upper-half divisors suffices because every smaller positive integer divides some multiple in that half; stepping by n finds the first common multiple.",
+      "domain": "Positive integers n; return the least positive common multiple of 1 through n.",
+      "extra_tests": [
+        "assert smallest_multiple(3) == 6",
+        "assert smallest_multiple(4) == 12",
+        "assert smallest_multiple(5) == 60"
+      ]
+    },
+    "mbpp/full/train/918": {
+      "decision": "include",
+      "reason": "The two-dimensional recurrence partitions combinations by using at least one current denomination versus excluding it; the zero target has one empty combination.",
+      "domain": "A nonempty list of distinct positive integer coin denominations, m=len(S), and nonnegative target n; unlimited coins and order-insensitive combinations, as established by source examples.",
+      "extra_tests": [
+        "assert coin_change([2], 1, 3) == 0",
+        "assert coin_change([1, 2], 2, 3) == 2",
+        "assert coin_change([2, 3, 5], 3, 0) == 1"
+      ]
+    },
+    "mbpp/full/train/784": {
+      "decision": "include",
+      "reason": "The two generator searches select the first occurrence of each parity; their product follows directly, including negative and zero values.",
+      "domain": "Integer lists containing at least one even and one odd number, so both requested first elements exist.",
+      "extra_tests": [
+        "assert mul_even_odd([0, 5, 2]) == 0",
+        "assert mul_even_odd([-3, 2, 4]) == -6",
+        "assert mul_even_odd([4, -5, 7]) == -20"
+      ]
+    },
+    "mbpp/full/train/841": {
+      "decision": "include",
+      "reason": "The nested loops enumerate every index pair once and count only strict inversions, so equal values do not contribute.",
+      "domain": "Integer arrays with n=len(arr), including the empty array; an inversion is i<j with arr[i]>arr[j].",
+      "extra_tests": [
+        "assert get_inv_count([], 0) == 0",
+        "assert get_inv_count([2, 2, 1], 3) == 2",
+        "assert get_inv_count([-1, -2, -3], 3) == 3"
+      ]
+    },
+    "mbpp/full/train/856": {
+      "decision": "exclude",
+      "reason": "The inversion-count idea is correct for nonempty binary arrays, but reference unconditionally accesses index n-1. For the empty binary array it raises IndexError although zero adjacent swaps suffice; do not add an unstated nonempty restriction.",
+      "domain": "Binary arrays with n=len(arr); instruction states no nonempty requirement.",
+      "extra_tests": []
+    },
+    "mbpp/full/train/896": {
+      "decision": "include",
+      "reason": "Sorting by the last component implements the explicit key, with stable order for equal keys.",
+      "domain": "Lists of nonempty tuples with comparable last elements, explicitly including the empty outer list.",
+      "extra_tests": [
+        "assert sort_list_last([]) == []",
+        "assert sort_list_last([(1,), (-2,), (0,)]) == [(-2,), (0,), (1,)]",
+        "assert [t[-1] for t in sort_list_last([(1, 3), (2, 3), (9, -1)])] == [-1, 3, 3]"
+      ]
+    },
+    "mbpp/full/train/836": {
+      "decision": "exclude",
+      "reason": "Different maximum-sum subarrays may have different lengths, and reference silently returns its earliest strict-improvement interval (for example [0,1] returns2 although [1] also maximizes the sum). Empty input also returns1. Do not manufacture a unique-answer tie or nonempty contract.",
+      "domain": "Arrays; instruction asks for the length of a maximum-sum subarray without specifying ties or allowing an empty input.",
+      "extra_tests": []
+    },
+    "mbpp/full/train/949": {
+      "decision": "exclude",
+      "reason": "Reference counts minus signs and decimal points via len(str(ele)), so it does not count digits for general signed numbers. It also returns a string representation instead of a sorted tuple list, as fixed only by source examples. Exclude the ambiguous contract.",
+      "domain": "Tuple lists of numbers; instruction refers to total digits, with no nonnegative-only restriction or string return contract.",
+      "extra_tests": []
+    },
+    "mbpp/full/train/814": {
+      "decision": "include",
+      "reason": "A rhombus has area equal to half the product of its perpendicular diagonals.",
+      "domain": "Two positive finite diagonal lengths p and q of a rhombus; the source examples fix these arguments as diagonals.",
+      "extra_tests": [
+        "assert rombus_area(1, 1) == 0.5",
+        "assert rombus_area(3, 4) == 6",
+        "assert rombus_area(2.5, 4) == 5"
+      ]
+    },
+    "mbpp/full/train/884": {
+      "decision": "exclude",
+      "reason": "Reference checks that every bit in a mask is set, rather than that all set bits lie within the range. Source first example also uses reversed bounds l=2,r=1 and expects true from an empty mask; cannot infer a single reliable stated contract.",
+      "domain": "A number and l/r bit positions, but neither position validity nor the meaning of 'all bits are within a range' is defined.",
+      "extra_tests": []
+    },
+    "mbpp/full/train/705": {
+      "decision": "include",
+      "reason": "Stable lexicographic sort followed by stable length sort gives the stated two-key order.",
+      "domain": "Lists of lists with mutually comparable element values; ascending length first, then lexicographic value.",
+      "extra_tests": [
+        "assert sort_sublists([]) == []",
+        "assert sort_sublists([[1], [], [0], [1, 0], [0, 9]]) == [[], [0], [1], [0, 9], [1, 0]]",
+        "assert sort_sublists([[2, 1], [2, 0], [1, 9]]) == [[1, 9], [2, 0], [2, 1]]"
+      ]
+    },
+    "mbpp/full/train/956": {
+      "decision": "exclude",
+      "reason": "Reference uses findall for uppercase-led spans and silently drops any lowercase prefix, or the entire string when it contains no uppercase letters (for example helloWorld loses hello). The instruction gives no uppercase-initial restriction.",
+      "domain": "General strings; split at uppercase letters without discarding preexisting text.",
+      "extra_tests": []
+    },
+    "mbpp/full/train/916": {
+      "decision": "exclude",
+      "reason": "Reference returns the first index-ordered triplet or false, and contains unreachable return True. Multiple valid triplets can exist, while the instruction supplies neither a tuple return nor tie rule; exclude rather than turn existence into a particular witness contract.",
+      "domain": "Arrays and target sums; instruction asks whether a triplet exists while source tests demand a particular tuple.",
+      "extra_tests": []
+    },
+    "mbpp/full/train/833": {
+      "decision": "include",
+      "reason": "Iterating dictionary keys and appending preserves dictionary iteration order without sorting or converting key types.",
+      "domain": "Dictionaries; return their keys as a list in ordinary Python insertion order.",
+      "extra_tests": [
+        "assert get_key({}) == []",
+        "assert get_key({'z': 0, 'a': 1}) == ['z', 'a']",
+        "assert get_key({(1, 2): 'x', 0: 'y'}) == [(1, 2), 0]"
+      ]
+    },
+    "mbpp/full/train/909": {
+      "decision": "include",
+      "reason": "Descending search tests every smaller positive integer and returns the first palindrome; hand-selected cases have unambiguous immediate predecessors.",
+      "domain": "Positive integer inputs at least2; seek the largest strictly smaller positive decimal palindrome.",
+      "extra_tests": [
+        "assert previous_palindrome(10) == 9",
+        "assert previous_palindrome(100) == 99",
+        "assert previous_palindrome(12) == 11"
+      ]
+    },
+    "mbpp/full/train/941": {
+      "decision": "include",
+      "reason": "The loop breaks exactly at the first tuple and does not confuse lists or None with tuples.",
+      "domain": "Lists of arbitrary values; count items before the first top-level tuple, or all items if no tuple occurs.",
+      "extra_tests": [
+        "assert count_elim([]) == 0",
+        "assert count_elim([(), 1]) == 0",
+        "assert count_elim([0, [], None, (2,)]) == 3"
+      ]
+    },
+    "mbpp/full/train/787": {
+      "decision": "include",
+      "reason": "Regex search for abbb detects the required substring; more following b characters do not invalidate a match in the source contract.",
+      "domain": "Strings; detect an a immediately followed by at least three b characters anywhere, as the source matching example abbbba establishes; return the source-defined message.",
+      "extra_tests": [
+        "assert text_match_three('') == 'Not matched!'",
+        "assert text_match_three('abbb') == 'Found a match!'",
+        "assert text_match_three('abb') == 'Not matched!'"
+      ]
+    },
+    "mbpp/full/train/693": {
+      "decision": "include",
+      "reason": "The regex matches runs of literal spaces, so leading/trailing runs shrink rather than disappear and tabs are preserved.",
+      "domain": "Strings; multiple literal ASCII spaces collapse to one space, with other whitespace unchanged.",
+      "extra_tests": [
+        "assert remove_multiple_spaces('') == ''",
+        "assert remove_multiple_spaces(' a   b  ') == ' a b '",
+        "assert remove_multiple_spaces('a\\t\\tb  c') == 'a\\t\\tb c'"
+      ]
+    },
+    "mbpp/full/train/614": {
+      "decision": "include",
+      "reason": "Summing each tuple and then summing those subtotals counts each numeric value exactly once, with zero for empty containers.",
+      "domain": "Lists of numeric tuples; cumulative sum here is the grand total of all contained values, as fixed by all source outputs.",
+      "extra_tests": [
+        "assert cummulative_sum([]) == 0",
+        "assert cummulative_sum([(), (-2, 3), (4,)]) == 5",
+        "assert cummulative_sum([(0, 0), (-1, -3)]) == -4"
+      ]
+    },
+    "mbpp/full/train/872": {
+      "decision": "include",
+      "reason": "The membership-based universal check matches the source examples, preserves inner-list order, and treats the empty subset as true.",
+      "domain": "Nested lists; subset means each complete element of list2 is present in list1, using ordinary equality, not multiset multiplicity.",
+      "extra_tests": [
+        "assert check_subset([], []) == True",
+        "assert check_subset([[1], [2]], [[2], [2]]) == True",
+        "assert check_subset([[1, 2]], [[2, 1]]) == False"
+      ]
+    },
+    "mbpp/full/train/930": {
+      "decision": "include",
+      "reason": "Zero b characters are allowed, so any occurrence of a suffices even when followed by a nondigit/non-b character, as established by source a0c.",
+      "domain": "Strings; search for an a followed by zero or more b characters, and return the source-defined message.",
+      "extra_tests": [
+        "assert text_match('') == 'Not matched!'",
+        "assert text_match('bbb') == 'Not matched!'",
+        "assert text_match('za123') == 'Found a match!'"
+      ]
+    },
+    "mbpp/full/train/777": {
+      "decision": "exclude",
+      "reason": "Reference sums each distinct value, including duplicated values, rather than excluding repeats. Source first example returns21 although summing frequency-one elements gives20. It also crashes on empty input; exclude instead of silently changing 'non-repeated' to 'distinct'.",
+      "domain": "Integer arrays; 'non-repeated elements' can mean frequency-one elements, while source uses distinct values once.",
+      "extra_tests": []
+    }
+  }
+}

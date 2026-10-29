@@ -1,8 +1,8 @@
 {
-  "tests": 157,
+  "tests": 172,
   "all_passed": true,
   "container_tests_enabled": true,
   "command": "CODEALIGN_RUN_CONTAINER_TESTS=1 .venv/bin/python -m unittest discover -s tests -q",
-  "log_sha256": "37799329d3f16d857b7a671450935b23e0372c64be498fdae3d4c0d5f45ebc38",
-  "new_pool_source_code_execution": "Docker only; host AST/tokenization only"
+  "log_sha256": "f9e844cf9f43aff5731b9e19b2db7b9b1831606fffdc4365b10f67ff5785dfda",
+  "scope": "Existing math, realMetal/Docker, raw candidate reconstruction/tamper, pair-source and data checks"
 }

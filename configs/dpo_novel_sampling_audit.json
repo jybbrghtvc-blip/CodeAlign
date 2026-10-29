@@ -1,0 +1,272 @@
+{
+  "source_file_sha256": "cb908f69879c9afc2788a2231d46f20316a2897a69738825cd02eb6c4c5db8fa",
+  "source_training_sha256": "e3e81c369e1eb9e292e71d81f302a20d1c2adb1046ba3c3144fd7425de796f50",
+  "original_blind_ledger_sha256": "a3ed535fa9f2a4f79cb13fa27a65ed683eb1988cb8d4da231320a7c0a73eb0e4",
+  "eligibility_protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+  "tasks": {
+    "mbpp/full/train/810": {
+      "decision": "include",
+      "reason": "Counter elements emits each p/q/r/s key in insertion order for each positive count; zero and negative counts contribute nothing, as source cases establish.",
+      "domain": "Four integer counts for p,q,r,s; count<=0 is ignored",
+      "audit_tests": [
+        "assert count_variable(0, 0, 0, 0) == []",
+        "assert count_variable(1, 0, 1, 0) == ['p', 'r']",
+        "assert count_variable(-1, 2, 1, -3) == ['q', 'q', 'r']"
+      ]
+    },
+    "mbpp/full/train/871": {
+      "decision": "include",
+      "reason": "Equal-length string is a rotation exactly when it occurs in the doubled other string; empty strings are mutual rotations.",
+      "domain": "Finite Python strings",
+      "audit_tests": [
+        "assert are_Rotations('', '') == True",
+        "assert are_Rotations('a', '') == False",
+        "assert are_Rotations('abab', 'baba') == True",
+        "assert are_Rotations('abcd', 'dabc') == True"
+      ]
+    },
+    "mbpp/full/train/762": {
+      "decision": "include",
+      "reason": "The four enumerated Gregorian months are exactly the months with thirty days.",
+      "domain": "Integer month numbers1 through12",
+      "audit_tests": [
+        "assert check_monthnumber_number(4) == True",
+        "assert check_monthnumber_number(9) == True",
+        "assert check_monthnumber_number(1) == False",
+        "assert check_monthnumber_number(11) == True"
+      ]
+    },
+    "mbpp/full/train/933": {
+      "decision": "include",
+      "reason": "Two boundary substitutions split CamelCase and acronym-to-capitalized-word boundaries before lowercasing.",
+      "domain": "ASCII CamelCase identifiers, including leading acronyms and empty string",
+      "audit_tests": [
+        "assert camel_to_snake('') == ''",
+        "assert camel_to_snake('XMLParser') == 'xml_parser'",
+        "assert camel_to_snake('fooBARBaz') == 'foo_bar_baz'"
+      ]
+    },
+    "mbpp/full/train/910": {
+      "decision": "include",
+      "reason": "datetime.date validates Gregorian calendar fields, including leap-century exceptions; int conversion supports source numeric strings.",
+      "domain": "Integer or decimal-integer-string m,d,y fields in Python datetime year range; invalid dates return False",
+      "audit_tests": [
+        "assert check_date(2, 29, 1900) == False",
+        "assert check_date(2, 29, 2000) == True",
+        "assert check_date('4', '31', '2024') == False",
+        "assert check_date(1, 1, 0) == False"
+      ]
+    },
+    "mbpp/full/train/791": {
+      "decision": "include",
+      "reason": "Filters tuple-valued nested records while retaining scalar entries in order.",
+      "domain": "Outer tuples containing scalar values or nested tuples",
+      "audit_tests": [
+        "assert remove_nested(()) == ()",
+        "assert remove_nested(((1,), (), 2)) == (2,)",
+        "assert remove_nested(('x', ('y',), None)) == ('x', None)"
+      ]
+    },
+    "mbpp/full/train/904": {
+      "decision": "include",
+      "reason": "Modulo two tests integer parity; fractional finite numbers are not even, matching the source13.5 check.",
+      "domain": "Finite integer and ordinary real numeric values",
+      "audit_tests": [
+        "assert even_num(-8) == True",
+        "assert even_num(1) == False",
+        "assert even_num(2.5) == False",
+        "assert even_num(18) == True"
+      ]
+    },
+    "mbpp/full/train/875": {
+      "decision": "include",
+      "reason": "Computes absolute difference within each pair, then selects the minimum.",
+      "domain": "Nonempty lists of finite numeric pairs",
+      "audit_tests": [
+        "assert min_difference([(5, 5)]) == 0",
+        "assert min_difference([(-4, 2), (0, 2)]) == 2",
+        "assert min_difference([(5, -1), (3, 8)]) == 5"
+      ]
+    },
+    "mbpp/full/train/890": {
+      "decision": "include",
+      "reason": "The first unequal aligned position is the inserted element; if all shorter positions match, insertion is at the end.",
+      "domain": "Ascending sorted arrays of distinct comparable integers; arr1 has one extra element and n=len(arr2)",
+      "audit_tests": [
+        "assert find_Extra([0, 1, 2], [1, 2], 2) == 0",
+        "assert find_Extra([1, 2, 4], [1, 4], 2) == 1",
+        "assert find_Extra([1], [], 0) == 0"
+      ]
+    },
+    "mbpp/full/train/942": {
+      "decision": "include",
+      "reason": "Membership of any check-list element in the supplied tuple determines the result.",
+      "domain": "Finite tuple and list with equality-comparable elements",
+      "audit_tests": [
+        "assert check_element((), []) == False",
+        "assert check_element((None, 1), [0, None]) == True",
+        "assert check_element((1, 2), [3, 4]) == False"
+      ]
+    },
+    "mbpp/full/train/887": {
+      "decision": "include",
+      "reason": "Toggling the least significant bit subtracts one exactly for odd integers, including negative odd integers.",
+      "domain": "Python integers",
+      "audit_tests": [
+        "assert is_odd(0) == False",
+        "assert is_odd(-3) == True",
+        "assert is_odd(-2) == False",
+        "assert is_odd(8) == False"
+      ]
+    },
+    "mbpp/full/train/859": {
+      "decision": "include",
+      "reason": "Source examples establish all position-subsequences including empty, grouped by length in combination order, rather than contiguous slices.",
+      "domain": "Finite lists; repeated values retain positional multiplicity",
+      "audit_tests": [
+        "assert sub_lists([]) == [[]]",
+        "assert sub_lists([1]) == [[], [1]]",
+        "assert sub_lists([1, 1]) == [[], [1], [1], [1, 1]]",
+        "assert sub_lists(['a', 'b']) == [[], ['a'], ['b'], ['a', 'b']]"
+      ]
+    },
+    "mbpp/full/train/922": {
+      "decision": "include",
+      "reason": "Exhaustive enumeration of distinct-index pairs identifies the maximal product pair and preserves source index order.",
+      "domain": "Integer arrays of length>=2 with a unique maximizing unordered pair",
+      "audit_tests": [
+        "assert max_product([2, 5]) == (2, 5)",
+        "assert max_product([-5, -4, 2, 3]) == (-5, -4)",
+        "assert max_product([-3, 1, 0, 2]) == (1, 2)"
+      ]
+    },
+    "mbpp/full/train/924": {
+      "decision": "include",
+      "reason": "Greater-than comparison selects the maximum and returns the second value on equality.",
+      "domain": "Comparable finite real numbers; no NaN",
+      "audit_tests": [
+        "assert max_of_two(2, 2) == 2",
+        "assert max_of_two(-5, 0) == 0",
+        "assert max_of_two(0.5, 0.25) == 0.5"
+      ]
+    },
+    "mbpp/full/train/955": {
+      "decision": "include",
+      "reason": "A positive integer is abundant exactly when its proper positive divisors sum to more than itself.",
+      "domain": "Positive integers at practical divisor-scan sizes",
+      "audit_tests": [
+        "assert is_abundant(1) == False",
+        "assert is_abundant(6) == False",
+        "assert is_abundant(18) == True",
+        "assert is_abundant(20) == True"
+      ]
+    },
+    "mbpp/full/train/844": {
+      "decision": "include",
+      "reason": "Source n,k interface and cases establish1..n in odd-first/even-second order with one-based kth position.",
+      "domain": "Positive n and1<=k<=n; array comprises integers1 throughn",
+      "audit_tests": [
+        "assert get_Number(1, 1) == 1",
+        "assert get_Number(4, 1) == 1",
+        "assert get_Number(4, 3) == 2",
+        "assert get_Number(6, 6) == 6"
+      ]
+    },
+    "mbpp/full/train/839": {
+      "decision": "include",
+      "reason": "Bubble-sort comparisons order full first-field strings and leave equal-key items stable.",
+      "domain": "Mutable lists of nonempty tuples with string first fields; Python lexical order",
+      "audit_tests": [
+        "assert sort_tuple([]) == []",
+        "assert sort_tuple([('b', 1), ('a', 2)]) == [('a', 2), ('b', 1)]",
+        "assert sort_tuple([('a', 2), ('a', 1), ('b', 0)]) == [('a', 2), ('a', 1), ('b', 0)]"
+      ]
+    },
+    "mbpp/full/train/901": {
+      "decision": "include",
+      "reason": "Least positive multiple of all numbers1..n can be tested using factors greater than n/2, since every smaller factor divides a doubled factor within that upper half.",
+      "domain": "Positive integers n at practical exhaustive-search sizes",
+      "audit_tests": [
+        "assert smallest_multiple(3) == 6",
+        "assert smallest_multiple(4) == 12",
+        "assert smallest_multiple(5) == 60",
+        "assert smallest_multiple(6) == 60"
+      ]
+    },
+    "mbpp/full/train/918": {
+      "decision": "include",
+      "reason": "Coin-change DP sums ways that use the current denomination and ways using previous denominations, counting unordered unlimited combinations.",
+      "domain": "Distinct positive integer denominations; nonempty S,m=len(S),nonnegative target n",
+      "audit_tests": [
+        "assert coin_change([2], 1, 0) == 1",
+        "assert coin_change([2], 1, 3) == 0",
+        "assert coin_change([2, 3], 2, 7) == 1",
+        "assert coin_change([1, 2], 2, 4) == 3"
+      ]
+    },
+    "mbpp/full/train/784": {
+      "decision": "include",
+      "reason": "Independent first-match searches locate the first even and first odd values in source order, then multiply them.",
+      "domain": "Integer lists containing at least one even and at least one odd value",
+      "audit_tests": [
+        "assert mul_even_odd([0, 7, 2, 3]) == 0",
+        "assert mul_even_odd([-3, -2, 4, 1]) == 6",
+        "assert mul_even_odd([8, 5, 2, 3]) == 40"
+      ]
+    },
+    "mbpp/full/train/841": {
+      "decision": "include",
+      "reason": "Each strict out-of-order index pair contributes one inversion; equal values contribute none.",
+      "domain": "Finite comparable numeric arrays with n=len(arr)",
+      "audit_tests": [
+        "assert get_inv_count([], 0) == 0",
+        "assert get_inv_count([1, 1, 2], 3) == 0",
+        "assert get_inv_count([3, 2, 1], 3) == 3",
+        "assert get_inv_count([2, 2, 1], 3) == 2"
+      ]
+    },
+    "mbpp/full/train/814": {
+      "decision": "include",
+      "reason": "For rhombus diagonals p,q, the four right triangles together have area p*q/2.",
+      "domain": "Finite nonnegative diagonal lengths, as established by the two-argument source cases",
+      "audit_tests": [
+        "assert rombus_area(0, 8) == 0",
+        "assert rombus_area(6, 8) == 24",
+        "assert rombus_area(3, 3) == 4.5"
+      ]
+    },
+    "mbpp/full/train/941": {
+      "decision": "include",
+      "reason": "Stops at the first tuple-valued element and counts every preceding element; with no tuple, counts the whole list.",
+      "domain": "Finite lists with arbitrary element values",
+      "audit_tests": [
+        "assert count_elim([]) == 0",
+        "assert count_elim([1, None, 'x']) == 3",
+        "assert count_elim([(), 1]) == 0",
+        "assert count_elim([[1], (2,), 3]) == 1"
+      ]
+    },
+    "mbpp/full/train/787": {
+      "decision": "include",
+      "reason": "Regex finds an a followed by at least a three-b substring; sourceabbbba confirms a following fourth b does not invalidate a match.",
+      "domain": "Python strings; case-sensitive substring search",
+      "audit_tests": [
+        "assert text_match_three('abbb') == 'Found a match!'",
+        "assert text_match_three('xabbbz') == 'Found a match!'",
+        "assert text_match_three('abb') == 'Not matched!'",
+        "assert text_match_three('aBBB') == 'Not matched!'"
+      ]
+    },
+    "mbpp/full/train/930": {
+      "decision": "include",
+      "reason": "Zero b repetitions are allowed, so existence of an a is sufficient for a matching substring.",
+      "domain": "Python strings; case-sensitive substring search",
+      "audit_tests": [
+        "assert text_match('') == 'Not matched!'",
+        "assert text_match('a') == 'Found a match!'",
+        "assert text_match('baX') == 'Found a match!'",
+        "assert text_match('bbb') == 'Not matched!'"
+      ]
+    }
+  }
+}

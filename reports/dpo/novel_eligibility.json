@@ -1,0 +1,4896 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "source_training_sha256": "e3e81c369e1eb9e292e71d81f302a20d1c2adb1046ba3c3144fd7425de796f50",
+    "builder_protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+    "candidate_tasks": 60,
+    "task_count": 25,
+    "example_count": 25,
+    "task_ids": [
+      "mbpp/full/train/810",
+      "mbpp/full/train/871",
+      "mbpp/full/train/762",
+      "mbpp/full/train/933",
+      "mbpp/full/train/910",
+      "mbpp/full/train/791",
+      "mbpp/full/train/904",
+      "mbpp/full/train/875",
+      "mbpp/full/train/890",
+      "mbpp/full/train/942",
+      "mbpp/full/train/887",
+      "mbpp/full/train/859",
+      "mbpp/full/train/922",
+      "mbpp/full/train/924",
+      "mbpp/full/train/955",
+      "mbpp/full/train/844",
+      "mbpp/full/train/839",
+      "mbpp/full/train/901",
+      "mbpp/full/train/918",
+      "mbpp/full/train/784",
+      "mbpp/full/train/841",
+      "mbpp/full/train/814",
+      "mbpp/full/train/941",
+      "mbpp/full/train/787",
+      "mbpp/full/train/930"
+    ],
+    "outcome_counts": {
+      "eligible": 25,
+      "no_qualifying_mutant": 14,
+      "excluded_static_reference_review": 21
+    },
+    "defect_family_counts": {
+      "diverse": 17,
+      "legacy": 8
+    },
+    "file_sha256": {
+      "train.jsonl": "cb908f69879c9afc2788a2231d46f20316a2897a69738825cd02eb6c4c5db8fa",
+      "execution_audit.jsonl": "1c0e35acd717bc2ca415608fb6072242a83d1d96a22fce6cf8baea4885247ab3"
+    },
+    "all_tasks_from_source_training": true,
+    "novel_to_retained_sft_and_D81": true,
+    "model_outputs_used_for_selection": false
+  },
+  "audits": [
+    {
+      "task_id": "mbpp/full/train/810",
+      "record_hash": "1dbba1a781fcd76a9719e9a9bbf21a9ca9b458c6147927c50040d20665fbbc45",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "34cd0ef44ffed8bdadf50f7b8abad09a405f53ce3306a432f0b6da8a3b72ff2a",
+          "source": {
+            "schema_version": 1,
+            "status": "pass",
+            "tests": [
+              {
+                "index": 0,
+                "status": "pass"
+              },
+              {
+                "index": 1,
+                "status": "pass"
+              },
+              {
+                "index": 2,
+                "status": "pass"
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.218
+          }
+        },
+        {
+          "family": "diverse",
+          "mutation_id": "004a8525fdf03406484155a8c8959b08edf096694e390e922ca085689ab9452f",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.216
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.219
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 1.388
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.218
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/676",
+      "record_hash": "18fd92b9be76f17ec96ebbcc542c32bb8e5e10e5b384921e2b0bf2a39a9a0e5a",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "<candidate>:3: SyntaxWarning: invalid escape sequence '\\W'\n",
+        "elapsed_seconds": 1.384
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "<candidate>:3: SyntaxWarning: invalid escape sequence '\\W'\n",
+        "elapsed_seconds": 0.222
+      },
+      "priority_family": "diverse",
+      "outcome": "no_qualifying_mutant"
+    },
+    {
+      "task_id": "mbpp/full/train/871",
+      "record_hash": "8023b4beb75584448c0ef79ef5c9a555897929b0a934e98ec143b278e10192a9",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "d6c1988d507b6b3518dbce073757c3cb1bcb79afe939468c37599705c5b89e3c",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "pass"
+              },
+              {
+                "index": 1,
+                "status": "pass"
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.227
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "pass"
+              },
+              {
+                "index": 1,
+                "status": "pass"
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.208
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 1.376
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.207
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/937",
+      "record_hash": "43ff78c4c35db2953d8a11ac9c8da4d5429ba35e6e50273b7ac7904fa3cb82b2",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "exclude",
+      "blind_decision": "include",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/762",
+      "record_hash": "e3546bb08f111fa4dec3c89b481c83f60e7d97e835a6d6be250848eea95c60f2",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "4a4f7704e27a92b0fb5d707b503f7a78fdb4ee0e6971ad639b6bfea1b7308f0c",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.215
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.216
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 1.399
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.207
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/786",
+      "record_hash": "78f3a4ad04e94ab5401219b81c6736598457ae693f05c55fe50f6cd6e294283a",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.217
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.211
+      },
+      "priority_family": "legacy",
+      "outcome": "no_qualifying_mutant"
+    },
+    {
+      "task_id": "mbpp/full/train/927",
+      "record_hash": "bd14b150555376d778405e98019e04098b554e66265faf99de4529e1dccf8477",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/667",
+      "record_hash": "f023bf36f9db9956c56b4e96ac014161c41fb48b637315cfdfb783414b9c9188",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.221
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.22
+      },
+      "priority_family": "legacy",
+      "outcome": "no_qualifying_mutant"
+    },
+    {
+      "task_id": "mbpp/full/train/933",
+      "record_hash": "634b3e6c18191f5e12c1830ddf83aeff07873ad590d492ff1ed5edd110c3410c",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "274b94c49ec4d21033e7303499c41d0a66664a1252e819c8fa789465d51a1bac",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.215
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "pass"
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.223
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.215
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.218
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/764",
+      "record_hash": "9dba8184b6fc0511bfbd89c53a6da05d2907c0f3c97358389a3b00b7dfd0dc4e",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/951",
+      "record_hash": "c538e8123fc362150325990379f36da1cf8a1f0baa81fd4553eb7b942317baa0",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/910",
+      "record_hash": "4aaad40743a73db9145cce721f231dd553294382c029fe1be92605b76e44e365",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "46cee111c855333c1403aca30e1e8172560fbc57f23ca9d0342e78486bc8b977",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "pass"
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.225
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "pass"
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "pass"
+              },
+              {
+                "index": 5,
+                "status": "pass"
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.213
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.207
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.22
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/791",
+      "record_hash": "8a4711d5e4e90cc408f74e8a0d75bdd41265eac1b65172058ce433f8d06d5be2",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "16854880295ef6cb03a63081e9408bb23d05de38dc34dce12a03f8994f336a64",
+          "source": {
+            "schema_version": 1,
+            "status": "runtime_error",
+            "tests": [
+              {
+                "index": 0,
+                "status": "runtime_error",
+                "error_type": "TypeError",
+                "message": "can only concatenate list (not \"tuple\") to list"
+              },
+              {
+                "index": 1,
+                "status": "runtime_error",
+                "error_type": "TypeError",
+                "message": "can only concatenate list (not \"tuple\") to list"
+              },
+              {
+                "index": 2,
+                "status": "runtime_error",
+                "error_type": "TypeError",
+                "message": "can only concatenate list (not \"tuple\") to list"
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.224
+          }
+        },
+        {
+          "family": "diverse",
+          "mutation_id": "b115a852d0354a6d23587698aa5576be0ce3ebf29162fb62b4003a1ab8b1baac",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.214
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "pass"
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.211
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.209
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.217
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/749",
+      "record_hash": "4a10cf0425da80661c8e9a593cc89944f050bea297afda941f9bf11f4dfa0812",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.222
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.213
+      },
+      "priority_family": "legacy",
+      "outcome": "no_qualifying_mutant"
+    },
+    {
+      "task_id": "mbpp/full/train/914",
+      "record_hash": "a537c6072b3cb909648d59e7e96ba2dad61070cf84c97ac5b8610c7e79dae160",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "exclude",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/904",
+      "record_hash": "5f8f4ec326762791880fe6141413803eaf861315b00c8c3d6d8d239632ffe77e",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "legacy",
+          "mutation_id": "0ca16139cbaae30bc1d23aa12a6c59422f2d7578113c4dc2c360f9add9596e10",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.219
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.214
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.211
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.219
+      },
+      "priority_family": "legacy",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/875",
+      "record_hash": "c59ff12ccd16fa802c15a2cf535852a953272817540b34f6196eb2d73411d617",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "legacy",
+          "mutation_id": "2eabc5d183c3891bf4443b50e6d94f64ff374d25cc5b28b3379be20efa5b0762",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.216
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.213
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.227
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.214
+      },
+      "priority_family": "legacy",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/890",
+      "record_hash": "0d3a5a84b87de5ed92ef97ee44ac42cac9f18225c29d2484d64c048ae3dae0f3",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "e24380cf4251c20ebad31d2877275227954acaccc2eeefc8a495abb0521d1b73",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.213
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "pass"
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.213
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.218
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.213
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/736",
+      "record_hash": "a3d304cd6835f655926e606b7ffeafba83ea87a40615d3f9b12a0ff16777a3e4",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.213
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.222
+      },
+      "priority_family": "legacy",
+      "outcome": "no_qualifying_mutant"
+    },
+    {
+      "task_id": "mbpp/full/train/942",
+      "record_hash": "c3106d171111a348ae8017a4fec44fde632c85ff7b8d43c7166399f3d9be805b",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "15bedafbfc71689b69c18af0695b7bb2a54f3eefbd779f8fbf8266c58f8a3bb0",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "pass"
+              },
+              {
+                "index": 1,
+                "status": "pass"
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.228
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "pass"
+              },
+              {
+                "index": 1,
+                "status": "pass"
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "pass"
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.22
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.219
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.214
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/799",
+      "record_hash": "358af48c90577005f8bdca38b5264f0f13a427a125809be31194e8f57c4d90ec",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "exclude",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/887",
+      "record_hash": "1012c82484968c54ce791b3ccdb548538b19637a5b015e3fe4d54d90437865e0",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "legacy",
+          "mutation_id": "b60c7402d3f17da443b6e93b254fae4f4af768d5faee5a54893ff5aa02183dca",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.222
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.264
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.225
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.214
+      },
+      "priority_family": "legacy",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/859",
+      "record_hash": "7c8800afae5763342d1d6769d2c094e165556b49c51524b2a86c9156f3aa70d1",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "e912064ad19c9bbe07cf2d73fe263bfeb45a9a978f0bc2ed30b5897c5278e98d",
+          "source": {
+            "schema_version": 1,
+            "status": "pass",
+            "tests": [
+              {
+                "index": 0,
+                "status": "pass"
+              },
+              {
+                "index": 1,
+                "status": "pass"
+              },
+              {
+                "index": 2,
+                "status": "pass"
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.218
+          }
+        },
+        {
+          "family": "diverse",
+          "mutation_id": "cf4e341a13165a66204e61a0fea534dd2dc95e7a45f7c6e721881fedc912a7da",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.235
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.214
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.221
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.222
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/732",
+      "record_hash": "e0c3afa44dc6c50807cd6c65f86d56d69e0e6fccae8ceb4195c75438cfeface6",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.225
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.209
+      },
+      "priority_family": "legacy",
+      "outcome": "no_qualifying_mutant"
+    },
+    {
+      "task_id": "mbpp/full/train/922",
+      "record_hash": "b00eab4c63878b849d5f3e935da0f58e14237a6d893f46dba7f9f22db8aae544",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "7b4990528979addebbb3bf69b262362a239481af8713b7d9329689af59a468ad",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.209
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "runtime_error",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "runtime_error",
+                "error_type": "TypeError",
+                "message": "'NoneType' object is not iterable"
+              },
+              {
+                "index": 4,
+                "status": "runtime_error",
+                "error_type": "TypeError",
+                "message": "'NoneType' object is not iterable"
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.209
+          }
+        },
+        {
+          "family": "diverse",
+          "mutation_id": "366f3a385a9646d838bd1e1282a882a82cbbfd1ec1e8b514f950864a0169f010",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.203
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.22
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.214
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.27
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/800",
+      "record_hash": "60fdb2e2f8f21ec9931a479aaeb6b0e6a183e3fc6f7b82761512eb2126d598a4",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.22
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.206
+      },
+      "priority_family": "diverse",
+      "outcome": "no_qualifying_mutant"
+    },
+    {
+      "task_id": "mbpp/full/train/924",
+      "record_hash": "b5a5395cdc81905aead14f9f8c9f07cd53318970685660d08d400f57df548f6b",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "870104d02431a8e5eb24a2888dbbbcfa14723eb871759e5cc37fc72a40a53e67",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.203
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "pass"
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.211
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.205
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.205
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/955",
+      "record_hash": "0ecd1dc5f59c554e9a5630e1701ee0e760ca037043ba2112396c43fd192d49c9",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "legacy",
+          "mutation_id": "da6d5359c33ca6828ccf1ab3e63d706ca289fe938ee8a12e07a8361da398e5e1",
+          "source": {
+            "schema_version": 1,
+            "status": "pass",
+            "tests": [
+              {
+                "index": 0,
+                "status": "pass"
+              },
+              {
+                "index": 1,
+                "status": "pass"
+              },
+              {
+                "index": 2,
+                "status": "pass"
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.211
+          }
+        },
+        {
+          "family": "legacy",
+          "mutation_id": "30b9bc00662fc8804d707a6b5d91a3e32ea746674b87658b8c674644c011f1a4",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "pass"
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.214
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "pass"
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "pass"
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "pass"
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.205
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.206
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.216
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/812",
+      "record_hash": "6b0f1156093c1d7a0fd82c177d446d814461279a4dc03fe9997d3bdd5656145f",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "exclude",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/844",
+      "record_hash": "9c679462e4e99911b6dd527f2dd546980212074be2a0f8a1ec737ffbd5327b8f",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "e1470ca7bf09cacaa47a20240f9d56fc221ca9881cd8474220968df65cbd6b44",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.212
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.209
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.21
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.218
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/900",
+      "record_hash": "06e71d254f9907f4c63e975ca131a9618d52446f0a8930427ca0bd30d9aa30c2",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/850",
+      "record_hash": "8d4987c2c8cc7b94bd8e623cddc8d012717f1cb491ddac733736b79b34ca1aa1",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "exclude",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/851",
+      "record_hash": "ccbce442918fa0129826b4e2673e9abdd81095e088dc3c9a927f53b1cb8c34f5",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "exclude",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/761",
+      "record_hash": "f51097c1baa3725c7182226f72fbae0aef100511d642dc38a86c44581d908e17",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "exclude",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/839",
+      "record_hash": "56e6f8e6704bd518efbac3b6e08b67b9eb0015d40dbe6234af99e2bdf404a7b3",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "cccac11355fbd4bdfa28cc207a57c3696b9ee0fbe42eef19290a28d363d41a72",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.214
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "pass"
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "pass"
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.21
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.217
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.176
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/775",
+      "record_hash": "ee473b948cfd41a7bb01097946e9e8847f4482413cea4a52946e6d6e2c32347c",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "exclude",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/936",
+      "record_hash": "ddc6e8981aa31216a21ad6497b9c4b4b72ac42d775329d706e070f71cdb62529",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.204
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.173
+      },
+      "priority_family": "legacy",
+      "outcome": "no_qualifying_mutant"
+    },
+    {
+      "task_id": "mbpp/full/train/802",
+      "record_hash": "e6c2e6fc3f872f717d4230e441ccc2716f299476ac9ec85e00564d67b6760a14",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "exclude",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/901",
+      "record_hash": "bdaa44d282cc19bcc00a8200ae943c86813f20294bb305fc008c032d9fd611f2",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "024d45fe0a90b1e423503fea74159ae3fc293c59b0013aff8af0e2cc78bc0e5c",
+          "source": {
+            "status": "resource_limit",
+            "tests": [],
+            "exit_code": 137,
+            "elapsed_seconds": 3.162
+          }
+        },
+        {
+          "family": "diverse",
+          "mutation_id": "fac5a4bbf433e42a5d9c064971d80ee8933f655e802b771bd2bd277dde4d9854",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "pass"
+              },
+              {
+                "index": 2,
+                "status": "pass"
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.172
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "pass"
+              },
+              {
+                "index": 2,
+                "status": "pass"
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.168
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.213
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.221
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/918",
+      "record_hash": "d978df068401374d2249e30b335bbc04c64a1fb8c8892b60d18c908a7fb5f485",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "legacy",
+          "mutation_id": "9b50bb4565c70a6fb8b5dbb4070905d359601566bc3adc691317760c48a3acfc",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.206
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "pass"
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.219
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.212
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.21
+      },
+      "priority_family": "legacy",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/784",
+      "record_hash": "6bb6eb8c333fad6bce4da77bb46f97fa0237413f2c1f8eeaf48be890ccac3c09",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "legacy",
+          "mutation_id": "8b2d016ea6179fa172cef27b990fb64ac492355f264dc55f6057c72a8190b363",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.212
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.211
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.212
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.211
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/841",
+      "record_hash": "bef8c1cb0ba05f7bec50cc42de86de22b5c238283686163d75536d96c6c7a6b2",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "be28b6232d134002c6149f08c7532c80b7f464c9002aaa9e96de41ab4859d34d",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "pass"
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.22
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "pass"
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "pass"
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.225
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.219
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.215
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/856",
+      "record_hash": "0e73dc8d70854980982433121ef68277adaef357fbf847b1bdcf7318016a0d07",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "exclude",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/896",
+      "record_hash": "0231eb732f76efde74b8a12ddcb8278ceb7005fe4e30d3335833aed7fb141957",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "legacy",
+          "mutation_id": "80db94626c8b2b8443c6952ce03445ddf39e7a5632f2ee7c4d9e19a38e13a20f",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.158
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "runtime_error",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "pass"
+              },
+              {
+                "index": 4,
+                "status": "runtime_error",
+                "error_type": "IndexError",
+                "message": "tuple index out of range"
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.207
+          }
+        },
+        {
+          "family": "diverse",
+          "mutation_id": "568ec2912ac380f287d1d778dc840630108a3a4efcd24bae7ae1eff15e201e4c",
+          "source": {
+            "schema_version": 1,
+            "status": "runtime_error",
+            "tests": [
+              {
+                "index": 0,
+                "status": "runtime_error",
+                "error_type": "TypeError",
+                "message": "list() takes no keyword arguments"
+              },
+              {
+                "index": 1,
+                "status": "runtime_error",
+                "error_type": "TypeError",
+                "message": "list() takes no keyword arguments"
+              },
+              {
+                "index": 2,
+                "status": "runtime_error",
+                "error_type": "TypeError",
+                "message": "list() takes no keyword arguments"
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.169
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.214
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.166
+      },
+      "priority_family": "legacy",
+      "outcome": "no_qualifying_mutant"
+    },
+    {
+      "task_id": "mbpp/full/train/836",
+      "record_hash": "113640f1d3b0f257979545c1471c4f33e0c1d915d324332e431cf7cee3b410e5",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "exclude",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/949",
+      "record_hash": "137a6ff3fb7a96f63bc6c0ef6a3571d694b13fc2e9a4f3179d67ed3bc9e08cc4",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "exclude",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/814",
+      "record_hash": "6786c6a6abbf69f93a5267b9be4943112758ecc24662adb4b2c08732d48bac0a",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "legacy",
+          "mutation_id": "1ac1b13f1e215c9bcd055e3069d96d2fe2b7c127f68d091d8ab9d6927945e207",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.208
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.206
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.221
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.206
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/884",
+      "record_hash": "45e969ebbcf162a06c6cf3bb35be1251ba9ba9bf9bf51045335a9511177f297f",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "exclude",
+      "blind_decision": "include",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/705",
+      "record_hash": "7e3b75596898901ac246c2bde88f553d65b3229972a19dfc8eb5d496aee1e2a8",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.154
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.159
+      },
+      "priority_family": "diverse",
+      "outcome": "no_qualifying_mutant"
+    },
+    {
+      "task_id": "mbpp/full/train/956",
+      "record_hash": "7003ce74dbc700c97b0fe5d33de299dfdd4f90e590b65fdddb39c053cd3cf770",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "exclude",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/916",
+      "record_hash": "870cb86d628e3fb4505dccaa24b845393fe05d76fd50b0b0f5889372ae44fc03",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "exclude",
+      "blind_decision": "include",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/833",
+      "record_hash": "e8b95b4253f90c8ea9cc601410f53bdeb8362417481bb0bdf5091045b025578a",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "4df2a9bf1cf3b6053514e5afd14816544685747f521b7663fa020faa54278371",
+          "source": {
+            "schema_version": 1,
+            "status": "runtime_error",
+            "tests": [
+              {
+                "index": 0,
+                "status": "runtime_error",
+                "error_type": "TypeError",
+                "message": "'int' object is not iterable"
+              },
+              {
+                "index": 1,
+                "status": "runtime_error",
+                "error_type": "TypeError",
+                "message": "'int' object is not iterable"
+              },
+              {
+                "index": 2,
+                "status": "runtime_error",
+                "error_type": "TypeError",
+                "message": "'int' object is not iterable"
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.218
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.154
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.218
+      },
+      "priority_family": "diverse",
+      "outcome": "no_qualifying_mutant"
+    },
+    {
+      "task_id": "mbpp/full/train/909",
+      "record_hash": "9728cb18c7387d849527577fccf80fe08512c3e7e6f0672cc54cda7fd603adb7",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    },
+    {
+      "task_id": "mbpp/full/train/941",
+      "record_hash": "8b7836f4227ae6264dc91bfb371ad1b36146859f12f8f992d59aa4b20491a358",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "legacy",
+          "mutation_id": "dac0dbbd314e508c38aa9537cb8e2264115b0b667fd67b177e29681e33dfe8fd",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.217
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.165
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.219
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.156
+      },
+      "priority_family": "legacy",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/787",
+      "record_hash": "57a187b57e06d30846df68732130e7418edd161c591976371ae51b231e446290",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "6f66d9b0b2b3ee6607fc6da0fd7d7da45e75141074552bd83564f08dbb033517",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.164
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.215
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.209
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.214
+      },
+      "priority_family": "legacy",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/693",
+      "record_hash": "f022f305f203deaa06bdab3dda87d6778c17e052af70f5fc0d114d43f261f144",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.208
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.219
+      },
+      "priority_family": "diverse",
+      "outcome": "no_qualifying_mutant"
+    },
+    {
+      "task_id": "mbpp/full/train/614",
+      "record_hash": "544a264834f5de43977b778b4283bc570a6fa41baa01e8800631a8e087c426b4",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.212
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.209
+      },
+      "priority_family": "diverse",
+      "outcome": "no_qualifying_mutant"
+    },
+    {
+      "task_id": "mbpp/full/train/872",
+      "record_hash": "cd460f587a0887ecb933b4d583021e83f01a21992e5f071ef5ac26d7ed7f1752",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "611420acea0224201e1ebe0dc01353688bbb455718cf04be252f95d0937c15d3",
+          "source": {
+            "schema_version": 1,
+            "status": "pass",
+            "tests": [
+              {
+                "index": 0,
+                "status": "pass"
+              },
+              {
+                "index": 1,
+                "status": "pass"
+              },
+              {
+                "index": 2,
+                "status": "pass"
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.165
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.171
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.212
+      },
+      "priority_family": "diverse",
+      "outcome": "no_qualifying_mutant"
+    },
+    {
+      "task_id": "mbpp/full/train/930",
+      "record_hash": "c864da50ba7db7bd388fef7881ac549f2358ee9bb3811f68dd5cfe00c9a3a2d6",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "include",
+      "blind_decision": "include",
+      "mutations": [
+        {
+          "family": "diverse",
+          "mutation_id": "59af1fa31c45739eb762f0edf5f56f3038aa2932a3caa0abf8013310f56644b4",
+          "source": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.165
+          },
+          "combined": {
+            "schema_version": 1,
+            "status": "test_failure",
+            "tests": [
+              {
+                "index": 0,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 1,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 2,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 3,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 4,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              },
+              {
+                "index": 5,
+                "status": "test_failure",
+                "error_type": "AssertionError",
+                "message": ""
+              }
+            ],
+            "captured": "",
+            "elapsed_seconds": 0.168
+          }
+        }
+      ],
+      "reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          },
+          {
+            "index": 4,
+            "status": "pass"
+          },
+          {
+            "index": 5,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.163
+      },
+      "blind_reference_checks": {
+        "schema_version": 1,
+        "status": "pass",
+        "tests": [
+          {
+            "index": 0,
+            "status": "pass"
+          },
+          {
+            "index": 1,
+            "status": "pass"
+          },
+          {
+            "index": 2,
+            "status": "pass"
+          },
+          {
+            "index": 3,
+            "status": "pass"
+          }
+        ],
+        "captured": "",
+        "elapsed_seconds": 0.158
+      },
+      "priority_family": "diverse",
+      "outcome": "eligible"
+    },
+    {
+      "task_id": "mbpp/full/train/777",
+      "record_hash": "bc7443246db4743ca745335c8bd20416640ee00c5406753e068d279e266f1077",
+      "protocol_sha256": "2e9aadd37ccb62b6bd70cb2126637b6503d5409a0e7f55dedf8e0cabc2b9a9c1",
+      "label_decision": "exclude",
+      "blind_decision": "exclude",
+      "mutations": [],
+      "outcome": "excluded_static_reference_review"
+    }
+  ]
+}

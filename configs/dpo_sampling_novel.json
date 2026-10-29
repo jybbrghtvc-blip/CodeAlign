@@ -1,0 +1,23 @@
+{
+  "purpose": "Fixed novel-training coverage pool from retained C42; IDselected60 reviewed before any candidate output",
+  "model_source": "configs/model_smoke.json",
+  "source_adapter": "adapters/edit_sft_coverage_C_42",
+  "source_adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+  "data_file": "data/dpo_novel_training_v1/train.jsonl",
+  "data_manifest": "data/dpo_novel_training_v1/manifest.json",
+  "seed": 20261030,
+  "candidates_per_prompt": 8,
+  "greedy_candidates": 1,
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 512,
+  "max_prompt_tokens": 2048,
+  "max_seq_length": 1024,
+  "generation_timeout_seconds": 60,
+  "memory_limit_gib": 8,
+  "audit_ledger": "configs/dpo_novel_sampling_audit.json",
+  "report": "reports/dpo/preferences_novel.json",
+  "expected_repair_inputs": 25,
+  "expected_source_problems": 25,
+  "data_file_sha256": "cb908f69879c9afc2788a2231d46f20316a2897a69738825cd02eb6c4c5db8fa"
+}

@@ -7,7 +7,7 @@
   "branching": 3,
   "max_depth": 2,
   "budget_cycles": 4,
-  "cycles_used": 3,
+  "cycles_used": 4,
   "best_node": null,
   "best_test_score": null,
   "best_branch_ref": null,

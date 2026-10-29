@@ -246,6 +246,16 @@ def main():
     primary_data = load(next(run['train_config'] for run in experiment['runs'] if run['condition'] == 'strong_dpo'))
     primary_pairs = [json.loads(line) for line in Path(primary_data['data_file']).read_text().splitlines()]
     identities = [(p['example_id'], p['task_id'], p['group_id'], p['source_record_hash'], p['prompt']) for p in primary_pairs]
+    weak_pairs = [json.loads(line) for line in (Path(primary_data['data_file']).parent / 'weak_matched.jsonl').read_text().splitlines()]
+    require(identities == [(p['example_id'], p['task_id'], p['group_id'], p['source_record_hash'], p['prompt']) for p in weak_pairs],
+            'Underlying weak/enhanced matched input identities differ')
+    differences = sum((w['chosen'], w['rejected']) != (s['chosen'], s['rejected']) for w, s in zip(weak_pairs, primary_pairs))
+    require(differences == experiment['pair_content_differences'], 'Weak/enhanced text difference count changed')
+    if differences:
+        require('weak_dpo' in grouped and not experiment['condition_aliases'], 'Distinct weak-DPO condition was omitted')
+    else:
+        require('weak_dpo' not in grouped and experiment['condition_aliases'] == {'weak_dpo': 'strong_dpo'},
+                'Text-identical weak/enhanced DPO must be one aliased condition')
     for run in experiment['runs']:
         config = load(run['train_config'])
         if run['condition'] in ('strong_dpo', 'chosen_sft'):
