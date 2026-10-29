@@ -1,0 +1,9 @@
+{
+  "tests": 143,
+  "skipped": 0,
+  "exit_code": 0,
+  "command": "CODEALIGN_RUN_CONTAINER_TESTS=1 .venv/bin/python -m unittest discover -s tests -q",
+  "log_sha256": "57e9e7e1a79c7d698829886537731f5f3d78197310badd38df2aca904699e233",
+  "new_posttraining_test_count": 11,
+  "source_sft_unchanged": true
+}

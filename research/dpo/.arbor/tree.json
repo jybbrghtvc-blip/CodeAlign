@@ -1,0 +1,86 @@
+{
+  "_counter": 4,
+  "root": "n0",
+  "nodes": {
+    "n0": {
+      "id": "n0",
+      "parent": null,
+      "depth": 0,
+      "status": "root",
+      "hypothesis": "Test whether execution-derived DPO improves retained SFT and whether test strength changes preference quality and transfer",
+      "insight": "[from n1] Candidate availability must be measured in unique source problems and AST-distinct logical pairs; repeated high-confidence SFT completions do not provide additional preference evidence.\n[from n3] Two full temperature pools still fail the input coverage gate; unseen source-training problems, rather than more duplicate responses, are the next falsifiable coverage intervention.",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "",
+        "branch_ref": null
+      },
+      "created_at": 1793191859,
+      "updated_at": 1793247852
+    },
+    "n1": {
+      "id": "n1",
+      "parent": "n0",
+      "depth": 1,
+      "status": "executed",
+      "hypothesis": "Retained-SFT sampling on broader reviewed training defects supplies useful matched positive/logic-negative pairs",
+      "insight": "Retained SFT is sharply concentrated on previously trained prompts; sampling slots and repair variants are not independent source problems. More samples require AST deduplication and explicit coverage gates.\n[from n3] Two full temperature pools still fail the input coverage gate; unseen source-training problems, rather than more duplicate responses, are the next falsifiable coverage intervention.",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "Initial pool:1472 slots,211 AST-unique completions across184inputs;14matched pairs/13original problems;0weak-versus-enhanced text differences. All14chosen pass independent audit;0rejected pass. Engineering availability threshold failed.",
+        "branch_ref": "outputs/dpo_preferences_v1"
+      },
+      "created_at": 1793191859,
+      "updated_at": 1793247852
+    },
+    "n2": {
+      "id": "n2",
+      "parent": "n0",
+      "depth": 1,
+      "status": "pending",
+      "hypothesis": "Enhanced execution labels improve DPO over weak labels and response-forward-matched chosen-only SFT",
+      "insight": "",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "",
+        "branch_ref": null
+      },
+      "created_at": 1793191859,
+      "updated_at": 1793191859
+    },
+    "n3": {
+      "id": "n3",
+      "parent": "n1",
+      "depth": 2,
+      "status": "executed",
+      "hypothesis": "Predeclared temperature1 second pool plus AST-deduplicated union increases matched preference coverage above20repair inputs and15source problems without fabricating negatives",
+      "insight": "Temperature increases do not overcome sharply concentrated responses on prior-SFT problems. Expand source-training problem coverage rather than lowering pair gates or inventing negatives.",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "Two complete1472slot pools yield14 and16matched pairs separately. Fixed-order AST-deduplicated preliminary union17inputs/15Qs remains below20inputs; weak/enhanced texts identical.",
+        "branch_ref": "outputs/dpo_preferences_temperature1"
+      },
+      "created_at": 1793194457,
+      "updated_at": 1793247559
+    },
+    "n4": {
+      "id": "n4",
+      "parent": "n0",
+      "depth": 1,
+      "status": "running",
+      "hypothesis": "ID-selected unseen-by-current-SFT source-training problems provide additional genuine sampled preference pairs without consuming final holdout",
+      "insight": "",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "",
+        "branch_ref": null
+      },
+      "created_at": 1793247559,
+      "updated_at": 1793247852
+    }
+  }
+}

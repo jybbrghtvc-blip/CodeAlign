@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "status": "pass_for_implementation_preflight_scope",
+  "scope": "Independent read-only source review, CPU-only tokenization, scalar mathematics and saved driver/hash evidence; no MLX import, no GPU allocation, no training rerun and no held-out/final model evaluation.",
+  "implementation_sha256": {
+    "codealign/posttraining.py": "f8aef9732b26364ff457b2f70d9f28b693f40d9ac229a9cd9b40478746c15921",
+    "codealign/objectives.py": "f83af2beb3ceed79d52c27553ff2ee617f5068a89838cd3603321583d95c8ef9",
+    "scripts/train_preferences.py": "04fa4994258d0f8e09de704efc3816f769581656e8686606d5db8366e73d3f20",
+    "scripts/validate_posttraining.py": "66350a5edce38cd0859704fceb69d2399253681ba132c07fbe78ec59cf354985",
+    "codealign/sft.py": "a79c04026828876f7c8a76f3c0b6602803da33f8d763af511e1f184099f5e25f",
+    "codealign/training_data.py": "f1631e042580d8e6cb42f9d0068ca6336d471e72ec9402e653006f988c7a7aad"
+  },
+  "checks": [
+    {
+      "check": "Captured real driver evidence identity",
+      "status": "pass",
+      "evidence": {
+        "training_preflight_sha256": "6b95b0917543dc809dca7a5ea5c6f2f19db18ebb9ed233a11c5f06d6253c7115",
+        "evidence_fingerprint_verified": true,
+        "current_implementation_files_hashed": 5,
+        "retained_source_files_hashed": 4,
+        "driver_events_and_both_logs_hashed": 8,
+        "all_ten_recorded_checks_true": true,
+        "driver_reexecution_performed": false
+      }
+    },
+    {
+      "check": "Fixture segregation and independently reconstructed causal masking",
+      "status": "pass",
+      "evidence": {
+        "fixture_pairs": 2,
+        "independent_source_problems": 1,
+        "test_only_and_not_preference_or_quality_eligible": true,
+        "CPU_tokenized_chosen_and_rejected": 4,
+        "prompt_shift_mask_and_completion_EOS_included": true,
+        "encoded_pairs_sha256": "c699bee40c4376a368f3a7bf9538a25ae9ee7ce6a2822c2e77c93fcdb69cf654",
+        "maximum_tokens": 175
+      }
+    },
+    {
+      "check": "Immutable reference-cache artifacts",
+      "status": "pass",
+      "evidence": {
+        "cache_sha256": "3108e136bf4c8b61b99c2ee55c4c5f8af5345fd1c4204b3bac6c5ae06c841ba0",
+        "key_and_entries_fingerprints_verified": true,
+        "token_counts_and_creation_forward_costs_verified": true,
+        "scores_are_finite": true,
+        "cached_reference_binds_exact_retained_SFT": true
+      }
+    },
+    {
+      "check": "Actual four-update DPO/chosen-SFT driver and resume/finalization artifacts",
+      "status": "pass",
+      "evidence": {
+        "positive_driver_runs": 3,
+        "optimizer_updates_per_run": 4,
+        "trainable_LoRA_parameters": 1318912,
+        "dpo_response_forwards": 16,
+        "chosen_SFT_response_forwards": 8,
+        "dpo_training_completion_tokens": 800,
+        "chosen_SFT_training_completion_tokens": 400,
+        "initial_reference_max_abs_delta": 0.0,
+        "initial_dpo_loss": 0.6931471805599453,
+        "exact_uninterrupted_resumed_recovered_DPO_adapter": "a2bbd2f9420ea8680f852176bdb2453620e15e55945f6ae812472447f63d8601",
+        "all_resumed_artifact_snapshot_hashes_verified": 19,
+        "negative_wrong_seed_and_coherent_false_reference_errors_verified": true,
+        "false_reference_failed_before_checkpoint_or_update_journal": true,
+        "final_reload_probe_error": 0.0
+      }
+    },
+    {
+      "check": "Objective and optimization mathematics reviewed against independent derivation",
+      "status": "pass",
+      "evidence": {
+        "DPO": "mean softplus(-beta*((logp_pi_chosen-logp_pi_rejected)-(logp_ref_chosen-logp_ref_rejected)))",
+        "beta": 0.1,
+        "sequence_logps": "causally shifted completion-token SUM; prompt excluded; chat EOS included; FP32 logsumexp",
+        "reference_gradient": "stopped and cached as immutable scalar values before any update",
+        "DPO_accumulation": "pair mean",
+        "chosen_SFT_accumulation": "sum of per-completion CE times its supervised-token count, divided by batch supervised-token count; no rejected gradients",
+        "initial_DPO_log2": true,
+        "zero_margin_chosen_score_derivative": -0.05,
+        "odd_epoch_tail_preserved": true,
+        "declared_120DPO_or_240SFT_with_accumulation2_response_forwards": 480,
+        "exact_FLOP_or_token_match_claim_supported": false
+      }
+    },
+    {
+      "check": "Existing test evidence scope",
+      "status": "pass",
+      "evidence": {
+        "reported_suite_tests": 143,
+        "reported_skips": 0,
+        "reported_exit_code": 0,
+        "posttraining_test_methods_counted": 11,
+        "tests_independently_rerun": false,
+        "CPU_tiny_model_tests_cover": [
+          "sum logps and EOS mask",
+          "DPO pair-mean gradients and reference stop-gradient",
+          "chosen-SFT token weighting and rejected-gradient independence",
+          "odd-tail budget",
+          "exact retained LoRA and immutable cache",
+          "optimizer/RNG/data-order resume"
+        ],
+        "actual_saved_driver_smoke_evidence_audited_separately": true
+      }
+    }
+  ],
+  "findings": [],
+  "nonblocking_protocol_observations": [
+    "The trainer is a generic mechanics driver and intentionally accepts the synthetic preflight fixtures; the experiment coordinator must enforce real preference-pool eligibility and the predeclared training gate.",
+    "Four updates on two synthetic fixtures sharing one source task validate mechanics, not held-out repair improvement or formal weak/enhanced comparison.",
+    "DPO120 versus chosen-SFT240 equalizes480 response forwards with accumulation2; it does not equalize optimizer updates, chosen-example exposures, response lengths, exact tokens or FLOPs. Keep actual token and nontraining reference/diagnostic costs reported.",
+    "Runtime negative tests intentionally exercise only owned synthetic-cache/output paths and restore cached bytes; current source SFT files still match all four recorded hashes."
+  ],
+  "limitations": [
+    "Observed artifact consistency is not an independent rerun or a signed execution attestation.",
+    "MLX gradient/kernel correctness relies on inspected formulas, retained existing unit-test evidence and real saved smoke runs; this audit ran only pure Python scalar math and CPU tokenizer reconstruction.",
+    "No preference sampling journals/raw model responses, final repair generations or final model scores were read."
+  ]
+}

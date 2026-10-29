@@ -1,0 +1,945 @@
+{
+  "schema_version": 1,
+  "source_file_sha256": "6ccda2e1b37dc53f98ace744d64c51edfc521e3d0af112bfeccabd16b5070eac",
+  "source_training_sha256": "e3e81c369e1eb9e292e71d81f302a20d1c2adb1046ba3c3144fd7425de796f50",
+  "source_file": "data/coverage_sft_v1/D_review_corrected/train.jsonl",
+  "source_training_file": "data/mbpp_source/train.jsonl",
+  "purpose": "Training-only independent diagnostic assertions for frozen weak/strong preference labels; no model evaluation or label selection",
+  "authoring_visibility": "No current candidate responses, developer/final scores, or external examples were accessed while authoring these assertions. A sealed sampling phase may overlap blind authoring; this ledger must freeze before any pair selection or audit grading.",
+  "usage": "Apply only after preference pair files are frozen. Never select, filter, relabel, replace, or weight training pairs using these diagnostic outcomes. Reference validation may establish whether a diagnostic assertion is usable before pair selection, but may not change frozen pair labels.",
+  "expected_value_method": "Task semantics, small hand enumerations, mathematical identities and published sequence values; supplied reference code was never executed or imported on the host. Historical preference_pilot audit assertions may be reused where not already in the label checks.",
+  "source_attribution": "MBPP dataset, Google Research contributors; CC-BY-4.0",
+  "source_url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "limitations": [
+    "Diagnostic pass is finite test evidence, not a semantic-correctness proof.",
+    "Domains follow the existing reviewed contracts, including explicitly narrow formats and numerical conventions; these assertions do not broaden those contracts.",
+    "All81 tasks remain source-training tasks; these diagnostics are not independent held-out model-quality benchmarks.",
+    "Frozen audit outcomes must not become an additional preference-selection signal."
+  ],
+  "tasks": {
+    "mbpp/full/train/602": {
+      "decision": "include",
+      "reason": "Reuse the previously independent pilot audit, with new repeat positions beyond the label checks.",
+      "domain": "Strings; first character encountered for a second time, absence is the string None",
+      "audit_tests": [
+        "assert first_repeated_char('abcb') == 'b'",
+        "assert first_repeated_char('xyzx') == 'x'",
+        "assert first_repeated_char('aabb') == 'a'"
+      ]
+    },
+    "mbpp/full/train/608": {
+      "decision": "include",
+      "reason": "Reuse the independently known Bell sequence values B6,B7,B8 beyond existing B0..B5 checks.",
+      "domain": "Nonnegative integer Bell indices",
+      "audit_tests": [
+        "assert bell_Number(6) == 203",
+        "assert bell_Number(7) == 877",
+        "assert bell_Number(8) == 4140"
+      ]
+    },
+    "mbpp/full/train/610": {
+      "decision": "include",
+      "reason": "Reuse pilot interior/final-position removal cases, keeping the reviewed one-based position contract.",
+      "domain": "Nonempty lists with a valid one-based removal index",
+      "audit_tests": [
+        "assert remove_kth_element([10, 20, 30, 40], 2) == [10, 30, 40]",
+        "assert remove_kth_element([-1, 3, 5], 2) == [-1, 5]",
+        "assert remove_kth_element([7, 8], 2) == [7]"
+      ]
+    },
+    "mbpp/full/train/615": {
+      "decision": "include",
+      "reason": "Hand-computed column means cover three rows, one-column inputs, and cancellation.",
+      "domain": "Nonempty rectangular tuples of numeric tuples with at least one column",
+      "audit_tests": [
+        "assert average_tuple(((0, 2), (2, 4), (4, 6))) == [2.0, 4.0]",
+        "assert average_tuple(((1,), (3,), (8,))) == [4.0]",
+        "assert average_tuple(((-4, 8), (4, -8))) == [0.0, 0.0]"
+      ]
+    },
+    "mbpp/full/train/616": {
+      "decision": "include",
+      "reason": "Reuse pilot modulo cases with zero and signed divisors; expected residues follow Python modulo semantics.",
+      "domain": "Equal-length integer tuples; every divisor is nonzero",
+      "audit_tests": [
+        "assert tuple_modulo((13, 9), (4, 5)) == (1, 4)",
+        "assert tuple_modulo((0, 7), (3, 4)) == (0, 3)",
+        "assert tuple_modulo((-7, 8), (4, -3)) == (1, -1)"
+      ]
+    },
+    "mbpp/full/train/625": {
+      "decision": "include",
+      "reason": "Reuse pilot endpoint swaps with repeated values and nonnumeric elements.",
+      "domain": "Nonempty mutable lists; swap only the first and last entries",
+      "audit_tests": [
+        "assert swap_List([5, 6, 7, 8]) == [8, 6, 7, 5]",
+        "assert swap_List([0, 0]) == [0, 0]",
+        "assert swap_List(['a', 'b', 'c']) == ['c', 'b', 'a']"
+      ]
+    },
+    "mbpp/full/train/626": {
+      "decision": "include",
+      "reason": "Reuse pilot geometric area checks including fractional radius and the established negative-radius sentinel.",
+      "domain": "Real radius; maximal triangle area r squared for r>=0, otherwise -1 as established by source tests",
+      "audit_tests": [
+        "assert triangle_area(4) == 16",
+        "assert triangle_area(0.5) == 0.25",
+        "assert triangle_area(-0.5) == -1"
+      ]
+    },
+    "mbpp/full/train/627": {
+      "decision": "include",
+      "reason": "Reuse pilot missing positions at the front and in the interior.",
+      "domain": "Sorted distinct nonnegative integers, start=0/end=len(array)-1; find smallest missing nonnegative integer",
+      "audit_tests": [
+        "assert find_First_Missing([0, 1, 3, 4], 0, 3) == 2",
+        "assert find_First_Missing([1], 0, 0) == 0",
+        "assert find_First_Missing([0, 1, 2, 4, 5], 0, 4) == 3"
+      ]
+    },
+    "mbpp/full/train/629": {
+      "decision": "include",
+      "reason": "Reuse pilot signed, duplicate, and odd-only input checks.",
+      "domain": "Integer lists; retain even entries in their original order and multiplicity",
+      "audit_tests": [
+        "assert Split([9, 10, -8, 7]) == [10, -8]",
+        "assert Split([6, 6, 3]) == [6, 6]",
+        "assert Split([11]) == []"
+      ]
+    },
+    "mbpp/full/train/630": {
+      "decision": "include",
+      "reason": "Reuse pilot one-, two-, and three-dimensional neighborhood checks.",
+      "domain": "Finite integer coordinate tuples; each coordinate independently varies by -1,0,+1, including the original coordinate",
+      "audit_tests": [
+        "assert get_coordinates((2,)) == [[1], [2], [3]]",
+        "assert get_coordinates((1, 0)) == [[0, -1], [0, 0], [0, 1], [1, -1], [1, 0], [1, 1], [2, -1], [2, 0], [2, 1]]",
+        "assert len(get_coordinates((0, 0, 0))) == 27 and [-1, -1, -1] in get_coordinates((0, 0, 0)) and [1, 1, 1] in get_coordinates((0, 0, 0))"
+      ]
+    },
+    "mbpp/full/train/632": {
+      "decision": "include",
+      "reason": "New stable-partition examples include several interspersed zeros, a zero-free list, and one zero.",
+      "domain": "Numeric lists; retain nonzero relative order and move all zeros to the end",
+      "audit_tests": [
+        "assert move_zero([0, 4, 0, 0, -2]) == [4, -2, 0, 0, 0]",
+        "assert move_zero([5, 6]) == [5, 6]",
+        "assert move_zero([0]) == [0]"
+      ]
+    },
+    "mbpp/full/train/633": {
+      "decision": "include",
+      "reason": "Pairwise XOR sums are enumerated directly: 3+5+6=14 and equal-valued pairs contribute zero.",
+      "domain": "Nonnegative integer arrays with n=len(arr); unordered distinct index pairs",
+      "audit_tests": [
+        "assert pair_OR_Sum([0, 0], 2) == 0",
+        "assert pair_OR_Sum([0, 3, 5], 3) == 14",
+        "assert pair_OR_Sum([2, 2, 2], 3) == 0"
+      ]
+    },
+    "mbpp/full/train/634": {
+      "decision": "include",
+      "reason": "Add 10^4,12^4,14^4 to the known lower-index totals; these counts exceed every existing concrete n.",
+      "domain": "Nonnegative integer count n; fourth powers of 2,4,...,2n",
+      "audit_tests": [
+        "assert even_Power_Sum(5) == 15664",
+        "assert even_Power_Sum(6) == 36400",
+        "assert even_Power_Sum(7) == 74816"
+      ]
+    },
+    "mbpp/full/train/636": {
+      "decision": "include",
+      "reason": "For a genuine quadratic the roots have product c/a, so reciprocity requires a=c regardless of b; include negative nonzero coefficients.",
+      "domain": "Quadratic coefficients with a!=0, permitting complex roots as the existing b=0 source cases do",
+      "audit_tests": [
+        "assert Check_Solution(3, 7, 3) == 'Yes'",
+        "assert Check_Solution(-2, 5, -2) == 'Yes'",
+        "assert Check_Solution(2, 3, -2) == 'No'"
+      ]
+    },
+    "mbpp/full/train/637": {
+      "decision": "include",
+      "reason": "Independent equal/unequal nonnegative costs include fractional amounts.",
+      "domain": "Finite nonnegative costs; neither profit nor loss precisely when sale and actual cost agree",
+      "audit_tests": [
+        "assert noprofit_noloss(2.5, 2.5) is True",
+        "assert noprofit_noloss(2.5, 2.6) is False",
+        "assert noprofit_noloss(8, 7) is False"
+      ]
+    },
+    "mbpp/full/train/641": {
+      "decision": "include",
+      "reason": "The nonagonal sequence n(7n-5)/2 gives 24,46,75 for indices3,4,5.",
+      "domain": "Small nonnegative integer nonagonal indices within the reviewed arithmetic domain",
+      "audit_tests": [
+        "assert is_nonagonal(3) == 24",
+        "assert is_nonagonal(4) == 46",
+        "assert is_nonagonal(5) == 75"
+      ]
+    },
+    "mbpp/full/train/654": {
+      "decision": "include",
+      "reason": "Perimeter equals twice the side sum; check one zero dimension, a square, and fractional dimensions.",
+      "domain": "Finite nonnegative rectangle side lengths, including degenerate zero dimensions already allowed by label checks",
+      "audit_tests": [
+        "assert rectangle_perimeter(0, 7) == 14",
+        "assert rectangle_perimeter(2, 2) == 8",
+        "assert rectangle_perimeter(0.5, 1.25) == 3.5"
+      ]
+    },
+    "mbpp/full/train/655": {
+      "decision": "include",
+      "reason": "Extend the known n=5 total with 6^5,7^5,8^5 to obtain independent larger-index totals.",
+      "domain": "Nonnegative integer count n",
+      "audit_tests": [
+        "assert fifth_Power_Sum(6) == 12201",
+        "assert fifth_Power_Sum(7) == 29008",
+        "assert fifth_Power_Sum(8) == 61776"
+      ]
+    },
+    "mbpp/full/train/656": {
+      "decision": "include",
+      "reason": "Minimum matching costs are hand enumerated for singleton, duplicate, and mixed-sign arrays; sorted pairing minimizes total absolute distance.",
+      "domain": "Two equal-length numeric arrays with n equal to both lengths; in-place sorting is permitted",
+      "audit_tests": [
+        "assert find_Min_Sum([0], [5], 1) == 5",
+        "assert find_Min_Sum([3, 3], [1, 5], 2) == 4",
+        "assert find_Min_Sum([-3, 4, 4], [-2, 1, 8], 3) == 8"
+      ]
+    },
+    "mbpp/full/train/659": {
+      "decision": "include",
+      "reason": "New duplicate groups exercise first-occurrence order, negative and zero values, and an absent-duplicate result.",
+      "domain": "Integer lists; return each repeated value once in first-occurrence order as established by source tests",
+      "audit_tests": [
+        "assert Repeat([3, 2, 3, 2, 3]) == [3, 2]",
+        "assert Repeat([0, 0, -1, -1]) == [0, -1]",
+        "assert Repeat([4, 5, 6]) == []"
+      ]
+    },
+    "mbpp/full/train/663": {
+      "decision": "include",
+      "reason": "Reuse pilot upper-bound and infeasible-residue cases.",
+      "domain": "n>=0, x>0, 0<=y<x; largest k in [0,n] with k modulo x=y, or -1 if none",
+      "audit_tests": [
+        "assert find_max_val(8, 3, 2) == 8",
+        "assert find_max_val(2, 7, 5) == -1",
+        "assert find_max_val(12, 5, 1) == 11"
+      ]
+    },
+    "mbpp/full/train/664": {
+      "decision": "include",
+      "reason": "The mean of 2,4,...,n is (n+2)/2; retain the established odd-input error string and avoid undefined zero-term averages.",
+      "domain": "Positive integer inputs; positive even n is averaged, odd n returns Invalid Input",
+      "audit_tests": [
+        "assert average_Even(8) == 5",
+        "assert average_Even(10) == 6",
+        "assert average_Even(11) == 'Invalid Input'"
+      ]
+    },
+    "mbpp/full/train/681": {
+      "decision": "include",
+      "reason": "Reuse independently factored semiprime, prime-square, and prime inputs from the pilot audit.",
+      "domain": "Positive integers n>=2",
+      "audit_tests": [
+        "assert smallest_Divisor(77) == 7",
+        "assert smallest_Divisor(121) == 11",
+        "assert smallest_Divisor(23) == 23"
+      ]
+    },
+    "mbpp/full/train/685": {
+      "decision": "include",
+      "reason": "Hand-enumerated prime sets test an empty prime interval and inclusion of a prime upper endpoint.",
+      "domain": "Nonnegative integer upper bound n, inclusive",
+      "audit_tests": [
+        "assert sum_Of_Primes(1) == 0",
+        "assert sum_Of_Primes(3) == 5",
+        "assert sum_Of_Primes(11) == 28"
+      ]
+    },
+    "mbpp/full/train/686": {
+      "decision": "include",
+      "reason": "Count each input value by hand and preserve the source-established string dictionary output in first-seen order.",
+      "domain": "Finite sequences of hashable integers; output is the Python dictionary string representation used by source checks",
+      "audit_tests": [
+        "assert freq_element((-1, 0, -1)) == '{-1: 2, 0: 1}'",
+        "assert freq_element((3,)) == '{3: 1}'",
+        "assert freq_element((2, 1, 2, 1, 2)) == '{2: 3, 1: 2}'"
+      ]
+    },
+    "mbpp/full/train/687": {
+      "decision": "include",
+      "reason": "Use a zero second argument, shared factor7, and unit divisor; no unreviewed negative-sign convention is introduced.",
+      "domain": "Nonnegative integer gcd inputs, following the reviewed source domain",
+      "audit_tests": [
+        "assert recur_gcd(9, 0) == 9",
+        "assert recur_gcd(35, 49) == 7",
+        "assert recur_gcd(17, 1) == 1"
+      ]
+    },
+    "mbpp/full/train/695": {
+      "decision": "include",
+      "reason": "Corresponding comparisons cover a singleton, a later equality that must fail strict greater-than, and negative values.",
+      "domain": "Equal-length numeric tuples; every second-tuple element must be strictly greater",
+      "audit_tests": [
+        "assert check_greater((3,), (4,)) is True",
+        "assert check_greater((0, 4), (1, 4)) is False",
+        "assert check_greater((-2, -1), (-1, 0)) is True"
+      ]
+    },
+    "mbpp/full/train/697": {
+      "decision": "include",
+      "reason": "Count even positions directly, including duplicates and zero.",
+      "domain": "Integer lists",
+      "audit_tests": [
+        "assert count_even([2, 2, 0]) == 3",
+        "assert count_even([-3, -1]) == 0",
+        "assert count_even([1, 4, 6, 9]) == 2"
+      ]
+    },
+    "mbpp/full/train/700": {
+      "decision": "include",
+      "reason": "Inclusive range counts cover signed endpoints, equal zero bounds, and the already supported string-order domain.",
+      "domain": "Finite lists of mutually comparable values with ordered inclusive lower/upper bounds",
+      "audit_tests": [
+        "assert count_range_in_list([-2, -1, 0, 1, 2], -1, 1) == 3",
+        "assert count_range_in_list([0, 0, 0], 0, 0) == 3",
+        "assert count_range_in_list(['c', 'a', 'b', 'd'], 'b', 'c') == 2"
+      ]
+    },
+    "mbpp/full/train/701": {
+      "decision": "include",
+      "reason": "Hand prefix/suffix sums put the equilibrium at the first, middle, and final index, including cancellation.",
+      "domain": "Finite numeric arrays; return the first zero-based equilibrium index or -1 as in source checks",
+      "audit_tests": [
+        "assert equilibrium_index([0, 1, -1]) == 0",
+        "assert equilibrium_index([2, 0, 2]) == 1",
+        "assert equilibrium_index([1, -1, 0]) == 2"
+      ]
+    },
+    "mbpp/full/train/709": {
+      "decision": "include",
+      "reason": "Count distinct source keys per value rather than occurrences, with repeated associations and first-seen value order.",
+      "domain": "Lists of hashable key/value pairs; result uses the source-established string representation of value-to-unique-key counts",
+      "audit_tests": [
+        "assert get_unique([(1, 5), (1, 5), (2, 5), (1, 6)]) == '{5: 2, 6: 1}'",
+        "assert get_unique([(0, 0)]) == '{0: 1}'",
+        "assert get_unique([('a', 2), ('b', 2), ('a', 3), ('a', 3)]) == '{2: 2, 3: 1}'"
+      ]
+    },
+    "mbpp/full/train/716": {
+      "decision": "include",
+      "reason": "Four equal sides give the rhombus perimeter, including fractional side lengths.",
+      "domain": "Finite nonnegative rhombus side length",
+      "audit_tests": [
+        "assert rombus_perimeter(3) == 12",
+        "assert rombus_perimeter(0.25) == 1.0",
+        "assert rombus_perimeter(7.5) == 30.0"
+      ]
+    },
+    "mbpp/full/train/717": {
+      "decision": "include",
+      "reason": "Reuse pilot sample-standard-deviation checks; the divisor is n-1 as established by the source contract.",
+      "domain": "Finite numeric lists; sample deviation, with length0/1 returning0 per existing checks",
+      "audit_tests": [
+        "assert abs(sd_calc([2, 4]) - 1.4142135623730951) < 1e-12",
+        "assert sd_calc([0, 0, 0]) == 0.0",
+        "assert sd_calc([2, 4, 6]) == 2.0"
+      ]
+    },
+    "mbpp/full/train/718": {
+      "decision": "include",
+      "reason": "Select positions0,2,... for short, string-valued, and false-like-value lists without changing the value domain.",
+      "domain": "Finite lists; alternate entries start at index0",
+      "audit_tests": [
+        "assert alternate_elements([9, 8]) == [9]",
+        "assert alternate_elements(['a', 'b', 'c', 'd']) == ['a', 'c']",
+        "assert alternate_elements([None, 0, False, 1]) == [None, False]"
+      ]
+    },
+    "mbpp/full/train/739": {
+      "decision": "include",
+      "reason": "Hand triangular thresholds give indices14142,44721,141421 for digit counts9,10,11, beyond the existing property test over1..8.",
+      "domain": "Positive integer decimal digit counts; these small indices remain in the reviewed finite-precision numerical domain",
+      "audit_tests": [
+        "assert find_Index(9) == 14142",
+        "assert find_Index(10) == 44721",
+        "assert find_Index(11) == 141421"
+      ]
+    },
+    "mbpp/full/train/765": {
+      "decision": "include",
+      "reason": "Polite numbers are positive integers excluding powers of two; below128 there are120 such numbers, then129 is rank121.",
+      "domain": "Positive one-based polite-number indices in the reviewed small-integer domain",
+      "audit_tests": [
+        "assert is_polite(2) == 5",
+        "assert is_polite(120) == 127",
+        "assert is_polite(121) == 129"
+      ]
+    },
+    "mbpp/full/train/731": {
+      "decision": "include",
+      "reason": "Use 3-4-5 and6-8-10 slant triangles and the established zero-height boundary to obtain20*pi,60*pi,4*pi.",
+      "domain": "Finite nonnegative cone radius and vertical height, including the degenerate boundaries already accepted in label checks",
+      "audit_tests": [
+        "assert abs(lateralsurface_cone(4, 3) - 62.83185307179586) < 1e-10",
+        "assert abs(lateralsurface_cone(2, 0) - 12.566370614359172) < 1e-12",
+        "assert abs(lateralsurface_cone(6, 8) - 188.49555921538757) < 1e-10"
+      ]
+    },
+    "mbpp/full/train/853": {
+      "decision": "include",
+      "reason": "Enumerate odd divisors of81,96,225; all inputs lie beyond the previous exhaustive1..80 property test.",
+      "domain": "Positive integers; sum only odd positive divisors",
+      "audit_tests": [
+        "assert sum_of_odd_Factors(81) == 121",
+        "assert sum_of_odd_Factors(96) == 4",
+        "assert sum_of_odd_Factors(225) == 403"
+      ]
+    },
+    "mbpp/full/train/766": {
+      "decision": "include",
+      "reason": "New lists explicitly enumerate each adjacent ordered pair and retain duplicate pairs.",
+      "domain": "Finite lists, including arbitrary element values",
+      "audit_tests": [
+        "assert pair_wise([0, 1]) == [(0, 1)]",
+        "assert pair_wise(['a', 'b', 'c']) == [('a', 'b'), ('b', 'c')]",
+        "assert pair_wise([2, 2, 2]) == [(2, 2), (2, 2)]"
+      ]
+    },
+    "mbpp/full/train/883": {
+      "decision": "include",
+      "reason": "Hand common-multiple membership exercises zero, signed values, and a list with no qualifying entry.",
+      "domain": "Integer lists with positive nonzero divisors m,n; retain original ordering",
+      "audit_tests": [
+        "assert div_of_nums([0, 5, 10, 15, 20], 2, 5) == [0, 10, 20]",
+        "assert div_of_nums([-9, -6, -3, 0, 3, 6, 9], 3, 2) == [-6, 0, 6]",
+        "assert div_of_nums([7, 11, 13], 2, 3) == []"
+      ]
+    },
+    "mbpp/full/train/811": {
+      "decision": "include",
+      "reason": "Identity-by-value checks include empty inner tuples, multiplicity mismatch, and reversed order within a tuple.",
+      "domain": "Lists of tuples; equality includes both outer and inner order and multiplicity",
+      "audit_tests": [
+        "assert check_identical([()], [()]) is True",
+        "assert check_identical([(1,), (1,)], [(1,)]) is False",
+        "assert check_identical([(1, 2)], [(2, 1)]) is False"
+      ]
+    },
+    "mbpp/full/train/903": {
+      "decision": "include",
+      "reason": "Binary-length blocks give49 zero bits through31,129 through63, then6 additional zeros in64; n33 gives58. All exceed the old0..32 property range.",
+      "domain": "Nonnegative integer n; count zeros only within significant binary representations of1..n",
+      "audit_tests": [
+        "assert count_Unset_Bits(33) == 58",
+        "assert count_Unset_Bits(63) == 129",
+        "assert count_Unset_Bits(64) == 135"
+      ]
+    },
+    "mbpp/full/train/754": {
+      "decision": "include",
+      "reason": "Compare values only at matching indices, with no triple match, one match, and two string matches.",
+      "domain": "Finite lists; only indices existing in all three lists are compared, as allowed by reviewed label checks",
+      "audit_tests": [
+        "assert extract_index_list([1, 2], [2, 1], [1, 2]) == []",
+        "assert extract_index_list([0, 0], [0, 1], [0, 0]) == [0]",
+        "assert extract_index_list(['a', 'b', 'c'], ['a', 'x', 'c'], ['a', 'b', 'c']) == ['a', 'c']"
+      ]
+    },
+    "mbpp/full/train/783": {
+      "decision": "include",
+      "reason": "Hand HSV values for half-intensity green, cyan with25% minimum intensity, and midgray use channels127/128 outside the old0/64/255 grid.",
+      "domain": "RGB integer channels0..255; HSV hue in degrees, saturation/value in percent",
+      "audit_tests": [
+        "assert (lambda hsv: len(hsv) == 3 and all(abs(a - b) < 1e-9 for a, b in zip(hsv, (120, 100, 50.19607843137255))))(rgb_to_hsv(0, 128, 0))",
+        "assert (lambda hsv: len(hsv) == 3 and all(abs(a - b) < 1e-9 for a, b in zip(hsv, (180, 75, 50.19607843137255))))(rgb_to_hsv(32, 128, 128))",
+        "assert (lambda hsv: len(hsv) == 3 and all(abs(a - b) < 1e-9 for a, b in zip(hsv, (0, 0, 49.80392156862745))))(rgb_to_hsv(127, 127, 127))"
+      ]
+    },
+    "mbpp/full/train/768": {
+      "decision": "include",
+      "reason": "Binary64 has one set bit,127 has seven,255 has eight; these inputs exceed the previous0..63 exhaustive property range.",
+      "domain": "Nonnegative integers; odd parity is an odd count of one bits",
+      "audit_tests": [
+        "assert check_Odd_Parity(64) is True",
+        "assert check_Odd_Parity(127) is True",
+        "assert check_Odd_Parity(255) is False"
+      ]
+    },
+    "mbpp/full/train/962": {
+      "decision": "include",
+      "reason": "Hand sums54,0,66 come from new intervals beyond the old l<=10/r<=15 property grid.",
+      "domain": "Positive natural-number bounds l<=r, inclusive",
+      "audit_tests": [
+        "assert sum_Even(16, 20) == 54",
+        "assert sum_Even(17, 17) == 0",
+        "assert sum_Even(19, 24) == 66"
+      ]
+    },
+    "mbpp/full/train/745": {
+      "decision": "include",
+      "reason": "Enumerate self-dividing positives in three new intervals, rejecting every number containing zero.",
+      "domain": "Positive integer inclusive intervals; each decimal digit must be nonzero and divide the number",
+      "audit_tests": [
+        "assert divisible_by_digits(36, 50) == [36, 44, 48]",
+        "assert divisible_by_digits(60, 80) == [66, 77]",
+        "assert divisible_by_digits(128, 132) == [128, 132]"
+      ]
+    },
+    "mbpp/full/train/885": {
+      "decision": "include",
+      "reason": "New repetition patterns check a valid bijection, an invalid many-to-one pattern, and a later repeated symbol.",
+      "domain": "Strings; equal positional repetition patterns define isomorphism",
+      "audit_tests": [
+        "assert is_Isomorphic('egg', 'add') is True",
+        "assert is_Isomorphic('foo', 'bar') is False",
+        "assert is_Isomorphic('abca', 'zbxz') is True"
+      ]
+    },
+    "mbpp/full/train/796": {
+      "decision": "include",
+      "reason": "Sum only dictionary values in zero, signed, and fractional examples with distinct keys.",
+      "domain": "Dictionaries with finite numeric values",
+      "audit_tests": [
+        "assert return_sum({'a': 0, 'b': 0}) == 0",
+        "assert return_sum({1: 7, 2: -3}) == 4",
+        "assert return_sum({'a': 0.25, 'b': 0.75}) == 1.0"
+      ]
+    },
+    "mbpp/full/train/622": {
+      "decision": "include",
+      "reason": "Hand merging yields medians1,2.5,3; include singleton, interleaving, and completely separated arrays.",
+      "domain": "Two sorted nonempty numeric arrays of the same size n",
+      "audit_tests": [
+        "assert get_median([0], [2], 1) == 1.0",
+        "assert get_median([2, 4], [1, 3], 2) == 2.5",
+        "assert get_median([-5, -4], [10, 11], 2) == 3.0"
+      ]
+    },
+    "mbpp/full/train/671": {
+      "decision": "include",
+      "reason": "New binary patterns cover all-ones no-change and setting low/interior zero bits without changing the reviewed all-ones convention.",
+      "domain": "Nonnegative integers below2**31; all-one significant binary representations remain unchanged as anchored by source checks",
+      "audit_tests": [
+        "assert set_Right_most_Unset_Bit(1) == 1",
+        "assert set_Right_most_Unset_Bit(6) == 7",
+        "assert set_Right_most_Unset_Bit(13) == 15"
+      ]
+    },
+    "mbpp/full/train/698": {
+      "decision": "include",
+      "reason": "Inspect item iteration order and preserved values for manually ranked negative, zero, and positive products; avoid imposing an unreviewed tie order.",
+      "domain": "Dictionaries with two-component numeric tuple keys; additional cases have distinct products or a single key",
+      "audit_tests": [
+        "assert list(sort_dict_item({(3, -2): 'x', (-2, -2): 'y', (1, 0): 'z'}).items()) == [((3, -2), 'x'), ((1, 0), 'z'), ((-2, -2), 'y')]",
+        "assert list(sort_dict_item({(4, 0): 'a', (1, -1): 'b', (-3, -2): 'c'}).items()) == [((1, -1), 'b'), ((4, 0), 'a'), ((-3, -2), 'c')]",
+        "assert list(sort_dict_item({(0, 0): None}).items()) == [((0, 0), None)]"
+      ]
+    },
+    "mbpp/full/train/721": {
+      "decision": "include",
+      "reason": "Enumerate monotone path totals for a singleton, a two-by-two grid, and a grid whose best path passes through the center.",
+      "domain": "Nonempty N-by-N numeric matrices; paths run top-left to bottom-right using only right/down, as in the reviewed domain",
+      "audit_tests": [
+        "assert maxAverageOfPath([[-5]], 1) == -5.0",
+        "assert maxAverageOfPath([[1, 9], [2, 1]], 2) == 11 / 3",
+        "assert maxAverageOfPath([[1, 1, 1], [1, 9, 1], [1, 1, 1]], 3) == 13 / 5"
+      ]
+    },
+    "mbpp/full/train/722": {
+      "decision": "include",
+      "reason": "Independent records distinguish conjunction from disjunction and include exact threshold equality.",
+      "domain": "Dictionaries of paired numeric measurements filtered by inclusive lower height/second-measurement thresholds",
+      "audit_tests": [
+        "assert filter_data({'equal': (3, 4), 'short': (2, 9), 'narrow': (9, 3), 'both': (5, 6)}, 3, 4) == {'equal': (3, 4), 'both': (5, 6)}",
+        "assert filter_data({'a': (1, 9), 'b': (1, 8)}, 1, 9) == {'a': (1, 9)}",
+        "assert filter_data({'a': (5, 5)}, 6, 6) == {}"
+      ]
+    },
+    "mbpp/full/train/726": {
+      "decision": "include",
+      "reason": "Adjacent products are hand calculated for negative factors, zero, and fractional entries.",
+      "domain": "Finite numeric tuples",
+      "audit_tests": [
+        "assert multiply_elements((-1, -2, -3)) == (2, 6)",
+        "assert multiply_elements((0, 0, 4)) == (0, 0)",
+        "assert multiply_elements((1.5, 2, 4)) == (3.0, 8)"
+      ]
+    },
+    "mbpp/full/train/728": {
+      "decision": "include",
+      "reason": "Add aligned entries directly for zeros, repeated entries, cancellation, and fractional values.",
+      "domain": "Equal-length finite numeric lists",
+      "audit_tests": [
+        "assert sum_list([0, 0], [0, 0]) == [0, 0]",
+        "assert sum_list([1, 1, 1], [-1, 2, 0]) == [0, 3, 1]",
+        "assert sum_list([0.5, 2], [1.5, -2]) == [2.0, 0]"
+      ]
+    },
+    "mbpp/full/train/734": {
+      "decision": "include",
+      "reason": "Enumerate all contiguous subarrays: [-2,3] totals -5, three ones have six products, and a separating zero kills spanning products.",
+      "domain": "Numeric arrays with n=len(arr)",
+      "audit_tests": [
+        "assert sum_Of_Subarray_Prod([-2, 3], 2) == -5",
+        "assert sum_Of_Subarray_Prod([1, 1, 1], 3) == 6",
+        "assert sum_Of_Subarray_Prod([2, 0, 3], 3) == 5"
+      ]
+    },
+    "mbpp/full/train/740": {
+      "decision": "include",
+      "reason": "Map each adjacent key/value pair exactly once, retaining arbitrary hashable keys and compound values.",
+      "domain": "Even-length tuples alternating hashable keys and values",
+      "audit_tests": [
+        "assert tuple_to_dict((1, 'x', 2, 'y')) == {1: 'x', 2: 'y'}",
+        "assert tuple_to_dict((None, 0)) == {None: 0}",
+        "assert tuple_to_dict(((1, 2), 'a', (3, 4), 'b')) == {(1, 2): 'a', (3, 4): 'b'}"
+      ]
+    },
+    "mbpp/full/train/742": {
+      "decision": "include",
+      "reason": "A regular tetrahedron has total area sqrt(3)*side squared; independent numerical values exercise three new side lengths.",
+      "domain": "Regular tetrahedra with finite nonnegative side length; total surface area",
+      "audit_tests": [
+        "assert abs(area_tetrahedron(4) - 27.712812921102035) < 1e-11",
+        "assert abs(area_tetrahedron(5) - 43.30127018922193) < 1e-11",
+        "assert abs(area_tetrahedron(1.5) - 3.8971143170299736) < 1e-12"
+      ]
+    },
+    "mbpp/full/train/747": {
+      "decision": "include",
+      "reason": "Independently evident LCS lengths cover disjoint alphabets, repeated-character counts, and a shared three-letter subsequence with intervening characters.",
+      "domain": "Three strings with exact length arguments; output is LCS length as established by the source checks",
+      "audit_tests": [
+        "assert lcs_of_three('xyz', 'abc', 'pqr', 3, 3, 3) == 0",
+        "assert lcs_of_three('aaaa', 'aaa', 'aa', 4, 3, 2) == 2",
+        "assert lcs_of_three('axbxc', 'abc', 'aybzc', 5, 3, 5) == 3"
+      ]
+    },
+    "mbpp/full/train/604": {
+      "decision": "include",
+      "reason": "New token sequences verify reversal, repetition, punctuation retention, and normalized surrounding whitespace.",
+      "domain": "Strings interpreted as whitespace-delimited words; output uses one space",
+      "audit_tests": [
+        "assert reverse_words('a b c d') == 'd c b a'",
+        "assert reverse_words('a a b') == 'b a a'",
+        "assert reverse_words(' Hello, world! ') == 'world! Hello,'"
+      ]
+    },
+    "mbpp/full/train/611": {
+      "decision": "include",
+      "reason": "New columns have hand-enumerated maxima across first/final columns and all-negative values.",
+      "domain": "Nonempty tuple lists with a valid common zero-based column index and comparable numeric entries",
+      "audit_tests": [
+        "assert max_of_nth([(9, 1), (2, 8)], 0) == 9",
+        "assert max_of_nth([(0, -4), (2, -2)], 1) == -2",
+        "assert max_of_nth([(1, 2, 3), (4, 5, -1)], 2) == 3"
+      ]
+    },
+    "mbpp/full/train/613": {
+      "decision": "include",
+      "reason": "Preserve record order and independently determine each maximum for repeated, singleton, and mixed-sign values.",
+      "domain": "Lists of key/nonempty-comparable-value-sequence records",
+      "audit_tests": [
+        "assert maximum_value([('x', [7, 7, 2])]) == [('x', 7)]",
+        "assert maximum_value([('z', [-9]), ('w', [3, -2, 8])]) == [('z', -9), ('w', 8)]",
+        "assert maximum_value([('first', [0, 1]), ('last', [-1, -2])]) == [('first', 1), ('last', -1)]"
+      ]
+    },
+    "mbpp/full/train/619": {
+      "decision": "include",
+      "reason": "New digit/non-digit partitions verify both stable orders and repeated zeros.",
+      "domain": "Strings; move digit characters to the end without changing either group's internal order",
+      "audit_tests": [
+        "assert move_num('9ab8') == 'ab98'",
+        "assert move_num('0a0b0') == 'ab000'",
+        "assert move_num('a12b34') == 'ab1234'"
+      ]
+    },
+    "mbpp/full/train/623": {
+      "decision": "include",
+      "reason": "Hand powers exercise exponent one, even fourth powers, and zero/one bases with a new exponent.",
+      "domain": "Numeric lists and nonnegative integer exponents",
+      "audit_tests": [
+        "assert nth_nums([-3, 2], 4) == [81, 16]",
+        "assert nth_nums([5, 0, -1], 1) == [5, 0, -1]",
+        "assert nth_nums([0, 1], 7) == [0, 1]"
+      ]
+    },
+    "mbpp/full/train/624": {
+      "decision": "include",
+      "reason": "Independent uppercase mappings preserve whitespace/nonletters and include a standard Unicode case expansion.",
+      "domain": "Python strings under str.upper Unicode case semantics",
+      "audit_tests": [
+        "assert is_upper('mIxEd') == 'MIXED'",
+        "assert is_upper('\\t ab \\n') == '\\t AB \\n'",
+        "assert is_upper('Straße') == 'STRASSE'"
+      ]
+    },
+    "mbpp/full/train/643": {
+      "decision": "include",
+      "reason": "Direct word-boundary examples put z in the interior, at the end, and at the start.",
+      "domain": "Strings; lowercase z must have regex word characters on both sides, as in the existing reviewed contract",
+      "audit_tests": [
+        "assert text_match_wordz_middle('azb') == 'Found a match!'",
+        "assert text_match_wordz_middle('az') == 'Not matched!'",
+        "assert text_match_wordz_middle('za') == 'Not matched!'"
+      ]
+    },
+    "mbpp/full/train/662": {
+      "decision": "include",
+      "reason": "Manually order each value list, retaining key associations and duplicate entries.",
+      "domain": "Dictionaries of sortable finite numeric lists",
+      "audit_tests": [
+        "assert sorted_dict({0: [3, 1, 1], 1: [0, -2]}) == {0: [1, 1, 3], 1: [-2, 0]}",
+        "assert sorted_dict({'a': [2, 1], 'b': [9, 7]}) == {'a': [1, 2], 'b': [7, 9]}",
+        "assert sorted_dict({'x': [-3, -1, -2]}) == {'x': [-3, -2, -1]}"
+      ]
+    },
+    "mbpp/full/train/674": {
+      "decision": "include",
+      "reason": "New word repetitions test first-seen ordering, case sensitivity, and whitespace normalization.",
+      "domain": "Case-sensitive whitespace-delimited words; retain the first occurrence",
+      "audit_tests": [
+        "assert remove_duplicate('x x y x z y') == 'x y z'",
+        "assert remove_duplicate(' red blue red green blue ') == 'red blue green'",
+        "assert remove_duplicate('One one One two') == 'One one two'"
+      ]
+    },
+    "mbpp/full/train/678": {
+      "decision": "include",
+      "reason": "Remove only literal spaces while retaining underscores, tabs, and newlines, adhering to the previously reviewed U+0020 domain.",
+      "domain": "Python strings; remove literal space U+0020, leaving other whitespace unchanged",
+      "audit_tests": [
+        "assert remove_spaces(' z ') == 'z'",
+        "assert remove_spaces('a_b c') == 'a_bc'",
+        "assert remove_spaces('a\\n b\\t c') == 'a\\nb\\tc'"
+      ]
+    },
+    "mbpp/full/train/679": {
+      "decision": "include",
+      "reason": "New dictionary insertion orders and valid negative indexing separate positional access from sorting or value lookup.",
+      "domain": "Insertion-ordered Python dictionaries and valid integer key-list indices",
+      "audit_tests": [
+        "assert access_key({9: 'x', 2: 'y', 7: 'z'}, 1) == 2",
+        "assert access_key({'a': 1, 'b': 2}, -2) == 'a'",
+        "assert access_key({None: 1, 'x': 2}, 0) is None"
+      ]
+    },
+    "mbpp/full/train/694": {
+      "decision": "include",
+      "reason": "Hand unions of value lists cover all duplicates, signed values, and an empty value list; outputs are sorted.",
+      "domain": "Dictionaries of finite lists of mutually comparable hashable numeric values",
+      "audit_tests": [
+        "assert extract_unique({'x': [5, 5], 'y': [5]}) == [5]",
+        "assert extract_unique({'a': [-5, 0], 'b': [0, 2]}) == [-5, 0, 2]",
+        "assert extract_unique({'a': [], 'b': [3, 1, 2]}) == [1, 2, 3]"
+      ]
+    },
+    "mbpp/full/train/696": {
+      "decision": "include",
+      "reason": "New corresponding inner-list concatenations include empty inner lists and repeated values, keeping the narrow equal-outer-length domain.",
+      "domain": "Two equally long finite lists of lists",
+      "audit_tests": [
+        "assert zip_list([[1]], [[2, 3]]) == [[1, 2, 3]]",
+        "assert zip_list([[], []], [[1], [2]]) == [[1], [2]]",
+        "assert zip_list([['x'], ['y']], [['y'], ['x']]) == [['x', 'y'], ['y', 'x']]"
+      ]
+    },
+    "mbpp/full/train/703": {
+      "decision": "include",
+      "reason": "Key membership must ignore the truthiness of stored values and distinguish values from keys.",
+      "domain": "Dictionaries and hashable query keys",
+      "audit_tests": [
+        "assert is_key_present({None: 0}, None) is True",
+        "assert is_key_present({'x': 'y'}, 'y') is False",
+        "assert is_key_present({'x': 0, 'y': False}, 'y') is True"
+      ]
+    },
+    "mbpp/full/train/708": {
+      "decision": "include",
+      "reason": "New word tokens and repetitions use precisely the pre-reviewed single-space-separated format without adding unsupported whitespace cases.",
+      "domain": "One or more words separated by exactly one literal space, without leading/trailing spaces",
+      "audit_tests": [
+        "assert Convert('red blue red') == ['red', 'blue', 'red']",
+        "assert Convert('0 1') == ['0', '1']",
+        "assert Convert('Only') == ['Only']"
+      ]
+    },
+    "mbpp/full/train/712": {
+      "decision": "include",
+      "reason": "New comparable inner lists test duplicate elimination and lexicographic sorted output, including empty inner lists.",
+      "domain": "Lists of mutually sortable comparable lists; output sorted as established by label checks",
+      "audit_tests": [
+        "assert remove_duplicate([[1, 2], [1, 2], [1], [1, 2, 0]]) == [[1], [1, 2], [1, 2, 0]]",
+        "assert remove_duplicate([[], [], [0], [0]]) == [[], [0]]",
+        "assert remove_duplicate([['b'], ['a'], ['b']]) == [['a'], ['b']]"
+      ]
+    },
+    "mbpp/full/train/713": {
+      "decision": "include",
+      "reason": "New Boolean tuple lengths and false positions stay within the narrow reviewed Boolean-only validity contract.",
+      "domain": "Tuples of Boolean values; every entry must be True",
+      "audit_tests": [
+        "assert check_valid((True,)) is True",
+        "assert check_valid((True, False)) is False",
+        "assert check_valid((False, False, False)) is False"
+      ]
+    },
+    "mbpp/full/train/719": {
+      "decision": "include",
+      "reason": "Substring matching is case-sensitive and allows zero b characters after a, as already anchored by the source ac case.",
+      "domain": "Strings with the literal lowercase-a, zero-or-more-lowercase-b substring pattern",
+      "audit_tests": [
+        "assert text_match('bbbabb') == 'Found a match!'",
+        "assert text_match('AAA') == 'Not matched!'",
+        "assert text_match('caZ') == 'Found a match!'"
+      ]
+    },
+    "mbpp/full/train/720": {
+      "decision": "include",
+      "reason": "Append the whole dictionary as one final tuple item while preserving arbitrary prefix entries.",
+      "domain": "Tuples and dictionaries",
+      "audit_tests": [
+        "assert add_dict_to_tuple((0, False), {'k': [1]}) == (0, False, {'k': [1]})",
+        "assert add_dict_to_tuple((), {'a': 1}) == ({'a': 1},)",
+        "assert add_dict_to_tuple(('x',), {}) == ('x', {})"
+      ]
+    },
+    "mbpp/full/train/737": {
+      "decision": "include",
+      "reason": "Independent initial-letter cases test uppercase vowel, nonvowel, and allowed trailing punctuation without imposing whole-string matching.",
+      "domain": "Strings; starts with one ASCII vowel a/e/i/o/u in either case",
+      "audit_tests": [
+        "assert check_str('A') == 'Valid'",
+        "assert check_str('sky') == 'Invalid'",
+        "assert check_str('echo!') == 'Valid'"
+      ]
+    },
+    "mbpp/full/train/744": {
+      "decision": "include",
+      "reason": "None identity must differ from false-like containers and the literal string None.",
+      "domain": "Tuples of arbitrary values; inspect immediate tuple entries for the None singleton",
+      "audit_tests": [
+        "assert check_none((False, None)) is True",
+        "assert check_none(('None', 0)) is False",
+        "assert check_none(((), {}, [])) is False"
+      ]
+    }
+  },
+  "task_counts": {
+    "include": 81
+  },
+  "audit_assertions": 243,
+  "static_validation": {
+    "all81_tasks_covered_in_source_order": true,
+    "all_assertions_parse_as_one_assert": true,
+    "no_AST_duplicate_of_any_existing_reviewed_check": true,
+    "no_duplicate_within_each_audit_suite": true,
+    "reference_code_executed_on_host": false,
+    "candidate_outputs_read": false,
+    "reference_Docker_validation": "pending_parent_validation",
+    "mathematical_sequence_and_power_totals_crosschecked_without_reference_execution": true
+  },
+  "reused_pilot_audit_task_ids": [
+    "mbpp/full/train/602",
+    "mbpp/full/train/608",
+    "mbpp/full/train/610",
+    "mbpp/full/train/616",
+    "mbpp/full/train/625",
+    "mbpp/full/train/626",
+    "mbpp/full/train/627",
+    "mbpp/full/train/629",
+    "mbpp/full/train/630",
+    "mbpp/full/train/663",
+    "mbpp/full/train/681",
+    "mbpp/full/train/717"
+  ],
+  "reused_pilot_audit_count": 36,
+  "pilot_config_sha256": "1e35c4fab345935a8d589befb9cdf21b5611dfbf957c8cb7df07099110675ad8",
+  "source_record_hashes": {
+    "mbpp/full/train/602": "da99ce1c7e293ec99062af8fe62d0752fab4cdebe9a1eb8cc8f977c9d69297c7",
+    "mbpp/full/train/608": "23af6c9e6a995a25f187db01ee4a20e91755485f3261d56a96db272264a188a9",
+    "mbpp/full/train/610": "e8abcd59d92faf90caf8e50ce268bb0269f1959c126e3dc4f9d758ae1a7f694c",
+    "mbpp/full/train/615": "51e63781dfb3f671a24ae10f8e120cdc9d7217cfd26f4cfc47929063a68cd064",
+    "mbpp/full/train/616": "96d9712275306123c464cd329e8891aae6233af02e81b1258bb67670572f966c",
+    "mbpp/full/train/625": "d6ce173e21c94b1ba974a983c6fd4e843a30d785fed6daa5ff604565c6f68775",
+    "mbpp/full/train/626": "077ddd5d41fad5e78c294881ba748616fe3b63b5db7db70068dda4c4aee4cbac",
+    "mbpp/full/train/627": "8aa45c380b038a64a65cf5e51ddae92851279c40d9aafe61401c01c31e3fe053",
+    "mbpp/full/train/629": "6695588dd87fb3fb320d1f20bae9b70d85e5b5560f6c42cdf5cd7ef99c6a5f89",
+    "mbpp/full/train/630": "e12107b12d60c2be2bc542833c4ed401172ca309598e1272a6570083126359e2",
+    "mbpp/full/train/632": "a31834112598fcb51b2a9ec5ab876eaba1dec2c503613fe440b4f41a943780cb",
+    "mbpp/full/train/633": "1bea1d5337844b519fd1028a9fa5caf3b6d91a78f030a73a52b47121ebf7b4c0",
+    "mbpp/full/train/634": "febd98bcef22eb618fb300d23fa4b8cc2e7cb8e4a8f82583ec3dc9fea3ed5e80",
+    "mbpp/full/train/636": "996945314c216e0ad1ceeac558f1ed1b81c3df89f60caff254ac4bda9befc093",
+    "mbpp/full/train/637": "2d9d3d946e2b796f522ee97f6e737c103da55ba2ed3d4d0bdf7a541baab3cc2d",
+    "mbpp/full/train/641": "359adbe825793f933829da4dc0d0e6c16adf1dba1bdeecad5e7a2d834c15c01e",
+    "mbpp/full/train/654": "99c616e8979ec7473b867e21ff28d51c1e453645e9052700003172a1a1109207",
+    "mbpp/full/train/655": "5f7aeebc8cb6f4240c531a06fb72d1d1fd0e0825fb9f45a89c0ddbaec20b5b02",
+    "mbpp/full/train/656": "aa1691ef4033eca109ab09e7b8c747bb44b86da698c6f18b2059bc15ce75411d",
+    "mbpp/full/train/659": "59dbe8b64727b8cc92f019a6a58ab3b338f22589722be988ab4f2315be3af2e7",
+    "mbpp/full/train/663": "b38eaa9fbac89cb29a4da8398eefea7cef238754ff79500c1c3edb8a35da36f5",
+    "mbpp/full/train/664": "11c6cf5e61b065c5ad215584bd2f8a91293848eb7458e73ff9f84f2a4279a724",
+    "mbpp/full/train/681": "574d98ac7ff0fe31d77c9256b338be7d75af2154ebaf69e49b0d74e8523e4583",
+    "mbpp/full/train/685": "5c205a8d414f6dea88368d3809d862028f08664dc83b67b2dfccef7918129ac3",
+    "mbpp/full/train/686": "829a0d2c19259df3ce172bf52e5efbfb6916d10062233b7dbaf28aa7a25500e3",
+    "mbpp/full/train/687": "9b219d164936d85677a3e325fe5356454d05360f306a941c1197a731829719e9",
+    "mbpp/full/train/695": "0047d9854d3e739511148054a7518bd3fd1c2800864cec57705de6176663b64f",
+    "mbpp/full/train/697": "e53c641af5098cd588d0e18ed29ea1df2a6aa3bb6130e24faa43e60e53ebe6ff",
+    "mbpp/full/train/700": "2b93f45cbc90dd6c533a78cd0fdd46dcf7fb5e882f52b1658b9298e93af3ad80",
+    "mbpp/full/train/701": "f7a738e1206d6f134813c95f36a027c94e2d59afc8b15a02e14d5acd8317976f",
+    "mbpp/full/train/709": "751b733cedd6d81e8446dfa141ce4a3392697184c7245d5cb44d0ff487535900",
+    "mbpp/full/train/716": "6c40cee684b0a90b28a6bd0f4e456415ccad73d957620df543a1128f1ec0dc29",
+    "mbpp/full/train/717": "90efe717b7769c03b81e5b58c466204fde9d2bacce9623014892690b27ddecd7",
+    "mbpp/full/train/718": "b75b5df2d19d0cb2e52fb84db37496e64327b08108bfbab0afda9ddc7e8e2668",
+    "mbpp/full/train/739": "27a2fd0eb9da254b2d5c8a1eab03646e4f5cff968ba446e31173260062ec660e",
+    "mbpp/full/train/765": "a42ce0cf4f0af3fcae66a0192d66c583bc07c3b09d879798a0e184d8bad46252",
+    "mbpp/full/train/731": "aa6f1481a8bf419ee0bbdfbd58bff063e331ea6285db9e971aab380e34d9f806",
+    "mbpp/full/train/853": "f9e822fa13a1db535e847cfcb1e46130eb57b682bcf8f1c4211dc04d0ac25fba",
+    "mbpp/full/train/766": "a1ab0e87820a7c110a474a955a9a5d2538d15dc018668aa24e232787613ee16e",
+    "mbpp/full/train/883": "e994cbd64b0d54d8b1d5c3f44260cc4e769def986273645f55675993ad927410",
+    "mbpp/full/train/811": "c3fcc0a3c58a5f774c439ee77b2896448218133e0881f74076386adf38c6c2a7",
+    "mbpp/full/train/903": "11a5e850e4767559e074790da1b97f39ce1087065188f16fa51f09937723d8f7",
+    "mbpp/full/train/754": "9a50f48bed1324081291e2eda3fb77ff6cea7585231661274cc506d1a8b69e05",
+    "mbpp/full/train/783": "061cda2f4bef1c70868d6bd4d24139182916605ce7a7fa7f05e3130f12f4772a",
+    "mbpp/full/train/768": "7ed032556b3e9fc05f1d24e11d52c1918e86b45fa470f5fa4e818cf87813142f",
+    "mbpp/full/train/962": "3b136bb98b4ce5c7bf201a7633067bb24d9b621bb7a94226863bb3ee433010b3",
+    "mbpp/full/train/745": "4db988206b6ae79fdb89850e5fd25a56a03ddd9368b4963615daa00c9fcd0aa0",
+    "mbpp/full/train/885": "e3a946fda051c8d0c23405b31ce15effc8be714af6656b5acfef50cbafa5b35f",
+    "mbpp/full/train/796": "1f7e6b43e8711a84fa09469e5c047f02cbc3746d2727a3da62df1d285bcd62c1",
+    "mbpp/full/train/622": "6cb346b57e0e4ef7cec415aa32e846951c5daf871c59b138f32602823387d28b",
+    "mbpp/full/train/671": "ef6fe3f473b6d57c9e88c1a2e7cf5c75c5c6b7a4c681fd7995e81c3d72d9838e",
+    "mbpp/full/train/698": "e1ec151286dacd30a94ba3a67cf2f7f76634c4a0d5d41203c00f3b9e2412abea",
+    "mbpp/full/train/721": "56bfa773fd213da2c8a4128b92e6baf925888b22ec2168ea772bfcb78839ef42",
+    "mbpp/full/train/722": "d48f6c489045183e7286082d619af12bd39a50d1e291eefa7ec819eb68cbafc4",
+    "mbpp/full/train/726": "5cb1c6db1e73e291674a29b2c778a3701abe05ea07ee737b951a6922513d1894",
+    "mbpp/full/train/728": "c812a589226a563a979f7ddece3b67089839e17e8f3af7fc1480348a0c9aa588",
+    "mbpp/full/train/734": "1132e7cb4b502a2a45cdd4955817e7a140a2dd695b6a5003ed1ac14ae6d23913",
+    "mbpp/full/train/740": "22199a6bcfb2e4103265f2df4eb2e7ad1f442797e9ad2ce3dc70cd8029713ab2",
+    "mbpp/full/train/742": "9e2569c0b90f7698d8d6ad1889cebc12213f11d3d6ebcec05032de49679fcd7c",
+    "mbpp/full/train/747": "b653f9f3820a16aef93b890242f07a7a44439d95c4ccbb335427a2bdc63032b7",
+    "mbpp/full/train/604": "5fe759bd237edee78c0aae690bf680709540918cc668e500c68e6e41fa6f9771",
+    "mbpp/full/train/611": "0b23f1c20bec751158cb41396f27b9ac0df5923b8980fb94adacc17fbe6f7883",
+    "mbpp/full/train/613": "21a204e6ac6d0357a1c2a64837cd204a713d5f277cc0d24219389783ab6bf5c3",
+    "mbpp/full/train/619": "b6acb53b595a109522c82a62e653af2837506c4982d4299e99eef8080e278e0d",
+    "mbpp/full/train/623": "54487a47f9ae1611102c5cc56321cc1465a70a0c801377250cdafe9e439d39fc",
+    "mbpp/full/train/624": "2238f204468b6f6db29d9b01f73f9e3ae44a042f299374cc0836a975ca74e246",
+    "mbpp/full/train/643": "f864aa5231b5ea032e4609d86d8d8ab2b6d7c951ea5f6fc454e895cb60802b54",
+    "mbpp/full/train/662": "309e7af7e834aa0046687ab5cc1a7802b386a2d2828668a2d0be3db124d8c1c1",
+    "mbpp/full/train/674": "c2a0048a6f2c32ce75cd1e22a196281e12d14f76534b2a7c4abc8b08bbef4906",
+    "mbpp/full/train/678": "55eb2bc96db0d3d2dc458047a74112ff5d285fb5ac3e64d575350c25a42226e1",
+    "mbpp/full/train/679": "c92f3484bef7e8615a5deededc9ec5de63cb0d4a9fdbcd3047ee3afe9203d834",
+    "mbpp/full/train/694": "9170358478aaa0361bcc3c1bc31ff60c4037c77208700d426dea70fc5124c9c2",
+    "mbpp/full/train/696": "98a8f07a043211c3f63dfc785b9b137095e599075e917e03f63937470840b758",
+    "mbpp/full/train/703": "ddc811a13a70ce0181dab319c628eb0ce3bfd4ba81fb2136fe83481422b2bdd9",
+    "mbpp/full/train/708": "73022370bdcbe228f3f48144d101dc96fa6c5c3fa9989b175ffa78422ab27207",
+    "mbpp/full/train/712": "c8248bd59af97d5ea75aaae3945638c85f703bfd1d1b971dbbabaff2d68a4048",
+    "mbpp/full/train/713": "f1884e9609f2a806517cd8c07c99d8f37bacbfd5b28030f3849c779fdc3006e4",
+    "mbpp/full/train/719": "7f1dad35c42bb3f53f1902f9428ef367add8833031fe390de6ffda9a29320462",
+    "mbpp/full/train/720": "69a77eb2c08fd0592ce7d3a67edfd5a83fb43e4d0916f8721a36deace9498568",
+    "mbpp/full/train/737": "bfcfd0a67923462a2732f32b40e741704826a9eb3eaa1e0874cd2775c2df0b2f",
+    "mbpp/full/train/744": "6fc94d0011d42f025dd59eb0ba27add82e37bae6eef2bb8ba7d3ebf6a1a83468"
+  }
+}

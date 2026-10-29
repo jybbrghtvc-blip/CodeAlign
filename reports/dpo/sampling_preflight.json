@@ -1,0 +1,8 @@
+{
+  "first_candidates": 8,
+  "source_adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+  "generation_journal_sha256_before_resume": "68ec2d419bf8d9112d3d5ab8fd27cd3a616d66f3843b527b0e08e189c5d70f89",
+  "changed_temperature_refused": true,
+  "refusal_did_not_change_candidates": true,
+  "blind_audit_ledger_sha256": "e771ab36c7ccd6459f35186cb493cb3e7a77d0e299fcbe14ea8647e993253fd4"
+}

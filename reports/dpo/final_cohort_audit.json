@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "status": "final_cohort_pass",
+  "auditor": "independent final-cohort preparation agent; read-only replay in separate worktree",
+  "scope": "Frozen source review, artifact hashes, static AST-only mutant regeneration and saved execution evidence; no dataset/model program execution and no final model evaluation.",
+  "dataset_sha256": "b8ece3af452143ffcfc21b4fa1199a65fac1fd9f8f05d1f0b700a722ff80785d",
+  "protocol_sha256": "368bed11ba2d0132d876402b9b70b3ee2dd0e7ed46892e4d3c4bc8b08c9862cb",
+  "checks": [
+    {
+      "check": "ID-only selection and source normalization",
+      "status": "pass",
+      "details": {
+        "population": 500,
+        "selected": 150,
+        "fixed_prefix": "CodeAlign-DPO-final-20261028:",
+        "selection_sha256": "f7d90358773507980ea5efb5ad64bfebd739455a8d85ea074fbab7b5fc4dbf15",
+        "ID_before_content_order_in_preparation_code": true,
+        "all_selected_records_match_pinned_raw": true
+      }
+    },
+    {
+      "check": "Frozen review and source hashes",
+      "status": "pass",
+      "details": {
+        "reviewed": 150,
+        "accepted": 97,
+        "excluded": 53,
+        "independent_assertions": 337,
+        "source_record_hashes_recomputed": 150
+      }
+    },
+    {
+      "check": "All464 prior sources near-clone exclusion",
+      "status": "pass",
+      "details": {
+        "prior_source_counts": {
+          "source_train300": 300,
+          "source_dev74": 74,
+          "validation90": 90
+        },
+        "static_flags_recomputed": 150,
+        "flagged": 12,
+        "flagged_final": 0,
+        "threshold": 0.85
+      }
+    },
+    {
+      "check": "Deterministic first-qualified mutant and Docker-cache replay",
+      "status": "pass",
+      "details": {
+        "references_passing_all_source_and_extra_checks": 85,
+        "eligible": 79,
+        "family_counts": {
+          "legacy": 42,
+          "diverse": 37
+        },
+        "priority_counts": {
+          "legacy": 39,
+          "diverse": 46
+        },
+        "fallback_tasks": [
+          "mbpp/full/test/82",
+          "mbpp/full/test/106",
+          "mbpp/full/test/142",
+          "mbpp/full/test/148",
+          "mbpp/full/test/153",
+          "mbpp/full/test/205",
+          "mbpp/full/test/224",
+          "mbpp/full/test/242",
+          "mbpp/full/test/293",
+          "mbpp/full/test/297",
+          "mbpp/full/test/326",
+          "mbpp/full/test/332",
+          "mbpp/full/test/370",
+          "mbpp/full/test/379",
+          "mbpp/full/test/394",
+          "mbpp/full/test/488"
+        ],
+        "no_qualifying_mutant_tasks": [
+          "mbpp/full/test/174",
+          "mbpp/full/test/215",
+          "mbpp/full/test/241",
+          "mbpp/full/test/251",
+          "mbpp/full/test/252",
+          "mbpp/full/test/319"
+        ],
+        "events_recomputed": 114,
+        "execution_requests_reconstructed": 281,
+        "unique_cache_requests_used": 281,
+        "cache_files_hashed": 281,
+        "unreferenced_cache_files": 0,
+        "all_eligible_first_source_failure_public": true,
+        "all_eligible_mutants_assertion_failure_without_runtime_errors": true,
+        "reexecution_performed": false
+      }
+    },
+    {
+      "check": "All eligible79 retained and manifests match",
+      "status": "pass",
+      "details": {
+        "valid_sha256": "b8ece3af452143ffcfc21b4fa1199a65fac1fd9f8f05d1f0b700a722ff80785d",
+        "audit_sha256": "abcfc5dfb5ff49122b3068e246cbc6539ad3e4ac66e403b0c92ad10bbe962b44",
+        "all_150_dispositions_retained": true,
+        "no_score_or_model_output_inputs_in_builder": true
+      }
+    },
+    {
+      "check": "Source-training partitions and final disjointness",
+      "status": "pass",
+      "details": {
+        "preference_source": {
+          "repairs": 184,
+          "problems": 81,
+          "all_within_original_train300": true
+        },
+        "overlaps": {
+          "source_train300": {
+            "task_id": 0,
+            "group_id": 0
+          },
+          "source_dev74": {
+            "task_id": 0,
+            "group_id": 0
+          },
+          "validation90": {
+            "task_id": 0,
+            "group_id": 0
+          },
+          "D81_184": {
+            "task_id": 0,
+            "group_id": 0
+          },
+          "C_retained_training": {
+            "task_id": 0,
+            "group_id": 0
+          }
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "sampling-v1-training-gate",
+      "severity": "pool1_not_qualified",
+      "file": "reports/dpo/preferences_v1.json",
+      "evidence": {
+        "matched_pairs": 14,
+        "matched_tasks": 13,
+        "required_matched_pairs": 20,
+        "required_matched_tasks": 15,
+        "engineering_training_gate_met": false
+      },
+      "action": "Retain pool1 as an unqualified snapshot. A separately frozen additional training-only collection and union audit may establish qualification; do not silently lower the existing gate."
+    },
+    {
+      "id": "no-weak-enhanced-pair-contrast",
+      "severity": "limits_ablation_claim",
+      "file": "reports/dpo/preferences_v1.json",
+      "evidence": {
+        "matched_pair_content_differences": 0,
+        "matched_pairs": 14
+      },
+      "action": "Identical chosen/rejected contents make these arms the same preference treatment; metadata or pair hashes do not create a substantive label-quality comparison."
+    }
+  ],
+  "sampler_review": {
+    "status": "no_blocking_logic_defect_found",
+    "files": {
+      "scripts/sample_sft_preferences.py": "27d1657c4013de106b882cb1efe0b38a2f02e96a4008d4e6f73fa0f8fbfe2197",
+      "codealign/preferences.py": "8b80e526a3a41458be70e9f262fff24137b63d71cfc6d768bba1b6fb75365d39",
+      "codealign/exact_edit.py": "7f2bdab5a2f2323369b3025d4e9b16629efbf05a17d9f0cde7d8ce3faf9796f9",
+      "codealign/training_data.py": "f1631e042580d8e6cb42f9d0068ca6336d471e72ec9402e653006f988c7a7aad"
+    },
+    "reviewed_properties": [
+      "Retained C42 adapter hash required; all D81/184 within original train300; dev74/validation90 task and group disjointness asserted.",
+      "Exactly one greedy plus seven sampled candidates; fixed seeds/sample order, completed stop only, AST uniqueness per input.",
+      "Whole-response parse, unchanged interfaces, AST-preserving canonicalization, identical canonical text for grading and training, no truncation.",
+      "Weak runs only public assertion; enhanced runs full reviewed suite; no missing/runtime/incomplete generation can form rejected or chosen labels.",
+      "First unique pass and first unique assertion-failing candidate per grader; matched arms share input intersection.",
+      "Independent audit suite evaluated on selected answers only after pair files freeze; no audit-based deletion/relabel/replacement."
+    ],
+    "sampling_summary_without_raw_responses": {
+      "protocol_sha256": "7572a112b1ed88a61dc0bc272ab55cbd9680a6ab22e8be61022f5593bc6db032",
+      "complete": true,
+      "planned_candidates": 1472,
+      "completed_candidates": 1472,
+      "problems": 81,
+      "repair_inputs": 184,
+      "source_adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+      "generations_sha256": "2120a4d5734cdeaefb237715f869451de5d209a0a14e24251f6ba47bd806f70e"
+    },
+    "notes": [
+      "Different graders may choose different candidate pairs on matched prompts by design.",
+      "Reference preflight and independent-audit reference preflight can stop the run; independent audit should remain authored blind, whose chronological blindness is workflow provenance rather than something content hashes can prove.",
+      "Interface guard protects names and argument kinds; defaults, annotations, decorators and bases are outside that guard, as documented."
+    ],
+    "observed_completed_summary": {
+      "complete": true,
+      "candidate_slots": 1472,
+      "source_problems": 81,
+      "repair_inputs": 184,
+      "unique_asts_per_prompt_total": 211,
+      "unique_label_execution_requests": 279,
+      "matched_pair_content_differences": 0,
+      "matched_pair_tasks": 13,
+      "engineering_training_gate_met": false,
+      "audit_summary": {
+        "weak_all": {
+          "chosen_audited_pass": 14,
+          "rejected_audited_pass": 0,
+          "pairs": 14
+        },
+        "enhanced_all": {
+          "chosen_audited_pass": 14,
+          "rejected_audited_pass": 0,
+          "pairs": 14
+        },
+        "weak_matched": {
+          "chosen_audited_pass": 14,
+          "rejected_audited_pass": 0,
+          "pairs": 14
+        },
+        "enhanced_matched": {
+          "chosen_audited_pass": 14,
+          "rejected_audited_pass": 0,
+          "pairs": 14
+        }
+      }
+    },
+    "pair_counts": {
+      "weak_all": 14,
+      "enhanced_all": 14,
+      "weak_matched": 14,
+      "enhanced_matched": 14
+    },
+    "preflight_audit_ledger_hash_matches_current_and_pair_protocol": true,
+    "pair_manifest_hashes_match_frozen_files": true,
+    "finding": "Frozen sampling v1 is complete but does not satisfy the predeclared >=20 matched pairs and >=15 unique matched tasks gate; only14 pairs/13 tasks. The14 weak/enhanced matched pair contents are identical, so they provide no treatment contrast for a weak-versus-enhanced preference-label ablation.",
+    "decision": "pool1_not_qualified",
+    "snapshot": "Completed first T=0.8 pool only; a separately predeclared training-only T=1.0 collection is in progress according to parent workflow, outside this snapshot."
+  },
+  "limitations": [
+    "Hash consistency and runner-code inspection verify internal evidence; cached JSON is not an independently signed attestation that Docker actually ran. No Docker reexecution was performed.",
+    "Before-content ID selection is established by script order, deterministic replay and the previously frozen source artifacts; absolute chronology relative to unseen training/model runs relies on task workflow provenance.",
+    "Only the curated79 synthetic repair tasks are final experimental units; no official full500 MBPP or universal-correctness claim is supported.",
+    "Repeated seeds reuse79 task units and require paired task-level uncertainty; finite tests and static near-clone screening cannot prove correctness or absence of pretraining contamination."
+  ]
+}

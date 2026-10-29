@@ -1,0 +1,22 @@
+{
+  "repo_id": "google-research-datasets/mbpp",
+  "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+  "filename": "full/test-00000-of-00001.parquet",
+  "sha256": "566fd53060ffba5766dace1d1e2f4c38906781526de222b0dfbdbc325b696c77",
+  "byte_size": 115824,
+  "expected_rows": 500,
+  "selected_rows": 150,
+  "selection_prefix": "CodeAlign-DPO-final-20261028:",
+  "upstream_config": "full",
+  "upstream_split": "test",
+  "source_url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+  "license": "cc-by-4.0",
+  "attribution": "MBPP dataset, Google Research contributors",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "metadata_verified": {
+    "commit_hash": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "etag": "566fd53060ffba5766dace1d1e2f4c38906781526de222b0dfbdbc325b696c77",
+    "size": 115824,
+    "verification": "Public hf_hub_url/get_hf_file_metadata, token=False; SHA checked after download"
+  }
+}

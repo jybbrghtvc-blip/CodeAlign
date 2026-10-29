@@ -1,0 +1,15 @@
+{
+  "objective": "Test whether execution-derived DPO improves retained SFT and whether test strength changes preference quality and transfer",
+  "metric_direction": "max",
+  "dev_eval": "python scripts/evaluate_repairs.py with frozen internal40 development config",
+  "test_eval": "python scripts/evaluate_repairs.py with sealed MBPPtest150-derived final config",
+  "material": ".",
+  "branching": 3,
+  "max_depth": 2,
+  "budget_cycles": 4,
+  "cycles_used": 3,
+  "best_node": null,
+  "best_test_score": null,
+  "best_branch_ref": null,
+  "created_at": 1793191859
+}

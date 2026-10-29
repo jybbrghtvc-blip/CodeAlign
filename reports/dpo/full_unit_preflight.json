@@ -1,0 +1,8 @@
+{
+  "tests": 157,
+  "all_passed": true,
+  "container_tests_enabled": true,
+  "command": "CODEALIGN_RUN_CONTAINER_TESTS=1 .venv/bin/python -m unittest discover -s tests -q",
+  "log_sha256": "37799329d3f16d857b7a671450935b23e0372c64be498fdae3d4c0d5f45ebc38",
+  "new_pool_source_code_execution": "Docker only; host AST/tokenization only"
+}

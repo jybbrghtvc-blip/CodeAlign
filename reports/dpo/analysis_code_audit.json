@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "status": "partially_repaired; remaining_frozen_contract_checks_requested",
+  "scope": "Read-only pretraining review of analysis code and predeclared plan. No final model output, raw candidate response or actual final-run result was read. No final evaluation or GPU work was performed.",
+  "reviewed_files_sha256": {
+    "scripts/analyze_posttraining.py": "99a25ef58a66d700644d57d9bc7589a0fe1746c0cfbb99ecf4eb698b4eabf487",
+    "docs/experiments/dpo-analysis-plan.md": "1a774d74ca605b8fc8b8ad0d2d55faa79ad53d4f97f8515f2e8fb17ed9ebf5c3",
+    "scripts/audit_sft_improvement.py": "270a8514cf462975cac338887fad070b4d39d6cc33b26fc86414280a628199af",
+    "scripts/analyze_sft_improvement.py": "acd976fc4281ce2e25a481cd1c0abaff88a53c416c74b28db40139287ed667d6",
+    "codealign/sft_artifacts.py": "fd1a486cb52df3135af0297a1e820448b22cb1b2eb9418f5af4f1aa7456a1fb5"
+  },
+  "statistics_review": {
+    "status": "pass",
+    "unit": "79 original problems; first average three seed outcomes within each problem, then bootstrap paired task deltas",
+    "replications": 10000,
+    "seed": 20261028,
+    "not_237_independent_problems": true,
+    "promotion_logic_matches_plan_when_inputs_correctly_bound": true,
+    "fixed_representative_seed": 42,
+    "boundary_examples": {
+      "no_change_interval": [
+        0.0,
+        0.0
+      ],
+      "all_win_interval": [
+        100.0,
+        100.0
+      ],
+      "single_win_interval": [
+        0.0,
+        3.79746835443038
+      ],
+      "three_seed_means_units": 79,
+      "empty_missing_or_reordered_tasks_rejected": [
+        "empty",
+        "order",
+        "missing"
+      ],
+      "bootstrap_deterministic": true
+    },
+    "limitation": "This conditional task bootstrap does not estimate optimization-seed population uncertainty or residual task-family dependence; per-seed scores and sample standard deviation remain necessary."
+  },
+  "findings": [
+    {
+      "id": "A1-freeze-unbound",
+      "priority": 1,
+      "file": "/Users/jybbrightvc/workplace/intern/scripts/analyze_posttraining.py",
+      "title": "Frozen contract is verified only against its own hash and then discarded",
+      "suggestion": "Retain the frozen object and validate its schema and all referenced hashes: experiment protocol, exact run condition/seed/config inventory, final dataset+manifest, retained baseline, greedy decoding, analysis plan and implementations. Require all declared runs/splits from that frozen inventory before writing complete=true.",
+      "original_evidence": "wrapped(args.freeze) return value is unused. No frozen experiment/run inventory, final dataset hash, baseline decoding contract or analysis-plan digest is compared with current inputs. A self-consistent unrelated freeze is accepted. experiment_protocol.json and final_freeze.json do not yet exist in this pretraining snapshot.",
+      "original_line": 111,
+      "resolution_status": "partially_resolved",
+      "repair_recheck": "Freeze experiment fingerprint and each supplied inventory digest are now checked; wrong experiment, empty inventory and changed digest are rejected. Still accepts nonempty inventories containing only unrelated sentinel files; required-path coverage and analysis helper/plan coverage are not enforced. Consistent temperature0.8 evals still pass despite greedy plan."
+    },
+    {
+      "id": "A2-evaluation-weight-identity",
+      "priority": 1,
+      "file": "/Users/jybbrightvc/workplace/intern/scripts/analyze_posttraining.py",
+      "title": "Baseline and run evaluations are not bound to the model being reported",
+      "suggestion": "For every baseline split require the RETAINED adapter hash and expected C42 path. For every run split require its eval adapter hash/path to match that run training result/path. Bind expected greedy decode/seed/config from freeze. Select the recommendation from the validated strong_dpo seed42 run, and require it to equal any predeclared release path.",
+      "original_evidence": "Lines116-117 verify that C42 exists, but do not require baseline evals to use C42. audit_training verifies run.adapter_path, but eval.config.adapter_path/adapter weight hash is never compared with that run. Imported compare deliberately removes adapter_files_sha256 and adapter_path before matching; strict_evaluation validates whichever adapter its own eval protocol names. Consequently unrelated but valid eval artifacts can be reported as retained C42 or another run. Recommended adapter is separately hard-coded at line176.",
+      "original_line": 125,
+      "resolution_status": "identity_binding_resolved; recommendation_path_observation_open",
+      "repair_recheck": "Baseline path+weight must now be C42; every run eval path+weight binds that run training and config file. Wrong baseline/run weight/path stubs rejected. Recommendation remains a hard-coded strong_dpo42 path rather than derived from the validated run record; predeclared naming must be enforced or recommendation derived."
+    },
+    {
+      "id": "A3-treatment-control-contract",
+      "priority": 1,
+      "file": "/Users/jybbrightvc/workplace/intern/scripts/analyze_posttraining.py",
+      "title": "Condition names and the matched chosen-SFT control are not verified against training objectives/data",
+      "suggestion": "Validate an exact condition-to-objective/dataset/config mapping from the frozen experiment protocol. Require strong_dpo and chosen_sft to share the intended matched prompt identities and chosen completions, with all three seeds using each arm's frozen dataset. Permit weak_dpo only under the predeclared nonidentical-text rule; report every frozen condition.",
+      "original_evidence": "audit_training derives the expected step count solely from config.objective. It never checks strong_dpo/weak_dpo imply objective=dpo or chosen_sft implies objective=sft. Each dataset hash is checked locally, but no cross-arm equality of enhanced-DPO versus chosen-SFT prompt/chosen content is checked. The comparison helper only matches evaluation protocols.",
+      "original_line": 67,
+      "resolution_status": "partially_resolved",
+      "repair_recheck": "Unknown conditions and mismatched objective/arm basename are rejected. Cross-run/arm equality is still not checked: different directories can each supply an enhanced_matched.jsonl with different prompt/chosen content and separately valid hashes."
+    },
+    {
+      "id": "A4-finalization-chain-incomplete",
+      "priority": 2,
+      "file": "/Users/jybbrightvc/workplace/intern/scripts/analyze_posttraining.py",
+      "title": "Finalization audit does not bind the final checkpoint or bound the reload probe",
+      "suggestion": "Require exact receipt file inventory and identity, validate latest path confinement and metadata digest, require final checkpoint step/protocol/history to match the final fixed plan, verify all checkpoint files and root weight/config equality, and reject nonfinite or >1e-5 reload probe errors. Bind plan/LR/pair usage and report totals to the saved final checkpoint.",
+      "original_evidence": "Only receipt.protocol_sha256 and hashes for names supplied in receipt.files_sha256 are checked. An empty supplied file inventory passes this loop. latest.json, checkpoint metadata hash/path, checkpoint step, checkpoint file hashes, final export equality to final checkpoint, optimizer history identity and final_reload_probe_loss_error bounds are not checked here or by verify_adapter. Pure-CPU synthetic stubs confirmed audit_training accepts an empty receipt inventory, absent latest/checkpoints and reload probe12345.",
+      "original_line": 86,
+      "resolution_status": "resolved_in_current_source_and_CPU_stubs",
+      "repair_recheck": "Exact root inventory, final-step latest/checkpoint metadata chain, checkpoint file inventory+hashes, root weights equality, history/metrics/curve equality, published report presence and finite probe<=1e-5 are now checked. All eleven synthetic training negative cases reject."
+    },
+    {
+      "id": "A5-seed42-regression-completeness",
+      "priority": 2,
+      "file": "/Users/jybbrightvc/workplace/intern/scripts/analyze_posttraining.py",
+      "title": "A seed42 run can omit the predeclared regression evaluations and still be marked complete",
+      "suggestion": "Require exact expected split inventory per frozen condition/seed: pilot+confirmation+final for all, plus both regression splits for seed42. Fail before complete=true when any expected regression is absent; explicitly publish all seed42 regression outcomes.",
+      "original_evidence": "Run evals are iterated as supplied. Later code requires pilot, confirmation and final only. The plan promises mbpp_regression and quixbugs_regression for each representative seed42, but those keys are never required per run. Baseline regression keys are required only when rendering the final result.",
+      "original_line": 124,
+      "resolution_status": "resolved_in_current_source_and_CPU_stubs",
+      "repair_recheck": "Exact baseline5 splits, run seed42 five splits/other seeds three splits, declared condition list and exact42,7,2026 sequence are required. Missing regression/seed/condition negative cases reject."
+    },
+    {
+      "id": "A6-analysis-dependency-provenance",
+      "priority": 2,
+      "file": "/Users/jybbrightvc/workplace/intern/scripts/analyze_posttraining.py",
+      "title": "Published analysis hashes omit the imported audit/statistical helpers",
+      "suggestion": "Predeclare and verify all analysis dependency hashes in freeze, and publish their digests with the result. Include final dataset/manifest and finalization/checkpoint metadata references once the chain is validated.",
+      "original_evidence": "The report hashes its own script, plan and input report artifacts, but not scripts/audit_sft_improvement.py, scripts/analyze_sft_improvement.py or codealign/sft_artifacts.py, even though their current code determines validation and strict comparisons. Training/evaluation implementation digests do not necessarily bind these analysis helpers.",
+      "original_line": 167,
+      "resolution_status": "open_until_required_freeze_inventory_binds_dependencies",
+      "repair_recheck": "Direct result artifacts still omit imported Audit/compare/helper code digests; a verified complete frozen inventory containing the exact required code/plan paths would close this. Current generic inventories have no required membership check."
+    }
+  ],
+  "minor_reporting_suggestion": "The plan promises a score range; add an explicit [min,max] field alongside the already reported per-seed list, mean and sample standard deviation.",
+  "synthetic_probe_scope": "Only pure Python synthetic dictionaries/files and existing helper functions; no models, training or final evaluation outputs.",
+  "implementation_changes_made": false,
+  "next_result_audit": "Deferred until parent explicitly authorizes review of completed formal training/final outputs.",
+  "review_history": [
+    {
+      "stage": "initial_review",
+      "script_sha256": "87daa82dac8ad951775bc7a21989c56b443ab954e3e3b97b7a0e09d72d9b36a2",
+      "conclusion": "Six contract/provenance findings raised; statistics boundaries passed.",
+      "real_final_outputs_read": false
+    },
+    {
+      "stage": "first_repair_recheck",
+      "script_sha256": "99a25ef58a66d700644d57d9bc7589a0fe1746c0cfbb99ecf4eb698b4eabf487",
+      "conclusion": "22 negative CPU-stub cases rejected and complete synthetic training/main positive fixtures passed. Several broader frozen-contract requirements remain partial.",
+      "real_final_outputs_read": false
+    }
+  ],
+  "initial_reviewed_files_sha256": {
+    "scripts/analyze_posttraining.py": "87daa82dac8ad951775bc7a21989c56b443ab954e3e3b97b7a0e09d72d9b36a2",
+    "docs/experiments/dpo-analysis-plan.md": "1a774d74ca605b8fc8b8ad0d2d55faa79ad53d4f97f8515f2e8fb17ed9ebf5c3",
+    "scripts/audit_sft_improvement.py": "270a8514cf462975cac338887fad070b4d39d6cc33b26fc86414280a628199af",
+    "scripts/analyze_sft_improvement.py": "acd976fc4281ce2e25a481cd1c0abaff88a53c416c74b28db40139287ed667d6",
+    "codealign/sft_artifacts.py": "fd1a486cb52df3135af0297a1e820448b22cb1b2eb9418f5af4f1aa7456a1fb5"
+  },
+  "repair_CPU_probes": {
+    "training_positive": true,
+    "training_negative": {
+      "condition_objective": {
+        "rejected": true,
+        "message": "Condition name does not match its training objective"
+      },
+      "wrong_arm_basename": {
+        "rejected": true,
+        "message": "Condition uses the wrong preference arm"
+      },
+      "empty_receipt_inventory": {
+        "rejected": true,
+        "message": "Incomplete final export inventory"
+      },
+      "missing_latest": {
+        "rejected": true,
+        "message": "[Errno 2] No such file or directory: '/private/tmp/analysis-repair-probe-gvoto6zk/adapter/latest.json'"
+      },
+      "nonfinal_latest_step": {
+        "rejected": true,
+        "message": "Latest checkpoint is not the final fixed step"
+      },
+      "checkpoint_metadata_mismatch": {
+        "rejected": true,
+        "message": "Finalization/latest checkpoint chain differs"
+      },
+      "mutated_optimizer_state": {
+        "rejected": true,
+        "message": "Checkpoint artifact changed: training_state.npz"
+      },
+      "curve_disagreement": {
+        "rejected": true,
+        "message": "Optimizer journal differs from final checkpoint history"
+      },
+      "large_reload_probe": {
+        "rejected": true,
+        "message": "Final reload probe failed"
+      },
+      "nan_reload_probe": {
+        "rejected": true,
+        "message": "Final reload probe failed"
+      },
+      "missing_published_report": {
+        "rejected": true,
+        "message": "Published training report missing or differs from adapter report"
+      }
+    },
+    "main_positive": true,
+    "main_negative": {
+      "unbound_experiment": {
+        "rejected": true,
+        "message": "Final freeze binds another experiment"
+      },
+      "empty_freeze_training_inventory": {
+        "rejected": true,
+        "message": "Empty final freeze artifact inventory"
+      },
+      "changed_freeze_training_digest": {
+        "rejected": true,
+        "message": "Final freeze prerequisite changed: training-sentinel"
+      },
+      "changed_freeze_prerequisite_digest": {
+        "rejected": true,
+        "message": "Final freeze prerequisite changed: eval-sentinel"
+      },
+      "wrong_C42_baseline": {
+        "rejected": true,
+        "message": "Baseline evaluation did not use the retained C42 SFT"
+      },
+      "wrong_final_dataset": {
+        "rejected": true,
+        "message": "Baseline final cohort changed"
+      },
+      "wrong_run_evaluation_weight": {
+        "rejected": true,
+        "message": "Evaluation used another run or adapter"
+      },
+      "wrong_run_evaluation_path": {
+        "rejected": true,
+        "message": "Evaluation used another run or adapter"
+      },
+      "missing_seed42_regression": {
+        "rejected": true,
+        "message": "Missing or undeclared evaluation for this seed"
+      },
+      "missing_declared_seed": {
+        "rejected": true,
+        "message": "Missing/reordered optimization seeds"
+      },
+      "omitted_declared_condition": {
+        "rejected": true,
+        "message": "Declared condition omitted or reordered"
+      }
+    },
+    "remaining_contract_counterexamples": {
+      "nonempty_but_incomplete_two_freeze_inventories_still_accepted": true,
+      "all_matched_temperature_point8_still_accepted": true
+    }
+  },
+  "remaining_requested_checks": [
+    "Derive and require exact/minimum mandatory training and prerequisite-evaluation inventory paths from frozen run/config lists, including analysis plan and imported analysis dependency hashes.",
+    "Require declared single-attempt greedy decoding and fixed evaluation seed directly or through a required immutable config contract; matched arbitrary decoding is insufficient.",
+    "Require primary DPO and chosen-SFT to use identical enhanced matched prompt/chosen content and dataset hashes across all seeds; basename equality alone is insufficient.",
+    "Derive recommended seed42 adapter from the validated strong_dpo run, or validate its path equals the hard-coded release target."
+  ]
+}

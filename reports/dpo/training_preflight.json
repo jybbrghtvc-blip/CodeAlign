@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "scope": "SYNTHETIC IMPLEMENTATION VALIDATION ONLY",
+  "repair_quality_evaluated": false,
+  "preference_pool_modified": false,
+  "synthetic_pairs_eligible_for_real_preference_training": false,
+  "fixture_manifest": {
+    "schema_version": 1,
+    "dataset_role": "SYNTHETIC_IMPLEMENTATION_TEST_ONLY",
+    "test_only": true,
+    "preference_pool_eligible": false,
+    "quality_evaluation_eligible": false,
+    "pair_count": 2,
+    "unique_source_tasks": 1,
+    "source_data_sha256": "6ccda2e1b37dc53f98ace744d64c51edfc521e3d0af112bfeccabd16b5070eac",
+    "source_training_sha256": "e3e81c369e1eb9e292e71d81f302a20d1c2adb1046ba3c3144fd7425de796f50",
+    "file_sha256": {
+      "synthetic_test_only_pairs.jsonl": "493f7d8cfd133aba1709b2810b64b45f507b087f197708195b249bd08fe93214"
+    },
+    "pair_ids": [
+      "SYNTHETIC-TEST-ONLY/520bc2fd1644056dc145bfefaedfd60c1d54c0b12644de1b5de6fa030b02a505",
+      "SYNTHETIC-TEST-ONLY/e7d7bd02336d069e10d063f980692e376ecad8b364c21f23fe465595a1f68766"
+    ],
+    "purpose": "Trainer math/state/ref-cache implementation validation only; never merge with the candidate preference pool"
+  },
+  "source_sft_files_sha256": {
+    "adapters.safetensors": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+    "adapter_config.json": "9ead15558ec087cbd19d4b5f3115c12ab9429599e0009a4e488f59b35328bc62",
+    "protocol.json": "ef47785dba1500ec00ccc79ad64bce08506bb06c83e3cdf054dfcd092030a42b",
+    "report.json": "cc6d21a7d4ec6b9c6644ffca41d2b8ef6938f5fa630764946a07a121e8c94870"
+  },
+  "implementation_sha256": {
+    "scripts/validate_posttraining.py": "66350a5edce38cd0859704fceb69d2399253681ba132c07fbe78ec59cf354985",
+    "scripts/train_preferences.py": "04fa4994258d0f8e09de704efc3816f769581656e8686606d5db8366e73d3f20",
+    "codealign/posttraining.py": "f8aef9732b26364ff457b2f70d9f28b693f40d9ac229a9cd9b40478746c15921",
+    "codealign/objectives.py": "f83af2beb3ceed79d52c27553ff2ee617f5068a89838cd3603321583d95c8ef9",
+    "codealign/sft.py": "a79c04026828876f7c8a76f3c0b6602803da33f8d763af511e1f184099f5e25f"
+  },
+  "checks": {
+    "initial_retained_sft_exact_reference_delta_zero_log2": true,
+    "real_dpo_updates_changed_weights": true,
+    "resume_exact_adapter_and_loss_grad_lr_data_usage": true,
+    "chosen_sft_same_retained_initialization_and_reference": true,
+    "finalization_recovers_same_weights_zero_extra_updates": true,
+    "intact_resume_preserves_all_artifact_sha256": true,
+    "wrong_seed_refused_without_mutation": true,
+    "coherent_false_reference_refused_before_first_update": true,
+    "reference_cache_restored_byte_exactly": true,
+    "retained_source_files_unchanged": true
+  },
+  "events": [
+    {
+      "stage": "01-dpo-uninterrupted-4",
+      "returncode": 0,
+      "seconds": 11.649633,
+      "stdout_sha256": "909c3ed0de9eefea8f520ed116680739a82227b76e57cbad668c774d00384f98",
+      "stderr_sha256": "88f42bb579c3a9c6d82a03825953a7256cc748bbe7a902f241aacd55eff35988",
+      "expected_error": null
+    },
+    {
+      "stage": "02-dpo-first-2",
+      "returncode": 0,
+      "seconds": 4.821911,
+      "stdout_sha256": "2d4fb03e1b23dcc4403571e119b8abaf0752a25aaafcfcf4c90ef712d3ab6ab6",
+      "stderr_sha256": "88f42bb579c3a9c6d82a03825953a7256cc748bbe7a902f241aacd55eff35988",
+      "expected_error": null
+    },
+    {
+      "stage": "03-dpo-resume-next-2",
+      "returncode": 0,
+      "seconds": 5.303145,
+      "stdout_sha256": "df556c5c0fd8bb68a44346c87c2b79e23bbadc1f0d982a2dbbe79a344175cb8c",
+      "stderr_sha256": "88f42bb579c3a9c6d82a03825953a7256cc748bbe7a902f241aacd55eff35988",
+      "expected_error": null
+    },
+    {
+      "stage": "04-chosen-sft-4",
+      "returncode": 0,
+      "seconds": 5.900602,
+      "stdout_sha256": "98bc8cc99c9d62976281551b62017a745d03c43f0070734f3a50efe856a7548d",
+      "stderr_sha256": "88f42bb579c3a9c6d82a03825953a7256cc748bbe7a902f241aacd55eff35988",
+      "expected_error": null
+    },
+    {
+      "stage": "05-recover-final-exports-zero-updates",
+      "returncode": 0,
+      "seconds": 3.942804,
+      "stdout_sha256": "8423ca354157dacb2461bff382e4f63b92a22ba8dbce9c19dd0c3342d998da6d",
+      "stderr_sha256": "88f42bb579c3a9c6d82a03825953a7256cc748bbe7a902f241aacd55eff35988",
+      "expected_error": null
+    },
+    {
+      "stage": "06-intact-completed-noop",
+      "returncode": 0,
+      "seconds": 1.4369,
+      "stdout_sha256": "d015c0e5f26cc13ecb5c914bec9a96ba071b33064c9b10da8de5e616ba4fb9b7",
+      "stderr_sha256": "88f42bb579c3a9c6d82a03825953a7256cc748bbe7a902f241aacd55eff35988",
+      "expected_error": null
+    },
+    {
+      "stage": "07-wrong-seed-refusal",
+      "returncode": 1,
+      "seconds": 1.449175,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c3ceb2f71def65223acd35dab084020106978bf276e9401e266d6f5c854647f0",
+      "expected_error": "Resume refused: posttraining protocol changed"
+    },
+    {
+      "stage": "08-coherent-false-reference-refusal",
+      "returncode": 1,
+      "seconds": 2.050845,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "87f6e83a5b5c65b35c7601d5d2363108be333cc79569e095340a6a5a3e7946bd",
+      "expected_error": "Initial policy/reference mismatch"
+    }
+  ],
+  "removed_only_owned_root_exports": [
+    {
+      "path": "dpo_resumed/adapters.safetensors",
+      "sha256": "a2bbd2f9420ea8680f852176bdb2453620e15e55945f6ae812472447f63d8601"
+    },
+    {
+      "path": "dpo_resumed/adapter_config.json",
+      "sha256": "9ead15558ec087cbd19d4b5f3115c12ab9429599e0009a4e488f59b35328bc62"
+    },
+    {
+      "path": "dpo_resumed/report.json",
+      "sha256": "afff6afac4657dbd30f86d3690a13ed3547d5f4310f664f38bb0a9868d948e2e"
+    }
+  ],
+  "negative_coherent_false_reference_sha256": "f90da84186c85c5c831e9b2b4186fa8b37a0eb745eda87913c72adfa047b126b",
+  "optimizer_steps_per_positive_run": 4,
+  "dpo_adapter_sha256": "a2bbd2f9420ea8680f852176bdb2453620e15e55945f6ae812472447f63d8601",
+  "resumed_dpo_adapter_sha256": "a2bbd2f9420ea8680f852176bdb2453620e15e55945f6ae812472447f63d8601",
+  "recovered_dpo_adapter_sha256": "a2bbd2f9420ea8680f852176bdb2453620e15e55945f6ae812472447f63d8601",
+  "chosen_sft_adapter_sha256": "3b2da39f2b967c168630f6515dac660341531e38cc4894644ced472862ac06f8",
+  "dpo_training_response_forwards": 16,
+  "chosen_sft_training_response_forwards": 8,
+  "dpo_comparable_curve": [
+    {
+      "step": 1,
+      "epoch": 1,
+      "example_epochs": [
+        1,
+        1
+      ],
+      "pair_ids": [
+        "SYNTHETIC-TEST-ONLY/e7d7bd02336d069e10d063f980692e376ecad8b364c21f23fe465595a1f68766",
+        "SYNTHETIC-TEST-ONLY/520bc2fd1644056dc145bfefaedfd60c1d54c0b12644de1b5de6fa030b02a505"
+      ],
+      "example_ids": [
+        "implementation-preflight/e7d7bd02336d069e10d063f980692e376ecad8b364c21f23fe465595a1f68766",
+        "implementation-preflight/520bc2fd1644056dc145bfefaedfd60c1d54c0b12644de1b5de6fa030b02a505"
+      ],
+      "train_loss": 0.6931471824645996,
+      "learning_rate": 1e-06,
+      "gradient_l2_norm_before_clip": 7.048159599304199,
+      "normalization_denominator": 2,
+      "pairs": 2,
+      "response_forwards": 4,
+      "completion_tokens": 200,
+      "input_tokens": 694
+    },
+    {
+      "step": 2,
+      "epoch": 2,
+      "example_epochs": [
+        2,
+        2
+      ],
+      "pair_ids": [
+        "SYNTHETIC-TEST-ONLY/e7d7bd02336d069e10d063f980692e376ecad8b364c21f23fe465595a1f68766",
+        "SYNTHETIC-TEST-ONLY/520bc2fd1644056dc145bfefaedfd60c1d54c0b12644de1b5de6fa030b02a505"
+      ],
+      "example_ids": [
+        "implementation-preflight/e7d7bd02336d069e10d063f980692e376ecad8b364c21f23fe465595a1f68766",
+        "implementation-preflight/520bc2fd1644056dc145bfefaedfd60c1d54c0b12644de1b5de6fa030b02a505"
+      ],
+      "train_loss": 0.6842036247253418,
+      "learning_rate": 1e-06,
+      "gradient_l2_norm_before_clip": 7.043554782867432,
+      "normalization_denominator": 2,
+      "pairs": 2,
+      "response_forwards": 4,
+      "completion_tokens": 200,
+      "input_tokens": 694
+    },
+    {
+      "step": 3,
+      "epoch": 3,
+      "example_epochs": [
+        3,
+        3
+      ],
+      "pair_ids": [
+        "SYNTHETIC-TEST-ONLY/520bc2fd1644056dc145bfefaedfd60c1d54c0b12644de1b5de6fa030b02a505",
+        "SYNTHETIC-TEST-ONLY/e7d7bd02336d069e10d063f980692e376ecad8b364c21f23fe465595a1f68766"
+      ],
+      "example_ids": [
+        "implementation-preflight/520bc2fd1644056dc145bfefaedfd60c1d54c0b12644de1b5de6fa030b02a505",
+        "implementation-preflight/e7d7bd02336d069e10d063f980692e376ecad8b364c21f23fe465595a1f68766"
+      ],
+      "train_loss": 0.6726612448692322,
+      "learning_rate": 5.5e-07,
+      "gradient_l2_norm_before_clip": 7.033117294311523,
+      "normalization_denominator": 2,
+      "pairs": 2,
+      "response_forwards": 4,
+      "completion_tokens": 200,
+      "input_tokens": 694
+    },
+    {
+      "step": 4,
+      "epoch": 4,
+      "example_epochs": [
+        4,
+        4
+      ],
+      "pair_ids": [
+        "SYNTHETIC-TEST-ONLY/520bc2fd1644056dc145bfefaedfd60c1d54c0b12644de1b5de6fa030b02a505",
+        "SYNTHETIC-TEST-ONLY/e7d7bd02336d069e10d063f980692e376ecad8b364c21f23fe465595a1f68766"
+      ],
+      "example_ids": [
+        "implementation-preflight/520bc2fd1644056dc145bfefaedfd60c1d54c0b12644de1b5de6fa030b02a505",
+        "implementation-preflight/e7d7bd02336d069e10d063f980692e376ecad8b364c21f23fe465595a1f68766"
+      ],
+      "train_loss": 0.665805459022522,
+      "learning_rate": 1e-07,
+      "gradient_l2_norm_before_clip": 7.032736778259277,
+      "normalization_denominator": 2,
+      "pairs": 2,
+      "response_forwards": 4,
+      "completion_tokens": 200,
+      "input_tokens": 694
+    }
+  ],
+  "initial_metrics": {
+    "dpo": {
+      "loss": 0.6931471805599453,
+      "chosen_ce": 5.832672119140625e-05,
+      "dpo_loss": 0.6931471805599453,
+      "policy_reference_max_abs_delta": 0.0
+    },
+    "chosen_sft": {
+      "loss": 5.832672119140625e-05,
+      "chosen_ce": 5.832672119140625e-05,
+      "dpo_loss": 0.6931471805599453,
+      "policy_reference_max_abs_delta": 0.0
+    }
+  },
+  "reference_cache_files_sha256": {
+    "7a339b827f36e9d1b4a6bc1cae0d530ddf1ea0482d5f53830d8ecda1e153625a.json": "3108e136bf4c8b61b99c2ee55c4c5f8af5345fd1c4204b3bac6c5ae06c841ba0"
+  },
+  "resumed_artifact_files_sha256": {
+    "adapter_config.json": "9ead15558ec087cbd19d4b5f3115c12ab9429599e0009a4e488f59b35328bc62",
+    "adapters.safetensors": "a2bbd2f9420ea8680f852176bdb2453620e15e55945f6ae812472447f63d8601",
+    "checkpoints/step-00000/adapter_config.json": "9ead15558ec087cbd19d4b5f3115c12ab9429599e0009a4e488f59b35328bc62",
+    "checkpoints/step-00000/adapters.safetensors": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+    "checkpoints/step-00000/checkpoint.json": "6d1c4e285149c6ca2cfb935ab71f4b6a551eb5a0c012fab1d123f0af67f30119",
+    "checkpoints/step-00000/training_state.npz": "07f3a847c044dfdc74c69b98eae9e62785bb788c1a41ff008d58430d6a5f8d12",
+    "checkpoints/step-00002/adapter_config.json": "9ead15558ec087cbd19d4b5f3115c12ab9429599e0009a4e488f59b35328bc62",
+    "checkpoints/step-00002/adapters.safetensors": "384ae70010a553039f776624c05aedf7c3c97a3c98330a2256c2e97d95fca34e",
+    "checkpoints/step-00002/checkpoint.json": "f904aac97204cea972bcccc247d62341412880d8974607c56bfbbb28d3125e29",
+    "checkpoints/step-00002/training_state.npz": "f8705a6db9d3512ac412ecf58725455b123cfabca98fe4c9b05b891d47910671",
+    "checkpoints/step-00004/adapter_config.json": "9ead15558ec087cbd19d4b5f3115c12ab9429599e0009a4e488f59b35328bc62",
+    "checkpoints/step-00004/adapters.safetensors": "a2bbd2f9420ea8680f852176bdb2453620e15e55945f6ae812472447f63d8601",
+    "checkpoints/step-00004/checkpoint.json": "05b62651ffb83eaebd3cb6f0c9db906c06352a5561a50d5be5777ef032a65dd7",
+    "checkpoints/step-00004/training_state.npz": "e859918e1e3c6531a5fb1f2a1b1be78fbcb074ed059b981567962b79ddb14ab6",
+    "curve.jsonl": "27fd49f1775e2a2157ffe8a271a8f3c775d716371b43ed771d2748c5ec9e685d",
+    "finalization.json": "6542bf5940a0c41075628b42a058babbd08d060047331753a95c536f54b3e20e",
+    "latest.json": "058227dbe9762793e5a3b19f11da967618c524e54d483939925b6dd21eb3c6f0",
+    "protocol.json": "8b1303a727b802f9925c3c5b809bb0faa18cd298af3577b6240137c187742a44",
+    "report.json": "9a881fe6cdec81e059d5313952160654b0ea8693d4411b063d0ebe22d06dd7ef"
+  },
+  "limitations": [
+    "Known-gold/injected-bug pairs test implementation only and were not sampled from the policy.",
+    "The two fixtures may share a source task; they are not two independent evaluation problems.",
+    "Four updates for both objectives is a mechanics smoke test, not a matched-compute quality comparison.",
+    "No repair benchmark or held-out generation is run by this validation."
+  ],
+  "evidence_sha256": "b20c7abe43fe89b06f2d6a70805faeb5c007d3224abe8a44b066cccb1b52c399"
+}
