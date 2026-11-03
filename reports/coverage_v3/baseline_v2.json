@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "retained_adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+  "new_development_report": "outputs/coverage_v3_v2/retained/pytest_dev/report.json",
+  "new_development_report_sha256": "de7bec67d6f17f8caea3860ec841819aa44bc77ad1c30c52626fba7553b72ed3",
+  "new_dev_passed": 51,
+  "new_dev_count": 100,
+  "legacy_dev_passed": 73,
+  "legacy_dev_count": 119,
+  "total_development_passed": 124,
+  "total_development_count": 219,
+  "gate_report": "outputs/coverage_v3/retained/mbpp_gate/report.json",
+  "gate_report_sha256": "28b9d3f7f021cb9cf06969bfedd21583c35c78a4cc75d8a8db868726ffc049d3",
+  "gate_passed": 22,
+  "gate_count": 41,
+  "notes": [
+    "Legacy119 exact-input results were already independently audited in failure_diagnosis.json; no fresh generalization claim.",
+    "Baseline on prior split dev10054/100 is superseded; do not mix it with full-lineage v2.",
+    "New optimizer updates have not started.",
+    "Primary96/192 mask frozen before optimization after copied-target/semantic source audit; original inclusive100 journals remain unchanged."
+  ],
+  "original_base_new_dev_passed": 30,
+  "original_base_legacy_dev_passed": 67,
+  "original_base_total_development_passed": 97,
+  "original_base_new_dev_report_sha256": "f3726b3ff53ec00ce71e36670ba69e0cec1a2145a4b7e0c59b103d473db09f5b",
+  "quality_overlay_sha256": "29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37",
+  "primary_quality_filtered": {
+    "retained_new_dev": 47,
+    "original_base_new_dev": 26,
+    "new_dev_count": 96,
+    "retained_legacy_dev": 73,
+    "original_base_legacy_dev": 67,
+    "legacy_dev_count": 119,
+    "retained_total": 120,
+    "original_base_total": 93,
+    "total_count": 215
+  }
+}

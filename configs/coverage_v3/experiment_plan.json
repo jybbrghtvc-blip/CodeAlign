@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "initial_material": "Retained C42 adapter1b6a4845; releasedv1 aa310e1",
+  "primary_development": "100 new KodCode development repairs +119 previously seen MBPP repairs; maximize number passed/219. All attempts count.",
+  "candidate_recipes": {
+    "low": {
+      "learning_rate": 1e-05
+    },
+    "standard": {
+      "learning_rate": 5e-05
+    }
+  },
+  "fixed_common_recipe": {
+    "purpose": "Coverage-v3: 1000 independently grouped new tasks plus25% retained-data replay",
+    "model_source": "configs/model_smoke.json",
+    "source_adapter": "adapters/edit_sft_coverage_C_42",
+    "source_adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+    "data_dir": "data/coverage_v3_train",
+    "seed": 42,
+    "micro_batch_size": 1,
+    "gradient_accumulation_steps": 2,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0,
+    "num_layers": 4,
+    "lora_parameters": {
+      "rank": 8,
+      "scale": 16.0,
+      "dropout": 0.0
+    },
+    "max_seq_length": 1536,
+    "max_optimizer_steps": 1000,
+    "warmup_steps": 50,
+    "end_learning_rate_ratio": 0.1,
+    "max_gradient_norm": 1.0,
+    "memory_limit_gib": 8,
+    "checkpoint_every_steps": 100,
+    "report_every_steps": 25,
+    "replay_fraction": 0.25
+  },
+  "selection_rule": "Among pilotseed42 candidates with legacy119>=71/119, choose largest total(dev100+legacy119); ties prefer lower LR. No generation-based intermediate checkpoint choice. If neither improves total over retained C42, diagnose and preregister a new development-only intervention before touching final model outputs.",
+  "replication_rule": "Train the selected recipe independently with seeds7 and2026 from the same retained C42. Do not select seeds on evaluation score. All three seeds are reported.",
+  "arbor_gate": "New MBPP gate, fixed80 reserved sources ->41 eligible repairs with independently authored extra checks. Require aggregate improvement over initial gate (strictly more passed for at least2 of3 seeds), with no seed losing>1 task; all3 dev totals must improve over retained. Gate output may accept/reject this candidate, never choose a new final cohort.",
+  "final_protocol": "After recipe/seed/checkpoint hashes freeze, evaluate original base, retainedC42 and all3 selected expanded-SFT seeds on newly reserved KodCode final200 and eligible newly reserved MBPP final sources (source200), once per model. One greedy response512 tokens/prompt2048, identical extraction/interface/execution budgets. Report all completed outcomes; no low-score replacement.",
+  "uncertainty": "Paired task-level bootstrap10000, randomseed20261030, percentile95%; repeated training seeds are not independent evaluation questions. Record wins/losses per cohort; do not multiply sample size by seed count.",
+  "promotion_rule": "Retain C42 unless gate succeeds, all3 seeds improve KodCode final pass count, each paired95%lower bound>0 for KodCodefinal vs C42, and each MBPPfinal count>=C42 count-1. Even then label improvement task-specific; disclose any external regression.",
+  "source_quality_rule": "Before candidate optimizer runs: independent review verifies all1600 selected source/ref/mutant/public execution evidence and grouping, plus25 hash-selected SFT source semantic blind reviews. Any failed structural invariant blocks training until corrected; semantic noise is disclosed and can require a data-only filter amendment before any training.",
+  "scope": "This round first improves SFT. The300 preference-reserve questions remain unused for optimization/evaluation and do not become more DPO data until SFT is validated."
+}

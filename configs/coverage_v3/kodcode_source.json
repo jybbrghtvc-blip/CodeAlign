@@ -1,0 +1,17 @@
+{
+  "repo_id": "KodCode/KodCode-Light-RL-10K",
+  "revision": "dcf78a8bbba9a613b596ce993c4921a38687dfcc",
+  "filename": "data/train-00000-of-00001.parquet",
+  "byte_size": 73876870,
+  "sha256": "cd777b078dd700d7e87c2f42ae2cb1d28de91625da92066fffda219eb9193c93",
+  "expected_rows": 10000,
+  "source_url": "https://huggingface.co/datasets/KodCode/KodCode-Light-RL-10K",
+  "paper_url": "https://arxiv.org/abs/2503.02951",
+  "license": "CC-BY-NC-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "attribution": "KodCode authors and dataset contributors",
+  "read_columns": ["question_id", "question", "solution", "test", "metadata", "subset", "gpt_difficulty"],
+  "reference_field": "solution",
+  "tests_field": "test",
+  "record_hash_scope": "Canonical JSON of exactly read_columns; full file integrity is pinned separately. r1_solution and conversations are never training targets."
+}

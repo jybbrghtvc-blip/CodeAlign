@@ -1,0 +1,8 @@
+**
+!docker
+!docker/pytest
+!docker/pytest/Dockerfile
+!docker/pytest/requirements.lock
+!data
+!data/pytest_wheels
+!data/pytest_wheels/*.whl

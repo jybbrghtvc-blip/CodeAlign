@@ -1,0 +1,13 @@
+{
+  "purpose": "Coverage-v3 v2 full-lineage development100; supersedes pre-lineage baseline",
+  "dataset_file": "data/coverage_v3_prepared_v2/dev.jsonl",
+  "dataset_role": "dev",
+  "adapter_path": "adapters/edit_sft_coverage_C_42",
+  "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+  "training_identity_file": "data/coverage_v3_source_v2/training_identity.jsonl",
+  "training_identity_sha256": "6be31884116f4e090a077bb8588e898bfee04f8a6cec96ef4a25aa50bc4a1124",
+  "temperature": 0,
+  "attempts_per_task": 1,
+  "max_tokens": 512,
+  "max_prompt_tokens": 2048
+}

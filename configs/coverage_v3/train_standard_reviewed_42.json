@@ -1,0 +1,28 @@
+{
+  "checkpoint_every_steps": 100,
+  "data_dir": "data/coverage_v3_train_reviewed",
+  "end_learning_rate_ratio": 0.1,
+  "gradient_accumulation_steps": 2,
+  "learning_rate": 5e-05,
+  "lora_parameters": {
+    "dropout": 0.0,
+    "rank": 8,
+    "scale": 16.0
+  },
+  "max_gradient_norm": 1.0,
+  "max_optimizer_steps": 1000,
+  "max_seq_length": 1536,
+  "memory_limit_gib": 8,
+  "micro_batch_size": 1,
+  "model_source": "configs/model_smoke.json",
+  "num_layers": 4,
+  "optimizer": "AdamW",
+  "purpose": "Coverage-v3:942 reviewed independent expanded tasks plus25% retained-data replay",
+  "replay_fraction": 0.25,
+  "report_every_steps": 25,
+  "seed": 42,
+  "source_adapter": "adapters/edit_sft_coverage_C_42",
+  "source_adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+  "warmup_steps": 50,
+  "weight_decay": 0.0
+}

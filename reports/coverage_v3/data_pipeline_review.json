@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "phase": "v1_defect_preservation",
+  "status": "v1_superseded_v2_review_pending",
+  "training_approved": false,
+  "review_scope": "Independent source/pipeline audit; no model runs, candidate selection, GPU, new Docker executions, or final model-output inspection",
+  "v1_files_sha256": {
+    "codealign/coverage_data.py": "701d8c0e78bf496d95f62a625eea1e5433d30c1a0fe9230e28ed5e4fba4f821a",
+    "scripts/prepare_coverage_v3_source.py": "f01ff0d09c68bf276eed466ae899aa6c7a9554eaea7272eb30b9002eae62586e",
+    "scripts/build_coverage_v3_data.py": "b42ab71bef2746d342430a9488a5ddaa76438a46d96ff9f676a760af7402c5ec",
+    "data/coverage_v3_source/manifest.json": "b2d9f0472f1511d217cd0771aebe3ac8a617ab7c223d32634c5b2da2c949f7b7",
+    "data/coverage_v3_prepared/protocol.json": "5e3749fc016a09dd1bc431f6a3e7c811b7c6b79842d9c8384b4556e2b9d7916e"
+  },
+  "findings": [
+    {
+      "id": "P1-filter-before-lineage-grouping",
+      "priority": "P1",
+      "status": "root_accepted_and_rebuilding_v2",
+      "description": "Removing statically ineligible or MBPP-overlapping source vertices before forming the seed/exact/clone graph disconnects retained vertices that share a full raw-source connected component; eligible-induced graph roles therefore do not imply original-source lineage independence.",
+      "v1_eligible_count": 8334,
+      "v1_eligible_group_count": 5855,
+      "full_raw_count": 10000,
+      "full_raw_group_count": 6858,
+      "full_raw_near_clone_edges": 5474,
+      "full_raw_maximum_component_size": 1669,
+      "cross_role_components_after_restoring_removed_vertices": 9,
+      "largest_cross_role_component": {
+        "full_raw_size": 1669,
+        "retained_size": 1452,
+        "v1_group_fragments": 32,
+        "v1_roles": {
+          "sft": 1433,
+          "final": 9,
+          "preference_reserve": 10
+        },
+        "already_selected_preference": [
+          "kodcode/light-rl-10k/Algorithm_37728_I",
+          "kodcode/light-rl-10k/Data_Structure_19421_I"
+        ],
+        "already_selected_final": [
+          "kodcode/light-rl-10k/Prefill_5797_I"
+        ]
+      },
+      "reproducible_selected_preference_to_final_path": [
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_37728_I",
+          "edge_from_previous": null,
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_29223_I",
+          "edge_from_previous": "seed",
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_23969_I",
+          "edge_from_previous": "Jaccard>=.85",
+          "excluded_in_v1": true,
+          "excluded_reason": "no_self_contained_public_test"
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_7467_I",
+          "edge_from_previous": "seed",
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_37098_I",
+          "edge_from_previous": "seed",
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_23484_I",
+          "edge_from_previous": "Jaccard>=.85",
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Leetcode_25088_I",
+          "edge_from_previous": "Jaccard>=.85",
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Leetcode_39281_I",
+          "edge_from_previous": "seed",
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Leetcode_41819_I",
+          "edge_from_previous": "seed",
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Leetcode_16663_I",
+          "edge_from_previous": "seed",
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Leetcode_6549_I",
+          "edge_from_previous": "Jaccard>=.85",
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Leetcode_32391_I",
+          "edge_from_previous": "seed",
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Leetcode_16738_I",
+          "edge_from_previous": "seed",
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Leetcode_30564_I",
+          "edge_from_previous": "seed",
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Leetcode_4195_I",
+          "edge_from_previous": "seed",
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Prefill_28957_I",
+          "edge_from_previous": "Jaccard>=.85",
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_14217_I",
+          "edge_from_previous": "Jaccard>=.85",
+          "excluded_in_v1": true,
+          "excluded_reason": "no_self_contained_public_test"
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_9713_I",
+          "edge_from_previous": "seed",
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_527_I",
+          "edge_from_previous": "seed",
+          "excluded_in_v1": false
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Prefill_5797_I",
+          "edge_from_previous": "Jaccard>=.85",
+          "excluded_in_v1": false
+        }
+      ],
+      "seed_only_example": [
+        {
+          "task_id": "kodcode/light-rl-10k/Leetcode_20052_I",
+          "v1_role": "sft",
+          "seed_keys": [
+            "Leetcode:804",
+            "Leetcode:759",
+            "Leetcode:32"
+          ]
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Leetcode_30943_I",
+          "excluded_reason": "no_self_contained_public_test",
+          "seed_keys": [
+            "Leetcode:1015",
+            "Leetcode:1038",
+            "Leetcode:759"
+          ]
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Leetcode_11259_I",
+          "v1_role": "preference_reserve",
+          "seed_keys": [
+            "Leetcode:1015",
+            "Leetcode:382",
+            "Leetcode:2607"
+          ]
+        }
+      ],
+      "required_resolution": "Group the entire raw corpus first; preserve full group IDs through eligibility projection; exclude the whole raw component if any member touches the prior MBPP set; isolate any previously scored dev component as dev-only. Validate v2 before training."
+    },
+    {
+      "id": "evaluator-resume-integrity",
+      "priority": "P1",
+      "status": "root_accepted_fix_before_first_new_evaluator_model_run",
+      "description": "Initial new evaluator checked task/protocol IDs and journal bytes but did not independently reconstruct cached response/code hashes and execution credit on resume. Root agreed to add envelopes and substantive validation; final v2 review must bind the corrected evaluator version."
+    },
+    {
+      "id": "mutant-node-identity-guard",
+      "priority": "P2",
+      "status": "mandatory_v2_pretraining_guard",
+      "description": "Initial builder checked assertion-only mutation failures but did not require the mutant collected-node list to equal the two passing reference runs. No selected mismatch was observed in the initial630-eligible snapshot; four changed collections belonged to rejected collection_error mutations."
+    }
+  ],
+  "cpu_prefix_join_verification": {
+    "eligible_full_reconstruction": {
+      "records": 8334,
+      "groups": 5855,
+      "near_clone_edges": 4275,
+      "maximum_group_size": 1381,
+      "all_stored_group_ids_and_roles_reproduced": true
+    },
+    "brute_force_real_source": {
+      "anchor_prefix": "CodeAlign-v3-prefixjoin-audit:",
+      "anchors": 128,
+      "ordered_comparisons": 1066624,
+      "unique_edges_with_Jaccard_atleast_085": 83,
+      "missed_high_similarity_edges": 0,
+      "ordering": "Global shingle-frequency order computed over the entire8334-record corpus"
+    },
+    "synthetic": {
+      "sets": 183,
+      "threshold_edges": {
+        "0.5": 371,
+        "0.85": 132,
+        "1.0": 69
+      },
+      "actual_prefix_edge_counts_equal_brute_force": true,
+      "misses": 0
+    },
+    "interpretation": "The direct prefix filter passed these tests. The P1 finding concerns deleting graph bridge vertices, not missing direct high-Jaccard pairs."
+  },
+  "other_initial_checks": {
+    "literal_exact_decontamination_against_MBPP894_remaining_matches": 0,
+    "all_8334_vs_Quix40_Jaccard085_matches": 0,
+    "anchor_rows": 107,
+    "anchor_maximum_full_sequence_tokens": 567,
+    "anchor_maximum_completion_tokens": 237,
+    "anchor_1536_512_budget_violations": 0
+  },
+  "v2_required_checks": [
+    "Recompute all10000 raw source group IDs and verify the6882-record retained projection.",
+    "Verify all previously scored dev raw components are dev-only and absent from SFT/preference/final.",
+    "Verify all selected1600 examples: two full reference passes, unchanged mutation/ref node lists, assertion-only mutation failure, standalone public-reference pass and mutant assertion failure with identical sole public node.",
+    "After v2SFT1000 freezes, review the25 lowest SHA256(CodeAlign-v3-blind-review:+task_id) tasks for instruction/reference/test contradictions."
+  ],
+  "v1_blind_review_performed": false,
+  "v2_blind_review_status": "pending",
+  "limits": [
+    "No claim of semantic equivalence follows from a shingle/seed connected component.",
+    "No source self-test pass is described as gold correctness or human expert review.",
+    "No v1 cohort is approved for new optimizer training by this report."
+  ]
+}

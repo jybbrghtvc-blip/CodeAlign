@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "stage": "data_and_diagnosis_before_search",
+  "date": "2026-10-30",
+  "initial_adapter": "adapters/edit_sft_coverage_C_42",
+  "initial_adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+  "objective": "Improve single-greedy Python repair success with broader execution-verified supervision; quantify preservation of previous capabilities.",
+  "known_development": "Old dev40 and former final79 are now development119; old validation27 and Quix40 are regression diagnostics. None supports a fresh final claim.",
+  "new_mbpp_id_allocation": {
+    "previously_reviewed": 150,
+    "remaining": 350,
+    "prefix": "CodeAlign-coverage-v3-reserve-20261030:",
+    "gate_sources": 80,
+    "final_sources": 200,
+    "untouched_remaining": 70,
+    "rule": "Sort remaining official-test IDs by SHA256(prefix+decimalID); first80 gate,next200 final,last70 untouched. Persist allocation before content reads; no model-based replacement."
+  },
+  "expansion_target": {
+    "source": "KodCode/KodCode-Light-RL-10K",
+    "sft_unique_tasks": 1000,
+    "preference_reserve_tasks": 300,
+    "in_domain_dev_tasks": 100,
+    "in_domain_final_tasks": 200,
+    "eligibility": "Pinned public source; dependency/token/AST filters and actual reference pytest qualification; group split and near-clone exclusions before model outputs; no success claims from failed/skipped tests."
+  },
+  "candidate_budget": {
+    "pilot_seed": 42,
+    "maximum_initial_recipes": 2,
+    "replicate_selected_seed": [
+      7,
+      2026
+    ],
+    "expanded_sft_required_before_more_dpo": true,
+    "data_frozen_before_optimizer_run": true
+  },
+  "limitations": [
+    "Targets are planned counts; report actual eligibility and all exclusions.",
+    "Synthetic repair tasks and finite dataset tests do not establish general-purpose coding ability.",
+    "Primary final evidence is from newly reserved data after all candidate weights and selection rules freeze."
+  ]
+}

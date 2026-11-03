@@ -1,0 +1,53 @@
+{
+  "actual_expanded_source_tasks": 942,
+  "actual_train_examples": 1049,
+  "arbor_gate": "New MBPP gate, fixed80 reserved sources ->41 eligible repairs with independently authored extra checks. Require aggregate improvement over initial gate (strictly more passed for at least2 of3 seeds), with no seed losing>1 task; all3 dev totals must improve over retained. Gate output may accept/reject this candidate, never choose a new final cohort.",
+  "candidate_recipes": {
+    "low": {
+      "learning_rate": 1e-05
+    },
+    "standard": {
+      "learning_rate": 5e-05
+    }
+  },
+  "data_amendment": "Full raw10000 lineage components precede eligibility/decontamination; exclude whole MBPP-overlapping raw components; prior model-scored dev100 full groups remain dev-only; prior source/prepared/train is superseded before any new-data optimizer run.",
+  "final_protocol": "After all candidate weights/recipe hashes freeze, original base, retainedC42 and all3 selected expanded seeds each run original frozen KodCode final200 and newly reserved MBPP final once. Primary KodCode score/bootstrap uses the fixed192 quality-filtered IDs; inclusive200 sensitivity is separately labelled. No score-based question replacement.",
+  "fixed_common_recipe": {
+    "checkpoint_every_steps": 100,
+    "data_dir": "data/coverage_v3_train_reviewed",
+    "end_learning_rate_ratio": 0.1,
+    "gradient_accumulation_steps": 2,
+    "lora_parameters": {
+      "dropout": 0.0,
+      "rank": 8,
+      "scale": 16.0
+    },
+    "max_gradient_norm": 1.0,
+    "max_optimizer_steps": 1000,
+    "max_seq_length": 1536,
+    "memory_limit_gib": 8,
+    "micro_batch_size": 1,
+    "model_source": "configs/model_smoke.json",
+    "num_layers": 4,
+    "optimizer": "AdamW",
+    "purpose": "Coverage-v3:942 reviewed independent expanded tasks plus25% retained-data replay",
+    "replay_fraction": 0.25,
+    "report_every_steps": 25,
+    "seed": 42,
+    "source_adapter": "adapters/edit_sft_coverage_C_42",
+    "source_adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+    "warmup_steps": 50,
+    "weight_decay": 0.0
+  },
+  "initial_material": "Retained C42 adapter1b6a4845; releasedv1 aa310e1",
+  "primary_development": "Fixed96 quality-filtered KodCode development repairs +119 previously seen MBPP repairs; maximize passed/215, legacy119>=71. Full100 remains inclusive sensitivity.",
+  "promotion_rule": "Gate rule unchanged; all3 seeds improve primaryKodCode192 and each paired95% lower bound>0 vsC42, while each MBPPfinal count>=C42-1. Otherwise retainC42. Final primary filter never changes after optimizer starts.",
+  "quality_amendment": "57 full SFT source groups flagged by all-raw reference-copy scan plus1 poker-error group removed, no replacement. Supersedes exact1000 source target before any new-data optimization; optimization budgets unchanged.",
+  "quality_filter_sha256": "29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37",
+  "replication_rule": "Train the selected recipe independently with seeds7 and2026 from the same retained C42. Do not select seeds on evaluation score. All three seeds are reported.",
+  "schema_version": 1,
+  "scope": "This round first improves SFT. The300 preference-reserve questions remain unused for optimization/evaluation and do not become more DPO data until SFT is validated.",
+  "selection_rule": "Among pilotseed42 candidates with legacy119>=71, choose largest primary(dev96+legacy119) total/215; ties prefer lower LR. No intermediate-checkpoint choice. If neither improves retained primary baseline120/215, diagnose and preregister a new development intervention without touching final outputs.",
+  "source_quality_rule": "Before candidate optimizer runs: independent review verifies all1600 selected source/ref/mutant/public execution evidence and grouping, plus25 hash-selected SFT source semantic blind reviews. Any failed structural invariant blocks training until corrected; semantic noise is disclosed and can require a data-only filter amendment before any training.",
+  "uncertainty": "Paired task-level bootstrap10000, randomseed20261030, percentile95%; repeated training seeds are not independent evaluation questions. Record wins/losses per cohort; do not multiply sample size by seed count."
+}

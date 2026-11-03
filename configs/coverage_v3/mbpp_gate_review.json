@@ -1,0 +1,918 @@
+{
+  "schema_version": 1,
+  "purpose": "Coverage-v3 MBPP80 development gate static source review. This is a new development gate, not final evaluation; no model-based inclusion or replacement.",
+  "source_records": "data/coverage_v3_mbpp_reserves/gate_source.jsonl",
+  "source_revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+  "source_parquet_sha256": "566fd53060ffba5766dace1d1e2f4c38906781526de222b0dfbdbc325b696c77",
+  "source_records_sha256": "c3c2d112e19e55be82e40190990184ccc9d14f5304d237b745264511f8bdd8fb",
+  "source_manifest_sha256": "56b48bc4fb900cae118d9dd9825249858c75c87202d3da09d7153f1eae150d27",
+  "source_selection_sha256": "a8b611aae5676a31174f21fa1ac570e33028fa59cc623909acf3c447981cd0aa",
+  "source_license": "cc-by-4.0",
+  "source_attribution": "MBPP dataset, Google Research contributors",
+  "source_url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "cohort_policy": "Review exactly the80 already selected gate source records in their frozen upstream order; no source question replacements based on reference, candidate or model quality. Selection/manifest are authoritative; archive metadata carries no old150 selection claim.",
+  "review_method": "Independent static reading of each instruction, unchanged reference module and all three source tests. New assertion expectations are hand-enumerated or mathematically derived; only AST parsing and text/byte hashing were run on the host. No model outputs or candidate generations were used. No reference or test code was executed.",
+  "near_clone_policy": "Coordinator computes near clones independently. This ledger makes only static semantic eligibility decisions, with no assertion that accepted sources are clone-free.",
+  "evaluation_policy": "All accepted and nonclone sources still require pinned-Docker reference and first-qualifying-mutant checks under a frozen construction policy. Keep all source rejection and no-mutant dispositions. Freeze the entire eligible development gate before model evaluation; do not replace low-score items.",
+  "summary": {
+    "reviewed_sources": 80,
+    "accepted_sources": 56,
+    "excluded_sources": 24,
+    "independent_assertions": 178
+  },
+  "source_record_hashes": {
+    "mbpp/full/test/13": "c8c41f440c769c65772f707ec559a0a753890007639e830e198895addaa3466c",
+    "mbpp/full/test/22": "b8246cd531a40f8f8a2e5ebcadbdd206f17ce7443a4ac1be1ba3711739285ac5",
+    "mbpp/full/test/24": "6256cdf46fa80bff70fbab797887eb37bd44093d9314a9317ddac31dd242c63a",
+    "mbpp/full/test/29": "5b4f763bfe2666a2cbce6fcc21d07052dd2d01954e02c966ed2f8b238d529e0c",
+    "mbpp/full/test/35": "4cb3c58f6249a6b01600ad4490591dd29b51c1d2824b6f39763f6106e6a02cd6",
+    "mbpp/full/test/42": "877280f14e4eb53d53b52722249b4cca389243279e70fc3dc2126869efb19c89",
+    "mbpp/full/test/60": "1f48f74cdfef4dc1364dcf7e9ff14864d02ce04ed8e26228c6021aa402f758b6",
+    "mbpp/full/test/63": "fedd3b96956ba3f33460bb2675fdce569629f855f114a8ab26349d2fa270ef2b",
+    "mbpp/full/test/64": "f02198ffbf35e208286f14a3930fe42244d25d33854dcf25aec64a933bc0d0a1",
+    "mbpp/full/test/65": "3ea9bc953e045377f3e17561cad6a6773e0dcfee93381d589b73fb38e74c7cd5",
+    "mbpp/full/test/68": "b1601fd5b24a04f1337755856e449f46c31adff2b02d48acba8cf53efeafbbc9",
+    "mbpp/full/test/70": "1a3685d510ca042752d1e2499c2f6b22ca3cfe814578b4ff43909dae297cc469",
+    "mbpp/full/test/73": "1b1c8893606f0be68fc49c3f6fe6960d040868f23957b6313a05bcf854cd5902",
+    "mbpp/full/test/74": "4a755e807c44a01a05c05a40a4e965b5444e8aef8eeeeb49b604c05c6e319b50",
+    "mbpp/full/test/77": "1df351648219dc99ab29e2fec690f4f3370682a762d70218f9028a88f537f70d",
+    "mbpp/full/test/84": "8a89776317f164ce0cc5afda7fc4380d01f6bf1b6e4a403115eb5506c1a72711",
+    "mbpp/full/test/85": "61b0c8161c4d3fe1263051b7b1facfbaac960d53a16990927d04ef6657c5a84d",
+    "mbpp/full/test/102": "3dfbf2d1c5a429ecf78b2bb332f5c9cda3cd5c7d779ae89faac054c9aab022e6",
+    "mbpp/full/test/111": "8d40229578d23be4a10d0879abe722298d52069eecae0e390e0c45b657d028fb",
+    "mbpp/full/test/116": "3c5ece4b6572b17591652d932f9a9cc879056958e3b6dcf661e1049576ef0034",
+    "mbpp/full/test/129": "87581acaa68ac76023e7ac4f3c6818e341d27e2e81ca24303c25f4110e2ef44a",
+    "mbpp/full/test/133": "e67b04e700661b1bd5a7513c4fbc7e1eae9758f4a3bd5c11992cd1114bb8f72e",
+    "mbpp/full/test/137": "aea859ed55fe48adb921947c218a1110645b34f1d40ca71db54b8443b2d3bdea",
+    "mbpp/full/test/144": "e9ad1c6963f58fd95093d7f68a7dcc9fb6541c3848eb3f58caceaad6dc0a383e",
+    "mbpp/full/test/146": "8c2ee313f151167cfa75bf86838d496880c51332942b390033e3a6d3da6a8e3c",
+    "mbpp/full/test/147": "1bb1ed0be3f7f84becfcdfbaf06716cbf22b813800a0532d4c4e3b0af515f848",
+    "mbpp/full/test/149": "861f05652d91217165afd0c083a59fb78da805f08a987e079ff58093b6b8c08e",
+    "mbpp/full/test/152": "830e66d0296b43d19871466070b2075c64c0b4b43dd1662064f3ca83970a8f2b",
+    "mbpp/full/test/162": "6cc7169c0a39038e4bb4bc7836cf67815cfc0352364a5ce582e35855889cdc9c",
+    "mbpp/full/test/171": "bb24a7f781c85453e4ff88a1ad0ac9adc955b70d3c11f58a997eb4cad30755d6",
+    "mbpp/full/test/173": "7e8da24fd4f5bf3c832d6e09db7b2b8843550b6c2b3dce6ba764ddeafc28cc35",
+    "mbpp/full/test/183": "3932f47b8addbc667c8052c83d6832533bd2ad77fb1419eb132a98fb8af82410",
+    "mbpp/full/test/186": "cccbd977973ecd53f540a2b468a8bb5cc3db670158893ab75763c65f3cdf421f",
+    "mbpp/full/test/201": "e7b7509276cbb0eae05b949c95b76b2e54120341dd2d511c58ae7f74407ad3e1",
+    "mbpp/full/test/202": "f58ce6858c25d39793da7430da4442ed629b2aeaa0e6f283e699ee0d7c5d2606",
+    "mbpp/full/test/206": "455bb6fdb36858d85b1307a905eafce0ceda48573c47f063ced74cd11c2a4f1f",
+    "mbpp/full/test/225": "0b5fa2d4f25ccb5edd3f007df28fe5198e9e77457c6b823844fd5c6aebaaaa05",
+    "mbpp/full/test/227": "b8e942d6e5883445a22173a93d0168603b1550d187fe03f38270c27cd9ba3e6d",
+    "mbpp/full/test/235": "d94aa14ce6f4fa451391e00af08e142e0b335ce109b6166bacef12f2451b8d62",
+    "mbpp/full/test/238": "262ca592cbda740bbc82cbcc3b7055688f46eb586f5648a0d328c2ecebafe586",
+    "mbpp/full/test/240": "22ad6b24c9ea4758acdc21b16fa5d0166969407576cdf06a069e20eefec74f0f",
+    "mbpp/full/test/262": "cd42d5e9f843af1fdbe88748720f49cffb45659091b8b2d741729d029eb40cc2",
+    "mbpp/full/test/264": "8e4f17b745469ad110fe1d7b0ca0d795e225c8c0f48004bfcf56403f24fb1371",
+    "mbpp/full/test/265": "22917d944c591f1bcb65e76e03b5abc37baebe4a7a088d1a3f50f2912696aa06",
+    "mbpp/full/test/268": "72c8a43e237a46f8f02f60a7ba7897e37a842d24ba47c4f607f4342d35c738b4",
+    "mbpp/full/test/269": "aa58305bad8b201b121b9079ba2c622629232b3adc66141bef478754bb7c0484",
+    "mbpp/full/test/272": "576064668e57ec3d1816e62b5e136abac4dab78d302321c92167d8ba79bb38d1",
+    "mbpp/full/test/282": "5a0ca4358edfd3c6151ff2632a9288d8c60a2c1b7e3c7ddc0304548e1d345783",
+    "mbpp/full/test/286": "f8d4d87b6482c3e04aec7617baafbe4a34341d8a08598da851d4785add1da37d",
+    "mbpp/full/test/289": "2bc3c75168527dfae40ccc03b895dfb11dadb15efd85478ba9e64809b5a7b6db",
+    "mbpp/full/test/290": "9a3ae8c6319ba61b82a8fbe39897e0350e6927ff4b53cac49eb0fc97df6f5866",
+    "mbpp/full/test/294": "b8a61d7aeac429d75e8116c00d198a9c1ff73fc1f02a613b10f51bd8ffedb0af",
+    "mbpp/full/test/304": "f2a7aeca42bf6d5cdf1a8706777af8673b23ea53cd03b696858bb4d148c1beb4",
+    "mbpp/full/test/307": "fb3089b2b0dfd410dd16f501f85d3f14898182ce374a9494ef943044db5fb365",
+    "mbpp/full/test/309": "3f4a118c55b2c193cc8391b851bb2c8f6bd61ea81849c3e86fc7fa2b412c2506",
+    "mbpp/full/test/312": "16f641c3b16f3742344df60d72db809e0fc106132fdb1f9ce97995a99384c800",
+    "mbpp/full/test/323": "55c93691319cc747a2c0d197d5b294d8c2f620372f9e20bb927436fe3719fb35",
+    "mbpp/full/test/336": "1a3e8b48fd18ab157db1f7a7661931f914ccc9f5b6cd3f6754b1c8cb4b07e58e",
+    "mbpp/full/test/348": "4efd5e8b5802ff6ee8ffc832c8a1c204f6430fa1b817c3464a37294acff1b78f",
+    "mbpp/full/test/358": "4764f554fc55a26a76fc21a3051571c6ae0d16191f494af4176ab88b7fd1fd7d",
+    "mbpp/full/test/384": "b587b90051ec4b284ae719419dee5a344ee50257128eb9145cc9fa7c0cae714d",
+    "mbpp/full/test/385": "065f43ec63ff9ddccf5adef57fab862636f3688a0488cc18ee29b9ec53aa7e03",
+    "mbpp/full/test/398": "023de5b0ada92db6eb346a9c64d742032f9988e3140b06016a1916a083459716",
+    "mbpp/full/test/404": "60aef43cf0d7478521c16bc3e6982cd27feeb917e40044799235ef6c73cc8a50",
+    "mbpp/full/test/418": "6ed2985e4011e9f948a88d7e656fec470435a355a7f97e8cb58bba3ffd8b0a18",
+    "mbpp/full/test/419": "c9923c6e21cc3fcc17babdafee6a74e3672de4e04cf982f7acf31296eadff2c8",
+    "mbpp/full/test/425": "92528185bd678b55e6a399d0289f2406aaf74b05d7a5fcb95db7b8cae05e6443",
+    "mbpp/full/test/431": "ca5ed886cd22dffb037dbeee9313cc3834c239e36cb287d987f694a7bdd611b6",
+    "mbpp/full/test/433": "44100aa32506cce66a9ad729740dcb968326534e2f1f9bc8203c6ec823cef1d1",
+    "mbpp/full/test/436": "65d75c6d699a26a7c03ea48299a57168d6fc4ba7ea8f067971328a04f3276172",
+    "mbpp/full/test/440": "a1f67065585db254b95a09d95c86e4ff27d9efc7501a2686d831c8c52df3f0bb",
+    "mbpp/full/test/443": "8827a779be4571fd063ac27b4373ce6c68e2a04f86f8276d00e51c61055c7936",
+    "mbpp/full/test/448": "e76e89fb6f5fe3b3109d827b006d9271cb4cb239ff706a952daef333ab2675ca",
+    "mbpp/full/test/449": "c37ba5ea0a4111ec00c75060590914307f1d13865d39e3c5b294478ecc0daf8c",
+    "mbpp/full/test/468": "f06ff9113ed29e59170ef411cd2b17c82c361b0bd8e7f57f430eace9c1ea2175",
+    "mbpp/full/test/470": "24874699adf55d6ab8a0145ac541dba298188e510506821af4bff11400e2fb38",
+    "mbpp/full/test/491": "5a65a080dcdb89aab534de7a5946418d975ef856e29db86a4eacf58df7d98557",
+    "mbpp/full/test/496": "e44f6c25ba07dadbbf5de67b4554586e8d837ce2f8043881c18915b0b286ea19",
+    "mbpp/full/test/501": "423f84ed596fe5f98968e14194ac7bc2f770a17f907e58c7613fefcbc3f5de17",
+    "mbpp/full/test/505": "00925e56bae127f89eea9e48d803639dc5035b9bbbbe74ddea32bc33377b2af9"
+  },
+  "model_outputs_used": false,
+  "reference_execution": "not_run; all executable source/assertion qualification remains Docker-only",
+  "content_scope": {
+    "read_question_contents": "gate_source.jsonl80 only",
+    "not_read_question_contents": [
+      "final_source.jsonl200",
+      "unused70",
+      "full500 archive parquet"
+    ]
+  },
+  "limitations": [
+    "Programmatic AST/schema checks and agent static review do not constitute human expert validation.",
+    "Additional assertions cover finite examples, not all possible inputs.",
+    "Accepted domains document ordinary mathematical/structural preconditions; no reference is repaired to fit an assertion.",
+    "This development gate may guide model improvement; it cannot later be represented as untouched final evidence."
+  ],
+  "records": [
+    {
+      "task_id": "mbpp/full/test/13",
+      "decision": "accept",
+      "reason": "Counter frequencies and top-four limit match all source examples; equal-frequency items retain first-seen order.",
+      "domain": "Finite word sequences or nonnegative frequency mappings; top four in descending count, first-seen ties.",
+      "extra_tests": [
+        "assert count_common([]) == []",
+        "assert count_common(['b', 'a', 'b', 'a', 'c']) == [('b', 2), ('a', 2), ('c', 1)]",
+        "assert count_common(['e', 'd', 'c', 'b', 'a']) == [('e', 1), ('d', 1), ('c', 1), ('b', 1)]"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/22",
+      "decision": "accept",
+      "reason": "Left-to-right membership returns the first value whose repeated occurrence is encountered; source defines -1 sentinel.",
+      "domain": "Finite integer arrays; first repeated occurrence order.",
+      "extra_tests": [
+        "assert find_first_duplicate([]) == -1",
+        "assert find_first_duplicate([2, 1, 2, 1]) == 2",
+        "assert find_first_duplicate([0, 3, 0]) == 0"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/24",
+      "decision": "accept",
+      "reason": "Base-ten digits encoding a binary numeral are accumulated with powers of two.",
+      "domain": "Nonnegative integer whose decimal digits are only 0 and 1.",
+      "extra_tests": [
+        "assert binary_to_decimal(0) == 0",
+        "assert binary_to_decimal(1) == 1",
+        "assert binary_to_decimal(1110) == 14"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/29",
+      "decision": "accept",
+      "reason": "Counts occurrences across the indicated array and returns the odd-frequency value; -1 sentinel for none.",
+      "domain": "Integer arrays with arr_size equal to length and at most one odd-frequency value.",
+      "extra_tests": [
+        "assert get_Odd_Occurrence([], 0) == -1",
+        "assert get_Odd_Occurrence([4, 4, 7], 3) == 7",
+        "assert get_Odd_Occurrence([-2, 0, -2, 0, 0], 5) == 0"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/35",
+      "decision": "accept",
+      "reason": "The nth pronic/rectangular number is n(n+1).",
+      "domain": "Nonnegative integer n.",
+      "extra_tests": [
+        "assert find_rect_num(0) == 0",
+        "assert find_rect_num(1) == 2",
+        "assert find_rect_num(10) == 110"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/42",
+      "decision": "accept",
+      "reason": "Sums every occurrence of any value repeated in the array; source examples count all copies.",
+      "domain": "Finite integer arrays with n equal to length.",
+      "extra_tests": [
+        "assert find_Sum([], 0) == 0",
+        "assert find_Sum([2, 2, 2, 3, 3, 4], 6) == 12",
+        "assert find_Sum([-1, -1, 5], 3) == -2"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/60",
+      "decision": "exclude",
+      "reason": "Instruction never specifies the allowed adjacent-element difference or a threshold. Reference silently chooses absolute difference<=1, so the intended subsequence constraint is not defined by the request.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/63",
+      "decision": "accept",
+      "reason": "Computes each tuple pair absolute difference and takes the greatest.",
+      "domain": "Nonempty lists of two finite numeric elements per tuple.",
+      "extra_tests": [
+        "assert max_difference([(1, 1)]) == 0",
+        "assert max_difference([(-2, 3), (8, 7)]) == 5",
+        "assert max_difference([(5, -5), (0, 4)]) == 10"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/64",
+      "decision": "accept",
+      "reason": "Source examples define ascending sort by the second tuple field; Python stable sort preserves tied order.",
+      "domain": "Finite tuple lists with comparable second fields; in-place sort is permitted.",
+      "extra_tests": [
+        "assert subject_marks([]) == []",
+        "assert subject_marks([('b', 2), ('a', 2), ('c', 1)]) == [('c', 1), ('b', 2), ('a', 2)]",
+        "assert subject_marks([('x', -1), ('y', -4), ('z', 0)]) == [('y', -4), ('x', -1), ('z', 0)]"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/65",
+      "decision": "accept",
+      "reason": "Recurses through nested built-in lists and sums numeric leaves.",
+      "domain": "Finite acyclic nested built-in lists with numeric leaves.",
+      "extra_tests": [
+        "assert recursive_list_sum([]) == 0",
+        "assert recursive_list_sum([[], [1, [2, []]], -3]) == 0",
+        "assert recursive_list_sum([[0], [-2, [5]], 4]) == 7"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/68",
+      "decision": "accept",
+      "reason": "Either all adjacent comparisons are nondecreasing or all are nonincreasing.",
+      "domain": "Finite ordered numeric sequences.",
+      "extra_tests": [
+        "assert is_Monotonic([]) is True",
+        "assert is_Monotonic([4]) is True",
+        "assert is_Monotonic([1, 2, 1]) is False",
+        "assert is_Monotonic([3, 3, 2]) is True"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/70",
+      "decision": "accept",
+      "reason": "Helper checks every tuple against supplied length k; returned messages match source contract.",
+      "domain": "Finite tuple lists and nonnegative target length k.",
+      "extra_tests": [
+        "assert get_equal([], 2) == 'All tuples have same length'",
+        "assert get_equal([(1,), ()], 1) == 'All tuples do not have same length'",
+        "assert get_equal([(1, 1), (2, 3)], 2) == 'All tuples have same length'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/73",
+      "decision": "exclude",
+      "reason": "Source checks pass literal backslash-n sequences, while the reference regex newline alternative matches actual newline characters, so those checks cannot be satisfied as written. The delimiter set is also not specified by the instruction.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/74",
+      "decision": "accept",
+      "reason": "Each pattern symbol must consistently map to one color, and distinct-symbol/color counts enforce a bijection.",
+      "domain": "Equal-length sequences of hashable symbols and colors; unequal lengths return False.",
+      "extra_tests": [
+        "assert is_samepatterns([], []) is True",
+        "assert is_samepatterns(['r', 'r'], ['a', 'b']) is False",
+        "assert is_samepatterns(['r', 'b'], ['a', 'a']) is False",
+        "assert is_samepatterns(['r', 'b', 'r'], [1, 2, 1]) is True"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/77",
+      "decision": "exclude",
+      "reason": "Instruction asks for a numerical difference between even and odd digits, but the reference only returns divisibility by11, a boolean based on alternating digit positions. These are different problems.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/84",
+      "decision": "accept",
+      "reason": "Reference directly implements the positive-index Newman-Conway recurrence with P(1)=P(2)=1.",
+      "domain": "Positive integer n at small practical recursive sizes.",
+      "extra_tests": [
+        "assert sequence(1) == 1",
+        "assert sequence(4) == 2",
+        "assert sequence(5) == 3",
+        "assert sequence(6) == 4"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/85",
+      "decision": "accept",
+      "reason": "Surface area is 4*pi*r^2.",
+      "domain": "Finite nonnegative sphere radius.",
+      "extra_tests": [
+        "assert surfacearea_sphere(0) == 0",
+        "assert abs(surfacearea_sphere(1) - 12.566370614359172) < 1e-12",
+        "assert abs(surfacearea_sphere(2) - 50.26548245743669) < 1e-11"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/102",
+      "decision": "accept",
+      "reason": "Source examples specify capitalizing each underscore-delimited word, i.e. UpperCamelCase.",
+      "domain": "Valid nonempty lowercase snake-case strings with nonempty word segments.",
+      "extra_tests": [
+        "assert snake_to_camel('one') == 'One'",
+        "assert snake_to_camel('a_b_c') == 'ABC'",
+        "assert snake_to_camel('long_variable_name') == 'LongVariableName'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/111",
+      "decision": "exclude",
+      "reason": "Reference converts an unordered set intersection to a list, while source asserts specific arbitrary list orders. The instruction gives no output-order rule; portable exact-list grading cannot distinguish correct intersection algorithms fairly.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/116",
+      "decision": "accept",
+      "reason": "Concatenates the positive-integer decimal representations then converts to an integer.",
+      "domain": "Nonempty tuples of positive integers.",
+      "extra_tests": [
+        "assert tuple_to_int((9,)) == 9",
+        "assert tuple_to_int((12, 3)) == 123",
+        "assert tuple_to_int((1, 10, 2)) == 1102"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/129",
+      "decision": "exclude",
+      "reason": "Both diagonal accumulations use matrix[i][i]; the anti-diagonal is never checked. [[1,2,3],[2,3,1],[3,1,2]] has equal rows, columns and main diagonal6 but anti-diagonal9, so the reference incorrectly accepts it.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/133",
+      "decision": "accept",
+      "reason": "Filters exactly negative numeric entries and sums them.",
+      "domain": "Finite real-number lists.",
+      "extra_tests": [
+        "assert sum_negativenum([]) == 0",
+        "assert sum_negativenum([-3, 2, -2, 0]) == -5",
+        "assert sum_negativenum([1, 2, 0]) == 0"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/137",
+      "decision": "accept",
+      "reason": "Counts zeros and rounds their proportion to two decimal places as established by source examples.",
+      "domain": "Nonempty integer sequences.",
+      "extra_tests": [
+        "assert zero_count([0]) == 1.0",
+        "assert zero_count([0, 1]) == 0.5",
+        "assert zero_count([0, 1, 1]) == 0.33"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/144",
+      "decision": "exclude",
+      "reason": "Formula assumes sorted input, but instruction permits a general array and reference never sorts. For [2,1], n=2 it gives -1 rather than the required absolute pair difference1.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/146",
+      "decision": "exclude",
+      "reason": "Instruction asks for ASCII values of all/total characters, but return inside the first loop iteration yields only the first character code; source examples confirm the mismatched first-character problem.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/147",
+      "decision": "accept",
+      "reason": "Bottom-up recurrence adds the greater adjacent child path total.",
+      "domain": "Nonempty finite numeric triangle, m=n=last row index; rows may be padded; in-place updates allowed.",
+      "extra_tests": [
+        "assert max_path_sum([[4]], 0, 0) == 4",
+        "assert max_path_sum([[-1], [-2, -3]], 1, 1) == -3",
+        "assert max_path_sum([[2], [1, 4], [7, 1, 3]], 2, 2) == 10"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/149",
+      "decision": "exclude",
+      "reason": "Reference initializes result=1 and returns1 for an empty array (n=0), although the longest valid subsequence of an empty array has length0. Instruction does not exclude this valid array case.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/152",
+      "decision": "accept",
+      "reason": "Recursively halves the list and merges sorted child lists in nondecreasing order.",
+      "domain": "Finite numeric lists at practical recursion sizes.",
+      "extra_tests": [
+        "assert merge_sort([]) == []",
+        "assert merge_sort([5]) == [5]",
+        "assert merge_sort([2, -1, 2, 0]) == [-1, 0, 2, 2]"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/162",
+      "decision": "accept",
+      "reason": "Recurrence adds positive terms while decrementing n by two, stopping at nonpositive n.",
+      "domain": "Integer n at practical recursive sizes.",
+      "extra_tests": [
+        "assert sum_series(0) == 0",
+        "assert sum_series(1) == 1",
+        "assert sum_series(7) == 16",
+        "assert sum_series(-3) == 0"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/171",
+      "decision": "accept",
+      "reason": "A regular pentagon has five equal sides.",
+      "domain": "Finite nonnegative regular-pentagon side length.",
+      "extra_tests": [
+        "assert perimeter_pentagon(0) == 0",
+        "assert perimeter_pentagon(2) == 10",
+        "assert perimeter_pentagon(1.5) == 7.5"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/173",
+      "decision": "accept",
+      "reason": "Regex removes non-word characters and underscores, retaining Unicode letters and digits.",
+      "domain": "Finite Unicode strings.",
+      "extra_tests": [
+        "assert remove_splchar('') == ''",
+        "assert remove_splchar('A_1-文!') == 'A1文'",
+        "assert remove_splchar('__ 42 + x') == '42x'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/183",
+      "decision": "accept",
+      "reason": "Source duplicate-value example establishes distinct index pairs, not unique value pairs; loop counts each i<j once.",
+      "domain": "Integer array, n equal to length, nonnegative k; index-distinct pairs.",
+      "extra_tests": [
+        "assert count_pairs([], 0, 2) == 0",
+        "assert count_pairs([1, 1, 1], 3, 0) == 3",
+        "assert count_pairs([-2, 0, 2], 3, 2) == 2"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/186",
+      "decision": "exclude",
+      "reason": "Returns on the first pattern and ignores every remaining requested literal. For a later matching pattern after a nonmatch it reports Not Matched; source tests only use singleton lists and do not define an aggregation contract.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/201",
+      "decision": "exclude",
+      "reason": "Unrestricted list-element equality is not implemented: [[1],[1]] should have equal elements but set(lst) raises TypeError. Empty-list equality semantics are also unspecified; no hashable-only/nonempty precondition is stated.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/202",
+      "decision": "accept",
+      "reason": "Source examples define removing one-based even positions, preserving positions1,3,5,... .",
+      "domain": "Finite strings; positions count Unicode code points.",
+      "extra_tests": [
+        "assert remove_even('') == ''",
+        "assert remove_even('a') == 'a'",
+        "assert remove_even('abcdefg') == 'aceg'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/206",
+      "decision": "accept",
+      "reason": "Zips each string with its immediate successor and returns their concatenations in a tuple.",
+      "domain": "Finite tuples of strings.",
+      "extra_tests": [
+        "assert concatenate_elements(()) == ()",
+        "assert concatenate_elements(('x',)) == ()",
+        "assert concatenate_elements(('a', '', 'b')) == ('a', 'b')"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/225",
+      "decision": "accept",
+      "reason": "Binary search compares midpoint with upper endpoint, with duplicate-endpoint shrinkage; handles genuine rotations.",
+      "domain": "Nonempty rotated nondecreasing arrays; low=0, high=len(arr)-1.",
+      "extra_tests": [
+        "assert find_Min([3, 1, 2], 0, 2) == 1",
+        "assert find_Min([2, 2, 0, 1, 2], 0, 4) == 0",
+        "assert find_Min([7], 0, 0) == 7"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/227",
+      "decision": "accept",
+      "reason": "Exhaustive <= comparisons return a minimum including tied values.",
+      "domain": "Three finite ordered numeric values.",
+      "extra_tests": [
+        "assert min_of_three(2, 2, 3) == 2",
+        "assert min_of_three(0, -1, -1) == -1",
+        "assert min_of_three(4, 4, 4) == 4"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/235",
+      "decision": "accept",
+      "reason": "Sets one-based even bit positions, equivalently zero-based odd indices, within the input bit length.",
+      "domain": "Nonnegative integer n; only positions up to its current bit length are considered.",
+      "extra_tests": [
+        "assert even_bit_set_number(0) == 0",
+        "assert even_bit_set_number(1) == 1",
+        "assert even_bit_set_number(4) == 6",
+        "assert even_bit_set_number(8) == 10"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/238",
+      "decision": "accept",
+      "reason": "There are L(L+1)/2 contiguous nonempty substrings, counting occurrences rather than distinct values.",
+      "domain": "Finite strings at practical in-memory sizes.",
+      "extra_tests": [
+        "assert number_of_substrings('') == 0",
+        "assert number_of_substrings('a') == 1",
+        "assert number_of_substrings('aaa') == 6"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/240",
+      "decision": "accept",
+      "reason": "Slice assignment replaces the last element with every element of the second list.",
+      "domain": "Nonempty first list and any finite replacement list; in-place mutation allowed.",
+      "extra_tests": [
+        "assert replace_list([1], []) == []",
+        "assert replace_list([1, 2], [9]) == [1, 9]",
+        "assert replace_list([0], ['a', 'b']) == ['a', 'b']"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/262",
+      "decision": "accept",
+      "reason": "The prefix of lengthL and remaining suffix form the two parts.",
+      "domain": "Finite lists; integer L from0 through len(list1).",
+      "extra_tests": [
+        "assert split_two_parts([], 0) == ([], [])",
+        "assert split_two_parts([1, 2], 0) == ([], [1, 2])",
+        "assert split_two_parts([1, 2], 2) == ([1, 2], [])"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/264",
+      "decision": "exclude",
+      "reason": "Dog-year conversion is not uniquely specified: instruction gives no species/size model or first-two-year versus adult conversion rule, and all three source checks are adult ages. Reference also exits the process for negative input; do not invent the missing policy.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/265",
+      "decision": "accept",
+      "reason": "Source examples define stride-based groups by each offset modulo step, rather than consecutive chunks.",
+      "domain": "Finite lists and positive integer step.",
+      "extra_tests": [
+        "assert list_split([], 2) == [[], []]",
+        "assert list_split([1, 2, 3, 4, 5], 2) == [[1, 3, 5], [2, 4]]",
+        "assert list_split(['x'], 3) == [['x'], [], []]"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/268",
+      "decision": "accept",
+      "reason": "Star-number formula is 6*n*(n-1)+1 with positive index.",
+      "domain": "Positive integer n.",
+      "extra_tests": [
+        "assert find_star_num(1) == 1",
+        "assert find_star_num(2) == 13",
+        "assert find_star_num(6) == 181"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/269",
+      "decision": "accept",
+      "reason": "ord returns the single ASCII character code.",
+      "domain": "Single ASCII character string.",
+      "extra_tests": [
+        "assert ascii_value('a') == 97",
+        "assert ascii_value('0') == 48",
+        "assert ascii_value(' ') == 32"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/272",
+      "decision": "accept",
+      "reason": "Selects the last element of every tuple in input order.",
+      "domain": "Finite list of nonempty tuples.",
+      "extra_tests": [
+        "assert rear_extract([]) == []",
+        "assert rear_extract([('x',), ('y',)]) == ['x', 'y']",
+        "assert rear_extract([(1, None), (2, 0), (3, '')]) == [None, 0, '']"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/282",
+      "decision": "accept",
+      "reason": "map applies corresponding first-minus-second subtraction and converts the result to a list.",
+      "domain": "Equal-length finite numeric lists.",
+      "extra_tests": [
+        "assert sub_list([], []) == []",
+        "assert sub_list([-1, 3], [2, -4]) == [-3, 7]",
+        "assert sub_list([0, 0], [0, 1]) == [0, -1]"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/286",
+      "decision": "exclude",
+      "reason": "Fixed max-so-far sentinel -2147483648 is not a valid lower bound for Python integers: a single value -3000000000 incorrectly returns the sentinel. Instruction states no32-bit bound; k=0/empty cases are also undefined.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/289",
+      "decision": "exclude",
+      "reason": "Instruction asks for odd days in a given year, whereas reference counts cumulative odd days over years1..N under Gregorian leap rules. These are different quantities; source examples only encode the cumulative interpretation without stating it.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/290",
+      "decision": "exclude",
+      "reason": "max_list uses lexicographic maximum rather than maximum length. [[9],[1,2]] gives length2 paired with [9], which is not a longest list.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/294",
+      "decision": "exclude",
+      "reason": "Reference ignores every non-int value, including larger floats, though instruction asks maximum in a heterogeneous list without an integer-only rule. For [3,4.5,\"x\"] the greatest numeric value4.5 is silently dropped.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/304",
+      "decision": "accept",
+      "reason": "Reverse-maps each index through the specified right-by-one inclusive subarray rotations; source examples establish direction.",
+      "domain": "Nonempty arrays, valid inclusive ranges, rotations<=len(ranges), and valid final index.",
+      "extra_tests": [
+        "assert find_Element([1, 2, 3], [], 0, 1) == 2",
+        "assert find_Element([1, 2, 3], [[0, 2]], 1, 0) == 3",
+        "assert find_Element([1, 2, 3], [[0, 2]], 1, 2) == 2"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/307",
+      "decision": "exclude",
+      "reason": "The instruction \"get a colon of a tuple\" does not define an operation. Reference deep-copies the tuple and appends n into list element m, an additional transformation unsupported by a clone-only interpretation; do not infer an unstated contract.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/309",
+      "decision": "accept",
+      "reason": "A comparison returns the greater of two numbers including equality.",
+      "domain": "Two finite ordered numeric values.",
+      "extra_tests": [
+        "assert maximum(0, 0) == 0",
+        "assert maximum(-5, 0) == 0",
+        "assert maximum(2.5, 2) == 2.5"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/312",
+      "decision": "accept",
+      "reason": "Cone volume is pi*r^2*h/3.",
+      "domain": "Finite nonnegative radius and height.",
+      "extra_tests": [
+        "assert volume_cone(0, 4) == 0.0",
+        "assert abs(volume_cone(1, 3) - 3.141592653589793) < 1e-12",
+        "assert abs(volume_cone(2, 3) - 12.566370614359172) < 1e-12"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/323",
+      "decision": "accept",
+      "reason": "Stable right rotations move the next opposite-sign item into place; source defines negative first and nonnegative zero, with excess items trailing.",
+      "domain": "Finite numeric arrays with n equal to length; mutation allowed.",
+      "extra_tests": [
+        "assert re_arrange([], 0) == []",
+        "assert re_arrange([1, -2, 3, -4], 4) == [-2, 1, -4, 3]",
+        "assert re_arrange([0, -1, -2], 3) == [-1, 0, -2]",
+        "assert re_arrange([1, 2], 2) == [1, 2]"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/336",
+      "decision": "exclude",
+      "reason": "\"Contains28 days\" does not uniquely mean exactly28 days, and February has29 in leap years with no year input. The reference implements an unstated non-leap/exact-month-name convention; all months contain at least28 days.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/348",
+      "decision": "exclude",
+      "reason": "Reference returns Catalan numbers for balanced +/-1 sequences of even length, but instruction neither states the permitted values nor requires final sum0. Nonnegative prefix sums alone allow additional sequences (e.g. ++ at length2).",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/358",
+      "decision": "accept",
+      "reason": "Pairwise map applies Python modulo to corresponding list entries.",
+      "domain": "Equal-length integer lists, each divisor nonzero.",
+      "extra_tests": [
+        "assert moddiv_list([], []) == []",
+        "assert moddiv_list([-7, 7], [3, -3]) == [2, -2]",
+        "assert moddiv_list([5, 0], [2, 4]) == [1, 0]"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/384",
+      "decision": "accept",
+      "reason": "Tracks the minimum value seen and resets/increments its count appropriately.",
+      "domain": "Nonempty finite ordered numeric array with n equal to length.",
+      "extra_tests": [
+        "assert frequency_Of_Smallest(1, [4]) == 1",
+        "assert frequency_Of_Smallest(4, [2, 1, 1, 3]) == 2",
+        "assert frequency_Of_Smallest(3, [-2, -2, -2]) == 3"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/385",
+      "decision": "accept",
+      "reason": "Perrin bases3,0,2 and P(n)=P(n-2)+P(n-3) match the definition.",
+      "domain": "Nonnegative integer n at small practical recursive sizes.",
+      "extra_tests": [
+        "assert get_perrin(0) == 3",
+        "assert get_perrin(1) == 0",
+        "assert get_perrin(2) == 2",
+        "assert get_perrin(7) == 7"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/398",
+      "decision": "accept",
+      "reason": "Sums decimal digit characters across all supplied integers; minus signs are ignored as established by source examples.",
+      "domain": "Finite lists of integers; source also includes a stringifiable nested-list example.",
+      "extra_tests": [
+        "assert sum_of_digits([]) == 0",
+        "assert sum_of_digits([-10, 25]) == 8",
+        "assert sum_of_digits([0, 999]) == 27"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/404",
+      "decision": "accept",
+      "reason": "A comparison returns the lesser of two ordered numbers including ties.",
+      "domain": "Two finite ordered numeric values.",
+      "extra_tests": [
+        "assert minimum(2, 2) == 2",
+        "assert minimum(0, -7) == -7",
+        "assert minimum(2.5, 3) == 2.5"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/418",
+      "decision": "exclude",
+      "reason": "max(lst) chooses the lexicographically greatest sublist, not the longest. [[9],[1,2]] returns [9] although [1,2] is longer; source examples conceal this error.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/419",
+      "decision": "accept",
+      "reason": "Repeating the rounded list length times and summing equals rounded-entry sum times original length.",
+      "domain": "Finite numeric lists; Python round-to-nearest ties-to-even semantics.",
+      "extra_tests": [
+        "assert round_and_sum([]) == 0",
+        "assert round_and_sum([0.5, 1.5, 2.5]) == 12",
+        "assert round_and_sum([-1.5, 1.5]) == 0",
+        "assert round_and_sum([1.2]) == 1"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/425",
+      "decision": "accept",
+      "reason": "Increments once per sublist containing x, irrespective of multiple copies in one sublist.",
+      "domain": "Finite nested lists and equality-comparable target.",
+      "extra_tests": [
+        "assert count_element_in_list([], 1) == 0",
+        "assert count_element_in_list([[1, 1], [1], []], 1) == 2",
+        "assert count_element_in_list([['a'], ['b'], []], 'z') == 0"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/431",
+      "decision": "accept",
+      "reason": "Returns True on any equality; the explicit no-match source example defines None rather than False as the sentinel.",
+      "domain": "Finite equality-comparable lists; no match returns None per source tests.",
+      "extra_tests": [
+        "assert common_element([], []) is None",
+        "assert common_element([1], [2]) is None",
+        "assert common_element([1], [1]) is True"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/433",
+      "decision": "accept",
+      "reason": "Compares the supplied number strictly against the greatest array item and returns the source-defined messages.",
+      "domain": "Nonempty finite ordered numeric arrays; mutation allowed; equal maximum is not greater.",
+      "extra_tests": [
+        "assert check_greater([1], 2) == 'Yes, the entered number is greater than those in the array'",
+        "assert check_greater([2, 1], 2) == 'No, entered number is less than those in the array'",
+        "assert check_greater([-3, -1], -2) == 'No, entered number is less than those in the array'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/436",
+      "decision": "exclude",
+      "reason": "Instruction requests negative numbers (plural), but reference returns only the first negative value and prints none. Source checks misuse the assert comma: -6/-2 after the comma are assertion messages, not additional expected negative values.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/440",
+      "decision": "exclude",
+      "reason": "Instruction asks for all adverbs and their positions, but reference returns inside the first match and ignores later matches. A word ending ly is also not a complete adverb specification; source checks contain only one initial match.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/443",
+      "decision": "exclude",
+      "reason": "Largest negative means the negative value nearest zero, but reference returns the overall minimum. On [1,2,3,-4,-6], -4 is the largest negative, while source incorrectly expects -6.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/448",
+      "decision": "accept",
+      "reason": "Maintains the Perrin recurrence and accumulates P(0) through P(n), inclusive.",
+      "domain": "Nonnegative integer n at practical loop sizes.",
+      "extra_tests": [
+        "assert cal_sum(0) == 3",
+        "assert cal_sum(3) == 8",
+        "assert cal_sum(5) == 15"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/449",
+      "decision": "accept",
+      "reason": "The signed double-area determinant is zero exactly for collinear or repeated points.",
+      "domain": "Finite integer coordinates in the plane.",
+      "extra_tests": [
+        "assert check_Triangle(0, 0, 1, 0, 0, 1) == 'Yes'",
+        "assert check_Triangle(0, 0, 1, 1, 2, 2) == 'No'",
+        "assert check_Triangle(0, 0, 0, 0, 1, 2) == 'No'"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/468",
+      "decision": "exclude",
+      "reason": "Only tracks the greatest product ending at each value, losing the most-negative product needed for later negative multipliers. For increasing [-5,-4,-3,-2], all four multiply to120 but the reference can retain only20; instruction does not restrict to positive entries.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/470",
+      "decision": "accept",
+      "reason": "Source examples define sums of adjacent tuple elements, returned in a tuple.",
+      "domain": "Finite tuples of numeric elements.",
+      "extra_tests": [
+        "assert add_pairwise(()) == ()",
+        "assert add_pairwise((5,)) == ()",
+        "assert add_pairwise((-1, 2, -3)) == (1, -1)"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/491",
+      "decision": "exclude",
+      "reason": "Geometric progression ratio1 is valid and its sum is a*n, but the reference divides by1-r and raises ZeroDivisionError. No r!=1 restriction appears in the instruction.",
+      "domain": "Contract unsupported or reference incorrect",
+      "extra_tests": []
+    },
+    {
+      "task_id": "mbpp/full/test/496",
+      "decision": "accept",
+      "reason": "heapq.nsmallest returns n smallest values in ascending order and preserves duplicate multiplicities.",
+      "domain": "Finite integer lists and nonnegative integer n.",
+      "extra_tests": [
+        "assert heap_queue_smallest([], 3) == []",
+        "assert heap_queue_smallest([3, 1, 1, 2], 2) == [1, 1]",
+        "assert heap_queue_smallest([2, -1], 0) == []",
+        "assert heap_queue_smallest([2, -1], 5) == [-1, 2]"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/501",
+      "decision": "accept",
+      "reason": "Source function name and examples define the count of common positive divisors, computed by counting divisors of the gcd.",
+      "domain": "Positive integer pair at practical scan sizes.",
+      "extra_tests": [
+        "assert num_comm_div(1, 5) == 1",
+        "assert num_comm_div(6, 9) == 2",
+        "assert num_comm_div(16, 24) == 4",
+        "assert num_comm_div(36, 36) == 9"
+      ]
+    },
+    {
+      "task_id": "mbpp/full/test/505",
+      "decision": "accept",
+      "reason": "Compacts nonzero numeric elements in original order then fills the remaining positions with zeros.",
+      "domain": "Finite numeric arrays; in-place mutation allowed.",
+      "extra_tests": [
+        "assert re_order([]) == []",
+        "assert re_order([0, 0]) == [0, 0]",
+        "assert re_order([0, -1, 0, 2]) == [-1, 2, 0, 0]"
+      ]
+    }
+  ]
+}

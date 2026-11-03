@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "continuous_protocol_sha256": "8b06bb3ad4c805f344dc996718b2a576c1091cc79caa5579bc740be1e39925ae",
+  "resumed_protocol_sha256": "8b06bb3ad4c805f344dc996718b2a576c1091cc79caa5579bc740be1e39925ae",
+  "continuous_adapter_sha256": "0ba11d1dc6a2e9e6aa78d88f257e329f0268d5b0aa56ab92a08986935accc984",
+  "resumed_adapter_sha256": "0ba11d1dc6a2e9e6aa78d88f257e329f0268d5b0aa56ab92a08986935accc984",
+  "weights_identical": true,
+  "training_loss_sequence_identical": true,
+  "optimizer_steps": 4,
+  "resume_events": [
+    {
+      "restored_step": 2,
+      "probe_loss_error": 0.0,
+      "optimizer_state_restored": true,
+      "rng_state_restored": true,
+      "rolled_back_uncommitted_steps": 0
+    }
+  ],
+  "both_complete": true,
+  "new_holdout_data_used": false,
+  "scope": "Implementation smoke only on already-seen source data; not a repair-quality candidate."
+}

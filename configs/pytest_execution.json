@@ -1,0 +1,14 @@
+{
+  "image": "sha256:a29700f6a2dc0c83055b214d38b09df7cd8614b11254d8e643dc18951de5719a",
+  "pytest_version": "9.0.3",
+  "wall_timeout_seconds": 8,
+  "cpu_seconds": 3,
+  "memory_mb": 256,
+  "output_limit_bytes": 65536,
+  "network": "none",
+  "read_only_rootfs": true,
+  "uid": "65534:65534",
+  "host_mounts": [],
+  "pids_limit": 16,
+  "max_nodes": 64
+}

@@ -1,0 +1,5578 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-02",
+  "source_sha256": "cd777b078dd700d7e87c2f42ae2cb1d28de91625da92066fffda219eb9193c93",
+  "raw_source_count": 10000,
+  "full_group_assignment_sha256": "ecfa1acda6e1b52df9385e052a92dee65c8eb63e8e542480616327b5fdb81723",
+  "detector_sha256": "fda870bb29220eb2e3da32bb9252c30d676a485414172a7f95f2d73b25db19af",
+  "policy": "Exclude entire original raw lineage component if a question contains a complete reference-module AST or a same-named nontrivial reference-function body AST. No answer removal/rewriting; no model scores.",
+  "copy_source_count": 357,
+  "excluded_full_group_count": 330,
+  "excluded_group_ids": [
+    "023dbd8ae12aa5bbe86a31c5f500900c51d3bd52af6d4dd067f62a2242c53ec9",
+    "029513461de62cb1b7cf721eb8f5c48c5ee8217ab8801f9d88b9fea523e91ee0",
+    "039fd1b54af4b7d148e752f789848c1a9fb431b88f679a2375188023bcdc29a5",
+    "0490b94b142c61a5646eb46e85c497cc4b2bbe3bc9f6d535745c7e7f087dbed4",
+    "04eaf4e7725e4a5215392ef3c3fdfba812163c25ad2363b71f1ed84a101e830b",
+    "05cc190923256ed449ae737ff0e312e2064793328aee3c54b98931dfdd857c01",
+    "063313d75674c1b5a97e1398fe81bcb24134bfffbe466867dfa00e0fe9e3c852",
+    "06af4c57de810678438405633e2647ebd8a2a15e0478f05da42cabb271fef6f7",
+    "09942f30edc929a5db0beb6d13dfd44519c61c53b72818459568a46d1a7b6067",
+    "09a8b3d9bf258b0da206fefec1ac0637536b9ec34babe1e1df269336c4d0e543",
+    "0b742cc24f7592946bfede610e05f1689ab965c18951c9b67191caf8dbafeef1",
+    "0c10716c37257d2b7a20e85c3840d17766e2c05418ab35d512ec86d98c2828cd",
+    "0df69c01c72009564fa6d93bcfafa2148232ede092b5e5f03721edd0e88b2bfc",
+    "0f8a3cda60e4c03a1a397f872a16655b2efa171b33ae2d314a554b318d1a01d1",
+    "0fe38afb5e688cefd25c4a68cf561d0281593d0e6da6ac741fff02e29be7b62e",
+    "11bcc5af5e77b9231a14f69847fa2a2494d493c6c4f649766e0516f163bdb8dd",
+    "11dd231665aca5c5f513af9e5bd6f5bd3c4992de6a594ff68713152eb8f800aa",
+    "12b294a7ac5e3b2a55f69217b7ca88afff8fc508490f972fd329a0d0a5b974ca",
+    "135c00e90f00a618feed542973b096b659c30402793602dad51d0197c2e1e7fb",
+    "135dda551efe3dad0aeb118618c9c58f418162cadccb956e5f69b8add3d72f26",
+    "13eb4578a64deb42232ff8fab4302ce6320cbc97011b2060fe3d9ba900cc47af",
+    "13eddc7d9668e399476152c3b2a3f4bc02375ba100f1de43b43c05c2d7270b7d",
+    "149d802e2893ed2e8c878c40caa0065838020d7430e65a240b2093fee4c6bc0a",
+    "1558ec2f1749bf729cf053f145064a02d1551e0a8d987f2ec704cb09c546b4d9",
+    "159ebdb653ca53118340d15ad73437a241922c4e9175377378a816caa0aadd16",
+    "15a733fabb4ecccbc1d2db393bf21f01e557d92fb80c177ce059da6bc96113e6",
+    "15e66863fa8e342ce43e95a1e69dc9da3ff6bfc5cd5db42d3280262a1fcf0a95",
+    "1602598498682a6d93260ef62c876cbe85cb3aff7dde4777c1c2a3a92a8973a8",
+    "17066b41e155a919184eb686e15a6cab82528d320162f13267653fdd35c8aa33",
+    "1707ca78d989b645f7724d4b7faebbc7221d275956a9dd9a39ec82c3889151f8",
+    "17221f5c08340a2c681a66a2f4e3a0df3208cf95d6a40c7e5515893fcd252a52",
+    "1805d680efb8cf7bfed38d69b1597dcdec982e07c61bb7b4fae00816129bf2d5",
+    "18d307ccecfaba61b5077a1f4a2e03bd706556b6f4c60d39bde78e41647881b0",
+    "18e590fee3cbadac42728a1caca53d532f653c5e60603c84c5b4abfb7b79d6b3",
+    "192c0fedd7dc4e4d8b02bd99fd5fd68eafd1811ef39d0d8e07f58ef2bf383995",
+    "19df59fbdbe654d91416647add943e3ee0bb0ad98af01429a8871daffa2dbf29",
+    "1a6a1a03348c4596b87101cdfc59a96cc2df4d84343639f0c03c0036292ad26c",
+    "1b4bfbd6be3098e23458fa0366202fb33c8c79a03cd066217a0f1785a41c3b4c",
+    "1bddaa9c69a0352dc095d6f5693af527244af8e5fce21c6cc8b9ecc32cd2a16c",
+    "1bf429199df1edf943ef61112fc6916e4afae1e42f929d274e713160ebb79c64",
+    "1e200075162cf74605dd588a7d47bb4856633155c337c0cd56009a06c7412488",
+    "1e7221f6d8a3502409c1153f0aac697aee46d4725ca7a2353e4c38d74e81fbec",
+    "1e7bfa100abd7c21fabc472f52c085db4279fa340c99a3200d7d9fbd9a1f563b",
+    "1f20a60b1b3ac9b65c59560993454b4e0f701f7c2e0b3a924bea8ff1e8b74d85",
+    "207e4f70cf2643c994b97b92e57ef4a4ad78852823ced45d1ae73800db7e31b4",
+    "2270fee9e3302ecc806e632396e0965c9fbe5ba363ce2124239cf25f7937bd68",
+    "2365575fc2c1d175d803f6abb4be34584af104fbf76c580da49ea809f4c8cd35",
+    "23677dff32bad1070ad2ee2bb919dcc219961c319ce562257820ea500b6dad00",
+    "2387bcaa5c60246be45b2fd2995ebcb6b11cee3ada2b9193e36c007651d2cd05",
+    "24cdb04e4f443acf8dbfb69cb731c52065181a3577240eabbae0e1de478798f0",
+    "25054c29636316fa4d5d05b5d8d24ceffac7f896d4c9bc0840aed5986cf3d13a",
+    "2530b0319a876a2bade20370d53ad375782e22af33b3ebcc2c14cb5e6e59328f",
+    "257c51fa00ac59a88efd0a5d7b53053a0132a56f54b3b616da9aab5baa64bf1b",
+    "25e44a17bd1293a4f79e6cb80fc7b161329a295f602ba97c6d4d7c4472de43d6",
+    "2609c39ee794e3938e3ea5ff2ef443c090ca30c30fe543f4d2f0a54d4413ede6",
+    "2707e5fe18966c1cbcd5026b1aedc7b35530dad541d86e0962dcc12c067db888",
+    "279bf61c7b51a3d6a50bc5afc0a47dde35e1d3ed3f8c0c4b61a10709887e8dcc",
+    "27f4560ad3fa44eb641869ba41c2220351250d9a7141b9d325549c1980b2401f",
+    "29597da3e8bc0310ae1d72db72f5ad1728b3f29f796f1159768dc2c9ee27499f",
+    "2964a1daf3124c807abc7853bcaef6a144882553f8920922f7501eb039683d22",
+    "2ab86d31d8032a78884882853390fcad17b235559eca7963d2f7925379606400",
+    "2b2bf09c9433c22f55626a27672458b45513c946ed8fbd72aa8d1844d416616e",
+    "2cb019d4fc90bbc659a8004e73a62f8e40cbcd6edf10999f8721d5dff7fc2d59",
+    "2dd5f0ffd44779f1f1986994db4f2e31b3d8bc219a389acb7414772c31664056",
+    "2dfb18322acd62098717de807a66d5f551c2c36a9e84fd0fc64c052e49387c48",
+    "2ec14cd4c8002b2a3046470902f4b496ea22715d72e24fe94320d81771cb7dcd",
+    "2f0cd45c728387993e17ec1911cb80b15f8460a32f01b712e5bafe83aa0dabf3",
+    "2fb7b90d4f4e960348df373784d536921d8bae16d0d9b54e68765a0a5cacc252",
+    "328115200d19e17b08741107d9e10e8d07ad1a6e965837aac6c78888bed62329",
+    "3362827b26b4f4dcaae33207e13c9bb9ff25559fd6622781be2c68b0a876de65",
+    "35c8c7bb649692798d9715b15c25154db4d2eb7dd07e7606fe6670bf477a26ae",
+    "36b2db1dced422e010d47932495130171b74e384a416d0626a44192fdb0186ea",
+    "36eb2c69eceef46cffe4d04aab620725e14d598946ac3adcd387b279d2e2e7cf",
+    "38df5fb7c02f4808e5d371c4a5e02e62f56ba76b0f20b20be1b7e7d3bd2f5154",
+    "397ac028b9dd009b737b2ec0a7914517424676252453db64db44b3153774c15e",
+    "3986d69bfb96478701271f9ad73511e436d5d3f3923d5eb5f292d4cab23e2aeb",
+    "3c0e5975637477808f29e9014725bcbd3f47a217089474b5fb8ab1bae5fcbafa",
+    "3ca7bcc1325947a4b7fc9ba8d0ad64bbed054a703b86ef6e784872c649a84320",
+    "3d2beeef88036f95ab7b8ec416628f4df74920445e38067efdab2d6d66ea32d2",
+    "3da13dd6ffaaaffb21d0212fa8d6c9498997a43e919aba874f8286863bfe0417",
+    "3e0361d78f7d4a0d76bb539b5e0f2d139b3af1bc8962bfdf44cc223a3c8cd5f6",
+    "3eaecf43e237f4e41a06b2d31e018536bc4b3527060b8b349757fb10763ff617",
+    "3ef9139667ed44bc2b4c184e0875d81126604dba10e207698eee2f2d05b7ca51",
+    "403d35d50f4515d5f92af4e22a601aecfb5027936d1b03142bae7267a07e0f03",
+    "42df123aa50e35cf2adacd66be11180097dcca37a784c5273341be98d91a5437",
+    "43467b2a27aa2ec23887843b437235898fd6750370c70fa05615cd4a28be84ce",
+    "43c40ef03865aa579f8547340a3874891f4bef5cbf07ad7222db7736058e58f3",
+    "45da1c8a4fdce575e59f6a9a87fdbdde5f4cb110abcf8269663d9b00da01db9e",
+    "4656c271b944890c848e6bbef10c123fa4b176d2e25d760ffae083100259aaa8",
+    "484845e47380e301cc1e2cac350865e85cf00eb20dbfa9d4d1cc23f84e8cb575",
+    "4985de7873ec64ca0576689dac5cbc06e8369259704f51eb64e64f19f90c585b",
+    "49bb2278100c6ce8735c003c06651f623189229d6960fb195dc8025ffc861cc4",
+    "4a2fd291d40c8bd82812e7a29e452152bf6e0df869a737058cb5d30c42494566",
+    "4e360fba90eaea5e592a70b38cdf9b8c479bc053662503b0c2a9c3978fbe1bd3",
+    "4e8497f66de947206323fd69c90197e34557d4fb4e5b1558208e57b77319ee7d",
+    "4f93e26772e64d2fe3773247a4dd27d02a341d96e353b8bbdc2ab671164b583d",
+    "5002cd94983d242bfd652a868926eacb705358f7ba4868ec4ee3817cae46f147",
+    "505e1262db0362c2d471e5a2d92969b4357823fde750232d7b905c7e30c098eb",
+    "508d46256c07cf2136e30f67f2831f18ba0ad40278f9a0b6ef3fbfb0ac97cdfe",
+    "519f0a2b1cc41b4296f41de6c097c69719ea2107c45c0595f0acc9372e1c745c",
+    "51afbceacfd24f1d79e6e80d945e8dd2be8000e7e9ec5a3d71282a3ce091fc12",
+    "51d3fc17c68d0d4435855103500e6f6f2269cb6cac6c84458a10c994b88e7b6a",
+    "52c0eaf54d39ec0c1b888ed947295df0234e5279f18c1b056db7b678f8d90f69",
+    "5301239c209f6b0945422e9c1c1cd6c303d5528fc9ea866590e6e0b5e7ba0b20",
+    "535a65db8229470acdb1a4ec839febb5a772d0a4be7fe10649d71673316e1aad",
+    "53fb2160348c114b0cfe75bba73b1a7bd28c750bc85f7737f9c5e23c3c69b10f",
+    "545be8c1c0c0124bef98bf1603d854845368a77ff536d72f795daf17e53491d0",
+    "54b1e42791441f029b7ea0145cf1326589d27e093d43a99db65ff1366c96522a",
+    "55b1afb35dab4b2728c86e0072510c5bc547ba19c1a867ef5245c360840e566f",
+    "56c6ea0c928b7b501ce1bde05cad449b918254619cdd5e6dd028eb021c88b8f7",
+    "579a6239028821ef666a9feedbf006fb6957b42a0b89ae0881c1b9676f9dcbbe",
+    "59b11dd57605935b0f940d3ceb26dfb3ee87c7fd995e2aaa1acd7da4aec9c6a1",
+    "59e1eb204b0aafa77bed8496318835f71d8da88e14d82c0b1fad939c9f3a6fa2",
+    "5ac06551339c06f37c9ce454af9ad403d844aa4e1ed6317c88ee2714933c80bd",
+    "5b7859cc6bc1bdf6b49086669eeb5e8fac4f310e607c034db5f0cee6e72f029a",
+    "5b89a24f3d9b75b37d784fa9e8e2f385fbfd540a686ea96a3e465bb8f39b4c2d",
+    "5c05529ee583a54ff7e983589bce065a9cff7d16ea711f3541d0071d6201d9e8",
+    "5d2dd0936f751e60fa1b8778e2b2dbc5945d060813768327843178d8d2120538",
+    "5f2801ce7f2179062e08ca9f483d708a2afd289e11a407aa04162a68cb044e36",
+    "5f74f458a841c9fa52719bd0105fb60085914c2a938e97b152acb80e83e8ee78",
+    "5fadf6ccc167fe99bd883a5c4fb97764db6e7f90db9a7faff99371b850d4f1db",
+    "610663eebc8e4192eb72dd43cb1a6a49eba10a14f94d7a020bd304013556731e",
+    "61fe0fa4cb1038a0ca2ad2002b75d404e562eb677186ef02363baed270cd4dfe",
+    "620a74a09a4623cab760a76a37ec8a1c9afc37345ec8eeb0bd5843c8bf8f4b5d",
+    "62ff900762b226d334c7dbceb6bc643f6744abf2122289cc7f36180405e92058",
+    "6374c08c03c44f86ca6b6c0120560b452bfa31157548732dd8f58a866640a6bf",
+    "66af06577a8749f8bfd09fb5f70ffc4c75a42eaf87688553d82f4c3d89ff442f",
+    "6741d3d444be6d427c04d86dadf1f4c631a282273c64e9cc625f23613bc6a0cb",
+    "694a9c8e42c73008289b00294be6c1f3d26b41cd59ba8b61443a8c5e11b1c24c",
+    "69707af367d7dbdcfa137ad9249f25ace1a59f7077b6e066f9e6982743c3e97b",
+    "6ab691cc1f418071a4e6a90baa9515fba4b0ed8a260eafd64d9874efca232854",
+    "6b4704abec1f7fd870df05049d951644fcff865e9d431889215e05c722ae5a9a",
+    "6b7c4c9f3c7a004c6f6d36b2bf0485146d025037bb339a3759b2f6dc4ee11474",
+    "6bad7ad26506f048a516a802088ed87caea7cb99ee70f84ad027a6d691004390",
+    "6be7837f0ceddd2d43932b5b88e067eb68d2015f767ab77fcc3562b640768dd3",
+    "6c3b0f19150fb4b56ce922915fae784c711b276a28ccacf59bad1b2b0c99ca79",
+    "6c7d458165f8295286fd48abbca1ed9d47c1b0008554180c3558e195db652276",
+    "6cf0e8f765d71a0d4fba17932129e00b1b4d2635da61f5ac250749694263ae17",
+    "6dcbabaa424d8bc4b3965db1180978b7ea7b7f5ac5889013b3c9b57bbc535179",
+    "6e171357e6becfe1f3be31b589af47a409e313a602d0340f31b307ebbb093639",
+    "6ea07fae4d57e5ffafc5248c20a0d140bc9faa461bc5db09f759baef5d94f936",
+    "6faaf4724cbe27e4140dfd626d20649b948c923c613dacf4da403ce85a384686",
+    "6fcd4ad234f41bd771ad7866c5471c42afda01fe91c60e79b36d23381e45fa90",
+    "6fd408303f2b22fc987f2f80cfb00fc1d045513310a083f1421b6f0267f5f230",
+    "6ffc6029109d96e60f0efeb541475a715615e8698d1deee3a907695385923007",
+    "708d0f6bce08162a0bbd97fb251776ae4f4cff2c67f0a1012bd086301ca4c777",
+    "7095023ccd1374626ecf7a6a9a651b3be168864dcdbe5c6b47ba95b3ba4add6a",
+    "7101c9156e81f849ed3f28987f9d7aa32482dab25ecd8003055c3e21712f507c",
+    "71b4002a9677036259379080eb640c0cb51c539254d6709f0db85c39ee9b440d",
+    "7265f53910a9e9f791df85d846d4098aabb8392b09805b777260dbb06bdc30d0",
+    "72cdb2468c29fc55acc2ca5de051e278fa014aeb1bf6dae106e5a545c6e8b8a9",
+    "73c4b64cec4645c5788770a9cf4196067dbf4cb936f97afd4c1a9977e48d301a",
+    "756aec3c415e1785ca220e5547caf3d30955f4eac8dcf3341a3110e047266ab1",
+    "7583f97d451eaf220911f57ea8230e39fcd752cc94b04b171764b9c2a5f4cf38",
+    "761b51f506e9a755c226849b89dddc1957fa5cf848c977d7c8e3482f0e6c339a",
+    "76b96c9219bd3ba9f7687770b2ba66a578aaae1b920717774279eda309cc7ec1",
+    "777233fc4729c6c82298e30340308f366f118462b90157c18fbffe0d01818dbb",
+    "78a79363c111f72299550bfb28f30e319727e77e0ff482511b0fff4999c9b7e4",
+    "7c3437e0fed824d08eb8638d47b1e03c3cf4fcd98ad34bf0b5e4b152c5e0833b",
+    "7cc714d6beaec0b7a83f5a75c1eba23c1f410645d75dbbed5c1c954333071627",
+    "7dd06c739ec21f05a0748f71affd825f19961822b90faf336b02c42cfe98cc63",
+    "7e2aaaad23e64da9a7687b7c597e29355d309e9540a568f12e2ac6279a14687d",
+    "7e9ac9f5171e08b117f66845ae3ff37e38f6e37f86635c6e64f6c8cb65560e14",
+    "7ec002c71c71c659abc932f748c9eb13c4be61f4658122054f1d9f09dfcb71da",
+    "7fb66e1fe64b5f7720b43fbb4e3f1c30a9a02baea36bca7d0364dedf16baa02b",
+    "814a0d465b93fef1f9ec381e6cb992dd8c92042deaf5d3f4232cc4722191a766",
+    "82b5ac6e7c7935a6e5c4be12fef25d774ab01e68f422cc6f56a83932b75d46db",
+    "833fd793cd7cc6e4b1956091d7187efef7c920e100f18ef69ac148a3e85adea1",
+    "83c4a75c1d6661f329894b9e9797f30053f2f5e66ff0c2c5ed27b71a77a5b871",
+    "84d95698310a8cc14df5258864853f341254c5c2b686e914ff907b431cc44a62",
+    "85033b8b05cf63588b5a8794280c219542cd3cf25f5a95ac67fccbd779b0a5e3",
+    "8556731b1dcbfc7365607cde9d7be89618e212e20b1c6b2516c49ffc9767f1e3",
+    "85643a8a90943ae636f5ed305460533acf88a66d8d439fbe4b56a71dea0b507c",
+    "8710acf42988410e703bbfddaeef0b20f425628fb8ccfef7fd0f23b310d4f32b",
+    "8728450b074d831b7a772140c46b28b2f321bd0433c05ef514686d68c34b4a9a",
+    "87a58a368b90c930f6c8f9bdad6a190e8bb92ebd7fa276adac330849c5e8166e",
+    "886579c8af7f99dfd1c1eab27527f428c9eecb9355e29e7eae9fbaaad6e27128",
+    "8976b23686fbe93e8e533c3b38be907f41afd21d068444314a8c204563eb963d",
+    "89e78b349a6f37b3997234eab42d0e299014bb016a6666834dba026b892c02ef",
+    "8a94843959c765fc07ba47c6c1da3d5b630952a56898aafd97571f9f6dd38869",
+    "8ac0bf5301f0309b6d3295841bd3eba6d1a93b1b52e1121756e9378bd629d3fa",
+    "8b5cf47c2f4bdb573a15506c3ca08b690d007ac87964de7116aa79f61369a156",
+    "8c756205a20a75d71ec53ed38463786f30443f3a55ea361dd9aef43d0d376bfe",
+    "8ca86990f51c409404aa93991625fd4fc05e949ce96290f7411e4c2be62310b0",
+    "8e6910ff01aeca402424c7d9e0728482e9474490da9415578ed57046c5789261",
+    "8f333790a9cc6ae0ade008ac600eb0938859fb887492f67101247c71fbe4675b",
+    "90306ed6a8006e9ecfc0f7aebf60d5791621f6748ba814a14ff68db08d5456f1",
+    "9440977fed29c232060fed8b1d6ff499dbffecfe9882959d353cdbe9118ce7fa",
+    "94df3472ba6776125368775ee9b111afcc3c4576189e81a1d95f1ffba2fadb63",
+    "94f55578662d24f8d16b7c2aa98dadc65fef984e25c88a243373655238e469fc",
+    "95808508d92b50581e058ba9b5972f80cf91779baf1f6ad850019f4c06934df9",
+    "96f7e7006a4d4bd4eb78fe35b5d9501d3f0e01824626eeedc74aa2f27f04240a",
+    "9926408e578f016418c436a4cd7341c438ac3a48d7277b8e96db3173bcf03242",
+    "9bc8974af00f5da7ac3079a26fc8a150c819411a4d3093c657b8ff7e5c3e1461",
+    "9ca0c8cfa873b85e8d78bca7591cd4979716b587f34cf3bf86140a7c9fcfb2db",
+    "9d98666a115c0212929cbb95e38557e4bf9cd9cab6ba670844ac5797fdc7cb36",
+    "9db4a7b2506060ef099d702803d87e3af8988f515d4c52e153fd0aa49abd4019",
+    "9ef9ff67ff2486f707604a5543326c4c998fadf67a54cf7d4b32be65e4d9638c",
+    "9f08aad7ae666d4fcbb8a1a5d1cc403aaa162ce6b731d63d2f863631a96f1e93",
+    "9f7247be61a68baecb0509784c08209d6a0d4f9423fba3692a96bccf37e9cd0f",
+    "9f78633110268b50cfd211c24ac00aab87a3416ffa434bd4707b8e114bbeae5e",
+    "9f8d1fa2b6fae2a1afbbc1f790dcc8aa96f0940dee68b17db130750a55974151",
+    "9fa6e480604ec761ea5e2458fb763a3a5495d50a868b89dc9ca8de6ceddaef1e",
+    "a2562b13a99360b921f5919568c18b999cd488d0ef90add8e4e9551131402c6a",
+    "a2941c4288ed3c873380006535dffc5033a124050de42dab4915700fbe8adc78",
+    "a330475d99f9274d6c4ecd44f2027691dbdea940b9e573c6657c64fe4b1f1f1c",
+    "a35211c072ab15473d45fa1869fff32d718f989bf88b326275c072835e19aa82",
+    "a352db0c0032e1b84b39eec278d9c848074f27e9a84f9faa9f22848202e1c9a0",
+    "a3d89fa1145f8e9bbf28a1da4c3aff3d231aeb56eae6a89089e3e5756cfa353e",
+    "a4e86956b662f299f60bf1a6f74371e4f47252ab7ca85dd4caccee89772f643f",
+    "a6d31cb5b7f6757cd98fcb0180ec26cfae329919078671db33a749de3e42341b",
+    "a89d290eee67d8b20fda9321fbb99f53f37b577167359964d824877aed79bdea",
+    "a92e6ddd4dc0c5116fdf44bbb0da2217dc4d2b2ee67cff0a16e8896d7bd784f1",
+    "a98f6e08520560915fed127635cc4d5a287acf99c6f88eb917bc88f1f8f3584a",
+    "a9b9d4231265f6bbd92c4069aa2f8d2f120e6b7502928258098bda963ecd9f3b",
+    "aa1865ab89bcbe07373c0c44791c9c83722a0cc22eacba43e87d59352ed078fa",
+    "aa52e223df67b36231b2995aabfb2c9a3a42f029b7efa66d0ea6b5450f9ddec2",
+    "aa78a1212eec927dc265bd50f8673d1cb3e2c170f4f156e1fe049bdbf494d948",
+    "aa8df2e4ffbf5aea5b2eea2ad8a09ca78c8c86287dd5d43b55f4f3320bdc375c",
+    "ab5eea0d7b24338ea351ea77c74dc271268200b2d3f8c026d79f3ccd1499db9d",
+    "ab819d627ee4e20a0b12a7350aa99450ddf613a3d875f4682cd22dd51719494a",
+    "ac0025ad3ee327b057b0406b43e66edcc6ce382315a83a99d304ae93da8ed3bc",
+    "ac64ef72440ee5a35dc350e5ec5f1e6a2016dab4015c3c5fa0c7771320b2b74a",
+    "ae415e88b5dbf2ed594f91d92b17cafd88265f34927a610bc57165ec3f54f861",
+    "af8c32fdb06a69fc23f5a17fe20f6be993a4058b6e1a57db31fdb9342c3c270f",
+    "b02a1e894463ff09f864b33a6a33838320d2e30b9ba99e39b281e6d63dbe7031",
+    "b0f637b29ba4a63b7c2037589d648ca0cc105bf877e9f4d30b8975e0592cfdcf",
+    "b270874dedeaa05e7979a7583d0dcad80890b33693263783e9ae1f6d14559ad9",
+    "b2b25c3dd8e7450f31799b4fff6025bf4522a93ea393889780ce31ccbcae4ec9",
+    "b2fff90429705e33b1997e667dc3a17ac3d6108f413c83eb1d68142e898498a4",
+    "b310755d5f24c043f5da3364441ae1b54280685eb45d9b5fc9ef8be819968b7a",
+    "b3701bcad20f865be0179350edb3ba81243835509ce0ecbb54a689eb2296801c",
+    "b387fae2a91ff9b210aa9204d1ddcf3ad92af29fd71421e3eb2286619a68ce34",
+    "b47daaa110bed15b7a631f36dd237acb55dec80dab082eeaf1ccf28452582f87",
+    "b47ed0b1d674b7b02cdeaa6bf020369c142d2bb1eb158a2ac2822548dd7370c5",
+    "b537c53c590d0efdffe844ea33bc07017655af4ace5af5d633dfe2297cfbe677",
+    "b6cde648f3f502f986ee65d23b014832811a25cc1799218d799b238af022400e",
+    "baae36efa9b019cecc6358d6a6a4fe9f6afb23d8ded89caa8dcbfe6205440300",
+    "bc8ac5001c3ecceb2f8af1a60d0f5c6107edd42e24375f511eb40cbe629210d6",
+    "bd7425ab8c32662b61af337e3c7cdb311730d6c5f5a434ad653dd1919fc6e6bf",
+    "bda6698a99a38f3f9e3473d474cb1326c525f9cb9f48f765b4a5150ac06f93ab",
+    "bdacd2247b4d4d6f31eab13c9fdd1c479d064fdc968829cf3d66101782e04fa8",
+    "be8d2f09d704d58ecbbfdf56a28c0ec54ab687fbb730aa33863fa88a32c90d29",
+    "bf1a38456a9c625eca8a4f99edf3889762afd829e77c5b1b2998ad98277294f0",
+    "bf6baa7dff01e4fb16734ddaf34d3f174dd851838bd07766bb8e69ff9b8dff3c",
+    "bf7dcd07c09d5aabe0e81e1fb5fefe73f75ff5ee4f12527a2914b43192848da8",
+    "c2a460d3d43ea62ce0db20fa54228a3b0ba3f1c52701e110fa8ca3337fe29a61",
+    "c2bbc43db182c00737da856f53e03970ac0107f773f817b09cc675ac8c6df565",
+    "c3673572e86ff45b9c273e1e020b2c2e6d7b9ce1285e30b405f2f8176b9c6c8b",
+    "c4705c83ad76d8fd593cd375d7238a0d91ff5cb91c40ec64a2e35b0230f6ef94",
+    "c4fe25bdce4877dc7eccbf6df246fdfa84c1d3e2a3936efd2939a1731413ca91",
+    "c77f41a3b46a94b6f4338aabae685d85a79d61a87e4a6d937adc9c388f43fa37",
+    "ca02706730ff248ac9dc1329c3a6a5f9a6e5b161c15950df3028deaaf564016a",
+    "ca18ed3bc6abfafed40da038155bf6fd1295fe61536d961850e956346f27a7a0",
+    "ca3e8860c1850d54fcebb3f603d357843a802cd740a66c847967ec60ea444608",
+    "ca47bf5ea98c26a58874464a41333ba306ba4d03cf1fa1fd309615984d8880ce",
+    "cad2e1815b2662ed4260ebc1d56a159ab98125e2f04cdec663dc4cd4b7a1848b",
+    "cb5444cb0cc7e97f5e3c4f4f4d8fddf4a79223b859f77631b02045b7f2fb2e31",
+    "cb5bf5d59ad29c1e9f202afc0192a153a526d39003ab037bc3310791da8e73d5",
+    "cb7913985e2f55fbe6c397ef6ffc221be9f0cbfb9891d6b9a60b923275f8ee7d",
+    "cb8494da8d888d59aee3ae040643e457ad0f6c13c04dcd23c2e4a26301bd9da2",
+    "cd4b7e66891b845d6273b442fba3df9fbc04757cba29672ec410e3bc645af2b5",
+    "cf48eae87d5014a9e4239a6e2aa31cce9a5a6b1eddfdbad45e45e44a3ce3ac79",
+    "cf714eb363c09e5e8b115e9e7b5c5a833427af932a92994902d11933f287f877",
+    "cfc83dc06b3bcb0d49c3d14b645afa0a624dc34858175850b4d6177773b4536b",
+    "d019f8159e73a1ed625dbad6e7ce6aa82159543a044a1843fd4fa0bff9dd5627",
+    "d08988589f16500516ba2a0b7afe4f7a268e748f80e7d8da5350129a1aed3ec8",
+    "d0b6b174630b957dd6e5fcf0dc3cf6dcd56332c4eb292f196d4675287bd9d0a9",
+    "d1669b3c7cbffc4944cd9ebd2c89699f0426f50cc0b73fe035a9bd0968063b83",
+    "d229fb3eb4d279e577cfc22b1192e299df03aa5c11bb6d3d224bafebb2924e2f",
+    "d2e08614dbbc9ddb6d97c089d3bd46cbad6dabe145e2cb5c8ff0df9513da53a2",
+    "d3203e33cdcd21ef5baa6b5a81b6a051a27cd542985a321e45fdbf605d17671a",
+    "d3c478ff3659078faf262a5fd2b58d0795bb06965490e6d7d3c1769513c41930",
+    "d3fd3ff4a3da062856f6e862a382e5561091a408f3b3ff19077a48368c493ccb",
+    "d446d533df38a3836f7e3267af77a7ceca9e0035916f9b3c68891ee3a76a64aa",
+    "d4a1bf3c391454567371d2631905867d9f8bd1f6ca251acdeb734feae3538e5b",
+    "d5cb6a852ddf01660dab07ec8d2e01fee75d71185a02f5805c16d806d45a700a",
+    "d64d12196c41e74396dae57f3d9e59de4a39bbc96465cccdb9d64c9234fc0ebf",
+    "d6fc9e8a9ce23796d5fa2e53b54f63cb4d14dc6eb417af1f821af2a8793db85d",
+    "d847460c28f4bb11d597b5449d255ee8b2021f29c20424b8e84e6c9c049c4e1c",
+    "d9178a63b07b6f5b72a7e7c5000cd2aa8123c1ef83f17e21b00e86fbdbcf1443",
+    "d98dcbd18caa2157e9e398297ab46fbea314757c80660bb24761340cde7ebc28",
+    "da061cad71d5db4adeb7f5bc816034b4340348e0ad66255dc2a56a53d4c48aff",
+    "da172a2f6c118286fe6d7f74e6e176bd755770b36f7252201bf2992acc9bc8cd",
+    "dc08d9f615767d3047d3113ec68f7242be97fcc0901ca465af3d16b31190ad33",
+    "dc759ce2c6626024d35bcc793a19af3e0e473f33786b2ce08fd603750f477218",
+    "dd09e410360b1fe74f52ecbee10cc0dd4dfd0d02e6b7556c16708734d136af5c",
+    "de170e9f730d0122437c9252ff46e96201832bde2448b2cebfadfac358a48248",
+    "de7c277ad7d27b0ea28099ff18df3a9fc1c73153890b75c0fa2b5a8f788a08ba",
+    "dfd01e4f6073899ba449b097dac306c7e2c2f0add629da42021ed1292e30757e",
+    "e026ecd5d14751b8479d610aa7fc5e2d2238099e1e3c44a405140464065ddcad",
+    "e2114195ebfb74194e382a012a3543c5a6c3ff081e12291c48e08958924a3281",
+    "e21a261283a713bdaa9f69f7dc7a39c5d6faeed34bed7e634555c66b7b32c926",
+    "e29f1e5f96a62edf61df310a4874a15b9b115a365b0f6fdbf1587e72ceda9da1",
+    "e2a5342bd5826e598208f8449d6286d11a167c60ef3d8bcb41611c232bf33849",
+    "e4cc9d1256d7c6cd7cd00cdd7fe5ac9d63e200ac8f25611f606066667e906cc9",
+    "e5c2a998abf0072fd9b0fee329ac0c8fca884708b3e0a4ada0b4247e4e224d61",
+    "e613ff15b1855a1a549879996d09a01858bfe7e0fb9ac24f7068609e4856c7a2",
+    "e6204528011d85aa0205303a4ca3ad4842f86a6b3ded751741182220e051cca2",
+    "e6c30bafbde3f46835aa54f3839ab1535b387d031a9a0c141f59ddd1a73ea803",
+    "e8801153d0cf6d8b38c96cfc4c70a619805bdb2349d0840f06e51afdb0be1022",
+    "ead0f6d3987be0b5aa2f69f4cc1c8e133cf50dec67ff6b908d4689e2790f00fc",
+    "eb622b1168ef44891e3ba93c8f512c327427c7e23c6eccf13b3731231d874ef2",
+    "eba2b96e5bfdd3da6996006dd68f67a4c9978e7cc038db6f2bd1a83e51a472b6",
+    "ec7b922fc185d8edf0f761c0484ddcadd93f89d457c3cb017764c52b06087eba",
+    "ecd975e26e3e8ac8ee559b040b65856c6cc2af15400b21380aca9971696f7343",
+    "ef9d3f1fe0fa2592729c42d23ddc5328f3dc8da2d27348cc6433a7828b479659",
+    "f17c11107793b35da20ac1553e4ca9d58f86083c1e92ca8442a65c861c5bfa5f",
+    "f280d13a05f7c60cbf81800d53ad3dba13a88daf636781948f6aea28a8d88e4b",
+    "f2ae12757a3912abab9df1644244dc422e973cfe2800cf3d8b5d932a007db7e5",
+    "f37f0e3db8eb69584f37068bf384adfce87c0cde71b67608c71da34dd43a7864",
+    "f3a0aabe326bae3cc4a00dfa1dcf927202d6b26449d31c81839dc7c5edfe0ab5",
+    "f3efce981b4e5319e077f078c2d2c14d1c893e424b04b90d7c5ae1b3d2255290",
+    "f430d117ecc5f87579416a2daeb7823f6a51a1e86fff2bdf09d0b0a1ce1fc019",
+    "f5ec041f636330a5568b5eedff119a48c452a35ce86aa9a8a46c67ddaa985597",
+    "f6d5a73d1d70d14ae206c82546b67cbec51355eb9662c1b3db318b7100776267",
+    "f6e7db394914108bd9ea26c40ea6f2fdcf4d9855929ef3d17ebc1559cde24cfb",
+    "f6f61cffd7921fc31d5c38662fef0986bef591216a24abb25cd65c2f7e0e15dc",
+    "f7739dbbe6856070c5b1ad72a60c8c3309b15b732cca8764e9c85dcc875ba3c5",
+    "f82fdfd79c6d000810d6de30e367d2b1202c255e1d6b3c8064423202903be5f7",
+    "f9f0a6d4666c494c2fa914d56b7cd419fd90297ea33628c2b58465866fc84660",
+    "fb24cabea16a64477fa03c5b8ff8047f52c1d4dae3c3a37d9d633227967667f4",
+    "fb3277c0bd3609e0f29b22d23e7123a9ed33afed2d41e265064f8a4cb8807312",
+    "fb34bfd70932dd0fc5457f5bd287717ba381e3b2ecb93a0a8fb2a605fe51b663",
+    "fca8437240d3a78bd0bd739d2a21b515de8e1f613ab69253d57fd5f9977fb115",
+    "fd1557935ef1646a9ad605f3af5a96f7ee6a9da1e941fccd9c13c3f60690a57b",
+    "fd85688c9c3789fe411a89ef046828412c45d76bacc68b4721d04bb23fed0b67",
+    "fe206d0847508718b37d66d358963121d9de6b2afd0e9e177e668f9a6af12125",
+    "fe4d729b6df5e255e4208090fd5f72fa9b5348b78cd2aeb7dcb9da19c5a23826",
+    "ffe0ba492f72a229111bda4caff50cc9107d0567d0534c59b0e544ad977f6fe9"
+  ],
+  "records": [
+    {
+      "task_id": "kodcode/light-rl-10k/Taco_12902_I",
+      "group_id": "cf714eb363c09e5e8b115e9e7b5c5a833427af932a92994902d11933f287f877",
+      "source_record_hash": "52e023468679c1a6077c628f0a17e3ec3049e3a885444b2dc9ba7046fcc70a05",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_22169_I",
+      "group_id": "5c05529ee583a54ff7e983589bce065a9cff7d16ea711f3541d0071d6201d9e8",
+      "source_record_hash": "dbdfcbb24b4a7f70a88858b75c5513e139a42a74b1ebdc2239934cb7d616cdea",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "median_filter"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_12190_I",
+      "group_id": "9f7247be61a68baecb0509784c08209d6a0d4f9423fba3692a96bccf37e9cd0f",
+      "source_record_hash": "f78fd2a65e5f1f1f1601fbfadfeaf0962ce36e734599f04eb1779a7678bf0680",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "retrieve_email_subjects"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "retrieve_email_subjects"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_45542_I",
+      "group_id": "b387fae2a91ff9b210aa9204d1ddcf3ad92af29fd71421e3eb2286619a68ce34",
+      "source_record_hash": "ad9facdacfaa8f8bbb6cc15c0ebc3f2d553f869adecdb696d47a8cba863eebaa",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 4,
+          "match": "reference_function_body_ast",
+          "function": "combine_audio_operations"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_221_I",
+      "group_id": "484845e47380e301cc1e2cac350865e85cf00eb20dbfa9d4d1cc23f84e8cb575",
+      "source_record_hash": "d6269b004bea7fe85eed23d406450a800c490bf112ab133f588f97230d0a1424",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "unique_word_counter"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_8202_I",
+      "group_id": "508d46256c07cf2136e30f67f2831f18ba0ad40278f9a0b6ef3fbfb0ac97cdfe",
+      "source_record_hash": "e7ca407bdb94043223cdcd11be310bf829fcb6e4d02dfb0ec64cc374832be830",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "compute_principal_inertia"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_5578_I",
+      "group_id": "c4fe25bdce4877dc7eccbf6df246fdfa84c1d3e2a3936efd2939a1731413ca91",
+      "source_record_hash": "29eda0a99b769729f1779d065ba4559fbe72cc721d450ee74561d3d1c54d4d86",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_11719_I",
+      "group_id": "ae415e88b5dbf2ed594f91d92b17cafd88265f34927a610bc57165ec3f54f861",
+      "source_record_hash": "e67daade7fae75dfa5ab015e96dda86365334d5df957f3b7385cad0a534293c8",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "generate_combinations"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_24769_I",
+      "group_id": "96f7e7006a4d4bd4eb78fe35b5d9501d3f0e01824626eeedc74aa2f27f04240a",
+      "source_record_hash": "7784290bac333479c6886fb85c8e622586dd0f32ed0902bb8d0ed057d205d13a",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_48304_I",
+      "group_id": "cf48eae87d5014a9e4239a6e2aa31cce9a5a6b1eddfdbad45e45e44a3ce3ac79",
+      "source_record_hash": "87959521f4e7c09ad239c7e04433f8be57dec372942f28704bc50eeb9df9725e",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "normalize_and_write_to_file"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "normalize_and_write_to_file"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_11356_I",
+      "group_id": "403d35d50f4515d5f92af4e22a601aecfb5027936d1b03142bae7267a07e0f03",
+      "source_record_hash": "cdbe497e15b945cb398d732c76a2fa85c354081d30a6b4ffd91ef6c98e182ace",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_6684_I",
+      "group_id": "5ac06551339c06f37c9ce454af9ad403d844aa4e1ed6317c88ee2714933c80bd",
+      "source_record_hash": "2bbea6351cfb346a70945ce7c714dcb966f84948bd37c3849e7ffccf137542e3",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_2276_I",
+      "group_id": "3362827b26b4f4dcaae33207e13c9bb9ff25559fd6622781be2c68b0a876de65",
+      "source_record_hash": "f33c9a3bf9b8c1ee267dae3cb90828fd8fb289937252c089e2819779a957fce7",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_87369_I",
+      "group_id": "fb34bfd70932dd0fc5457f5bd287717ba381e3b2ecb93a0a8fb2a605fe51b663",
+      "source_record_hash": "fd868a6394de575a5b7f1ac7e2d242fe1b95ec036d16d670961940600d3c77b7",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Evol_6182_I",
+      "group_id": "1558ec2f1749bf729cf053f145064a02d1551e0a8d987f2ec704cb09c546b4d9",
+      "source_record_hash": "dd6b8fc4c3f320ced9cf31126e843f59b4730ab32bea43367c4d55025e273441",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "longest_nonzero_subarray"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Scikit_1089_I",
+      "group_id": "71b4002a9677036259379080eb640c0cb51c539254d6709f0db85c39ee9b440d",
+      "source_record_hash": "6507d49e6afecc110f41144c59652eeee0a913e3bc168c2e9c44992448796f53",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_25074_I",
+      "group_id": "3ef9139667ed44bc2b4c184e0875d81126604dba10e207698eee2f2d05b7ca51",
+      "source_record_hash": "e833b25b4913a8af62b041240a2862485e92244d191f264e0aaa903030c0bada",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "min_path_sum"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "min_path_sum"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_20259_I",
+      "group_id": "2dd5f0ffd44779f1f1986994db4f2e31b3d8bc219a389acb7414772c31664056",
+      "source_record_hash": "9d14669555a4c821dfb0ba4abaf50dcf11482ae0adb7759fcf71346b84653040",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "distance"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "distance"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_15968_I",
+      "group_id": "1e7bfa100abd7c21fabc472f52c085db4279fa340c99a3200d7d9fbd9a1f563b",
+      "source_record_hash": "b9fbee12ed26d8663ee8e8c1d5e411b4f725c7a43936c2d9eed18a4cf9b45488",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_88097_I",
+      "group_id": "a3d89fa1145f8e9bbf28a1da4c3aff3d231aeb56eae6a89089e3e5756cfa353e",
+      "source_record_hash": "fe72e337daa145f62920caef1291aef2dac3f54f7e7d4db5542943ecc6bdaa19",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "threeSum"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "threeSum"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Data_Structure_46036_I",
+      "group_id": "ca18ed3bc6abfafed40da038155bf6fd1295fe61536d961850e956346f27a7a0",
+      "source_record_hash": "ceb19609fc80d84c102397b2e9638fb09979130956d698c4467f58beeff59553",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 4,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_2090_I",
+      "group_id": "c77f41a3b46a94b6f4338aabae685d85a79d61a87e4a6d937adc9c388f43fa37",
+      "source_record_hash": "ad72f9b1252400c0e2ce838cb8a833f238eb0091c5a1b14b889bb08e77e39394",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_86916_I",
+      "group_id": "8976b23686fbe93e8e533c3b38be907f41afd21d068444314a8c204563eb963d",
+      "source_record_hash": "3f058596fc059554ab5a983de99eee641966362cc30bfad872c1e228ac14d396",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_17320_I",
+      "group_id": "a92e6ddd4dc0c5116fdf44bbb0da2217dc4d2b2ee67cff0a16e8896d7bd784f1",
+      "source_record_hash": "91f56b7792d49f36c09705cad7635dd59d27105092c4c2de9660ae913e25c93c",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_15805_I",
+      "group_id": "6e171357e6becfe1f3be31b589af47a409e313a602d0340f31b307ebbb093639",
+      "source_record_hash": "f7d055a0d5dcae5c82d00e2d3fe4c3908e87ef4a2c076eeecb320c7f8725f64d",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_13763_I",
+      "group_id": "6fd408303f2b22fc987f2f80cfb00fc1d045513310a083f1421b6f0267f5f230",
+      "source_record_hash": "596c04004f0e0629416a51e646eb5580b475547b3303931b3fae2fecdc67eedd",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Data_Structure_49006_I",
+      "group_id": "279bf61c7b51a3d6a50bc5afc0a47dde35e1d3ed3f8c0c4b61a10709887e8dcc",
+      "source_record_hash": "25ee97dfa52be3590653f7d640a72680b2a45d954fdf645e8b99bf4a4285e6b2",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "min_num_perfect_squares"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "min_num_perfect_squares"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_21008_I",
+      "group_id": "b270874dedeaa05e7979a7583d0dcad80890b33693263783e9ae1f6d14559ad9",
+      "source_record_hash": "55993daf7b5d41241a526dd5c7a5b4951707d037592f306f49d4b5f4eea46d75",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "fun"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Evol_7153_I",
+      "group_id": "e6204528011d85aa0205303a4ca3ad4842f86a6b3ded751741182220e051cca2",
+      "source_record_hash": "fad1ce22d13b2fe075a28242eb1607652ce1c8c84302b107bfd9c74649222589",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "reverse_strings"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Scikit_31746_I",
+      "group_id": "aa78a1212eec927dc265bd50f8673d1cb3e2c170f4f156e1fe049bdbf494d948",
+      "source_record_hash": "6c6ce366e1ed847f6167c8bfea4bf5fff6c0c61f5872106d5a0a2549d860e39e",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "classification_task"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "classification_task"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_84987_I",
+      "group_id": "be8d2f09d704d58ecbbfdf56a28c0ec54ab687fbb730aa33863fa88a32c90d29",
+      "source_record_hash": "b2211bd76872c2b2cd85329b0e72f2584fbc24631ea3e0e55ac8107662870074",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_12139_I",
+      "group_id": "4656c271b944890c848e6bbef10c123fa4b176d2e25d760ffae083100259aaa8",
+      "source_record_hash": "d51701b5f4d75c880944c0ccacfe2296efa584e99916b83de4f949d17b0bbcc8",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_8989_I",
+      "group_id": "27f4560ad3fa44eb641869ba41c2220351250d9a7141b9d325549c1980b2401f",
+      "source_record_hash": "675521ac3f8888558179545428c81b142c071a24a27c6f85fc165c822e959591",
+      "evidence": [
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "sum_values"
+        },
+        {
+          "snippet": 5,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_14977_I",
+      "group_id": "192c0fedd7dc4e4d8b02bd99fd5fd68eafd1811ef39d0d8e07f58ef2bf383995",
+      "source_record_hash": "ae0f8134256a880d04e25bb2c5235d70873b2164a9212444e2f0ba7652b5f856",
+      "evidence": [
+        {
+          "snippet": 4,
+          "match": "reference_function_body_ast",
+          "function": "check_balanced_unary"
+        },
+        {
+          "snippet": 5,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_106_I",
+      "group_id": "23677dff32bad1070ad2ee2bb919dcc219961c319ce562257820ea500b6dad00",
+      "source_record_hash": "fcf57191aafb75a7af07b7a285b8d37e2a0c22b2714479be60aa62760bdf06e2",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_84840_I",
+      "group_id": "6374c08c03c44f86ca6b6c0120560b452bfa31157548732dd8f58a866640a6bf",
+      "source_record_hash": "5864b575078242a87eb49a72b8a7d1c043deba4e9c4a0c0483e10755449d20df",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_15031_I",
+      "group_id": "545be8c1c0c0124bef98bf1603d854845368a77ff536d72f795daf17e53491d0",
+      "source_record_hash": "1279861ef4f9ed13dddff9f722032fa7dd401e23de64dff2e951fc2e7a52dabc",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "calculate_critical_points"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_16654_I",
+      "group_id": "54b1e42791441f029b7ea0145cf1326589d27e093d43a99db65ff1366c96522a",
+      "source_record_hash": "669d89ffc34678bd4b5c55c10e28798e2e806e1aebbd9bf5d92a0cb9507f80a6",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 4,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_42105_I",
+      "group_id": "43467b2a27aa2ec23887843b437235898fd6750370c70fa05615cd4a28be84ce",
+      "source_record_hash": "af19b7fb56670e94ad16893fcb224ccfa45c79cabcf94cb51d73885ebab08b83",
+      "evidence": [
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "analyze_complex_numbers"
+        },
+        {
+          "snippet": 4,
+          "match": "reference_function_body_ast",
+          "function": "analyze_complex_numbers"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_621_I",
+      "group_id": "756aec3c415e1785ca220e5547caf3d30955f4eac8dcf3341a3110e047266ab1",
+      "source_record_hash": "6325818945b119acde093da75d57242e4e0ae1eeadb9a2a2196c45f343dae5da",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_2867_I",
+      "group_id": "45da1c8a4fdce575e59f6a9a87fdbdde5f4cb110abcf8269663d9b00da01db9e",
+      "source_record_hash": "c63175b0eaa03cc2707ba2ad8d53617e73e3540e112ff0e5d0a4dfbec3930e71",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "find_positives"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_88594_I",
+      "group_id": "833fd793cd7cc6e4b1956091d7187efef7c920e100f18ef69ac148a3e85adea1",
+      "source_record_hash": "c586358e8d609a2a2a81572b8715b7b1ac32a4c911f4d72da2737cb4f9071ae3",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Taco_93494_I",
+      "group_id": "de7c277ad7d27b0ea28099ff18df3a9fc1c73153890b75c0fa2b5a8f788a08ba",
+      "source_record_hash": "e4b00a75b1c6493a53879fc7387165b8058e260ad5b3abe297213bfeb0d277c5",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_83206_I",
+      "group_id": "c2bbc43db182c00737da856f53e03970ac0107f773f817b09cc675ac8c6df565",
+      "source_record_hash": "9aec5cff23ac9bbf8571245beba7a0ff1bb09429762ba25ebc4502c75f485fea",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_9321_I",
+      "group_id": "e2a5342bd5826e598208f8449d6286d11a167c60ef3d8bcb41611c232bf33849",
+      "source_record_hash": "26e891a37b2fbbc836d479599da7f045942a14a2af48543b52172a1ee47d2e00",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_34813_I",
+      "group_id": "023dbd8ae12aa5bbe86a31c5f500900c51d3bd52af6d4dd067f62a2242c53ec9",
+      "source_record_hash": "d7380108f4f468ce881cf34f59e52353798c2c188162f95238f96f46c49f8cca",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "get_chunk_ids"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_2220_I",
+      "group_id": "09942f30edc929a5db0beb6d13dfd44519c61c53b72818459568a46d1a7b6067",
+      "source_record_hash": "823007aec5da2e76524b7e23e2f44329d6937c51ddae97915b39cdaa73280db7",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_20328_I",
+      "group_id": "f6f61cffd7921fc31d5c38662fef0986bef591216a24abb25cd65c2f7e0e15dc",
+      "source_record_hash": "9b197f924739884a35c7f71d916b44fc72d062d5e4d032de57c0d806ac64e1c7",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "sort_array"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_84555_I",
+      "group_id": "0490b94b142c61a5646eb46e85c497cc4b2bbe3bc9f6d535745c7e7f087dbed4",
+      "source_record_hash": "a8b2059d6c7668494aa4da51ed86607592b029e9beace04139d037cd57c8ce96",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Evol_9103_I",
+      "group_id": "ca47bf5ea98c26a58874464a41333ba306ba4d03cf1fa1fd309615984d8880ce",
+      "source_record_hash": "5160af5890671b00766e185c10bff14b27c78dbeacb39aacd15d0fcfd15cdacd",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Data_Structure_37217_I",
+      "group_id": "c3673572e86ff45b9c273e1e020b2c2e6d7b9ce1285e30b405f2f8176b9c6c8b",
+      "source_record_hash": "042c3e4d5024471c5aac79441641e82d51ecc93a1bf28ba389e7d6bc3d6ca1bd",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 4,
+          "match": "reference_function_body_ast",
+          "function": "count_digits"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_28085_I",
+      "group_id": "1e7bfa100abd7c21fabc472f52c085db4279fa340c99a3200d7d9fbd9a1f563b",
+      "source_record_hash": "8a32be011b558f3c1f69c408cdf061df59f7f3e6412c2d84feb0b7df48239032",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "is_valid_sequence"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_14910_I",
+      "group_id": "4f93e26772e64d2fe3773247a4dd27d02a341d96e353b8bbdc2ab671164b583d",
+      "source_record_hash": "860e3e5050cf6e2ec482e4b026ca65ca22a57c2d93d44b21cd428ed34a068336",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "check_and_update_list"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_12053_I",
+      "group_id": "192c0fedd7dc4e4d8b02bd99fd5fd68eafd1811ef39d0d8e07f58ef2bf383995",
+      "source_record_hash": "e74ba2b710682d9278bd673447978a578ce83e87c79a88840988de32a8e8029b",
+      "evidence": [
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 5,
+          "match": "reference_function_body_ast",
+          "function": "sum_odd_even_positions"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_9944_I",
+      "group_id": "f82fdfd79c6d000810d6de30e367d2b1202c255e1d6b3c8064423202903be5f7",
+      "source_record_hash": "4d4a6105f403d9ee75634bc662199b2a2f3aaacdbc4f53037b264873209f4b40",
+      "evidence": [
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 5,
+          "match": "reference_function_body_ast",
+          "function": "serialize_and_deserialize"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_83837_I",
+      "group_id": "2387bcaa5c60246be45b2fd2995ebcb6b11cee3ada2b9193e36c007651d2cd05",
+      "source_record_hash": "9f454db99095e1bd56bb61bc946c4b5365ebb5f6d4ee37ee4e9cdee22fead37d",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_1334_I",
+      "group_id": "5301239c209f6b0945422e9c1c1cd6c303d5528fc9ea866590e6e0b5e7ba0b20",
+      "source_record_hash": "9bc577fd48893e95e4995fea19d0ffc610f3e29ffa23cb15d6d641b956c7c161",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_794_I",
+      "group_id": "24cdb04e4f443acf8dbfb69cb731c52065181a3577240eabbae0e1de478798f0",
+      "source_record_hash": "82d32fc6de43790197b20fe0b56160b18d10ff67980e00ef6165fdcd226762ba",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_10463_I",
+      "group_id": "579a6239028821ef666a9feedbf006fb6957b42a0b89ae0881c1b9676f9dcbbe",
+      "source_record_hash": "b7470a2af81b2bc5a19f7d95e7161dc55f048ee87aa00c18b584bd64ddb6b966",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Scikit_17002_I",
+      "group_id": "6b7c4c9f3c7a004c6f6d36b2bf0485146d025037bb339a3759b2f6dc4ee11474",
+      "source_record_hash": "357ce81ecc9f8342a3babf15f34390146e9b5d63f34006540accb0b7fb9b0856",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "naive_bayes_iris_classification"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_21036_I",
+      "group_id": "9d98666a115c0212929cbb95e38557e4bf9cd9cab6ba670844ac5797fdc7cb36",
+      "source_record_hash": "a4c1c8945d11a5766fd4e6e31ce497684e8d698be155c128e04d0bf7d0dd79fd",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "is_palindrome"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_17180_I",
+      "group_id": "ac64ef72440ee5a35dc350e5ec5f1e6a2016dab4015c3c5fa0c7771320b2b74a",
+      "source_record_hash": "d83f25ea1e4f3e0b8c3698b0932736315c7bd3e129468137759fe9dc1ed5c429",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "calculate"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_13213_I",
+      "group_id": "f7739dbbe6856070c5b1ad72a60c8c3309b15b732cca8764e9c85dcc875ba3c5",
+      "source_record_hash": "f169e9d07d25d293bedb5f0aa1bb47d5c1356a39462b3e5f22b2e5f583b4a3f8",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "setup_logging"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "setup_logging"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_4207_I",
+      "group_id": "e21a261283a713bdaa9f69f7dc7a39c5d6faeed34bed7e634555c66b7b32c926",
+      "source_record_hash": "adf31fc471a10e2760a682320abff2fb3e7a9bc5bb080b86410e131ef9109ece",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_8197_I",
+      "group_id": "66af06577a8749f8bfd09fb5f70ffc4c75a42eaf87688553d82f4c3d89ff442f",
+      "source_record_hash": "89f49cd01ba3d598bdfe6dfaa171aed4d0b81692b3293ba73a1a33a109e17858",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_1029_I",
+      "group_id": "a352db0c0032e1b84b39eec278d9c848074f27e9a84f9faa9f22848202e1c9a0",
+      "source_record_hash": "d42557e61e03372ff865a4396954a52aeec8b6c0d144e9156f1847e766d93425",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_11069_I",
+      "group_id": "6bad7ad26506f048a516a802088ed87caea7cb99ee70f84ad027a6d691004390",
+      "source_record_hash": "e8f1c99c683bbcc82d5a04b666f7dc54deb45d89e5eddc4588b56d7b32221532",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "is_prime"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_47320_I",
+      "group_id": "7101c9156e81f849ed3f28987f9d7aa32482dab25ecd8003055c3e21712f507c",
+      "source_record_hash": "05ba8983e729517abe1430f0e822bb2084d8e0f4b49f897e95d0ce4834d7852b",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "min_max_normalize"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "min_max_normalize"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_83067_I",
+      "group_id": "8e6910ff01aeca402424c7d9e0728482e9474490da9415578ed57046c5789261",
+      "source_record_hash": "1eb3d402a2be6d70e542c2581409bf05b43a047040696ca0cc76dcc4287f434b",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "is_palindrome"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_83233_I",
+      "group_id": "f3a0aabe326bae3cc4a00dfa1dcf927202d6b26449d31c81839dc7c5edfe0ab5",
+      "source_record_hash": "b828dbc4c56f34ffea0afac9eae92f535c481f0947a64a7f8422b497bef59b02",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_4370_I",
+      "group_id": "59e1eb204b0aafa77bed8496318835f71d8da88e14d82c0b1fad939c9f3a6fa2",
+      "source_record_hash": "0bcf92b53c47e71306ba10b19286ec3874b13acfe4b97a2c194cdfe19bbd6c26",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "are_anagrams"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_83795_I",
+      "group_id": "7265f53910a9e9f791df85d846d4098aabb8392b09805b777260dbb06bdc30d0",
+      "source_record_hash": "f567eb91e013039b7c354dde0df2c5c2b026fd7e11208a77e48f2ccddc969604",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_886_I",
+      "group_id": "7583f97d451eaf220911f57ea8230e39fcd752cc94b04b171764b9c2a5f4cf38",
+      "source_record_hash": "77c2061a48d1cd194a39d4401c86ec0b0e61bc96a6efd98458bd8dcebc1ace1c",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_1247_I",
+      "group_id": "d6fc9e8a9ce23796d5fa2e53b54f63cb4d14dc6eb417af1f821af2a8793db85d",
+      "source_record_hash": "f5c1a2031151e5c2229278370b3eb6cd190d2c7069fd6f0d294a55b7ad237838",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_4965_I",
+      "group_id": "bd7425ab8c32662b61af337e3c7cdb311730d6c5f5a434ad653dd1919fc6e6bf",
+      "source_record_hash": "57b273908497a7d15242be1bf78b51eb2d07904a604db58f10b86355be050311",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "update_inventory"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_83356_I",
+      "group_id": "f280d13a05f7c60cbf81800d53ad3dba13a88daf636781948f6aea28a8d88e4b",
+      "source_record_hash": "63bbb6441e6cbc9a95a3d34ac790f93e550c7dc3682d21ff88ed97b45d183ae0",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_41971_I",
+      "group_id": "b6cde648f3f502f986ee65d23b014832811a25cc1799218d799b238af022400e",
+      "source_record_hash": "57316e62773d45e75818aa5e91a192de4a16e510dee719b3c7da21e76f12cc7f",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "find_largest_files"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "find_largest_files"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_18668_I",
+      "group_id": "9db4a7b2506060ef099d702803d87e3af8988f515d4c52e153fd0aa49abd4019",
+      "source_record_hash": "4da7e047c2f2a6d9855dc04fd315ff4ef9baef92abdcbcbd377af5796d13fd70",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "efficient_dijkstra"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_7378_I",
+      "group_id": "15a733fabb4ecccbc1d2db393bf21f01e557d92fb80c177ce059da6bc96113e6",
+      "source_record_hash": "b1bc3c31f021ce57c75bac1936ce973968677f2d3da75b0e4353da32a88b6682",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "encode_email_message"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_23184_I",
+      "group_id": "328115200d19e17b08741107d9e10e8d07ad1a6e965837aac6c78888bed62329",
+      "source_record_hash": "562d94020ac1db2edfb22721ece0f92a9ed7db8352630019635e452831eb640a",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_88081_I",
+      "group_id": "1bddaa9c69a0352dc095d6f5693af527244af8e5fce21c6cc8b9ecc32cd2a16c",
+      "source_record_hash": "a98d2cef656498ddbf40685393b0d3ee987d6f820386d2dea2d189ca0d5190b5",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Evol_5415_I",
+      "group_id": "49bb2278100c6ce8735c003c06651f623189229d6960fb195dc8025ffc861cc4",
+      "source_record_hash": "6c8ac2977b655fa89c74f97474d7fd9d68171888d5b2ca8f0de020a7f8470470",
+      "evidence": [
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "process_instructions"
+        },
+        {
+          "snippet": 5,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_13304_I",
+      "group_id": "e6c30bafbde3f46835aa54f3839ab1535b387d031a9a0c141f59ddd1a73ea803",
+      "source_record_hash": "ffd580d7df032d6afcbf21de2d35e16f9ac5e09366c1237a9c11ad43bd556e0e",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "fib"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_12993_I",
+      "group_id": "53fb2160348c114b0cfe75bba73b1a7bd28c750bc85f7737f9c5e23c3c69b10f",
+      "source_record_hash": "f2b75ef495dc787ce62a17601b8ebe54b279b88073209b3250a6a52112d30559",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_1578_I",
+      "group_id": "2ec14cd4c8002b2a3046470902f4b496ea22715d72e24fe94320d81771cb7dcd",
+      "source_record_hash": "5666a7db043f113abf15cee27f86181d8e15e3c88271b7ea76e4053551d87007",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "intersect"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Evol_5941_I",
+      "group_id": "b47ed0b1d674b7b02cdeaa6bf020369c142d2bb1eb158a2ac2822548dd7370c5",
+      "source_record_hash": "47ea09cfafbe615a36468225e8b40f28ec45da95124e6a9da68e39fc1b69cc2c",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "count_words"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_2404_I",
+      "group_id": "aa1865ab89bcbe07373c0c44791c9c83722a0cc22eacba43e87d59352ed078fa",
+      "source_record_hash": "cb8592d1f649f43a46700d393b4f9f12bb8b892b25d51cf8835de19c0d371574",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_16324_I",
+      "group_id": "e4cc9d1256d7c6cd7cd00cdd7fe5ac9d63e200ac8f25611f606066667e906cc9",
+      "source_record_hash": "10ea981775f1e33d47efb32f67141586ee9946504bf6131aaab8b399922b957f",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "get_most_frequent_words"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_84078_I",
+      "group_id": "eb622b1168ef44891e3ba93c8f512c327427c7e23c6eccf13b3731231d874ef2",
+      "source_record_hash": "ccf48f7b942f3f13e9f3fa12760e35d134582f1639d4c7652c6693be5fd13372",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_1634_I",
+      "group_id": "e613ff15b1855a1a549879996d09a01858bfe7e0fb9ac24f7068609e4856c7a2",
+      "source_record_hash": "eca2a801499c3617699086ba02f20bde36f89a1d0bd22f167e142956abf96575",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Scikit_36517_I",
+      "group_id": "d3fd3ff4a3da062856f6e862a382e5561091a408f3b3ff19077a48368c493ccb",
+      "source_record_hash": "afab6f2640c64c7c3bef172c60c3f5a887072dbf676a1587cf9968b702430699",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "kernel_approximation_pipeline"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "kernel_approximation_pipeline"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_2314_I",
+      "group_id": "a2941c4288ed3c873380006535dffc5033a124050de42dab4915700fbe8adc78",
+      "source_record_hash": "4f055a434391bc40e5daa566fedc90e47bd297dac88a6b8578b08cb3b01463c0",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_7155_I",
+      "group_id": "5b7859cc6bc1bdf6b49086669eeb5e8fac4f310e607c034db5f0cee6e72f029a",
+      "source_record_hash": "b00ff8293a81a8f18acb7acdd257971d2264d97545996774521880a390f2d8a9",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Code_Contests_26820_I",
+      "group_id": "777233fc4729c6c82298e30340308f366f118462b90157c18fbffe0d01818dbb",
+      "source_record_hash": "e0a747b429d81d67b25b8fd027274760bc83d54d090c0da33a8cc9b376ba56e8",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "segment_sum"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "segment_sum"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_15363_I",
+      "group_id": "eba2b96e5bfdd3da6996006dd68f67a4c9978e7cc038db6f2bd1a83e51a472b6",
+      "source_record_hash": "2b9b81997298f280919bc90b9fae5cf7c41b80b9663355f561f028cb9743861b",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Apps_15761_I",
+      "group_id": "1e7bfa100abd7c21fabc472f52c085db4279fa340c99a3200d7d9fbd9a1f563b",
+      "source_record_hash": "39816c9623109480e5495402db54144fb9c80e0c5f4506eb64d6550f2f67f96b",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_690_I",
+      "group_id": "6ea07fae4d57e5ffafc5248c20a0d140bc9faa461bc5db09f759baef5d94f936",
+      "source_record_hash": "98755972e564a0a9fca171f0f0055d543b8c112c83e1715d960b0ad31d4216d1",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_16736_I",
+      "group_id": "cd4b7e66891b845d6273b442fba3df9fbc04757cba29672ec410e3bc645af2b5",
+      "source_record_hash": "6180f38528525502c8c562b4897b6909c80498aa816b31977008b559665a4f52",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_6253_I",
+      "group_id": "b02a1e894463ff09f864b33a6a33838320d2e30b9ba99e39b281e6d63dbe7031",
+      "source_record_hash": "50146d88b23c2cfddfd3dd0b775588e262eff41a83b6dd8f6de14c579ce95d6e",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "coin_flip"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_8089_I",
+      "group_id": "42df123aa50e35cf2adacd66be11180097dcca37a784c5273341be98d91a5437",
+      "source_record_hash": "ac38f429ec5ecb0d9e101c03fc1b968f36b251ba701b42056db3bc5f743bbf8f",
+      "evidence": [
+        {
+          "snippet": 4,
+          "match": "reference_function_body_ast",
+          "function": "generate_custom_calendar"
+        },
+        {
+          "snippet": 5,
+          "match": "reference_function_body_ast",
+          "function": "generate_custom_calendar"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_5940_I",
+      "group_id": "f9f0a6d4666c494c2fa914d56b7cd419fd90297ea33628c2b58465866fc84660",
+      "source_record_hash": "a975f624da31538a495403c3a972c54b842c6c74d95970f4ac497e81534d3f96",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "word_frequency_counter"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "word_frequency_counter"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_97_I",
+      "group_id": "baae36efa9b019cecc6358d6a6a4fe9f6afb23d8ded89caa8dcbfe6205440300",
+      "source_record_hash": "911f698d4fca51def3de12e43941711159bceb1dbf9fde62881df60fe25fc957",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "twoSum"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_2185_I",
+      "group_id": "c2a460d3d43ea62ce0db20fa54228a3b0ba3f1c52701e110fa8ca3337fe29a61",
+      "source_record_hash": "d387256ed4faf671cdc2c5c355f2e659429b1b250a83371fcfb92ac1b89e7777",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_85393_I",
+      "group_id": "3ca7bcc1325947a4b7fc9ba8d0ad64bbed054a703b86ef6e784872c649a84320",
+      "source_record_hash": "386b4b3c1b0f592a4c7cbd63718b63d58173b189012389e55c5ee8338c79427c",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Data_Structure_46395_I",
+      "group_id": "cb8494da8d888d59aee3ae040643e457ad0f6c13c04dcd23c2e4a26301bd9da2",
+      "source_record_hash": "4b2a072eb70728dcea7b2f6458e8e4905c01dd93c94f452e4ee0ece08c8ad336",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_852_I",
+      "group_id": "17221f5c08340a2c681a66a2f4e3a0df3208cf95d6a40c7e5515893fcd252a52",
+      "source_record_hash": "56fb2b6ba36e109544d909d5eed2a0677a6827e7b299dc8876348edf661e524a",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "final_position"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Evol_3242_I",
+      "group_id": "9ef9ff67ff2486f707604a5543326c4c998fadf67a54cf7d4b32be65e4d9638c",
+      "source_record_hash": "d159d07de1ad8524a787f718c76c2015db2fe91683f31a92cd1a34adb8824b70",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "condense_whitespace"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_87381_I",
+      "group_id": "94df3472ba6776125368775ee9b111afcc3c4576189e81a1d95f1ffba2fadb63",
+      "source_record_hash": "74dc63ce827dd6b1e5c555cd770847ab363c2c62df0d862e93a6b9fcaeff11aa",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Scikit_3528_I",
+      "group_id": "4985de7873ec64ca0576689dac5cbc06e8369259704f51eb64e64f19f90c585b",
+      "source_record_hash": "a275534952a4b00d40a5b8b0cf7d80054d166f1af1ac45565b8a926eeed6dc08",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_88926_I",
+      "group_id": "11bcc5af5e77b9231a14f69847fa2a2494d493c6c4f649766e0516f163bdb8dd",
+      "source_record_hash": "694c0206200a98a8d164e7a5d57dffb38e07cbc390b6a07c8dc2977fdfd0fa5b",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "is_pangram"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_8300_I",
+      "group_id": "7095023ccd1374626ecf7a6a9a651b3be168864dcdbe5c6b47ba95b3ba4add6a",
+      "source_record_hash": "7e9d4069543086dd287e1aa802a19601ea618cdb1ff66de6c486502b4bce2824",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_2317_I",
+      "group_id": "bdacd2247b4d4d6f31eab13c9fdd1c479d064fdc968829cf3d66101782e04fa8",
+      "source_record_hash": "b68948fc3de45cfb88c0c62e1e68e5308f43aa4413894fe2d0453a77e39650dc",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Data_Structure_13855_I",
+      "group_id": "2609c39ee794e3938e3ea5ff2ef443c090ca30c30fe543f4d2f0a54d4413ede6",
+      "source_record_hash": "a90ef14875785d5a574e861461d20a1fe49d596d96193c6c4603b4330bbf0a3b",
+      "evidence": [
+        {
+          "snippet": 4,
+          "match": "reference_function_body_ast",
+          "function": "enhanced_gnome_sort"
+        },
+        {
+          "snippet": 5,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_84651_I",
+      "group_id": "0b742cc24f7592946bfede610e05f1689ab965c18951c9b67191caf8dbafeef1",
+      "source_record_hash": "5c86e3777fec114b002d93266ac5c6fc47056d8dac5c3a76afa253fbeb36e2ae",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Evol_6704_I",
+      "group_id": "9f8d1fa2b6fae2a1afbbc1f790dcc8aa96f0940dee68b17db130750a55974151",
+      "source_record_hash": "2d36dd524ce2a40e5f3494525f50a6f70925bc399441e4f4f706892d78ed00a0",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_34752_I",
+      "group_id": "1e7bfa100abd7c21fabc472f52c085db4279fa340c99a3200d7d9fbd9a1f563b",
+      "source_record_hash": "5cf3f30fa16d4238ee4eb75066feefdc7285ce9918a9075c2b49fcc9d1001276",
+      "evidence": [
+        {
+          "snippet": 5,
+          "match": "reference_function_body_ast",
+          "function": "encode_morse"
+        },
+        {
+          "snippet": 6,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_83732_I",
+      "group_id": "a4e86956b662f299f60bf1a6f74371e4f47252ab7ca85dd4caccee89772f643f",
+      "source_record_hash": "0a3e6c1dd4c6dc831400d17aa144926185ecee2f6c0632875903e41d3d2e8292",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "roll_dice"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_5059_I",
+      "group_id": "1b4bfbd6be3098e23458fa0366202fb33c8c79a03cd066217a0f1785a41c3b4c",
+      "source_record_hash": "5b11a06cb846ce87ced41121263a85279f5beb295646db6acc06832cdd233dfb",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_87534_I",
+      "group_id": "13eb4578a64deb42232ff8fab4302ce6320cbc97011b2060fe3d9ba900cc47af",
+      "source_record_hash": "61465ff30af335a16a935e647eb2ed115922da81e0620072e548512da0449d82",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "is_palindrome"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_29714_I",
+      "group_id": "a98f6e08520560915fed127635cc4d5a287acf99c6f88eb917bc88f1f8f3584a",
+      "source_record_hash": "bcac61117772116d6e2d60f5c6334afe0e40419b65facf980ef2d0589a3f5071",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "sieve_of_eratosthenes"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_88670_I",
+      "group_id": "8f333790a9cc6ae0ade008ac600eb0938859fb887492f67101247c71fbe4675b",
+      "source_record_hash": "e9ac265d39011dc14bf95060d1da39307bf4087a75a6a17d89c5412ca538ef2e",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Pytorch_15461_I",
+      "group_id": "d1669b3c7cbffc4944cd9ebd2c89699f0426f50cc0b73fe035a9bd0968063b83",
+      "source_record_hash": "4dbf70926507152565fa64c7ca5a865560f7790e6ee5de5f71dfe4787cd1b322",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "safe_tensor_operations"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_9550_I",
+      "group_id": "a35211c072ab15473d45fa1869fff32d718f989bf88b326275c072835e19aa82",
+      "source_record_hash": "a04bae75b714e29eef09f97c681eee0ceb12b3514886a0ff79c549caf2b6aaca",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "intToRoman"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Pandas_40031_I",
+      "group_id": "a89d290eee67d8b20fda9321fbb99f53f37b577167359964d824877aed79bdea",
+      "source_record_hash": "14e5a5d7bc607aa2554b0501db62d5c2b6ad6f1224050dc378c29610eea83fe7",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "process_sales_data"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_38378_I",
+      "group_id": "5d2dd0936f751e60fa1b8778e2b2dbc5945d060813768327843178d8d2120538",
+      "source_record_hash": "7739bfd323a49f08cc60f265b7ed1ebbea27d88a4a5fdaabc64a89049a4c6f5e",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "merge_intervals_and_find_gaps"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "merge_intervals_and_find_gaps"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_29778_I",
+      "group_id": "b2b25c3dd8e7450f31799b4fff6025bf4522a93ea393889780ce31ccbcae4ec9",
+      "source_record_hash": "1c80709762397ddebbd490c16eb9093ad64f5ac8c9343282bc3fec69f2657003",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "custom_compile"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_2788_I",
+      "group_id": "35c8c7bb649692798d9715b15c25154db4d2eb7dd07e7606fe6670bf477a26ae",
+      "source_record_hash": "b02cf054a55e1ae5fd7fbde4078e0cc612d9ef1433a9409e324e57a4ee326e00",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_83664_I",
+      "group_id": "e2114195ebfb74194e382a012a3543c5a6c3ff081e12291c48e08958924a3281",
+      "source_record_hash": "2daba26af1b972565145cde7cecc016ca2a8e1876e0c59d4c06b89ffee72c0f4",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_7913_I",
+      "group_id": "e026ecd5d14751b8479d610aa7fc5e2d2238099e1e3c44a405140464065ddcad",
+      "source_record_hash": "68b0293e9ce07e4d2c4c273a886667f2e4412e6900d8b33908059d3cd05fb2ab",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "flatten_and_sort"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Evol_8738_I",
+      "group_id": "d98dcbd18caa2157e9e398297ab46fbea314757c80660bb24761340cde7ebc28",
+      "source_record_hash": "19205985c1ee2de2610fc3fe9eb5cb17270b1c3ccd47bd6d340ad588c9b461d9",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Pandas_44745_I",
+      "group_id": "d64d12196c41e74396dae57f3d9e59de4a39bbc96465cccdb9d64c9234fc0ebf",
+      "source_record_hash": "13fa77315a6681a7e78ca690c6ae55852954ec92790d4735ae5205f0efd4fc8b",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "process_large_dataset"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_22005_I",
+      "group_id": "ecd975e26e3e8ac8ee559b040b65856c6cc2af15400b21380aca9971696f7343",
+      "source_record_hash": "baecc09520bdd4f1ac0df9ad29a5c680076c153cd73c053e27aedef75ab27b23",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Evol_403_I",
+      "group_id": "12b294a7ac5e3b2a55f69217b7ca88afff8fc508490f972fd329a0d0a5b974ca",
+      "source_record_hash": "10bca644b3d0200743ba49905a1b3ad86d3808ba07f0f92b78e72f9601bc9a4c",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_2887_I",
+      "group_id": "1602598498682a6d93260ef62c876cbe85cb3aff7dde4777c1c2a3a92a8973a8",
+      "source_record_hash": "7c824fc2970537d3128b01c4f979252a3f3564cbc00930588d02d707b706a1b5",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_8831_I",
+      "group_id": "85643a8a90943ae636f5ed305460533acf88a66d8d439fbe4b56a71dea0b507c",
+      "source_record_hash": "6f21bca995fd13dca2b5b583ddf906c7e7c73cc02706597515e4da4bb2736690",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "crawl_website"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Scikit_37137_I",
+      "group_id": "78a79363c111f72299550bfb28f30e319727e77e0ff482511b0fff4999c9b7e4",
+      "source_record_hash": "afe7462e2a77b5d311af31400a456bbcd5bf9a0ce4ed99b4a12ea3df38bd6a51",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "compute_pairwise_matrices"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "compute_pairwise_matrices"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_48793_I",
+      "group_id": "a9b9d4231265f6bbd92c4069aa2f8d2f120e6b7502928258098bda963ecd9f3b",
+      "source_record_hash": "0e4856e7d7c8430c8d3d996e7395535e9f5822b67312cb114e54155877ac1dcc",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "recursive_include"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "recursive_include"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_47540_I",
+      "group_id": "029513461de62cb1b7cf721eb8f5c48c5ee8217ab8801f9d88b9fea523e91ee0",
+      "source_record_hash": "559f3fc5522b3bf62666f90c5c1e772a8396097f5aea5ff9d40c431275f303b6",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "sum_and_group_transactions"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_37054_I",
+      "group_id": "6741d3d444be6d427c04d86dadf1f4c631a282273c64e9cc625f23613bc6a0cb",
+      "source_record_hash": "8da4027f80c4f5412f8fde20e13797537b5254169491761290a8c4df59fe41e4",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "format_transaction_amounts"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "format_transaction_amounts"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Taco_44844_I",
+      "group_id": "2270fee9e3302ecc806e632396e0965c9fbe5ba363ce2124239cf25f7937bd68",
+      "source_record_hash": "601a59f659eb0da3aca20e09ac29295162e27789d5cafa594b0c3b2ac09efc33",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "gcd"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_2793_I",
+      "group_id": "4e8497f66de947206323fd69c90197e34557d4fb4e5b1558208e57b77319ee7d",
+      "source_record_hash": "c3b978835bbb2400c846efdf9b35f2c0f8599f5d5ca0a13dccdf1279e813d0bc",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_1930_I",
+      "group_id": "7e2aaaad23e64da9a7687b7c597e29355d309e9540a568f12e2ac6279a14687d",
+      "source_record_hash": "4fd4f06c07e7e5b81c864c94d010eb181518ba44f8371dffbf2e6905f50d634f",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "find_index"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_9365_I",
+      "group_id": "89e78b349a6f37b3997234eab42d0e299014bb016a6666834dba026b892c02ef",
+      "source_record_hash": "5bdfd661093518a6599ee0a5a9665bfe3fb3363ad8e27d4fdc959019eb770ad7",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "calculate_factorial"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "calculate_factorial"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_1239_I",
+      "group_id": "5f2801ce7f2179062e08ca9f483d708a2afd289e11a407aa04162a68cb044e36",
+      "source_record_hash": "8ec4cb3698dd6a9a32f296c435862c40564b5d4c3c18c8eed08a5954a7a8383e",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_83763_I",
+      "group_id": "cfc83dc06b3bcb0d49c3d14b645afa0a624dc34858175850b4d6177773b4536b",
+      "source_record_hash": "ae8dca0ad9d2ab40096fcfd1cf424ebfefa82caadb2db1d1ddfcc0551bd227c2",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_18508_I",
+      "group_id": "d3c478ff3659078faf262a5fd2b58d0795bb06965490e6d7d3c1769513c41930",
+      "source_record_hash": "392770d2bd161d00b49db9e22eae7c2de0a731d0dfe72d1b848d90c27d511d34",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "findFirstUnmatch"
+        },
+        {
+          "snippet": 5,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_86727_I",
+      "group_id": "1e200075162cf74605dd588a7d47bb4856633155c337c0cd56009a06c7412488",
+      "source_record_hash": "3fefc8832ce66ba4391beef894ec2e7d80430ba2e2b67aa721e9f5c456ff1427",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_8088_I",
+      "group_id": "8556731b1dcbfc7365607cde9d7be89618e212e20b1c6b2516c49ffc9767f1e3",
+      "source_record_hash": "3560f252db415642f198f92a0941547fa44b22ac6876128bbc0329b8876f6cc5",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "is_palindrome"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Seaborn_26326_I",
+      "group_id": "78a79363c111f72299550bfb28f30e319727e77e0ff482511b0fff4999c9b7e4",
+      "source_record_hash": "32f3497e8b8a821db76963c373d68d4e2ebdb287d416d311e119ca102896a6d6",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_85625_I",
+      "group_id": "519f0a2b1cc41b4296f41de6c097c69719ea2107c45c0595f0acc9372e1c745c",
+      "source_record_hash": "0bbeff6b8365f48cad6e759ca65cd1c5a3ce94d7522029529247210ea97a344b",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_7992_I",
+      "group_id": "51d3fc17c68d0d4435855103500e6f6f2269cb6cac6c84458a10c994b88e7b6a",
+      "source_record_hash": "a2aefebd8a07937bf37da240ef26e955add23bc67c8d639ac8c1d75143932969",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "can_satisfy_demands"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "can_satisfy_demands"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_2192_I",
+      "group_id": "7c3437e0fed824d08eb8638d47b1e03c3cf4fcd98ad34bf0b5e4b152c5e0833b",
+      "source_record_hash": "7f98719d2888ca1f3625d0c343cea5e6fd8ec4e94f21cd6b66aae371cbac1269",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_89000_I",
+      "group_id": "ca3e8860c1850d54fcebb3f603d357843a802cd740a66c847967ec60ea444608",
+      "source_record_hash": "290796cee37b8b4db33c12a0185087a51cbcae92834b36ea03cfc6427b08020f",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_14141_I",
+      "group_id": "61fe0fa4cb1038a0ca2ad2002b75d404e562eb677186ef02363baed270cd4dfe",
+      "source_record_hash": "6fcaaebe101014aef63813ad79a8038212d3d39ff0055d1d8a1d80c1253cdc05",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_3127_I",
+      "group_id": "0fe38afb5e688cefd25c4a68cf561d0281593d0e6da6ac741fff02e29be7b62e",
+      "source_record_hash": "5c0c928ae50427333084642ae161e78187e050e3c889abfa67c640c6b39e0aca",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "analyze_numbers"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_4417_I",
+      "group_id": "5b89a24f3d9b75b37d784fa9e8e2f385fbfd540a686ea96a3e465bb8f39b4c2d",
+      "source_record_hash": "45ab59d65c87c56f60bdcdfea544514fe20c1462382edeb92b185532151d606d",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "collatz_sequence_length"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_85979_I",
+      "group_id": "5fadf6ccc167fe99bd883a5c4fb97764db6e7f90db9a7faff99371b850d4f1db",
+      "source_record_hash": "272a1bbd5a02c31679f2359b9d802adc6ae04469a535a6cf2959873ad7488a20",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "fizzbuzz"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_4614_I",
+      "group_id": "149d802e2893ed2e8c878c40caa0065838020d7430e65a240b2093fee4c6bc0a",
+      "source_record_hash": "6fa550d3a6ede1fd6d8fae33813964c0a2631b2dbae2e089096d97afd6f62473",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_30146_I",
+      "group_id": "3da13dd6ffaaaffb21d0212fa8d6c9498997a43e919aba874f8286863bfe0417",
+      "source_record_hash": "84f423594679e4559289dda271483e5fc9568e2ff3d12bf96d584da2346ea361",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "fetch_data"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_15802_I",
+      "group_id": "2cb019d4fc90bbc659a8004e73a62f8e40cbcd6edf10999f8721d5dff7fc2d59",
+      "source_record_hash": "7ab8c4750c07b0eebdacba9250cdab671c385864920b75abdd0f60e7fb283c26",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "my_smoother"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "my_smoother"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_13075_I",
+      "group_id": "1e7bfa100abd7c21fabc472f52c085db4279fa340c99a3200d7d9fbd9a1f563b",
+      "source_record_hash": "13aae8299697b8fa0086038713bf59c035ad303b091386d125b3ecfd8dd302f4",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Seaborn_31943_I",
+      "group_id": "18d307ccecfaba61b5077a1f4a2e03bd706556b6f4c60d39bde78e41647881b0",
+      "source_record_hash": "c844eabb838eaab54ddca23b8b70135cba052f17329fcacffc576f3719489e41",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "visualize_data"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "visualize_data"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Pytorch_36635_I",
+      "group_id": "dd09e410360b1fe74f52ecbee10cc0dd4dfd0d02e6b7556c16708734d136af5c",
+      "source_record_hash": "b32363a884ea7321820519e60152a626ead8f2afbd00c7d22a08bafded076314",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "validate_tensor_operations"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_22207_I",
+      "group_id": "aa8df2e4ffbf5aea5b2eea2ad8a09ca78c8c86287dd5d43b55f4f3320bdc375c",
+      "source_record_hash": "afb0715668f766761865323dd80f293b695c6d8924b6e32edf7b78cd66d47cd0",
+      "evidence": [
+        {
+          "snippet": 10,
+          "match": "reference_function_body_ast",
+          "function": "extract_sub_paths"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_4170_I",
+      "group_id": "505e1262db0362c2d471e5a2d92969b4357823fde750232d7b905c7e30c098eb",
+      "source_record_hash": "00937c5ba45bcca0a751e1133fb3c257873c13d0c61a394f3098822ee6d87691",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "evaluate_expression"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_20761_I",
+      "group_id": "72cdb2468c29fc55acc2ca5de051e278fa014aeb1bf6dae106e5a545c6e8b8a9",
+      "source_record_hash": "2c6d64df0e62cb442faf2299b18670cd79499a066cdaa45d04c76ec115eff29b",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_23456_I",
+      "group_id": "fe206d0847508718b37d66d358963121d9de6b2afd0e9e177e668f9a6af12125",
+      "source_record_hash": "8dfc392fd3dfa7eb43236149af364f9293695454f127b7f46378fcdbcacc96a0",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "compute_gradient"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "compute_gradient"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_14481_I",
+      "group_id": "d847460c28f4bb11d597b5449d255ee8b2021f29c20424b8e84e6c9c049c4e1c",
+      "source_record_hash": "ea48dab88635b4ade098f82c70f2b7591ebf0a2cf49a501cae52903745ee70fd",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "process_wav_file"
+        },
+        {
+          "snippet": 4,
+          "match": "reference_function_body_ast",
+          "function": "process_wav_file"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_15303_I",
+      "group_id": "a6d31cb5b7f6757cd98fcb0180ec26cfae329919078671db33a749de3e42341b",
+      "source_record_hash": "5ebd1a10c1fdd7a2f375a865c4216160cdc0891af0f249b62d2fcb6ea18fda4f",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "get_column"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_14587_I",
+      "group_id": "de170e9f730d0122437c9252ff46e96201832bde2448b2cebfadfac358a48248",
+      "source_record_hash": "63f18bb2631990a47cb46ff212b183d5a41366d66974a6587a0925d9d553638f",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "pyramid_frequency_analysis"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "pyramid_frequency_analysis"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_1329_I",
+      "group_id": "ab5eea0d7b24338ea351ea77c74dc271268200b2d3f8c026d79f3ccd1499db9d",
+      "source_record_hash": "987fa5b7ff579d75bfc2dbae1eac13ec37588eb0bed123a9391d86d6a6d96fe5",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_2685_I",
+      "group_id": "5f74f458a841c9fa52719bd0105fb60085914c2a938e97b152acb80e83e8ee78",
+      "source_record_hash": "edfb17c7da9e633e290448ee608e41d6d4d20248d8fca1df3127b4ad2cbc4597",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "custom_sort"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_88236_I",
+      "group_id": "bf6baa7dff01e4fb16734ddaf34d3f174dd851838bd07766bb8e69ff9b8dff3c",
+      "source_record_hash": "800aac81c1d8eecb040b331d95338c3bb342993f43d2e51a072da68df720f87c",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "xor_cipher"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_11977_I",
+      "group_id": "72cdb2468c29fc55acc2ca5de051e278fa014aeb1bf6dae106e5a545c6e8b8a9",
+      "source_record_hash": "c4470f1eabdcd8d97a1db53aec6a1c75a923aaa4ec641f7f0fe4035e1fad5bdb",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_5282_I",
+      "group_id": "a98f6e08520560915fed127635cc4d5a287acf99c6f88eb917bc88f1f8f3584a",
+      "source_record_hash": "c66f84110c789940ab1ba2853ed3afc7b27e7ea368e75179f0c50a2b65e46973",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "quicksort"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_5068_I",
+      "group_id": "9bc8974af00f5da7ac3079a26fc8a150c819411a4d3093c657b8ff7e5c3e1461",
+      "source_record_hash": "2cc0a4a68fa05fc139d065163b1a174ddcafa2f7c5b20776124d3bdc33c0a614",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_14483_I",
+      "group_id": "1e7bfa100abd7c21fabc472f52c085db4279fa340c99a3200d7d9fbd9a1f563b",
+      "source_record_hash": "82a78642c21c18801f53e50a842afb4942f7fb3cbc4ef265c7dc78bc4d82d2d2",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "can_partition"
+        },
+        {
+          "snippet": 4,
+          "match": "reference_function_body_ast",
+          "function": "can_partition"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_9576_I",
+      "group_id": "8b5cf47c2f4bdb573a15506c3ca08b690d007ac87964de7116aa79f61369a156",
+      "source_record_hash": "76be618cd2abec067a55a5ec184e61f491836485fc1fc2c219cd4b9a20cb124b",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_86263_I",
+      "group_id": "1a6a1a03348c4596b87101cdfc59a96cc2df4d84343639f0c03c0036292ad26c",
+      "source_record_hash": "b02ac78062efea8aa947868b69e58e362c26e7fb84ef7e693ddd3799515c1261",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_8588_I",
+      "group_id": "25e44a17bd1293a4f79e6cb80fc7b161329a295f602ba97c6d4d7c4472de43d6",
+      "source_record_hash": "764edc655d6d38fdae2c3576012a51d69b0d78533a92d9e2559b62eaea1b78e2",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "custom_syslog"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "custom_syslog"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Apps_867_I",
+      "group_id": "3eaecf43e237f4e41a06b2d31e018536bc4b3527060b8b349757fb10763ff617",
+      "source_record_hash": "41a44d3b811bc5f63f67538883f40aa783667cf040abe1c07ff92216a27d044c",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "compute_lps_array"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_21977_I",
+      "group_id": "55b1afb35dab4b2728c86e0072510c5bc547ba19c1a867ef5245c360840e566f",
+      "source_record_hash": "44873f99dbb6351534b19fd46d14bc4f1ad4798185560ee4bbdd908ee61fc2a5",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "generate_pascal_triangle"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_88026_I",
+      "group_id": "6c3b0f19150fb4b56ce922915fae784c711b276a28ccacf59bad1b2b0c99ca79",
+      "source_record_hash": "8cc42ebf8b58d428bac265b1fc56528a58c3cc2bd7f2f221ac7e1c5406d9cdb5",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_2660_I",
+      "group_id": "f2ae12757a3912abab9df1644244dc422e973cfe2800cf3d8b5d932a007db7e5",
+      "source_record_hash": "b21295721346f33d66d5760e1c7671084b1976eb1b42905f4a80e5932b6143b9",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_4797_I",
+      "group_id": "bf1a38456a9c625eca8a4f99edf3889762afd829e77c5b1b2998ad98277294f0",
+      "source_record_hash": "f09e9e154e52bceecdc3f21f45e799e0f312c8e585b4556c059a06111daace12",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_836_I",
+      "group_id": "52c0eaf54d39ec0c1b888ed947295df0234e5279f18c1b056db7b678f8d90f69",
+      "source_record_hash": "e1d953b77fc15ebbc6ca9cabd9a0e8c7a46d3dec4491abd511be7f791a0f3c66",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_9595_I",
+      "group_id": "82b5ac6e7c7935a6e5c4be12fef25d774ab01e68f422cc6f56a83932b75d46db",
+      "source_record_hash": "6e71e920f5670e7df4b021a284e22b91c59c36d972b82576705e1c1312a111ec",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "load_and_aggregate_sales"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_88888_I",
+      "group_id": "4e360fba90eaea5e592a70b38cdf9b8c479bc053662503b0c2a9c3978fbe1bd3",
+      "source_record_hash": "5ea084fe1ad9ba62d044da9e2eb2bae03d7aaafc0f9c9bd429223d18963fb347",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_16347_I",
+      "group_id": "7fb66e1fe64b5f7720b43fbb4e3f1c30a9a02baea36bca7d0364dedf16baa02b",
+      "source_record_hash": "9a256acd7cd54f2cc62f3872dfa61b7d21c55212298dd8e0e0c47661df2b4131",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Evol_9176_I",
+      "group_id": "0f8a3cda60e4c03a1a397f872a16655b2efa171b33ae2d314a554b318d1a01d1",
+      "source_record_hash": "65b8c4a0771d796ba99db47ab38dc43d25152cb160c574eefb03102803805263",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "is_palindrome"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Evol_5066_I",
+      "group_id": "15e66863fa8e342ce43e95a1e69dc9da3ff6bfc5cd5db42d3280262a1fcf0a95",
+      "source_record_hash": "4226ec7b532b4141eb0c3591b70d4bb7df7d85b8b64c916af7c45cfe75759d39",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_14404_I",
+      "group_id": "e29f1e5f96a62edf61df310a4874a15b9b115a365b0f6fdbf1587e72ceda9da1",
+      "source_record_hash": "d579e3a245d5891c58889c147e7bca6596db9a8dca3f0fd91d19b3babf1e0f55",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "categorize_transactions"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_17663_I",
+      "group_id": "0c10716c37257d2b7a20e85c3840d17766e2c05418ab35d512ec86d98c2828cd",
+      "source_record_hash": "b1017601dc73b79e58af8db68ee78e45beb62d50c250b819609aad274891c684",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "convert_radians_to_degrees"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Code_Contests_12128_I",
+      "group_id": "56c6ea0c928b7b501ce1bde05cad449b918254619cdd5e6dd028eb021c88b8f7",
+      "source_record_hash": "778d73c1f09efe782004f832988f424ce65efbcdaabc19d1d3fc95924948bef2",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "process_operations"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_16874_I",
+      "group_id": "43c40ef03865aa579f8547340a3874891f4bef5cbf07ad7222db7736058e58f3",
+      "source_record_hash": "f70da2ce39b28ae5afd81ffe631618506738b6e2694bb7305e6d3050d189feef",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_16555_I",
+      "group_id": "694a9c8e42c73008289b00294be6c1f3d26b41cd59ba8b61443a8c5e11b1c24c",
+      "source_record_hash": "cb104bef3506fbadbddbfeff61398a8aef9409947a6aa96a1aa214ae335448d1",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_4031_I",
+      "group_id": "1e7bfa100abd7c21fabc472f52c085db4279fa340c99a3200d7d9fbd9a1f563b",
+      "source_record_hash": "1b363b244f5b3131da2bd595333222c29fe11f0f07541def7d3c2c84b75b5411",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "longest_increasing_subsequence"
+        },
+        {
+          "snippet": 4,
+          "match": "reference_function_body_ast",
+          "function": "longest_increasing_subsequence"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Code_Contests_11139_I",
+      "group_id": "1e7bfa100abd7c21fabc472f52c085db4279fa340c99a3200d7d9fbd9a1f563b",
+      "source_record_hash": "1c980e64f448b36cea46f2d60cdf4d249dd4abc8b3d2b25635fca78f6206ec27",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "partition_list"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_4778_I",
+      "group_id": "8728450b074d831b7a772140c46b28b2f321bd0433c05ef514686d68c34b4a9a",
+      "source_record_hash": "8e64964788e286f3adf153915a75cb95e3c047fc65ac3715c05fd6b5a9c92450",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "calculate_order_total"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_32586_I",
+      "group_id": "dc08d9f615767d3047d3113ec68f7242be97fcc0901ca465af3d16b31190ad33",
+      "source_record_hash": "ae99920307e67d5c2374b9bd936c540cac35dd12951a45c15731a3035c017768",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "find_pair_with_sum"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_4674_I",
+      "group_id": "b0f637b29ba4a63b7c2037589d648ca0cc105bf877e9f4d30b8975e0592cfdcf",
+      "source_record_hash": "b01f5928072efb91627e3826eb827df2f5da8bde3ede512cf2633ed175106c88",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_17798_I",
+      "group_id": "dc759ce2c6626024d35bcc793a19af3e0e473f33786b2ce08fd603750f477218",
+      "source_record_hash": "783111e0296a4c64239fdf33af60edd3ce9b0ffb1faad7ffc0afc8f39f75e8c2",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_88015_I",
+      "group_id": "2365575fc2c1d175d803f6abb4be34584af104fbf76c580da49ea809f4c8cd35",
+      "source_record_hash": "b183f14dce2d6ebf45857c37b94b9e07725a52d7aa85cd6215f857cf4c1f751b",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Apps_17965_I",
+      "group_id": "2530b0319a876a2bade20370d53ad375782e22af33b3ebcc2c14cb5e6e59328f",
+      "source_record_hash": "39ba3d146af6eb0783a8363eb6dc17bde96b3d4a9e90e238e1f693163e7290f2",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_20227_I",
+      "group_id": "94f55578662d24f8d16b7c2aa98dadc65fef984e25c88a243373655238e469fc",
+      "source_record_hash": "028b2b7144acb7d804c1a9295dfdbf2061e055e1e2baf2cb3f9e560c1e1e2bc8",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "get_overdue_books"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_21298_I",
+      "group_id": "cb5444cb0cc7e97f5e3c4f4f4d8fddf4a79223b859f77631b02045b7f2fb2e31",
+      "source_record_hash": "6346ecf0993c2574f2b38a89ae69f92f24808cc7bfd639d88d5442a0cd9789f8",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "dfs_traversal"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "dfs_traversal"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_2627_I",
+      "group_id": "da172a2f6c118286fe6d7f74e6e176bd755770b36f7252201bf2992acc9bc8cd",
+      "source_record_hash": "486b2b818c5cab0e1ef41e328808823599734a6c918f7c7d9241156585227e25",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "make_dict"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_1161_I",
+      "group_id": "6faaf4724cbe27e4140dfd626d20649b948c923c613dacf4da403ce85a384686",
+      "source_record_hash": "1fb6521b7d5b02230b17e7e9e42cd453a40bf60ee9ed73722dd1d3a4bb970eca",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_19866_I",
+      "group_id": "04eaf4e7725e4a5215392ef3c3fdfba812163c25ad2363b71f1ed84a101e830b",
+      "source_record_hash": "d7de2430d2fc5484a35d62759be62bf484d98188cf020e616f46265c3079dc52",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "validate_username"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Pytorch_44774_I",
+      "group_id": "1707ca78d989b645f7724d4b7faebbc7221d275956a9dd9a39ec82c3889151f8",
+      "source_record_hash": "5cfd365a940e06b39d0f31bca4a123165ad7382d201da88ccba97034a618d60e",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "configure_pytorch_cuda_environment"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "configure_pytorch_cuda_environment"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_24272_I",
+      "group_id": "1e7bfa100abd7c21fabc472f52c085db4279fa340c99a3200d7d9fbd9a1f563b",
+      "source_record_hash": "4a1840ecbfb9ee03e1800198c3c46d5968beaa94d8f941aaada1a654fa05a038",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_1289_I",
+      "group_id": "ec7b922fc185d8edf0f761c0484ddcadd93f89d457c3cb017764c52b06087eba",
+      "source_record_hash": "f77ffb856939893657cc8b63593af2e2fdfa47475a2662888ff312bc252c62aa",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_9369_I",
+      "group_id": "2fb7b90d4f4e960348df373784d536921d8bae16d0d9b54e68765a0a5cacc252",
+      "source_record_hash": "43472ccb3e29fa980f4699e5d32ec4de0d3631c3387d72e3ca706c6bf6561814",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "is_valid_date"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_20399_I",
+      "group_id": "6b4704abec1f7fd870df05049d951644fcff865e9d431889215e05c722ae5a9a",
+      "source_record_hash": "e0858af87a0f69a54fc968179f017a275dd62cdeb8c9e926311c9c3afc08f902",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "find_odd_pair"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "find_odd_pair"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_2368_I",
+      "group_id": "d4a1bf3c391454567371d2631905867d9f8bd1f6ca251acdeb734feae3538e5b",
+      "source_record_hash": "dc637772fdcace4919cbe6095324846080c159fcff2b994d17d34ec7a0d65d3d",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_8121_I",
+      "group_id": "18e590fee3cbadac42728a1caca53d532f653c5e60603c84c5b4abfb7b79d6b3",
+      "source_record_hash": "1b437822d7fcb7e9ec7e57c98a6c9e247448227c06b7dfb5fffbc2ebf126512b",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "calculate_gcd"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Seaborn_18728_I",
+      "group_id": "a2562b13a99360b921f5919568c18b999cd488d0ef90add8e4e9551131402c6a",
+      "source_record_hash": "9d604f99adb206c91504fcf026d1364ebb320af3f3ff975b66f7166a047cb9d5",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "plot_temps"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "plot_temps"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Taco_80795_I",
+      "group_id": "b47daaa110bed15b7a631f36dd237acb55dec80dab082eeaf1ccf28452582f87",
+      "source_record_hash": "5de08892c10c09161184853cba1d0a09e0e51df98b53fd162f43b7bea40463f2",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "trailing_zeros"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Pytorch_18795_I",
+      "group_id": "5002cd94983d242bfd652a868926eacb705358f7ba4868ec4ee3817cae46f147",
+      "source_record_hash": "f59d33537632b62d36f39ae298fe2ed935eff01e10531f02f837a465e368c1c6",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "tensor_operations"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "tensor_operations"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_39322_I",
+      "group_id": "d446d533df38a3836f7e3267af77a7ceca9e0035916f9b3c68891ee3a76a64aa",
+      "source_record_hash": "ddfe6674fa7fd8ae9d7a45ad68c3dc16eb2d4599659a92f8ba893b79a9a8ec1b",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "diagonal_traversal"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "diagonal_traversal"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_28044_I",
+      "group_id": "bc8ac5001c3ecceb2f8af1a60d0f5c6107edd42e24375f511eb40cbe629210d6",
+      "source_record_hash": "718326315ffad0efc080c31f0bfa3474cff53066664bbdd685300d0b753b0817",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "http_status_details"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "http_status_details"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_2510_I",
+      "group_id": "063313d75674c1b5a97e1398fe81bcb24134bfffbe466867dfa00e0fe9e3c852",
+      "source_record_hash": "738ad7ba18495f3c638ef6e168c8af584b19624444d07856428b8225845846aa",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_32182_I",
+      "group_id": "3d2beeef88036f95ab7b8ec416628f4df74920445e38067efdab2d6d66ea32d2",
+      "source_record_hash": "9a52aa90a15a2086a7ebfe6cff8fb3214e1f4d5192ef2a72cce5783a37d13f88",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "extract_unique_words"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "extract_unique_words"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_11226_I",
+      "group_id": "11dd231665aca5c5f513af9e5bd6f5bd3c4992de6a594ff68713152eb8f800aa",
+      "source_record_hash": "63744e95d40d1c00cf673a8607d698be49f400421d4dffa71e1d57a47160b2f7",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "count_japanese_scripts"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Scikit_27548_I",
+      "group_id": "b310755d5f24c043f5da3364441ae1b54280685eb45d9b5fc9ef8be819968b7a",
+      "source_record_hash": "c54fa5b463b2368637cce4976cabafeb17d35feefa55b46f851b33a72273d655",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "compare_covariance_methods"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Seaborn_4448_I",
+      "group_id": "95808508d92b50581e058ba9b5972f80cf91779baf1f6ad850019f4c06934df9",
+      "source_record_hash": "59dd145e538728a4dee1f2188dcb68240ca497958738cf39f00a19ecd1dd0c9b",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "custom_barplot"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_5437_I",
+      "group_id": "8710acf42988410e703bbfddaeef0b20f425628fb8ccfef7fd0f23b310d4f32b",
+      "source_record_hash": "d2b54328568c41ffcac9ae516a36eca0fcf5027e445349e84d53641a19cb3bfd",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_2917_I",
+      "group_id": "2f0cd45c728387993e17ec1911cb80b15f8460a32f01b712e5bafe83aa0dabf3",
+      "source_record_hash": "1b808868e8fa0b991c1121f325e842e8403050c5c2f91d06f6eacf7f2316e307",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "dfs_traversal"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_86426_I",
+      "group_id": "d08988589f16500516ba2a0b7afe4f7a268e748f80e7d8da5350129a1aed3ec8",
+      "source_record_hash": "688b76496a0d6e2ead00cbbfd2a7e15e1b7cae48e70bfffcc39f0e749fa5044e",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Code_Contests_33669_I",
+      "group_id": "d0b6b174630b957dd6e5fcf0dc3cf6dcd56332c4eb292f196d4675287bd9d0a9",
+      "source_record_hash": "ca871ae79c128c30aba0ab610aaf7819411e6af666629692c5ac012826bdd2a3",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 5,
+          "match": "reference_function_body_ast",
+          "function": "bfs_level"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_7683_I",
+      "group_id": "8c756205a20a75d71ec53ed38463786f30443f3a55ea361dd9aef43d0d376bfe",
+      "source_record_hash": "2f41a5a3680811a5cea64684553aa20abe940d9dd91930fbf223db142e849311",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "find_max_min"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "find_max_min"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_45296_I",
+      "group_id": "6dcbabaa424d8bc4b3965db1180978b7ea7b7f5ac5889013b3c9b57bbc535179",
+      "source_record_hash": "c9575bc08856ab898a37aa14e8bca0a34ef9f78e26b5d793639f231bca12590b",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Data_Structure_32976_I",
+      "group_id": "9f78633110268b50cfd211c24ac00aab87a3416ffa434bd4707b8e114bbeae5e",
+      "source_record_hash": "44c0ea23a96154ad69113404ee853fcda26521b1186f4d718bdda61772d78452",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "is_anagram"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Scikit_32305_I",
+      "group_id": "d1669b3c7cbffc4944cd9ebd2c89699f0426f50cc0b73fe035a9bd0968063b83",
+      "source_record_hash": "ed6ee88a7fed68ac25ed02135193a0e76e896a9fda6b069e8c290467cb4e060d",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "wine_classification"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "wine_classification"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_26954_I",
+      "group_id": "af8c32fdb06a69fc23f5a17fe20f6be993a4058b6e1a57db31fdb9342c3c270f",
+      "source_record_hash": "b033669adde5ce4dd9e9237c8c02b79f89259705ee3cfca21367592376c0fff8",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "analyze_tokens"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_13825_I",
+      "group_id": "ffe0ba492f72a229111bda4caff50cc9107d0567d0534c59b0e544ad977f6fe9",
+      "source_record_hash": "4d84e8ececd5917884814d260b34a57eb21ea3bde83b6940bf3ecf64e5a08b6c",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "factorial_digit_sum"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_34188_I",
+      "group_id": "620a74a09a4623cab760a76a37ec8a1c9afc37345ec8eeb0bd5843c8bf8f4b5d",
+      "source_record_hash": "4339b4d982e10508257a930e277a27a5ee821b207e529ec1eae558469c85a4c4",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 4,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Data_Structure_26418_I",
+      "group_id": "13eddc7d9668e399476152c3b2a3f4bc02375ba100f1de43b43c05c2d7270b7d",
+      "source_record_hash": "ac97015535b30b7e3b70626cf7d8b41368e123bd11babad965f67366788f4302",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "count_ways_to_decode"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_1219_I",
+      "group_id": "f430d117ecc5f87579416a2daeb7823f6a51a1e86fff2bdf09d0b0a1ce1fc019",
+      "source_record_hash": "2aa7b0401def1fdebac24c34ef1bff633e7013d39e1b2f4c8df7f16c4ab9de82",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_460_I",
+      "group_id": "25054c29636316fa4d5d05b5d8d24ceffac7f896d4c9bc0840aed5986cf3d13a",
+      "source_record_hash": "ef3ac95ecc78c8c88a5c9d157c541e32644e0cdaeac8b1c5bf031eaa97d9e3cd",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_7438_I",
+      "group_id": "fd1557935ef1646a9ad605f3af5a96f7ee6a9da1e941fccd9c13c3f60690a57b",
+      "source_record_hash": "254647525f90af30826c2465f67d343a0fa0445896c4cf725bf31b7462bb71a4",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "coordinates_to_svg_path"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_40269_I",
+      "group_id": "d2e08614dbbc9ddb6d97c089d3bd46cbad6dabe145e2cb5c8ff0df9513da53a2",
+      "source_record_hash": "ca9abb4700c191b6bf6e960d24e8d6c095f4babaf568aa240e86e35e26c79aea",
+      "evidence": [
+        {
+          "snippet": 4,
+          "match": "reference_function_body_ast",
+          "function": "longest_common_subsequence"
+        },
+        {
+          "snippet": 7,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_42009_I",
+      "group_id": "3986d69bfb96478701271f9ad73511e436d5d3f3923d5eb5f292d4cab23e2aeb",
+      "source_record_hash": "77a283ad4bcb32fcd7239ffc53a6e4cb35cd5cc9bd60a10ca2713b960c66b286",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Apps_2658_I",
+      "group_id": "17066b41e155a919184eb686e15a6cab82528d320162f13267653fdd35c8aa33",
+      "source_record_hash": "50dbd866fc533217bbdccb8bf11a5336a6da91b00c389168d7a97f7c79a4d1f4",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_3140_I",
+      "group_id": "1e7bfa100abd7c21fabc472f52c085db4279fa340c99a3200d7d9fbd9a1f563b",
+      "source_record_hash": "0fcc1056993f25166dc23051df42876d9385c42ef01bb6ad62173685cacdf94e",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "product_except_self"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "product_except_self"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_7347_I",
+      "group_id": "f37f0e3db8eb69584f37068bf384adfce87c0cde71b67608c71da34dd43a7864",
+      "source_record_hash": "a689a913cae78c71ff634d9b13309069cb3afa81d1a7dc30dee168a04aa118a9",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "words_to_lengths"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Seaborn_3838_I",
+      "group_id": "05cc190923256ed449ae737ff0e312e2064793328aee3c54b98931dfdd857c01",
+      "source_record_hash": "95ad742ee3f08b4ec7220ae8c8784796acc6fa555ef382c275cf55e2c4796934",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "create_penguin_plots"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_87771_I",
+      "group_id": "d5cb6a852ddf01660dab07ec8d2e01fee75d71185a02f5805c16d806d45a700a",
+      "source_record_hash": "be702c25a685429fb7a7696feb505c208d86cf9702c3926c2d2cd7ac792dd037",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "date_range"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Data_Structure_43734_I",
+      "group_id": "7ec002c71c71c659abc932f748c9eb13c4be61f4658122054f1d9f09dfcb71da",
+      "source_record_hash": "4e1f5dd0cd1f3f47df361b78ce80fc56583f004f15861787c31bb02eace19341",
+      "evidence": [
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "switch_pairs_optimal"
+        },
+        {
+          "snippet": 5,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_83282_I",
+      "group_id": "257c51fa00ac59a88efd0a5d7b53053a0132a56f54b3b616da9aab5baa64bf1b",
+      "source_record_hash": "e82e13bd6be87f2923b098ca6ba5e45e5adcf98965be7d94804a3aeaddd817b9",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_13828_I",
+      "group_id": "886579c8af7f99dfd1c1eab27527f428c9eecb9355e29e7eae9fbaaad6e27128",
+      "source_record_hash": "432da39b19e95f1babba35b8539750c1026cc55c3a3c7a40e2a7ee51bfb8f570",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Apps_18897_I",
+      "group_id": "3e0361d78f7d4a0d76bb539b5e0f2d139b3af1bc8962bfdf44cc223a3c8cd5f6",
+      "source_record_hash": "64691307476863c9981fb8dd0447ba306ce66db7c4f6508b942fe5cb148eec4a",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "double_positive"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_1502_I",
+      "group_id": "e8801153d0cf6d8b38c96cfc4c70a619805bdb2349d0840f06e51afdb0be1022",
+      "source_record_hash": "615557b51c78df39afa0b6fa126c3bc08b5e6552aa2e85e30d316516911fa2d3",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_9696_I",
+      "group_id": "1f20a60b1b3ac9b65c59560993454b4e0f701f7c2e0b3a924bea8ff1e8b74d85",
+      "source_record_hash": "7847d53d958c02226096bdfad75f503ff5e45bca21f76931cd14ee151097ca27",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "normalize_vector"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "normalize_vector"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_9767_I",
+      "group_id": "62ff900762b226d334c7dbceb6bc643f6744abf2122289cc7f36180405e92058",
+      "source_record_hash": "663bb5f004c7fb90ada4c84020d0f180d842bb06710b8a34362aa960d2c36a82",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_29998_I",
+      "group_id": "7dd06c739ec21f05a0748f71affd825f19961822b90faf336b02c42cfe98cc63",
+      "source_record_hash": "dbb5be67b854784a4af65d4adab31a968397b4cb8bbf53efa3b4f5bbcaf470d5",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_6698_I",
+      "group_id": "fb24cabea16a64477fa03c5b8ff8047f52c1d4dae3c3a37d9d633227967667f4",
+      "source_record_hash": "802314391afde3414830c1dd3dc8a4c89d17e54b74711135e47406e92eda4966",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "longest_unique_substring"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_515_I",
+      "group_id": "ca02706730ff248ac9dc1329c3a6a5f9a6e5b161c15950df3028deaaf564016a",
+      "source_record_hash": "e35cf8057b5731dcb5878b3cef8b16079f9f2a190501b0e6f18eca4610450075",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_39608_I",
+      "group_id": "f17c11107793b35da20ac1553e4ca9d58f86083c1e92ca8442a65c861c5bfa5f",
+      "source_record_hash": "909983f269557146271da7bab3d8a8756590c18c65850e60b6c880295a6bd6f3",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Seaborn_44043_I",
+      "group_id": "b3701bcad20f865be0179350edb3ba81243835509ce0ecbb54a689eb2296801c",
+      "source_record_hash": "bbd63bd807951c9c0218008b16cc56584860e389a5b59529bd687435a412d883",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "create_custom_plot"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_10937_I",
+      "group_id": "ac0025ad3ee327b057b0406b43e66edcc6ce382315a83a99d304ae93da8ed3bc",
+      "source_record_hash": "0fdbfa0a96ec7d3de7bd3f4ca78820423c8980ab54f363b681a250a69e0ce160",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_1891_I",
+      "group_id": "2964a1daf3124c807abc7853bcaef6a144882553f8920922f7501eb039683d22",
+      "source_record_hash": "574f0da19c2aad878bd8b9d50a86b8129f003a1089c661d7a053d3cf6f1367a4",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_17332_I",
+      "group_id": "94f55578662d24f8d16b7c2aa98dadc65fef984e25c88a243373655238e469fc",
+      "source_record_hash": "d4e8c390b9024ee11eb1431911a2656698b6177f92fd55c215f6499d1de99f5b",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "analyze_logs"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_48043_I",
+      "group_id": "ead0f6d3987be0b5aa2f69f4cc1c8e133cf50dec67ff6b908d4689e2790f00fc",
+      "source_record_hash": "e23821d7defc91a1eb872f625d0fad2630f025db6f25966daa9d094e19adf8ea",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 4,
+          "match": "reference_function_body_ast",
+          "function": "custom_string_manipulation"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_17342_I",
+      "group_id": "e5c2a998abf0072fd9b0fee329ac0c8fca884708b3e0a4ada0b4247e4e224d61",
+      "source_record_hash": "f3413bbcedd1edaa60f2da0a93663c19bd3f5a2c4f0248d08211ea9efe587744",
+      "evidence": [
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "unique_users_per_device"
+        },
+        {
+          "snippet": 5,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_38869_I",
+      "group_id": "bf7dcd07c09d5aabe0e81e1fb5fefe73f75ff5ee4f12527a2914b43192848da8",
+      "source_record_hash": "dc3cdf227e25c68f4b8a9da0be973eacd34ea804a067b9f42aec1bf901b4a436",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_15276_I",
+      "group_id": "3c0e5975637477808f29e9014725bcbd3f47a217089474b5fb8ab1bae5fcbafa",
+      "source_record_hash": "87a4a10c57946cbb3062f26bea46b15abf63aef2453adbb1fa8792511626b810",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_4991_I",
+      "group_id": "8ca86990f51c409404aa93991625fd4fc05e949ce96290f7411e4c2be62310b0",
+      "source_record_hash": "6258752c949e81fbc251898dbe7b3e40e0a9889e55bd7328894bb8f2799ed11b",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "analyze_stock_data"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "analyze_stock_data"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Seaborn_4469_I",
+      "group_id": "c4705c83ad76d8fd593cd375d7238a0d91ff5cb91c40ec64a2e35b0230f6ef94",
+      "source_record_hash": "c5d444ae86fd372e05044892a4c2d8de19af4ef9f3db67171c40385274cc72ea",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "analyze_tips_data"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_4147_I",
+      "group_id": "2707e5fe18966c1cbcd5026b1aedc7b35530dad541d86e0962dcc12c067db888",
+      "source_record_hash": "66bb43b7bb36a95b6f2bd5c282adbcdcaaddd5246c7b9622f018eda80f17db7a",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_1855_I",
+      "group_id": "f3efce981b4e5319e077f078c2d2c14d1c893e424b04b90d7c5ae1b3d2255290",
+      "source_record_hash": "4af7d32ece41b2d704d0cc46773b540e6d8eabecfef51d27cc0724f50439f8a1",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "longest_common_substring"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_20925_I",
+      "group_id": "6ab691cc1f418071a4e6a90baa9515fba4b0ed8a260eafd64d9874efca232854",
+      "source_record_hash": "70409161d128249faa321bf599c4c58e2a668bd0ff5577701139c38ce81ff057",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_10030_I",
+      "group_id": "9440977fed29c232060fed8b1d6ff499dbffecfe9882959d353cdbe9118ce7fa",
+      "source_record_hash": "53797926fc69037c1b079ded7ffd7025463099b9876cfdaebb4d219054f1b133",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "find_closest_date"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "find_closest_date"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_5790_I",
+      "group_id": "1805d680efb8cf7bfed38d69b1597dcdec982e07c61bb7b4fae00816129bf2d5",
+      "source_record_hash": "226cb1b042cb6bcbd3125ed2e3b46211b84acaf937d9bda995930c7bb51971a6",
+      "evidence": [
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 7,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Data_Structure_41884_I",
+      "group_id": "d229fb3eb4d279e577cfc22b1192e299df03aa5c11bb6d3d224bafebb2924e2f",
+      "source_record_hash": "797a8d20b18339db3fdf26073afc04f7886eb021c3ac82eca5332cc9eb2e6c93",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_39268_I",
+      "group_id": "85033b8b05cf63588b5a8794280c219542cd3cf25f5a95ac67fccbd779b0a5e3",
+      "source_record_hash": "56a9fde8456470b04830a3044c73d745d58e9f27dc94c4c5e932dd34c731742b",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "segment_sentences"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "segment_sentences"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_82764_I",
+      "group_id": "69707af367d7dbdcfa137ad9249f25ace1a59f7077b6e066f9e6982743c3e97b",
+      "source_record_hash": "9a60a470e36589841eafb3e7e11ebaf5a7a6465701d3aa9ee99bf79fc834f06e",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_83818_I",
+      "group_id": "a330475d99f9274d6c4ecd44f2027691dbdea940b9e573c6657c64fe4b1f1f1c",
+      "source_record_hash": "5f1c2fe5ff7cd0137162e7f40dcc2034bf80ced0238647c1bdf949bd16855dd7",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "sort_numbers"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_10001_I",
+      "group_id": "51afbceacfd24f1d79e6e80d945e8dd2be8000e7e9ec5a3d71282a3ce091fc12",
+      "source_record_hash": "c316a42c67203637de404d836698ee48191fd0330b7d3bd69c36805b32e8eda2",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_34947_I",
+      "group_id": "159ebdb653ca53118340d15ad73437a241922c4e9175377378a816caa0aadd16",
+      "source_record_hash": "7ea5c5c715e7b5f8b5190edd00ab8584d365dd1fd9782a96ed7fc384596ca9b6",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_5656_I",
+      "group_id": "fb3277c0bd3609e0f29b22d23e7123a9ed33afed2d41e265064f8a4cb8807312",
+      "source_record_hash": "6b4cc92fe555202a81ca413baa7c96aaf964a878c194ec10797c8b044d07b268",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_37663_I",
+      "group_id": "d2e08614dbbc9ddb6d97c089d3bd46cbad6dabe145e2cb5c8ff0df9513da53a2",
+      "source_record_hash": "09c9196995c899d796c6cbffe7de900632526bc27269ec56eb653d867fff6724",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "longest_common_subsequence"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_4572_I",
+      "group_id": "e4cc9d1256d7c6cd7cd00cdd7fe5ac9d63e200ac8f25611f606066667e906cc9",
+      "source_record_hash": "077f9ea911a2bd0c6f02510e780d5b8890055cdd804228a47dd6a2ffd238f53f",
+      "evidence": [
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 4,
+          "match": "reference_function_body_ast",
+          "function": "find_suspicious_ip_addresses"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Scikit_22327_I",
+      "group_id": "b310755d5f24c043f5da3364441ae1b54280685eb45d9b5fc9ef8be819968b7a",
+      "source_record_hash": "2a541a35db9dd03f0ba0779e36379ee40cf6aca3ceade8bebc961827832611f7",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "compare_covariance_estimators"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "compare_covariance_estimators"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Pandas_9971_I",
+      "group_id": "a89d290eee67d8b20fda9321fbb99f53f37b577167359964d824877aed79bdea",
+      "source_record_hash": "f7f60da0217558607bb7471000e84c03c0a213b814a31fcfcf2ebe7b869b91e8",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "process_sales_data"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_2401_I",
+      "group_id": "59b11dd57605935b0f940d3ceb26dfb3ee87c7fd995e2aaa1acd7da4aec9c6a1",
+      "source_record_hash": "b42dc98cdc903dfc616daa2449e2ed53d8366974c8ed4d0af6b98d3c91065d0a",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_88035_I",
+      "group_id": "6fcd4ad234f41bd771ad7866c5471c42afda01fe91c60e79b36d23381e45fa90",
+      "source_record_hash": "8ab62c862fb11bada3fa98b096bb5b3d8c72319f63548ff654098efa3a3cf4da",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Taco_93112_I",
+      "group_id": "73c4b64cec4645c5788770a9cf4196067dbf4cb936f97afd4c1a9977e48d301a",
+      "source_record_hash": "4215f6d8d42762f4d4c2116f342bc1174956297b991964d291d66e63a3401531",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_13262_I",
+      "group_id": "9f08aad7ae666d4fcbb8a1a5d1cc403aaa162ce6b731d63d2f863631a96f1e93",
+      "source_record_hash": "e6f3f33822adc47b2fdc2cefe791b1bc208249d38a7bfe3695edc89398de1f44",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 4,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_7360_I",
+      "group_id": "d9178a63b07b6f5b72a7e7c5000cd2aa8123c1ef83f17e21b00e86fbdbcf1443",
+      "source_record_hash": "5f9bbb66f95e1a1d9bd3a85b9fd40a9f761d2b96b78ea71fd156e609fcc29b1a",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "freq_dict"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "freq_dict"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Scikit_2695_I",
+      "group_id": "1e7221f6d8a3502409c1153f0aac697aee46d4725ca7a2353e4c38d74e81fbec",
+      "source_record_hash": "cd7efc6d0ac62f88091b633d682cf974cc621c92da70aa6d76043e3092787a33",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "main"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_5359_I",
+      "group_id": "38df5fb7c02f4808e5d371c4a5e02e62f56ba76b0f20b20be1b7e7d3bd2f5154",
+      "source_record_hash": "fa1f7551c3643542ebccda932cee9f76ea992d2075885486c759cd7fa00e37a5",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Scikit_2045_I",
+      "group_id": "95808508d92b50581e058ba9b5972f80cf91779baf1f6ad850019f4c06934df9",
+      "source_record_hash": "ae9448e691a4690b2bfeef623057a10d6c0fb8137b22390a6c453e9772df9b32",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "apply_pca"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "apply_pca"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_6954_I",
+      "group_id": "f6e7db394914108bd9ea26c40ea6f2fdcf4d9855929ef3d17ebc1559cde24cfb",
+      "source_record_hash": "8b866e0c4e555769a76067a9777954c105feb562cc142607bc05622b84bdc8aa",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "analyze_scores"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "analyze_scores"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_13742_I",
+      "group_id": "06af4c57de810678438405633e2647ebd8a2a15e0478f05da42cabb271fef6f7",
+      "source_record_hash": "4bfdac66b367a5ceed6b7bb0750453676ca868233ca118f54b8d8f73a560a748",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "rectangular_prism_volume"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_82544_I",
+      "group_id": "f6d5a73d1d70d14ae206c82546b67cbec51355eb9662c1b3db318b7100776267",
+      "source_record_hash": "14164ca6a23911fe05b7de550f00c6eac23493f4bfa8c86c846396e21c1322cf",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_9611_I",
+      "group_id": "b2fff90429705e33b1997e667dc3a17ac3d6108f413c83eb1d68142e898498a4",
+      "source_record_hash": "acf1f4d50ff26e6ccfe39cdff6415828429bfe3dcc4322674d88e3ee1d9af9d5",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_22120_I",
+      "group_id": "f5ec041f636330a5568b5eedff119a48c452a35ce86aa9a8a46c67ddaa985597",
+      "source_record_hash": "b1dc27b244268b661734a7ccb70464d35e587c2fb00cddcb728063ad8445786d",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "least_common_multiple"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "least_common_multiple"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Evol_2619_I",
+      "group_id": "d019f8159e73a1ed625dbad6e7ce6aa82159543a044a1843fd4fa0bff9dd5627",
+      "source_record_hash": "4b027df410aea8dbf3af676d2e07cc382d1dc1832756d6557af5f5e9f1471772",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_9158_I",
+      "group_id": "8a94843959c765fc07ba47c6c1da3d5b630952a56898aafd97571f9f6dd38869",
+      "source_record_hash": "dda80a7cc45799287c04ecc30f5367c94b578f3d2e25d69d66dc23c20f4831cf",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_26783_I",
+      "group_id": "2b2bf09c9433c22f55626a27672458b45513c946ed8fbd72aa8d1844d416616e",
+      "source_record_hash": "36a48355788454f50b39eccd620cd66551fce2815f67332ea25487d87ef4c871",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "right_rotate"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Seaborn_34716_I",
+      "group_id": "36b2db1dced422e010d47932495130171b74e384a416d0626a44192fdb0186ea",
+      "source_record_hash": "261affb16ba66792fdf4652fcf416c0d8e76df35d26199a92ac3c0e0bd5e5daa",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_84786_I",
+      "group_id": "fe4d729b6df5e255e4208090fd5f72fa9b5348b78cd2aeb7dcb9da19c5a23826",
+      "source_record_hash": "603dd5d571817ce53931bb1226d67285ee33a369527c833010cb78de3cdceddc",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_6759_I",
+      "group_id": "84d95698310a8cc14df5258864853f341254c5c2b686e914ff907b431cc44a62",
+      "source_record_hash": "3863c18dc20e816d0127c31259fcb8f22fbb5697dcd9107bb47a80471810f512",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "process_expense_data"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "process_expense_data"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_487_I",
+      "group_id": "1e7bfa100abd7c21fabc472f52c085db4279fa340c99a3200d7d9fbd9a1f563b",
+      "source_record_hash": "cad744b0f7b024250113ce94cbfd37b64e911b9e12272b4053c3d8bf06ed3bf4",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_30561_I",
+      "group_id": "d3203e33cdcd21ef5baa6b5a81b6a051a27cd542985a321e45fdbf605d17671a",
+      "source_record_hash": "77c845a692132ea9a647ddf996dd2765ccebb185eac4a7f3e32224a76b9580ab",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "normalize_data"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "normalize_data"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Scikit_5884_I",
+      "group_id": "78a79363c111f72299550bfb28f30e319727e77e0ff482511b0fff4999c9b7e4",
+      "source_record_hash": "6e34c3ec75c86594696805bc687feebb3dc8d7f51f1268b0e7bd3baa4c0e5060",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "custom_kernel"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "custom_kernel"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_8562_I",
+      "group_id": "aa52e223df67b36231b2995aabfb2c9a3a42f029b7efa66d0ea6b5450f9ddec2",
+      "source_record_hash": "0f26c69a30e61faf4af5de9dce0aca73c9cfc1940e9ee316fd31ec6f210492c7",
+      "evidence": [
+        {
+          "snippet": 7,
+          "match": "reference_function_body_ast",
+          "function": "multiply"
+        },
+        {
+          "snippet": 13,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_85156_I",
+      "group_id": "cb7913985e2f55fbe6c397ef6ffc221be9f0cbfb9891d6b9a60b923275f8ee7d",
+      "source_record_hash": "3fc4d26ccbc65c3967936b9d20bd96c7687ab35f82b75c97312f91580a70abc8",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_2913_I",
+      "group_id": "397ac028b9dd009b737b2ec0a7914517424676252453db64db44b3153774c15e",
+      "source_record_hash": "ae83d338783c95755a77ca51c75c884f1bf647c100c8bd2cc9bd4fb19d7bdf7e",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "task_func"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_2530_I",
+      "group_id": "1e7bfa100abd7c21fabc472f52c085db4279fa340c99a3200d7d9fbd9a1f563b",
+      "source_record_hash": "a2e8ae9f5be065194f756c1a4a7ee1f47534c15558a5933b965e1bb00ea41233",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_18622_I",
+      "group_id": "dfd01e4f6073899ba449b097dac306c7e2c2f0add629da42021ed1292e30757e",
+      "source_record_hash": "4ac5e8ec45018c937d10fc16948c9b83b68326edff443917e30ed778d43c32ba",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "find_first_duplicate"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_12370_I",
+      "group_id": "708d0f6bce08162a0bbd97fb251776ae4f4cff2c67f0a1012bd086301ca4c777",
+      "source_record_hash": "6512f6166a59f8fe18f17da36d2c303f592ae1ae8c45b88d3b0aca7c89e3c598",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "leading_substrings"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Apps_12947_I",
+      "group_id": "2dfb18322acd62098717de807a66d5f551c2c36a9e84fd0fc64c052e49387c48",
+      "source_record_hash": "fcd58ea7d9cdb0749609e9960c34eeaf52939b91ec5f44beaeb374d5c9a191f5",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_1781_I",
+      "group_id": "09a8b3d9bf258b0da206fefec1ac0637536b9ec34babe1e1df269336c4d0e543",
+      "source_record_hash": "d79f5ae5275b86c89e3cd5b2d1556a786762bbd3111d78d573cec148dd55b8c3",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_27246_I",
+      "group_id": "76b96c9219bd3ba9f7687770b2ba66a578aaae1b920717774279eda309cc7ec1",
+      "source_record_hash": "ec34f40046583cab25c134faf675f6856eba6ff0310ff04730fa07af0cd7adda",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "gcd"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_83264_I",
+      "group_id": "f3a0aabe326bae3cc4a00dfa1dcf927202d6b26449d31c81839dc7c5edfe0ab5",
+      "source_record_hash": "5ceb7f2c6c93300e89c401293caa1d3119464abcd836baa54c9a9232706b5688",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Evol_6084_I",
+      "group_id": "9ef9ff67ff2486f707604a5543326c4c998fadf67a54cf7d4b32be65e4d9638c",
+      "source_record_hash": "7acfdf3d9d024cf1d1c18dea74c1a6b38dc1d996227cab5c19a9654e3a5df2e1",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_17366_I",
+      "group_id": "cb5bf5d59ad29c1e9f202afc0192a153a526d39003ab037bc3310791da8e73d5",
+      "source_record_hash": "64da2d2deccb641bc518b4936cd5b1d8e4508ae03e607bfd20e4561c44e8c59f",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_84438_I",
+      "group_id": "2ab86d31d8032a78884882853390fcad17b235559eca7963d2f7925379606400",
+      "source_record_hash": "b9701c07b671789efeeaee74fa13da22dd87345071bde32252d9d62a7ca9f733",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "find_kth_largest"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_47186_I",
+      "group_id": "6be7837f0ceddd2d43932b5b88e067eb68d2015f767ab77fcc3562b640768dd3",
+      "source_record_hash": "82c213d06113e54023682347b979d93dbb33143ee37db317ed75bfeca5763a8e",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 4,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_7219_I",
+      "group_id": "7e9ac9f5171e08b117f66845ae3ff37e38f6e37f86635c6e64f6c8cb65560e14",
+      "source_record_hash": "a4e74866d5ad1f338b3e04026901610521a68a5f81206579d0240393e36333b4",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "sort_by_custom_order"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "sort_by_custom_order"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Scikit_4061_I",
+      "group_id": "207e4f70cf2643c994b97b92e57ef4a4ad78852823ced45d1ae73800db7e31b4",
+      "source_record_hash": "16f584d4de2ea793f509014e800bcfc72dd8f45d81d975929585afba735c9e23",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "rmsle"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "rmsle"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_9399_I",
+      "group_id": "135c00e90f00a618feed542973b096b659c30402793602dad51d0197c2e1e7fb",
+      "source_record_hash": "4eddf228d7b9af38e8ddeebf73d8f985d2364f1b1bb4670fbe802def7c2cd956",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_5735_I",
+      "group_id": "90306ed6a8006e9ecfc0f7aebf60d5791621f6748ba814a14ff68db08d5456f1",
+      "source_record_hash": "0c59c6361a7b00c0993750b6b377cfbc148f21ec2a5292c47fbc626705aaac7f",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "longest_increasing_subsequence"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_87418_I",
+      "group_id": "0df69c01c72009564fa6d93bcfafa2148232ede092b5e5f03721edd0e88b2bfc",
+      "source_record_hash": "206c26f74d5b8fea04c444bffdb971250407dc281be6ab5e2340f372674e6440",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_84175_I",
+      "group_id": "761b51f506e9a755c226849b89dddc1957fa5cf848c977d7c8e3482f0e6c339a",
+      "source_record_hash": "1a4bfb26d036132902c4590cfec6a8fb2d3a109b20ab1d62adab538a62bfe3f3",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_8747_I",
+      "group_id": "ab819d627ee4e20a0b12a7350aa99450ddf613a3d875f4682cd22dd51719494a",
+      "source_record_hash": "710e69fa2df0cebaece8d26ac656eab05a57e500e91522b65b9992236f07fec1",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "count_frequencies"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Evol_3778_I",
+      "group_id": "8ac0bf5301f0309b6d3295841bd3eba6d1a93b1b52e1121756e9378bd629d3fa",
+      "source_record_hash": "8fa764736db8f2f3b51387e81b362f99dd78d736365d1af0d8c244a38b0f2899",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "dice_game"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_6411_I",
+      "group_id": "29597da3e8bc0310ae1d72db72f5ad1728b3f29f796f1159768dc2c9ee27499f",
+      "source_record_hash": "2e60be0463053ae3b177f982d287d156b5311ecdf3d4fbc2591db0b92b57745c",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "merge"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_40981_I",
+      "group_id": "039fd1b54af4b7d148e752f789848c1a9fb431b88f679a2375188023bcdc29a5",
+      "source_record_hash": "455a0e1702a4fd83375c1abdb46dc19c327fc497d09d3d78cd4da499a7def383",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_7970_I",
+      "group_id": "87a58a368b90c930f6c8f9bdad6a190e8bb92ebd7fa276adac330849c5e8166e",
+      "source_record_hash": "1a828705d9d11c397386a5dd79e9d4d71477b75a44de90b08d81291adcefaf28",
+      "evidence": [
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 6,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_15459_I",
+      "group_id": "ef9d3f1fe0fa2592729c42d23ddc5328f3dc8da2d27348cc6433a7828b479659",
+      "source_record_hash": "459b7da35e99577c5cadb9a7e34769ffad4965d778fd0ad7db9bc69e753a1508",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "update_environment_variable"
+        },
+        {
+          "snippet": 4,
+          "match": "reference_function_body_ast",
+          "function": "update_environment_variable"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_1429_I",
+      "group_id": "cad2e1815b2662ed4260ebc1d56a159ab98125e2f04cdec663dc4cd4b7a1848b",
+      "source_record_hash": "5d0605da91a3123ef18ee94d120fd0781cf43229c2d15adfd3aec0246a069f5a",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_6837_I",
+      "group_id": "bda6698a99a38f3f9e3473d474cb1326c525f9cb9f48f765b4a5150ac06f93ab",
+      "source_record_hash": "96c0b76d23f7e214a35330a411d1fadc8f201bc265cc64fa0b423fae40627d07",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "count_words"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_83235_I",
+      "group_id": "6cf0e8f765d71a0d4fba17932129e00b1b4d2635da61f5ac250749694263ae17",
+      "source_record_hash": "b201cfe915dfb81e4d01a2c5292e7141c54a56cb58f6c756f904d0dca5e0258e",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_46610_I",
+      "group_id": "f5ec041f636330a5568b5eedff119a48c452a35ce86aa9a8a46c67ddaa985597",
+      "source_record_hash": "da0d2c79faddf7a276e11cf8cbf455275911f2a772776fd8100c2e54357f1f1f",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_86983_I",
+      "group_id": "814a0d465b93fef1f9ec381e6cb992dd8c92042deaf5d3f4232cc4722191a766",
+      "source_record_hash": "a50eb7dae7f18b900c9daf58c2b628a08a51d541024dec30bb038b40c83c3c26",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "sum_even_numbers"
+        },
+        {
+          "snippet": 4,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Data_Structure_17981_I",
+      "group_id": "535a65db8229470acdb1a4ec839febb5a772d0a4be7fe10649d71673316e1aad",
+      "source_record_hash": "4f97f72ae1f5ed58c2e49834c99ad5cc13f272fcb58ffcf8b83b6c7ffafe6f7a",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Data_Structure_11428_I",
+      "group_id": "9fa6e480604ec761ea5e2458fb763a3a5495d50a868b89dc9ca8de6ceddaef1e",
+      "source_record_hash": "4d4dee32ccb7e905983e3d1cfe78350ca04c2dab0560751667fbdb9adf43f072",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "iterative_binomial_coefficient"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_39031_I",
+      "group_id": "9926408e578f016418c436a4cd7341c438ac3a48d7277b8e96db3173bcf03242",
+      "source_record_hash": "78a723d79f4a1a2fb5ca9512997cc46c18e6486c8b3519cbe39cbcba7cb1b2d5",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "find_first_non_repeating_char"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_3902_I",
+      "group_id": "19df59fbdbe654d91416647add943e3ee0bb0ad98af01429a8871daffa2dbf29",
+      "source_record_hash": "3e2a824047eedebb121ccc9fc4fbdbc86985eba2f94e064d3073b307945bbc78",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "int_to_binary"
+        },
+        {
+          "snippet": 4,
+          "match": "reference_function_body_ast",
+          "function": "int_to_binary"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_13811_I",
+      "group_id": "4a2fd291d40c8bd82812e7a29e452152bf6e0df869a737058cb5d30c42494566",
+      "source_record_hash": "3cf0478497ef8ef7455695b2811497f87845f3edecedbc86d69b582a3d80db51",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 4,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Python310_39804_I",
+      "group_id": "fca8437240d3a78bd0bd739d2a21b515de8e1f613ab69253d57fd5f9977fb115",
+      "source_record_hash": "244c8ab4daa95fe4ef66d919894f8a2fb8534f38640ec3651fbc47e83cff643b",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "manage_files_and_directories"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_82849_I",
+      "group_id": "6ffc6029109d96e60f0efeb541475a715615e8698d1deee3a907695385923007",
+      "source_record_hash": "e3fc726ab996428881951a7978e0d486ee7ceb10f68c9643cddd93b510a04ac4",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "most_frequent_words"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Pytorch_570_I",
+      "group_id": "5002cd94983d242bfd652a868926eacb705358f7ba4868ec4ee3817cae46f147",
+      "source_record_hash": "6f247ec1d298c8aaa1197f473fff9b7e7ab7687f8af6317a84188ea8d7979eb7",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 2,
+          "match": "reference_function_body_ast",
+          "function": "tensor_operations"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_46024_I",
+      "group_id": "83c4a75c1d6661f329894b9e9797f30053f2f5e66ff0c2c5ed27b71a77a5b871",
+      "source_record_hash": "16fd37da467e05d27e452b600c35a4acae5337c6c9f06f08dec47bc58a1459df",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 4,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_17763_I",
+      "group_id": "7cc714d6beaec0b7a83f5a75c1eba23c1f410645d75dbbed5c1c954333071627",
+      "source_record_hash": "9d53555d54011450d7524becfb70b4bbd9ba4086dff6f4fc3ffa45617dff7c85",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_554_I",
+      "group_id": "da061cad71d5db4adeb7f5bc816034b4340348e0ad66255dc2a56a53d4c48aff",
+      "source_record_hash": "61aeaa56d92369419e7f5f6e689b6619cfa4e710a0fa54d301bea711ba7bcaa0",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "has_equal_char_frequency"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_5312_I",
+      "group_id": "fd85688c9c3789fe411a89ef046828412c45d76bacc68b4721d04bb23fed0b67",
+      "source_record_hash": "3da03225a6e912ee73c55dd2dce59c59b58ca9055e8ee278d23dc6adaf2c9de1",
+      "evidence": [
+        {
+          "snippet": 2,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Package_5092_I",
+      "group_id": "135dda551efe3dad0aeb118618c9c58f418162cadccb956e5f69b8add3d72f26",
+      "source_record_hash": "e18ed84125579671eac1958f4f80fc3fbfd6eeec2c8e55fa8b032449f7737968",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 3,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Evol_7251_I",
+      "group_id": "6c7d458165f8295286fd48abbca1ed9d47c1b0008554180c3558e195db652276",
+      "source_record_hash": "d0b2eb128031bcba5e51feba591d5e23285858bab21b5bfeec8087c99b9dd818",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "update_inventory"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Algorithm_47493_I",
+      "group_id": "b537c53c590d0efdffe844ea33bc07017655af4ace5af5d633dfe2297cfbe677",
+      "source_record_hash": "7b2624dece22b2ae1a60a96163ebf08a924e93ac5b7d5cbf976aef304036b5f1",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "reference_function_body_ast",
+          "function": "count_rectangles"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_85969_I",
+      "group_id": "1bf429199df1edf943ef61112fc6916e4afae1e42f929d274e713160ebb79c64",
+      "source_record_hash": "968c9564dbed4a08fdfed5e36ed5ff18c836b368bea4162c685632dae3714b82",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_8594_I",
+      "group_id": "9ca0c8cfa873b85e8d78bca7591cd4979716b587f34cf3bf86140a7c9fcfb2db",
+      "source_record_hash": "e607ed1519d28c559ed14681a37b05844361018e528bdde1742b9b75694b5fa4",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        },
+        {
+          "snippet": 1,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Filter_500_I",
+      "group_id": "610663eebc8e4192eb72dd43cb1a6a49eba10a14f94d7a020bd304013556731e",
+      "source_record_hash": "6e3c63c78871520b28a7699e7a2129bf1b32e872f16c6129f0ad440ccaf50427",
+      "evidence": [
+        {
+          "snippet": 0,
+          "match": "complete_reference_module_ast"
+        }
+      ]
+    },
+    {
+      "task_id": "kodcode/light-rl-10k/Docs: Seaborn_46510_I",
+      "group_id": "36eb2c69eceef46cffe4d04aab620725e14d598946ac3adcd387b279d2e2e7cf",
+      "source_record_hash": "99c967a20c37cdc36733ada3ea2632f8d930ad7b7cb8d83d2c0759e051d70826",
+      "evidence": [
+        {
+          "snippet": 1,
+          "match": "reference_function_body_ast",
+          "function": "create_faceted_scatter_plot"
+        },
+        {
+          "snippet": 3,
+          "match": "reference_function_body_ast",
+          "function": "create_faceted_scatter_plot"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Exact AST/body matching after docstring removal does not detect paraphrased or semantically equivalent answers.",
+    "Conservative group exclusion can discard otherwise useful nonleaking neighbours."
+  ]
+}

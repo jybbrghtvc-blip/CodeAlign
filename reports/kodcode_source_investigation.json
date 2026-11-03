@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "status": "static_feasibility_only",
+  "source_pin": "configs/kodcode_light_source.json",
+  "repo_id": "KodCode/KodCode-Light-RL-10K",
+  "revision": "dcf78a8bbba9a613b596ce993c4921a38687dfcc",
+  "parquet": {
+    "filename": "data/train-00000-of-00001.parquet",
+    "size": 73876870,
+    "sha256": "cd777b078dd700d7e87c2f42ae2cb1d28de91625da92066fffda219eb9193c93",
+    "local_cache": "data/kodcode_source/train.parquet",
+    "official_size_and_SHA_verified": true
+  },
+  "license": "cc-by-nc-4.0",
+  "sources": [
+    "https://huggingface.co/datasets/KodCode/KodCode-Light-RL-10K",
+    "https://huggingface.co/api/datasets/KodCode/KodCode-Light-RL-10K?blobs=true",
+    "https://github.com/KodCode-AI/kodcode",
+    "https://docs.pytest.org/en/stable/reference/reference.html",
+    "https://pypi.org/project/pytest/9.0.3/"
+  ],
+  "execution_scope": {
+    "dataset_source_imported_or_executed_on_host": false,
+    "pytest_Docker_image_built_by_this_executor": false,
+    "reference_or_mutant_executions": 0,
+    "model_runs": 0,
+    "paid_APIs": 0
+  },
+  "counts": {
+    "rows": 10000,
+    "unique_question_ids": 10000,
+    "both_solution_and_test_AST_parse": 10000,
+    "only_host_inventory_stdlib_pytest_solution_imports": 9691,
+    "same_plus_atleast2_test_functions_and3_asserts": 9095,
+    "same_plus_single_declared_test_info_interface": 9095,
+    "unique_solution_AST_fingerprints": 9962,
+    "repeated_solution_AST_groups": 23
+  },
+  "import_policy_note": "These are permissive static counts using Python3.13 sys.stdlib_module_names, not executable eligibility. Container runtime imports, token limits, safe/deterministic task policy, exact imports, grouping and mutation qualification can reduce them. Root's stricter8334 count uses additional policy and is not contradicted by this permissive census.",
+  "pytest_structure_counts": {
+    "raises": 201,
+    "fixture_attribute": 31,
+    "approx": 6,
+    "skip_attribute": 2,
+    "parametrize_attribute": 3
+  },
+  "common_test_argument_counts": {
+    "capsys": 99,
+    "tmp_path": 79,
+    "tmpdir": 74,
+    "monkeypatch": 48,
+    "capfd": 41,
+    "mock_get": 12
+  },
+  "import_counts": {
+    "solution": 8784,
+    "typing": 906,
+    "collections": 671,
+    "pytest": 493,
+    "re": 244,
+    "os": 222,
+    "heapq": 168,
+    "math": 125,
+    "numpy": 124,
+    "pandas": 84,
+    "matplotlib": 84,
+    "io": 76,
+    "itertools": 68,
+    "datetime": 65,
+    "sys": 59,
+    "seaborn": 57,
+    "random": 56,
+    "tempfile": 41,
+    "torch": 40,
+    "sklearn": 38
+  },
+  "subsets": {
+    "Filter": 2674,
+    "Leetcode": 983,
+    "Algorithm": 1057,
+    "Taco": 941,
+    "Data_Structure": 727,
+    "Prefill": 1466,
+    "Code_Contests": 169,
+    "Apps": 587,
+    "Codeforces": 171,
+    "Evol": 413,
+    "Package": 429,
+    "Docs": 383
+  },
+  "text_chars": {
+    "question": {
+      "median": 556,
+      "max": 7519
+    },
+    "solution": {
+      "median": 508,
+      "max": 3684
+    },
+    "test": {
+      "median": 778,
+      "max": 6054
+    }
+  },
+  "schema": {
+    "question_id": "string unique upstream ID",
+    "question": "string",
+    "solution": "string Python module",
+    "test": "string pytest module",
+    "test_info": "list<struct<docstring:string,function_declaration:string,function_name:string,parameter_list:string>>",
+    "metadata": "struct<original_instruction:string,prompt_id:string,row_id:int64,seed_ids:string>",
+    "version": "string",
+    "style": "string",
+    "subset": "string"
+  },
+  "metadata_examples": [
+    {
+      "question_id": "Filter_36434_I",
+      "function_name": "count_distinct_elements",
+      "parameter_list": "(nums)",
+      "prompt_id": "00036434",
+      "row_id": 36434,
+      "seed_ids_type": "string"
+    },
+    {
+      "question_id": "Filter_28763_I",
+      "function_name": "array_to_string",
+      "parameter_list": "(arr)",
+      "prompt_id": "00028763",
+      "row_id": 28763,
+      "seed_ids_type": "string"
+    }
+  ],
+  "target_interpretation": "Static headroom is large enough to investigate500–1000 distinct qualified problems; no executed qualification count or downstream model improvement is claimed.",
+  "recommendations": [
+    "Keep source solution/test unchanged; do not replace them with r1_solution/conversations or a weaker fixture/assertion shim.",
+    "Freeze provenance/grouping/split and deterministic candidate limits before execution outcomes or any new model outputs; cap one selected problem per group if the declared grouping policy requires it.",
+    "Use genuine full pytest twice for references, nonempty identical node IDs and full completion without skip/xfail; require assertion-only mutant failure without runtime/collection/resource error.",
+    "Record exact selected public node ID and run it independently for reference/mutant; preserve complete module and real fixture semantics.",
+    "Pin source license/revision/hash, original field hashes, runner SHA, wheel lock, base/image digest and every per-node execution result.",
+    "Draw a predeclared random/hash-selected blind audit from the qualified pool to estimate instruction/reference/test inconsistency; self-tests alone cannot establish correctness."
+  ],
+  "limitations": [
+    "Synthetic questions, references and tests can share errors or contradict one another; passing their own tests is consistency evidence only.",
+    "Static import/AST tests do not prove complexity, domain correctness, environment compatibility, reference pass or useful mutation yield.",
+    "Test suite nodes may contain several assertions; selecting a node preserves pytest semantics and does not claim an individual assertion-level public check.",
+    "Independent agent static review is not human expert review; final model quality must be evaluated on its untouched declared cohort."
+  ]
+}

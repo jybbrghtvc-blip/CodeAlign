@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-02",
+  "decision": "approved_for_fixed_reviewed_training",
+  "independent_reviewer": "/root/training_reference_review",
+  "approval_condition": "Use only the frozen quality-overlay scheme; finite execution success must never be described as gold semantic correctness.",
+  "independently_verified": {
+    "raw_sources": 10000,
+    "raw_groups": 6858,
+    "MBPP_comparison_sources": 894,
+    "MBPP_direct_matches": 14,
+    "MBPP_contaminated_full_groups": 5,
+    "prior_scored_dev_groups_dev_only": 100,
+    "selected_execution_evidence_checks": 8000,
+    "execution_identity_errors": 0,
+    "blind_static_reviews": 25,
+    "blind_review_defects_excluded": 3,
+    "source_copy_scan_raw_matches": 357,
+    "source_copy_full_groups": 330,
+    "blocked_full_groups_union": 331,
+    "primary_counts": {
+      "sft": 942,
+      "preference_reserve": 294,
+      "dev": 96,
+      "final": 192
+    }
+  },
+  "training_manifest_sha256": "9a19f9a8b1abf828e39b7ce5be34511a9df79c7c0e48ac93fb5bec663e2e7eb0",
+  "training_rows_sha256": "e4e9cb73956d43f974e0f5464584df6b3cb5049a9374d61cd54025b347ebcca3",
+  "quality_filter_sha256": "29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37",
+  "experiment_plan_sha256": "c42216809a94d66f1850c749ee9a951d12933cc2d181e4a82ffcebb52e561397",
+  "candidate_configs_sha256": {
+    "configs/coverage_v3/train_low_reviewed_42.json": "f8e15bae8646b4cb3e1d5f29325611aeec0f9554853f68aaef913433946350b4",
+    "configs/coverage_v3/train_standard_reviewed_42.json": "6ce019b7ef1ccfc2f165c35f193659d829cac812dba51a2cacddbfe1c6c400f5"
+  },
+  "code_freeze_commit": "02595ed",
+  "optimizer_updates_at_clearance": 0,
+  "full_dev_final_input_files_changed": false,
+  "limits": [
+    "Independent agent static audit, not expert-human certification.",
+    "No guarantee of all target semantics or pretraining decontamination.",
+    "Unknown equivalent answers or source-test omissions can remain."
+  ]
+}

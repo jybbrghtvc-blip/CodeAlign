@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-02",
+  "code_commit": "2c64205878c85e7fb11b424208ae5bf43dce8aba",
+  "unit_suite": {
+    "command": ".venv/bin/python -m unittest discover -s tests -q",
+    "reported_tests": 211,
+    "optional_skipped": 21,
+    "exit_code": 0
+  },
+  "real_pytest_integration": {
+    "command": "CODEALIGN_RUN_PYTEST_DOCKER=1 .venv/bin/python -m unittest discover -s tests -p test_pytest_runner.py -v",
+    "reported_tests": 24,
+    "skipped": 0,
+    "exit_code": 0,
+    "includes_cpu_contract_tests": 10,
+    "genuine_container_tests": 14
+  },
+  "training_smoke_report_sha256": "6893193835a1960409a5bb8144f207cf40977c5c69758e01563fea6d7497f021",
+  "pytest_image_report_sha256": "b0738ded9c7829f446b938449d77348871cd06afe48343e6a4e4fa38324c2992",
+  "scope": "Infrastructure and unit validation; no expanded-data optimization or final-model scoring."
+}

@@ -1,0 +1,13 @@
+{
+  "purpose": "KodCode100 development baseline; no final outputs",
+  "dataset_file": "data/coverage_v3_prepared/dev.jsonl",
+  "dataset_role": "dev",
+  "adapter_path": null,
+  "adapter_sha256": null,
+  "training_identity_file": "data/coverage_v3_source/training_identity.jsonl",
+  "training_identity_sha256": "adae5f7543019d25f309fdabff684f61245550f9552f83b7ce69d1427a8b8312",
+  "temperature": 0,
+  "attempts_per_task": 1,
+  "max_tokens": 512,
+  "max_prompt_tokens": 2048
+}

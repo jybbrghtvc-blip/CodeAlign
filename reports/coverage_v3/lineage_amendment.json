@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "reason": "Independent review found excluded-source bridge deletion split9 full raw lineage components across old roles; fix before any expanded-data optimization.",
+  "previous_code_commit": "53bee59",
+  "previous_train_manifest_sha256": "34f990d1200b314ee225febb015d09db8e77a36d5350d194cc2acc4ffdeaca5f",
+  "superseded_datasets": [
+    "data/coverage_v3_source",
+    "data/coverage_v3_prepared",
+    "data/coverage_v3_train"
+  ],
+  "previous_model_outputs": "Only retained C42 baseline on prior dev100,54/100; development-only and superseded, no final outputs or new-data training.",
+  "new_source_manifest_sha256": "b12ad4e87d99db3f9c781cc73b3b0a60df1bef011832e015f15dad19f9010a49",
+  "new_data_paths": [
+    "data/coverage_v3_source_v2",
+    "data/coverage_v3_prepared_v2",
+    "data/coverage_v3_train_v2"
+  ],
+  "fix": [
+    "Group all10000 raw source rows before dependency/public-test/MBPP filtering.",
+    "Exclude entire full raw lineage component if any member overlaps MBPP894 by exact prompt/AST or declared shingle criterion.",
+    "Any component containing a previously model-scored old-dev task is dev-only.",
+    "New mutant/full-reference collected pytest node lists must exactly match.",
+    "Rebuild all eligibility decisions; reuse only exact execution request caches."
+  ],
+  "old_dev_task_quarantine_policy_sha256": "b1a55f3e7bc2bbda04ee3b83b0589472299b6b82f7d29618cca74577f7c108f2",
+  "candidate_budget_and_selection_unchanged": true,
+  "new_candidate_training_started": false
+}

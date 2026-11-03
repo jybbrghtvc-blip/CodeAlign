@@ -1,0 +1,25 @@
+{
+  "image_id": "sha256:a29700f6a2dc0c83055b214d38b09df7cd8614b11254d8e643dc18951de5719a",
+  "repo_digests": [
+    "codealign-pytest@sha256:a29700f6a2dc0c83055b214d38b09df7cd8614b11254d8e643dc18951de5719a"
+  ],
+  "architecture": "arm64",
+  "os": "linux",
+  "build_network": "none",
+  "base_image": "python@sha256:d98cc29d3266e535dd9da1099688d9cb3ca4753813571e071763d17725460962",
+  "wheel_manifest_sha256": "ceec8226ec7a97b1038fee9f219426307a78299c1874327f2dfd4f8426a6a3ef",
+  "configuration": {
+    "image": "sha256:a29700f6a2dc0c83055b214d38b09df7cd8614b11254d8e643dc18951de5719a",
+    "pytest_version": "9.0.3",
+    "wall_timeout_seconds": 8,
+    "cpu_seconds": 3,
+    "memory_mb": 256,
+    "output_limit_bytes": 65536,
+    "network": "none",
+    "read_only_rootfs": true,
+    "uid": "65534:65534",
+    "host_mounts": [],
+    "pids_limit": 16,
+    "max_nodes": 64
+  }
+}
