@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "local_training_source_commit": "126deb679110fefd8f6ca0af38b2119235290409",
+  "public_equivalent_commit": "849fa44ad8248bef2b572f6ad75367fd66abf13d",
+  "identical_git_tree": "33962b45ff93382539e78742a9ea66ea6e1501ba",
+  "branch": "codex/coverage-v3-source-126deb6",
+  "url": "https://github.com/jybbrghtvc-blip/CodeAlign/commit/849fa44ad8248bef2b572f6ad75367fd66abf13d",
+  "published_date": "2026-11-03",
+  "note": "Published after training pilots, before any final outputs. Git authorship metadata differs; complete tracked source/config/quality-control tree is identical."
+}

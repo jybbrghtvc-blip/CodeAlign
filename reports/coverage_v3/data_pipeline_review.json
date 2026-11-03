@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "phase": "v1_defect_preservation",
-  "status": "v1_superseded_v2_review_pending",
-  "training_approved": false,
+  "phase": "v2_hard_guards_blind_review_and_quality_overlay_complete",
+  "status": "conditional_approval_for_frozen_quality_overlay",
+  "training_approved": true,
   "review_scope": "Independent source/pipeline audit; no model runs, candidate selection, GPU, new Docker executions, or final model-output inspection",
   "v1_files_sha256": {
     "codealign/coverage_data.py": "701d8c0e78bf496d95f62a625eea1e5433d30c1a0fe9230e28ed5e4fba4f821a",
@@ -15,7 +15,7 @@
     {
       "id": "P1-filter-before-lineage-grouping",
       "priority": "P1",
-      "status": "root_accepted_and_rebuilding_v2",
+      "status": "resolved_by_independently_verified_v2_full_group_projection",
       "description": "Removing statically ineligible or MBPP-overlapping source vertices before forming the seed/exact/clone graph disconnects retained vertices that share a full raw-source connected component; eligible-induced graph roles therefore do not imply original-source lineage independence.",
       "v1_eligible_count": 8334,
       "v1_eligible_group_count": 5855,
@@ -179,14 +179,39 @@
     {
       "id": "evaluator-resume-integrity",
       "priority": "P1",
-      "status": "root_accepted_fix_before_first_new_evaluator_model_run",
+      "status": "resolved_before_new_evaluator_model_runs_source_and_CPU_fixture_verified",
       "description": "Initial new evaluator checked task/protocol IDs and journal bytes but did not independently reconstruct cached response/code hashes and execution credit on resume. Root agreed to add envelopes and substantive validation; final v2 review must bind the corrected evaluator version."
     },
     {
       "id": "mutant-node-identity-guard",
       "priority": "P2",
-      "status": "mandatory_v2_pretraining_guard",
+      "status": "resolved_in_v2_builder_and_all1600_selected_execution_evidence_verified",
       "description": "Initial builder checked assertion-only mutation failures but did not require the mutant collected-node list to equal the two passing reference runs. No selected mismatch was observed in the initial630-eligible snapshot; four changed collections belonged to rejected collection_error mutations."
+    },
+    {
+      "id": "complete_reference_answers_in_instruction",
+      "priority": "P1",
+      "status": "addressed_by_all_raw_fullgroup_blacklist_and_fixed_primary_masks",
+      "description": "The source instruction exposes complete reference operation code in Python fences, so some repair inputs already contain their answer. This is distinct from cross-split leakage.",
+      "deterministic_lower_bound_counts": {
+        "sft": 28,
+        "preference_reserve": 3,
+        "dev": 3,
+        "final": 5
+      },
+      "scan_rule": "All top-level reference function/class declarations are present AST-identically in instruction Python fences after only removing docstrings; no source code execution",
+      "preserve_evaluation_cohorts": true,
+      "evaluation_interpretation": "Held-out source flags are reported without changing frozen dev/final files or reading model outputs; any sensitivity analysis must be predeclared and cannot replace the original denominator silently."
+    },
+    {
+      "id": "blind_teacher_contract_contradictions",
+      "priority": "P1",
+      "status": "known_wrong_training_fullgroups_removed_without_reference_repair",
+      "task_ids": [
+        "kodcode/light-rl-10k/Apps_16289_I",
+        "kodcode/light-rl-10k/Docs: Python310_29778_I"
+      ],
+      "description": "Standard ace-low poker hands are misclassified; the compilation wrapper violates its quiet2 silence requirement. Both references pass their own supplied tests, which omit these contract boundaries."
     }
   ],
   "cpu_prefix_join_verification": {
@@ -232,10 +257,1141 @@
     "After v2SFT1000 freezes, review the25 lowest SHA256(CodeAlign-v3-blind-review:+task_id) tasks for instruction/reference/test contradictions."
   ],
   "v1_blind_review_performed": false,
-  "v2_blind_review_status": "pending",
-  "limits": [
+  "v2_blind_review_status": "complete",
+  "v2_computational_review": {
+    "full_raw_group_metadata": {
+      "group_count": 6858,
+      "near_clone_edges": 5474,
+      "maximum_group_size": 1669,
+      "threshold": 0.85,
+      "algorithm": "shared subset-seed/exact prompt/exact AST or exact identifier-normalized token-trigram Jaccard>=.85; exact prefix-filtered join"
+    },
+    "retained_source_records": 6882,
+    "partition_counts": {
+      "dev": 655,
+      "sft": 4448,
+      "preference_reserve": 998,
+      "final": 781
+    },
+    "full_components_touching_MBPP_excluded": 5,
+    "direct_MBPP_matching_raw_records": 14,
+    "previously_scored_dev_tasks": 100,
+    "quarantined_full_groups": 100,
+    "cross_role_full_group_count": 0,
+    "scored_dev_components_in_train_preference_final": 0,
+    "selected_counts": {
+      "final": 200,
+      "dev": 100,
+      "preference_reserve": 300,
+      "sft": 1000
+    },
+    "selected_unique_groups": 1600,
+    "selected_unique_tasks": 1600,
+    "exact_cached_requests_and_results_verified": 8000,
+    "mandatory_execution_guard_errors": [],
+    "guard_pass": true,
+    "training_rows": 1107,
+    "training_original_tasks": 1060,
+    "files_sha256": {
+      "data/coverage_v3_source_v2/manifest.json": "b12ad4e87d99db3f9c781cc73b3b0a60df1bef011832e015f15dad19f9010a49",
+      "data/coverage_v3_prepared_v2/manifest.json": "642a3c3850959490519790971662845648c8db5ce91f9f756526b34a0190f834",
+      "data/coverage_v3_prepared_v2/protocol.json": "fef5b319fc196ae5aa36b905f21a66c3a04f53431d60296a80544510526f7e98",
+      "data/coverage_v3_source_v2/records.jsonl": "b2473821ba0aefd1571a8991c36e0c523f999f0845a11ef1cc917e0a0207e0db",
+      "data/coverage_v3_source_v2/selection.json": "164ca2d4010dc63ca91992c74b344af0e6070d05fcc259ea52cd5cc0a5d6a909",
+      "data/coverage_v3_source_v2/exclusions.json": "95271ae5acf8027b783548f663f46268df6d2c714f7ef0c944af51ee851cc894",
+      "data/coverage_v3_source_v2/full_group_assignment.json": "ecfa1acda6e1b52df9385e052a92dee65c8eb63e8e542480616327b5fdb81723",
+      "data/coverage_v3_source_v2/lineage_policy.json": "b1a55f3e7bc2bbda04ee3b83b0589472299b6b82f7d29618cca74577f7c108f2",
+      "data/coverage_v3_prepared_v2/dev.jsonl": "733d62f1a26d736d40c100866f3cfadb223b2e7a5ad6cae7c5aa847922f9866a",
+      "data/coverage_v3_prepared_v2/final.jsonl": "8e60a314282b8e0f84a8e3948f686a26c4f9960f616632aeee3515d011acbeef",
+      "data/coverage_v3_prepared_v2/preference_reserve.jsonl": "c5e7beb69117e6457c3416f03701bd6dd85d16078e6a1fe821505a528f663bc3",
+      "data/coverage_v3_prepared_v2/sft.jsonl": "c7e3bb5ce56e9895630bd2014273b04831b0400321f99fac38ab86791354f7ff",
+      "codealign/coverage_data.py": "736078fa9aa9e8fe5b745d7dfac909286a896d58491e62f1346d804b73788d22",
+      "codealign/diverse_mutations.py": "57b356c0e913bc7b63c3ac8db2ec1577b3e79655915ab6941400e55c3c89c91b",
+      "codealign/mutations.py": "74fb57c56f6744f239d7950e9dcfc8e16d21b0f02676c6285cc65434828d5b51",
+      "codealign/pytest_runner.py": "c468cbb7fc55e7f37005a9854eca154656e871d05d0d72ffead4227a05d9873d",
+      "scripts/build_coverage_v3_data_v2.py": "85afee93ecb6a1f394f198039dd54c223559c1bdfffda5263f2eda31fbb15e33",
+      "data/mbpp_source/train.jsonl": "e3e81c369e1eb9e292e71d81f302a20d1c2adb1046ba3c3144fd7425de796f50",
+      "data/mbpp_source/dev.jsonl": "37c632260c3da6c18d9fd2917ebbeeb6113e218b6b9e692c51265d044ce29f3b",
+      "data/mbpp_validation_source/records.jsonl": "f2878e57bce3acb4dfd95cb132f5bef0d56f52bfd2e10b0fa2986243aa5a9a72",
+      "data/dpo_test_source/records.jsonl": "823fd5d18155512334f609d7c8c4754c9093ff3bb67e9c2611ed10f2ef3971a3",
+      "data/coverage_v3_mbpp_reserves/gate_source.jsonl": "c3c2d112e19e55be82e40190990184ccc9d14f5304d237b745264511f8bdd8fb",
+      "data/coverage_v3_mbpp_reserves/final_source.jsonl": "11fd3642e57c6fb54d931f6c5d352ea3a20f5456737ba3fb62f01ff2582cd95e",
+      "data/coverage_v3_source_v2/training_identity.jsonl": "6be31884116f4e090a077bb8588e898bfee04f8a6cec96ef4a25aa50bc4a1124",
+      "data/coverage_v3_train_v2/manifest.json": "b7572fe3bb28da70b8b1f93e546444cb3c3a64332783806ec67cf57cccb7f34e",
+      "data/coverage_v3_train_v2/train.jsonl": "d6ab18c3885f2d3ba7d6d59e25f68f5064bcc5c0a8e25b88ab17f26bd9e142bb",
+      "configs/coverage_v3/plan.json": "cd8f0bb1ac4f3abbe7daa362b8a0251df3350b4dbdffe1921a12b04642af813d",
+      "configs/coverage_v3/kodcode_source.json": "71d891911cc95432961e6064d56a19154c67542bc8ff73cd1068197c9b43012b"
+    },
+    "prepared_protocol_sha256": "75ed66488ad0d1f64506bf2618796da98ebe0bf34555ea375b16d0ff2249ad86",
+    "root_files_unchanged": true
+  },
+  "corrected_evaluator_review": {
+    "status": "source_review_and_CPU_fixtures_pass",
+    "file_sha256": "ad4243207cdb82ff08be50d387c52eaf846cd56c9312671e37408259e157b05e",
+    "valid_synthetic_fixture": true,
+    "tamper_cases_refused": [
+      "response",
+      "prompt_tokens",
+      "envelope",
+      "code",
+      "false_pass",
+      "grade"
+    ],
+    "real_model_outputs_read": false
+  },
+  "blind_review": {
+    "status": "complete",
+    "cohort": "Original frozen v2SFT1000 before any curation or optimizer update",
+    "source_sft_sha256": "c7e3bb5ce56e9895630bd2014273b04831b0400321f99fac38ab86791354f7ff",
+    "sampling_rule": "25 lowest SHA256(CodeAlign-v3-blind-review:+task_id)",
+    "sample_count": 25,
+    "source_code_executed": false,
+    "decision_counts": {
+      "keep_with_disclosure": 3,
+      "keep": 19,
+      "exclude": 3
+    },
+    "unique_flagged_tasks": 3,
+    "prompt_answer_exposure_tasks": 2,
+    "reference_contract_contradiction_tasks": 2,
+    "overlap_task": "kodcode/light-rl-10k/Docs: Python310_29778_I",
+    "cases": [
+      {
+        "ordinal_zero_based": 0,
+        "task_id": "kodcode/light-rl-10k/Evol_729_I",
+        "group_id": "b5fbbdd47637cac1788a6935fcd7cdbaddc8d1f62f0b435fa7f915bff1dd9ada",
+        "source_record_hash": "e0b0b279bf69bd7d77e326f83a7a6eb1a4489edc0c9251686bbc596e5a2c32de",
+        "instruction_sha256": "7c096abaff573154b0357c46348a0e4ab7b030e90d4442e03140f2f5992bb6f3",
+        "reference_sha256": "f9115708cf27f60feda7486c97f730664d19af6ad99722d408283602f722fe5c",
+        "test_sha256": "d8cb012b5d121b8d5a6e401d58098eca9d1036a66745f2526a1996c23e5d60a2",
+        "decision": "keep_with_disclosure",
+        "domain": "Mixed Python lists containing integers, floats, strings and other types.",
+        "reason": "The three independent type filters and sort directions agree with the examples and all supplied assertions.",
+        "disclosure": "bool is a Python int subclass, so True/False are retained among integers; the instruction does not clarify whether booleans count as other types. This is an uncovered domain convention, not a definite contradiction.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 1,
+        "task_id": "kodcode/light-rl-10k/Data_Structure_7433_I",
+        "group_id": "cb8494da8d888d59aee3ae040643e457ad0f6c13c04dcd23c2e4a26301bd9da2",
+        "source_record_hash": "a1d836677d384c2a7162354f4e6b7e61a138e7f05524747c55f01426ce2865d1",
+        "instruction_sha256": "c6129de4fd41e168fd12e2a62fb6d075f15a29105c88c71aae7b13858022c455",
+        "reference_sha256": "56d5366ffd21b2df12478da0f89878550553729d547ff4294af9db9ef5150524",
+        "test_sha256": "3218a9f17acfbfa4e8a55ff489c03460564ef6e12515222d0ccd0f47809cc6f7",
+        "decision": "keep",
+        "domain": "Sentences with whitespace-separated words, punctuation, multiple spaces and empty input.",
+        "reason": "The manual two-pointer word reversal meets the explicit ban on list.reverse(), preserves characters within words, normalizes spaces as examples require and runs in linear time.",
+        "retained_in_reviewed_training": false,
+        "overlay_exclusion_is_group_based": true
+      },
+      {
+        "ordinal_zero_based": 2,
+        "task_id": "kodcode/light-rl-10k/Apps_3515_I",
+        "group_id": "aaa754eea501913dc5370ddb34fd1c80d13ed860977300958f02cc92dccaf37a",
+        "source_record_hash": "c44076dc5d0fbe5d7060b124f3773d1bafce8d47b348a6590dc31103c2f5008c",
+        "instruction_sha256": "b6559307103c7e25de6f5f94644b75e61a4fd09544fae1eb83dc51d735e8c330",
+        "reference_sha256": "dad03bd7895386647edb4259a915cb3e7e8d14589d4c344de3a9da9b8c93e83e",
+        "test_sha256": "03918074f49c07249e90d95e7b425ee8252ba96f7b35c1a54c8459329f9712ce",
+        "decision": "keep",
+        "domain": "Valid HH:MM clock times and added minutes in [-1440,1440].",
+        "reason": "Conversion to minutes modulo1440 handles both negative and positive midnight crossings, followed by zero-padded formatting.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 3,
+        "task_id": "kodcode/light-rl-10k/Taco_59552_I",
+        "group_id": "0a1da6ca51042ee662f7562115530409c8e55e662a70bc5f5313ac7d20c1a40c",
+        "source_record_hash": "2253629ceb79b66a805d85449814d4440ac8b3485c947e7c619f09fc51fc66a7",
+        "instruction_sha256": "4209a7aec8b3792dace062309aef4b3b736209b6f44e013b4052f5a6a5bd0860",
+        "reference_sha256": "46b1b68a7fa163a0a78f4b3f481617ae11397c0a65db1a90e069a119dd411327",
+        "test_sha256": "cc0b89e51d96b505de52b11e55226cfee7ab22f5f602aae11ea61bb8f86b6be9",
+        "decision": "keep",
+        "domain": "Integer arrays and ordered subsequences, including empty or repeated-element subsequences.",
+        "reason": "The monotonically increasing subsequence pointer matches the required existential index order; the empty sequence succeeds without out-of-bounds access.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 4,
+        "task_id": "kodcode/light-rl-10k/Prefill_15123_I",
+        "group_id": "bd3ddde7b4d88e1fdefed25b02e236211d1de9a1c2a1626c41af2957b1f85a06",
+        "source_record_hash": "bfc5f56398f357d56a67e7f37a9ee43d13cf4cf8a862fea2a4a5118af0696fcb",
+        "instruction_sha256": "c80be1e1bdced0189b0b1b4106293d340e1a530352f6e379785ee1658619040c",
+        "reference_sha256": "07712c79ffe00d5a8906e617123d64c8eb294bafddf5fec9b0abf17267536fc2",
+        "test_sha256": "aa141ac934f51e1a8add303aa403b3abb8c57f9c9d261b74cc8cda7a020e1e0c",
+        "decision": "keep",
+        "domain": "Two numbers with addition and squaring defined.",
+        "reason": "a**2+b**2 implements the stated sum of squares; examples with signs and zero have correct expected values.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 5,
+        "task_id": "kodcode/light-rl-10k/Algorithm_43650_I",
+        "group_id": "50edc3c7442b86726cfb3fd90b9be4f779c3d3f2c968da9c24c56714f1dd4a25",
+        "source_record_hash": "12c6d4b5dfe80f000fcabd898fbe78fec6a104bb3f8fd235a544b47c8b5106b9",
+        "instruction_sha256": "4f8c338999b64b965338e266f12eeda4a247d202f0e975120a7bfcb6a99c2a55",
+        "reference_sha256": "3ab1f5d1dcf8674d6d4f6b3bc2b1901bb2bac9e6d8b2223037278f793d08abb3",
+        "test_sha256": "b6d651c2655cfe9f8f5b02a2ec1890196e292e32404bbf8686680d378e04d29f",
+        "decision": "keep",
+        "domain": "Employee dictionaries with numeric salaries, names and departments.",
+        "reason": "The aggregate salary, per-department counts and maximum-tie list agree with the example; the supplied empty-input convention is consistently zero/empty containers.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 6,
+        "task_id": "kodcode/light-rl-10k/Prefill_11159_I",
+        "group_id": "575d20df877a462a76e0a560aa6db77b6d8957792c00e4b41ee0242c72a0d8d0",
+        "source_record_hash": "d900558a340f666d25296a34869ff1133c9688be81ca59fba05c9730758a8f51",
+        "instruction_sha256": "01fef704c25cd15e328aa0bc212137b9ac1c9a34b07e6201da0ffcd61d1df2b2",
+        "reference_sha256": "11ad1e5a2f9b3daa437c4df879a4273d3a33a4e18498ac3e6ff8a0931930a9ac",
+        "test_sha256": "5ca0e3a6c0491e8a3cadd9ac3b0d78349ad24dc8eb41600ac620fe8b8f21a7f5",
+        "decision": "keep",
+        "domain": "Strings including ASCII, special and Unicode characters.",
+        "reason": "Length comparison against a set detects any duplicate code point and returns false for an empty or singleton string.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 7,
+        "task_id": "kodcode/light-rl-10k/Apps_16289_I",
+        "group_id": "c8dda301e6222aef15298165622e90405abc64faf2625cef1cc2f8dd933fb97e",
+        "source_record_hash": "d827795883387f86af92967b7dd82a7ce56f74603d280c04ba7922dfc0248928",
+        "instruction_sha256": "fe64ab7ff959a2480ae8fec67c890b9c57049cace020b3cd6a57b96586567dc7",
+        "reference_sha256": "488dc5979372ad79ad2deb5b6b44b51b313ba3338ce1f34c56f3470e3e991391",
+        "test_sha256": "30c86764386db4f69a7f212f51545c5d9956ca93782e5438199690fd51137887",
+        "decision": "exclude",
+        "domain": "Standard five-card high-poker categories, with no declared exclusion of ace-low straights.",
+        "reason": "Reference recognizes straights only when max(rank)-min(rank)==4 with Ace mapped14. It misclassifies the standard A2345 wheel; source tests cover only other ranks.",
+        "issue_types": [
+          "reference_contract_violation"
+        ],
+        "counterexamples": [
+          {
+            "expression": "poker_hand_rank(['AH','2D','3S','4C','5H'])",
+            "expected": "Straight",
+            "reference_predicted_from_static_code": "High Card"
+          },
+          {
+            "expression": "poker_hand_rank(['AH','2H','3H','4H','5H'])",
+            "expected": "Straight Flush",
+            "reference_predicted_from_static_code": "Flush"
+          }
+        ],
+        "counterexamples_executed": false,
+        "primary_rule_sources": [
+          "https://www.worldpokertour.com/learn/poker-hand-rankings/",
+          "https://www.pokerstars.com/poker/games/rules/hand-rankings/straight-flush/"
+        ],
+        "retained_in_reviewed_training": false,
+        "overlay_exclusion_is_group_based": true
+      },
+      {
+        "ordinal_zero_based": 8,
+        "task_id": "kodcode/light-rl-10k/Docs: Python310_29778_I",
+        "group_id": "b2b25c3dd8e7450f31799b4fff6025bf4522a93ea393889780ce31ccbcae4ec9",
+        "source_record_hash": "1c80709762397ddebbd490c16eb9093ad64f5ac8c9343282bc3fec69f2657003",
+        "instruction_sha256": "29431aa23be7fc4699449a1e83a132449c67d9b4b5ed79df3d05b073f2240ef4",
+        "reference_sha256": "505747dbf4cb3d5012deeb43dd627a3ee5eb51ceaefdd2d87bb872b59a405b0f",
+        "test_sha256": "512c36465a66cf70c7a3c45ec007756d388d642a08c425e42d1562b39a8dcb16",
+        "decision": "exclude",
+        "domain": "compileall wrapper with explicit optimization, depth, regex, force and quiet levels.",
+        "reason": "The instruction includes the complete reference operation code. Independently, quiet2 is stated to suppress all output but the wrapper always prints a result/error message; tests only count mocked calls and never assert silence.",
+        "issue_types": [
+          "complete_reference_answer_in_instruction",
+          "reference_contract_violation"
+        ],
+        "counterexamples": [
+          {
+            "condition": "quiet=2 and compileall.compile_dir returns True",
+            "expected": "No printed output",
+            "reference_predicted_from_static_code": "Prints Compilation completed successfully."
+          }
+        ],
+        "counterexamples_executed": false,
+        "retained_in_reviewed_training": false,
+        "overlay_exclusion_is_group_based": true
+      },
+      {
+        "ordinal_zero_based": 9,
+        "task_id": "kodcode/light-rl-10k/Filter_22949_I",
+        "group_id": "27811beb35317c129115e0b8d30b44b61924b43e2d92c3af86fb234a1f3c4e36",
+        "source_record_hash": "5b20afa0b37c82815d00847afab35b9587a2ab53ee31355fa900219e928cab45",
+        "instruction_sha256": "2d3ab5411beb4b68d64b597d4ca617738b3b46f3c06b0a7d57888868f768236c",
+        "reference_sha256": "5ffeadfc556cab177807332bf3dc3395eaa1ab3b4693c3d482f50b632d2f2f8e",
+        "test_sha256": "9efc1b742ff33c5792ef08bd70baddbcf43ec1f8b3f88e0b81a8f2d2a54b5af4",
+        "decision": "keep",
+        "domain": "DNA strings over the explicitly paired uppercase A/T/C/G alphabet, including empty input.",
+        "reason": "Complement mapping followed by reversal and repetition twice matches every hand-checkable source example.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 10,
+        "task_id": "kodcode/light-rl-10k/Prefill_33352_I",
+        "group_id": "274e1930c99ce7b7a192e95999d074d5c6a393587d427f9a1c52d8df677491f4",
+        "source_record_hash": "5abeedcc01c7f231b089e4540175b90879b648ad6380a5806145772e8d38b0a5",
+        "instruction_sha256": "efc9cb2522f99a294279e7b42e3471dd788585351fb7151d7ce08f7594848671",
+        "reference_sha256": "1ec77dabb01f4bbd6269fb28de4ee1918012789dc9b4a1e18f97976f077208e3",
+        "test_sha256": "265b80403cfa273661ae92765cfc82e383a28758bba9121c88c38afdf0166546",
+        "decision": "keep",
+        "domain": "Integer arrays; nonempty increasing subsequences are strict, with the source empty-array convention0.",
+        "reason": "Dynamic programming extends only smaller preceding values and retains the best sum ending at each index; negative elements and supplied examples are consistent.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 11,
+        "task_id": "kodcode/light-rl-10k/Apps_16648_I",
+        "group_id": "f5973a4088023cef9bbbcdfc3179544da732ac2e06f1b59a6f311a9dafd87f97",
+        "source_record_hash": "25f3650f3680eb8382bd5de4f77f4b3492ec409ecb170fb48450e8110cf4914e",
+        "instruction_sha256": "7cab9e185d2d21ddb616dc5e88daf3efb7ba27cb6fd5fedb5644cb1181f016f4",
+        "reference_sha256": "d5c9d59fd3f6ebc66a4c262361fe86d58b4a6ca2fbef850bac1cff8998791e66",
+        "test_sha256": "a96e06eb4207712630995768bcc41dc95ae229bcad332f372f1f94039abd9e68",
+        "decision": "keep",
+        "domain": "Strings of '(' and ')', with the source extension to empty input.",
+        "reason": "Unmatched closing and remaining opening counts give the minimum insertions; the existing empty-string test lies outside the stated length bound but is a consistent extension.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 12,
+        "task_id": "kodcode/light-rl-10k/Filter_18534_I",
+        "group_id": "8d0887b2259f057f75196fb75e7d7e4ecd89567eb89249e69bed3e8a1e780c15",
+        "source_record_hash": "bbf82180c2712003262be26d172aeeac5758dc4c652a036705ec4ebd6b734597",
+        "instruction_sha256": "50cbc2cd0f0c4b155de14f99ce3aeac3ff8ec04b89706460c558cab20efdf05e",
+        "reference_sha256": "ebf6b6229d610d0d6c2787ebaeef66b48d47eb80d2e50a951ee6463433e3cfa1",
+        "test_sha256": "5cd58f3f498b92f6fd6f05a90e5f57648de87b4ace5a8322bb4b9e181dfb57cb",
+        "decision": "keep",
+        "domain": "Lists of strings; case-insensitive membership while preserving original elements and order from a.",
+        "reason": "A lowercase membership set for b and iteration over original a preserve case as required. A typo in the final prose example does not change the clear preceding requirement and tests.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 13,
+        "task_id": "kodcode/light-rl-10k/Apps_10540_I",
+        "group_id": "d0536bdd51c85ca3ab5768aea13af3fd91aafd25ff97fcb563a8c89fad7a49c1",
+        "source_record_hash": "b3b39dae539e08734e0ff2e6a592174e4e55df5e39d5e3cbb30dcf8ac3fafc2c",
+        "instruction_sha256": "ecc2df63003956f2499b69ef6931fac4f3bbf1f396528ca66ab9e653c5cec997",
+        "reference_sha256": "a7e5b33092c17939143e8d605fd0270860e364968459c54720474fa444c99b24",
+        "test_sha256": "a405736d5e28606026a30d01654dfceef63899e8082a4c35a685b2cd41df8f83",
+        "decision": "keep",
+        "domain": "Strings restricted to parentheses; source tests also include empty input.",
+        "reason": "The stack check enforces prefix balance and final zero balance. Ignoring non-parenthesis characters is outside the declared alphabet.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 14,
+        "task_id": "kodcode/light-rl-10k/Apps_2658_I",
+        "group_id": "17066b41e155a919184eb686e15a6cab82528d320162f13267653fdd35c8aa33",
+        "source_record_hash": "50dbd866fc533217bbdccb8bf11a5336a6da91b00c389168d7a97f7c79a4d1f4",
+        "instruction_sha256": "dda50cb6cd9a4cac47cd8017b702dfd1d9898751c95d550b191eb80b47267024",
+        "reference_sha256": "a3d3795bc6d0279b89efdafe9b85a31b240d1b4e6293707e84e3015ca74a6168",
+        "test_sha256": "f2f44db9b8792b9fedc43039de5d19a86daa9d89cf64f8178c0bbfed55b1ff57",
+        "decision": "exclude",
+        "domain": "Nonnegative integer factorial trailing-zero counts.",
+        "reason": "The provided implementation is mathematically correct, but the instruction itself supplies that complete implementation, identical to the reference operation AST. The repair input therefore exposes the answer before the buggy module.",
+        "issue_types": [
+          "complete_reference_answer_in_instruction"
+        ],
+        "counterexamples_executed": false,
+        "retained_in_reviewed_training": false,
+        "overlay_exclusion_is_group_based": true
+      },
+      {
+        "ordinal_zero_based": 15,
+        "task_id": "kodcode/light-rl-10k/Prefill_6463_I",
+        "group_id": "69c0a10d38d02fa1833bc6aa1e3ad22b9feaa44be5830dc80e8bb63bd6074472",
+        "source_record_hash": "f77e3a867cadca70913590794de2093e60df997e338bda6c46361965e7b5fede",
+        "instruction_sha256": "b2a58e5ae1d3d7280614ca3022bbd4529c6cb0e000dabb5347675c99c2d365e8",
+        "reference_sha256": "0da530782ec0c42fc119298088a2a88ab85dae6974e2de5226972bf0c1bd0931",
+        "test_sha256": "c9532d1ac83fdcd4d538cce2614e334652260780ffc201323f9843a49adddfb5",
+        "decision": "keep",
+        "domain": "Whitespace-separated sentence words, including empty input and punctuation.",
+        "reason": "Split/reverse/join returns words in reversed order as source tests specify; it intentionally normalizes spaces.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 16,
+        "task_id": "kodcode/light-rl-10k/Filter_78813_I",
+        "group_id": "1705b6b7f51fff17ac15613a2271c5ccbcec900e8dc8c280d46de40169b63f42",
+        "source_record_hash": "fa0eedcdf6b7b20deaf4507fc688eb3ac3b98bb3749f90ed2c3160882be89b17",
+        "instruction_sha256": "abc3d38800ac85ecb65523dfbd43494a608571757ace0b714e139f22cc834a59",
+        "reference_sha256": "672726aa7bc004cd7ef9d8a1c2d032aa280c059154445fad9d3de2bce75a564a",
+        "test_sha256": "3d01ceaedeb5c209b7245b10ece6a4c57dfbc72c7b9de01d63c1d8f90d5b1af2",
+        "decision": "keep",
+        "domain": "Integer pairs including negative numbers and zero.",
+        "reason": "Direct multiplication satisfies the instruction; all expected products are correct.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 17,
+        "task_id": "kodcode/light-rl-10k/Prefill_36117_I",
+        "group_id": "27943096169fe08037ca8388b75def696e545598aa67d378575235be91c7ae48",
+        "source_record_hash": "f3457c48cffd42d00b98bf192958c8d564803b15f19c78ea4a370d2e1a357512",
+        "instruction_sha256": "ffa0535d42688562db0126d4f728b8cee388239620a1ca8dfb323154076a3df5",
+        "reference_sha256": "30f66fc05e8f61170e6909dbed35a03ade1014aa54fd47b3fb57093e87fe43cf",
+        "test_sha256": "bc6067ad0469d12f7114328d50903c2e2175875929c9ec2074232f7ea36826ea",
+        "decision": "keep",
+        "domain": "Lists of ordinary Python values with equality comparison; removal returns a new list.",
+        "reason": "The equality-based comprehension removes matching values and preserves the order of the remainder. The wording does not require in-place mutation.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 18,
+        "task_id": "kodcode/light-rl-10k/Prefill_18234_I",
+        "group_id": "ceab42155872b82af1cfaf156a7501a11a95ff0957e51f59d2dff65948f3ac14",
+        "source_record_hash": "a35d20cd50d75f19c9c1c66e69c3d476d2daf6bdeb206af69178cdf8f36d9968",
+        "instruction_sha256": "90dfd346fb6d55679c48b59e3b3519c5937773ebb3c8d07ed6945d3e732f25fa",
+        "reference_sha256": "6c47708d5e55af114cf1a76f239d528a47dff4a932acac1d8b8c37635be5ab97",
+        "test_sha256": "a98049a4be4d0ac39e2419bd2086296fcc76fd34fda1c7591ca3f76169736c80",
+        "decision": "keep",
+        "domain": "Ascending sorted input lists without repeated elements inside either input.",
+        "reason": "The two-pointer merge and residual tails preserve all elements and ascending order; no specification requires deduplicating across the inputs.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 19,
+        "task_id": "kodcode/light-rl-10k/Filter_43962_I",
+        "group_id": "2dbb25a3cac9ae83d527db68500db3dff8483e4ff0bea292e4f2d886a36b78a0",
+        "source_record_hash": "a4c6e9711dc7e57a7cf70faddfda45ea4e85d341ccd43fed20fa1e5677ee25e9",
+        "instruction_sha256": "ad2adc1ac0e6c33777a369fd6b13895eea639a468f4f171f9513806bacb94406",
+        "reference_sha256": "89144b5e13df482d6dbc8883e723aca408d451a84ef0ac1953c194b2b044b87f",
+        "test_sha256": "a80e4056e2a21ddec5e83a6d110d49f3ad51a8a66518bc7ee0b28799fdc1e3a1",
+        "decision": "keep",
+        "domain": "Lists of strings; distinct spellings/cases are separate keys.",
+        "reason": "Counting each string occurrence in a dictionary matches case-sensitive frequency semantics and the supplied expected counts.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 20,
+        "task_id": "kodcode/light-rl-10k/Filter_9289_I",
+        "group_id": "580912f6bfcd7af8937501181a4c776a421b623ba0b19ade39d32d7f2c4458b3",
+        "source_record_hash": "8e6c4bc583509e0be711d46826b3dc8239f22d90bcada41e19b08d5ec94507d6",
+        "instruction_sha256": "35cccf1f3b4158b7e66a009b811adce4596e8568c2eee8e78940f742c091ebb1",
+        "reference_sha256": "cad348277eace846150f8ad5854037bfd889629d207857d21657c2404c6317e2",
+        "test_sha256": "4c9a5d88b9d5eebceaa804ae687ba19c0e728e572152a4ac0429986aa2c2ce77",
+        "decision": "keep_with_disclosure",
+        "domain": "Lists of dictionaries identified by id, with list1 priority over list2.",
+        "reason": "The reference keeps list1 objects when the same id also appears in list2 and preserves first insertion order, matching the worked example.",
+        "disclosure": "Repeated ids within list1 are not specified: the comprehension keeps the last list1 value, whereas repeated ids within list2 keep the first encountered value. No supplied case settles this tie; do not impose an invented rule.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 21,
+        "task_id": "kodcode/light-rl-10k/Filter_45616_I",
+        "group_id": "893f5a7763fb331370a78dde739a49756eb21f16e212ca389480bde9f7729a3b",
+        "source_record_hash": "75472d973c729b2f82556bdbcd54644277928e88925d4237cfc39c0d51666e66",
+        "instruction_sha256": "a1b5e3b9d3b60549371b538cf94c76637c6015a5b006ebc148cd25d1d1bbdd9e",
+        "reference_sha256": "0a2945c3dde8db38e36219415c0112b5805a37b5ca35ceabe97fd7a6fd2538b8",
+        "test_sha256": "4f2ca8c1fa9368fd62362fa938cdb56ac8ab89f034af2274538fde45c43595a2",
+        "decision": "keep",
+        "domain": "Integer palindrome predicates, with negative numbers declared nonpalindromic by the tests.",
+        "reason": "Arithmetic digit reversal avoids string conversion and correctly handles zero, positive palindromes and negative values.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 22,
+        "task_id": "kodcode/light-rl-10k/Taco_35284_I",
+        "group_id": "b3018430efd73127ca63a47fad4a3c824bf9aa914692cddd300c82fb7180bc60",
+        "source_record_hash": "2d2695e2b9ce5342d780eefcf8d383febb79e6369118e5881e5afd7ee7fcbfbe",
+        "instruction_sha256": "4d1928fd1333af60a4303446951eb6058b74ba582635c732f3041537078eb877",
+        "reference_sha256": "a78b656b82d3595358025a3d241e950a0936e297ee208836d49135d14a7464f2",
+        "test_sha256": "5a9c4030a06f10074ffe9ceab7fc4c863a7caa1e6d3748a86691d609e9399d24",
+        "decision": "keep",
+        "domain": "Grid dimensions1..100 with only right/down moves.",
+        "reason": "The first-row/column initialization and additive recurrence count binomial paths, including1xN and Nx1 boundaries.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 23,
+        "task_id": "kodcode/light-rl-10k/Prefill_21945_I",
+        "group_id": "d32901c5d113ad61c2437f8d270496644a80fe4585923d1466c344151e2d0a07",
+        "source_record_hash": "e1efef2bd849c98c58aea127a70a12fd52580b32496dc4b77f828b2a2e5ecd63",
+        "instruction_sha256": "04858c6ffdd5275f3d83b51483a31d465f994ff2a7de6f1974141176854e22f4",
+        "reference_sha256": "1b61e279c89d8083760a258d0211a4abd71fd472de7b483d8d1834fc1874f26a",
+        "test_sha256": "d7df7ea9b9ab55be57332fa9024980ebd39cd2b33dd69094fad2b8c82896c39d",
+        "decision": "keep",
+        "domain": "Lists of integers, including negative values and the empty list.",
+        "reason": "Summing squared terms is linear in list length and matches the specified examples and exact1..100 total338350.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      },
+      {
+        "ordinal_zero_based": 24,
+        "task_id": "kodcode/light-rl-10k/Prefill_23364_I",
+        "group_id": "763259079e03c4b064515935c95970f20537628dafddda8214003f146a14aa7f",
+        "source_record_hash": "f4f481a6d8ba6daac5bcb5970fe8c73199422d5b63bd413e8ded064fb83b9502",
+        "instruction_sha256": "5df01a6c33864c825966fdc120c33e200618582e6396e5bf4a415cb2c717380a",
+        "reference_sha256": "ee23d676afc4b3277dbd5643b2c39a68b1b0b136a5e0c95791afa700640cffd8",
+        "test_sha256": "8390b0f3b949789409e124e8ad2af1359c85190b0b2bd3f8a9c68396a8bc7f9c",
+        "decision": "keep_with_disclosure",
+        "domain": "Comma-separated signed integers, with source tests explicitly accepting surrounding whitespace.",
+        "reason": "int conversion followed by multiplication handles the tested valid/invalid tokens and zero correctly.",
+        "disclosure": "The phrase non-numeric characters does not completely define lexical grammar: Python int also accepts underscore-formatted integer text such as1_0. The intended token grammar needs clarification before treating this as a definite teacher error; no automatic exclusion is proposed.",
+        "retained_in_reviewed_training": true,
+        "overlay_exclusion_is_group_based": false
+      }
+    ],
+    "interpretation": "Observed flags in a fixed25-task audit; do not extrapolate an exact corpus-wide correctness rate or call the rest gold-correct. Keep this original sample after curation rather than resampling to hide discovered errors.",
+    "reviewed_training_retains_sample_tasks": 21
+  },
+  "answer_exposure_scan": {
+    "rule": "All top-level reference function/class declarations are present AST-identically in instruction Python fences after only removing docstrings; no source code execution",
+    "flagged": {
+      "sft": [
+        {
+          "task_id": "kodcode/light-rl-10k/Docs: Python310_29778_I",
+          "group_id": "b2b25c3dd8e7450f31799b4fff6025bf4522a93ea393889780ce31ccbcae4ec9",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_9696_I",
+          "group_id": "1f20a60b1b3ac9b65c59560993454b4e0f701f7c2e0b3a924bea8ff1e8b74d85",
+          "complete_module_match_ignoring_docstrings": false,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_39322_I",
+          "group_id": "d446d533df38a3836f7e3267af77a7ceca9e0035916f9b3c68891ee3a76a64aa",
+          "complete_module_match_ignoring_docstrings": false,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_10463_I",
+          "group_id": "579a6239028821ef666a9feedbf006fb6957b42a0b89ae0881c1b9676f9dcbbe",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Data_Structure_49006_I",
+          "group_id": "279bf61c7b51a3d6a50bc5afc0a47dde35e1d3ed3f8c0c4b61a10709887e8dcc",
+          "complete_module_match_ignoring_docstrings": false,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_40981_I",
+          "group_id": "039fd1b54af4b7d148e752f789848c1a9fb431b88f679a2375188023bcdc29a5",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_14141_I",
+          "group_id": "61fe0fa4cb1038a0ca2ad2002b75d404e562eb677186ef02363baed270cd4dfe",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Package_2660_I",
+          "group_id": "f2ae12757a3912abab9df1644244dc422e973cfe2800cf3d8b5d932a007db7e5",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_12370_I",
+          "group_id": "708d0f6bce08162a0bbd97fb251776ae4f4cff2c67f0a1012bd086301ca4c777",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_106_I",
+          "group_id": "23677dff32bad1070ad2ee2bb919dcc219961c319ce562257820ea500b6dad00",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_16324_I",
+          "group_id": "e4cc9d1256d7c6cd7cd00cdd7fe5ac9d63e200ac8f25611f606066667e906cc9",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_88670_I",
+          "group_id": "8f333790a9cc6ae0ade008ac600eb0938859fb887492f67101247c71fbe4675b",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_6411_I",
+          "group_id": "29597da3e8bc0310ae1d72db72f5ad1728b3f29f796f1159768dc2c9ee27499f",
+          "complete_module_match_ignoring_docstrings": false,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Data_Structure_32976_I",
+          "group_id": "9f78633110268b50cfd211c24ac00aab87a3416ffa434bd4707b8e114bbeae5e",
+          "complete_module_match_ignoring_docstrings": false,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_4370_I",
+          "group_id": "59e1eb204b0aafa77bed8496318835f71d8da88e14d82c0b1fad939c9f3a6fa2",
+          "complete_module_match_ignoring_docstrings": false,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_40269_I",
+          "group_id": "d2e08614dbbc9ddb6d97c089d3bd46cbad6dabe145e2cb5c8ff0df9513da53a2",
+          "complete_module_match_ignoring_docstrings": false,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_14587_I",
+          "group_id": "de170e9f730d0122437c9252ff46e96201832bde2448b2cebfadfac358a48248",
+          "complete_module_match_ignoring_docstrings": false,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Docs: Python310_11069_I",
+          "group_id": "6bad7ad26506f048a516a802088ed87caea7cb99ee70f84ad027a6d691004390",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Docs: Python310_30146_I",
+          "group_id": "3da13dd6ffaaaffb21d0212fa8d6c9498997a43e919aba874f8286863bfe0417",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_85156_I",
+          "group_id": "cb7913985e2f55fbe6c397ef6ffc221be9f0cbfb9891d6b9a60b923275f8ee7d",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_1891_I",
+          "group_id": "2964a1daf3124c807abc7853bcaef6a144882553f8920922f7501eb039683d22",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Package_8747_I",
+          "group_id": "ab819d627ee4e20a0b12a7350aa99450ddf613a3d875f4682cd22dd51719494a",
+          "complete_module_match_ignoring_docstrings": false,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_88236_I",
+          "group_id": "bf6baa7dff01e4fb16734ddaf34d3f174dd851838bd07766bb8e69ff9b8dff3c",
+          "complete_module_match_ignoring_docstrings": false,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_86263_I",
+          "group_id": "1a6a1a03348c4596b87101cdfc59a96cc2df4d84343639f0c03c0036292ad26c",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Apps_2658_I",
+          "group_id": "17066b41e155a919184eb686e15a6cab82528d320162f13267653fdd35c8aa33",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Code_Contests_12128_I",
+          "group_id": "56c6ea0c928b7b501ce1bde05cad449b918254619cdd5e6dd028eb021c88b8f7",
+          "complete_module_match_ignoring_docstrings": false,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_42009_I",
+          "group_id": "3986d69bfb96478701271f9ad73511e436d5d3f3923d5eb5f292d4cab23e2aeb",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_83356_I",
+          "group_id": "f280d13a05f7c60cbf81800d53ad3dba13a88daf636781948f6aea28a8d88e4b",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        }
+      ],
+      "preference_reserve": [
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_23184_I",
+          "group_id": "328115200d19e17b08741107d9e10e8d07ad1a6e965837aac6c78888bed62329",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Docs: Python310_9365_I",
+          "group_id": "89e78b349a6f37b3997234eab42d0e299014bb016a6666834dba026b892c02ef",
+          "complete_module_match_ignoring_docstrings": false,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_9321_I",
+          "group_id": "e2a5342bd5826e598208f8449d6286d11a167c60ef3d8bcb41611c232bf33849",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        }
+      ],
+      "dev": [
+        {
+          "task_id": "kodcode/light-rl-10k/Package_3127_I",
+          "group_id": "0fe38afb5e688cefd25c4a68cf561d0281593d0e6da6ac741fff02e29be7b62e",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_88035_I",
+          "group_id": "6fcd4ad234f41bd771ad7866c5471c42afda01fe91c60e79b36d23381e45fa90",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_16347_I",
+          "group_id": "7fb66e1fe64b5f7720b43fbb4e3f1c30a9a02baea36bca7d0364dedf16baa02b",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        }
+      ],
+      "final": [
+        {
+          "task_id": "kodcode/light-rl-10k/Evol_9176_I",
+          "group_id": "0f8a3cda60e4c03a1a397f872a16655b2efa171b33ae2d314a554b318d1a01d1",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_2685_I",
+          "group_id": "5f74f458a841c9fa52719bd0105fb60085914c2a938e97b152acb80e83e8ee78",
+          "complete_module_match_ignoring_docstrings": false,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Taco_44844_I",
+          "group_id": "2270fee9e3302ecc806e632396e0965c9fbe5ba363ce2124239cf25f7937bd68",
+          "complete_module_match_ignoring_docstrings": false,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Algorithm_22120_I",
+          "group_id": "f5ec041f636330a5568b5eedff119a48c452a35ce86aa9a8a46c67ddaa985597",
+          "complete_module_match_ignoring_docstrings": false,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        },
+        {
+          "task_id": "kodcode/light-rl-10k/Filter_83067_I",
+          "group_id": "8e6910ff01aeca402424c7d9e0728482e9474490da9415578ed57046c5789261",
+          "complete_module_match_ignoring_docstrings": true,
+          "complete_reference_declarations_exposed": true,
+          "all_reference_nonimport_statements_exposed": true
+        }
+      ]
+    }
+  },
+  "limitations": [
     "No claim of semantic equivalence follows from a shingle/seed connected component.",
     "No source self-test pass is described as gold correctness or human expert review.",
-    "No v1 cohort is approved for new optimizer training by this report."
-  ]
+    "No v1 cohort is approved for new optimizer training by this report.",
+    "Hard execution guards validate recorded isolated pytest evidence, not truth of the source specification.",
+    "The25-task audit and whole-selected-set answer-exposure scan found concrete issues despite reference self-test passes.",
+    "Heuristic raw groups and hash-separated roles do not prove semantic or pretraining independence.",
+    "Two distinct selected SFT tasks in the blind sample both reverse sentence words; raw groups are not unique algorithm families.",
+    "No new code/reference/model/Docker execution or final model-output inspection occurred in this review."
+  ],
+  "initial_narrow_curation_recommendation": {
+    "status": "initial_narrow_recommendation_superseded_by_stronger_uniform_all_raw_overlay",
+    "exclude_task_ids": [
+      "kodcode/light-rl-10k/Algorithm_14587_I",
+      "kodcode/light-rl-10k/Algorithm_16324_I",
+      "kodcode/light-rl-10k/Algorithm_39322_I",
+      "kodcode/light-rl-10k/Algorithm_40269_I",
+      "kodcode/light-rl-10k/Algorithm_40981_I",
+      "kodcode/light-rl-10k/Algorithm_42009_I",
+      "kodcode/light-rl-10k/Algorithm_4370_I",
+      "kodcode/light-rl-10k/Algorithm_9696_I",
+      "kodcode/light-rl-10k/Apps_16289_I",
+      "kodcode/light-rl-10k/Apps_2658_I",
+      "kodcode/light-rl-10k/Code_Contests_12128_I",
+      "kodcode/light-rl-10k/Data_Structure_32976_I",
+      "kodcode/light-rl-10k/Data_Structure_49006_I",
+      "kodcode/light-rl-10k/Docs: Python310_11069_I",
+      "kodcode/light-rl-10k/Docs: Python310_29778_I",
+      "kodcode/light-rl-10k/Docs: Python310_30146_I",
+      "kodcode/light-rl-10k/Filter_10463_I",
+      "kodcode/light-rl-10k/Filter_106_I",
+      "kodcode/light-rl-10k/Filter_12370_I",
+      "kodcode/light-rl-10k/Filter_14141_I",
+      "kodcode/light-rl-10k/Filter_1891_I",
+      "kodcode/light-rl-10k/Filter_6411_I",
+      "kodcode/light-rl-10k/Filter_83356_I",
+      "kodcode/light-rl-10k/Filter_85156_I",
+      "kodcode/light-rl-10k/Filter_86263_I",
+      "kodcode/light-rl-10k/Filter_88236_I",
+      "kodcode/light-rl-10k/Filter_88670_I",
+      "kodcode/light-rl-10k/Package_2660_I",
+      "kodcode/light-rl-10k/Package_8747_I"
+    ],
+    "exclude_full_group_ids": [
+      "039fd1b54af4b7d148e752f789848c1a9fb431b88f679a2375188023bcdc29a5",
+      "17066b41e155a919184eb686e15a6cab82528d320162f13267653fdd35c8aa33",
+      "1a6a1a03348c4596b87101cdfc59a96cc2df4d84343639f0c03c0036292ad26c",
+      "1f20a60b1b3ac9b65c59560993454b4e0f701f7c2e0b3a924bea8ff1e8b74d85",
+      "23677dff32bad1070ad2ee2bb919dcc219961c319ce562257820ea500b6dad00",
+      "279bf61c7b51a3d6a50bc5afc0a47dde35e1d3ed3f8c0c4b61a10709887e8dcc",
+      "29597da3e8bc0310ae1d72db72f5ad1728b3f29f796f1159768dc2c9ee27499f",
+      "2964a1daf3124c807abc7853bcaef6a144882553f8920922f7501eb039683d22",
+      "3986d69bfb96478701271f9ad73511e436d5d3f3923d5eb5f292d4cab23e2aeb",
+      "3da13dd6ffaaaffb21d0212fa8d6c9498997a43e919aba874f8286863bfe0417",
+      "56c6ea0c928b7b501ce1bde05cad449b918254619cdd5e6dd028eb021c88b8f7",
+      "579a6239028821ef666a9feedbf006fb6957b42a0b89ae0881c1b9676f9dcbbe",
+      "59e1eb204b0aafa77bed8496318835f71d8da88e14d82c0b1fad939c9f3a6fa2",
+      "61fe0fa4cb1038a0ca2ad2002b75d404e562eb677186ef02363baed270cd4dfe",
+      "6bad7ad26506f048a516a802088ed87caea7cb99ee70f84ad027a6d691004390",
+      "708d0f6bce08162a0bbd97fb251776ae4f4cff2c67f0a1012bd086301ca4c777",
+      "8f333790a9cc6ae0ade008ac600eb0938859fb887492f67101247c71fbe4675b",
+      "9f78633110268b50cfd211c24ac00aab87a3416ffa434bd4707b8e114bbeae5e",
+      "ab819d627ee4e20a0b12a7350aa99450ddf613a3d875f4682cd22dd51719494a",
+      "b2b25c3dd8e7450f31799b4fff6025bf4522a93ea393889780ce31ccbcae4ec9",
+      "bf6baa7dff01e4fb16734ddaf34d3f174dd851838bd07766bb8e69ff9b8dff3c",
+      "c8dda301e6222aef15298165622e90405abc64faf2625cef1cc2f8dd933fb97e",
+      "cb7913985e2f55fbe6c397ef6ffc221be9f0cbfb9891d6b9a60b923275f8ee7d",
+      "d2e08614dbbc9ddb6d97c089d3bd46cbad6dabe145e2cb5c8ff0df9513da53a2",
+      "d446d533df38a3836f7e3267af77a7ceca9e0035916f9b3c68891ee3a76a64aa",
+      "de170e9f730d0122437c9252ff46e96201832bde2448b2cebfadfac358a48248",
+      "e4cc9d1256d7c6cd7cd00cdd7fe5ac9d63e200ac8f25611f606066667e906cc9",
+      "f280d13a05f7c60cbf81800d53ad3dba13a88daf636781948f6aea28a8d88e4b",
+      "f2ae12757a3912abab9df1644244dc422e973cfe2800cf3d8b5d932a007db7e5"
+    ],
+    "entries": [
+      {
+        "task_id": "kodcode/light-rl-10k/Algorithm_14587_I",
+        "group_id": "de170e9f730d0122437c9252ff46e96201832bde2448b2cebfadfac358a48248",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Algorithm_16324_I",
+        "group_id": "e4cc9d1256d7c6cd7cd00cdd7fe5ac9d63e200ac8f25611f606066667e906cc9",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Algorithm_39322_I",
+        "group_id": "d446d533df38a3836f7e3267af77a7ceca9e0035916f9b3c68891ee3a76a64aa",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Algorithm_40269_I",
+        "group_id": "d2e08614dbbc9ddb6d97c089d3bd46cbad6dabe145e2cb5c8ff0df9513da53a2",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Algorithm_40981_I",
+        "group_id": "039fd1b54af4b7d148e752f789848c1a9fb431b88f679a2375188023bcdc29a5",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Algorithm_42009_I",
+        "group_id": "3986d69bfb96478701271f9ad73511e436d5d3f3923d5eb5f292d4cab23e2aeb",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Algorithm_4370_I",
+        "group_id": "59e1eb204b0aafa77bed8496318835f71d8da88e14d82c0b1fad939c9f3a6fa2",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Algorithm_9696_I",
+        "group_id": "1f20a60b1b3ac9b65c59560993454b4e0f701f7c2e0b3a924bea8ff1e8b74d85",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Apps_16289_I",
+        "group_id": "c8dda301e6222aef15298165622e90405abc64faf2625cef1cc2f8dd933fb97e",
+        "reason": "Reference recognizes straights only when max(rank)-min(rank)==4 with Ace mapped14. It misclassifies the standard A2345 wheel; source tests cover only other ranks.",
+        "evidence": "Predeclared hash-selected25-task static blind audit"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Apps_2658_I",
+        "group_id": "17066b41e155a919184eb686e15a6cab82528d320162f13267653fdd35c8aa33",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal",
+        "blind_review_additional_reason": "The provided implementation is mathematically correct, but the instruction itself supplies that complete implementation, identical to the reference operation AST. The repair input therefore exposes the answer before the buggy module."
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Code_Contests_12128_I",
+        "group_id": "56c6ea0c928b7b501ce1bde05cad449b918254619cdd5e6dd028eb021c88b8f7",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Data_Structure_32976_I",
+        "group_id": "9f78633110268b50cfd211c24ac00aab87a3416ffa434bd4707b8e114bbeae5e",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Data_Structure_49006_I",
+        "group_id": "279bf61c7b51a3d6a50bc5afc0a47dde35e1d3ed3f8c0c4b61a10709887e8dcc",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Docs: Python310_11069_I",
+        "group_id": "6bad7ad26506f048a516a802088ed87caea7cb99ee70f84ad027a6d691004390",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Docs: Python310_29778_I",
+        "group_id": "b2b25c3dd8e7450f31799b4fff6025bf4522a93ea393889780ce31ccbcae4ec9",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal",
+        "blind_review_additional_reason": "The instruction includes the complete reference operation code. Independently, quiet2 is stated to suppress all output but the wrapper always prints a result/error message; tests only count mocked calls and never assert silence."
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Docs: Python310_30146_I",
+        "group_id": "3da13dd6ffaaaffb21d0212fa8d6c9498997a43e919aba874f8286863bfe0417",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Filter_10463_I",
+        "group_id": "579a6239028821ef666a9feedbf006fb6957b42a0b89ae0881c1b9676f9dcbbe",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Filter_106_I",
+        "group_id": "23677dff32bad1070ad2ee2bb919dcc219961c319ce562257820ea500b6dad00",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Filter_12370_I",
+        "group_id": "708d0f6bce08162a0bbd97fb251776ae4f4cff2c67f0a1012bd086301ca4c777",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Filter_14141_I",
+        "group_id": "61fe0fa4cb1038a0ca2ad2002b75d404e562eb677186ef02363baed270cd4dfe",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Filter_1891_I",
+        "group_id": "2964a1daf3124c807abc7853bcaef6a144882553f8920922f7501eb039683d22",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Filter_6411_I",
+        "group_id": "29597da3e8bc0310ae1d72db72f5ad1728b3f29f796f1159768dc2c9ee27499f",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Filter_83356_I",
+        "group_id": "f280d13a05f7c60cbf81800d53ad3dba13a88daf636781948f6aea28a8d88e4b",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Filter_85156_I",
+        "group_id": "cb7913985e2f55fbe6c397ef6ffc221be9f0cbfb9891d6b9a60b923275f8ee7d",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Filter_86263_I",
+        "group_id": "1a6a1a03348c4596b87101cdfc59a96cc2df4d84343639f0c03c0036292ad26c",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Filter_88236_I",
+        "group_id": "bf6baa7dff01e4fb16734ddaf34d3f174dd851838bd07766bb8e69ff9b8dff3c",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Filter_88670_I",
+        "group_id": "8f333790a9cc6ae0ade008ac600eb0938859fb887492f67101247c71fbe4675b",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Package_2660_I",
+        "group_id": "f2ae12757a3912abab9df1644244dc422e973cfe2800cf3d8b5d932a007db7e5",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      },
+      {
+        "task_id": "kodcode/light-rl-10k/Package_8747_I",
+        "group_id": "ab819d627ee4e20a0b12a7350aa99450ddf613a3d875f4682cd22dd51719494a",
+        "reason": "complete_reference_operation_code_exposed_in_instruction",
+        "evidence": "All reference non-import statements present in instruction Python fences, AST-identical after only docstring removal"
+      }
+    ],
+    "original_expanded_source_tasks": 1000,
+    "expected_retained_expanded_source_tasks": 971,
+    "original_anchor_rows": 107,
+    "expected_total_training_rows": 1078,
+    "expected_original_training_task_count": 1031,
+    "no_replacements": true,
+    "do_not_patch_original_references": true,
+    "preserve_optimizer_update_budget_and_recipe": true,
+    "keep_frozen_dev_final_files_unchanged": true,
+    "approval_requirement": "New frozen training artifact must equal the original training rows with precisely these29 SFT raw groups removed, anchors intact; report actual971 expanded tasks explicitly and bind the revised data SHA before optimizer updates."
+  },
+  "approved_quality_overlay": {
+    "conditional_training_approval": true,
+    "raw_copy_scan_records": 357,
+    "copy_full_groups": 330,
+    "blocked_full_groups": 331,
+    "cohorts": {
+      "sft": {
+        "original": 1000,
+        "excluded": 58,
+        "primary": 942,
+        "independent_strict_scan_flags_covered": 28
+      },
+      "preference_reserve": {
+        "original": 300,
+        "excluded": 6,
+        "primary": 294,
+        "independent_strict_scan_flags_covered": 3
+      },
+      "dev": {
+        "original": 100,
+        "excluded": 4,
+        "primary": 96,
+        "independent_strict_scan_flags_covered": 3
+      },
+      "final": {
+        "original": 200,
+        "excluded": 8,
+        "primary": 192,
+        "independent_strict_scan_flags_covered": 5
+      }
+    },
+    "training_rows": 1049,
+    "anchor_rows": 107,
+    "expanded_tasks": 942,
+    "source_records": 1242,
+    "reviewed_train_sha256": "e4e9cb73956d43f974e0f5464584df6b3cb5049a9374d61cd54025b347ebcca3",
+    "reviewed_manifest_sha256": "9a19f9a8b1abf828e39b7ce5be34511a9df79c7c0e48ac93fb5bec663e2e7eb0",
+    "quality_filter_sha256": "29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37",
+    "overlay_preserves_raw_cohorts": true,
+    "independent_strict_flags_all_covered": true,
+    "unchanged_optimizer_recipe": true,
+    "baseline_or_final_model_outputs_read": false,
+    "status": "independently_verified_and_approved_under_conditions",
+    "files_sha256": {
+      "configs/coverage_v3/quality_filter.json": "29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37",
+      "configs/coverage_v3/instruction_leakage_exclusions.json": "adb48c8544c10f65b7290bba5fdaf382c1ca7da8a112afc5155c773d12f1a26f",
+      "data/coverage_v3_train_reviewed/train.jsonl": "e4e9cb73956d43f974e0f5464584df6b3cb5049a9374d61cd54025b347ebcca3",
+      "data/coverage_v3_train_reviewed/source_records.jsonl": "35128224019c5ff7fd7d6368d6a6c94a0d552ffcf9c099423b541b1fa9e3ae47",
+      "data/coverage_v3_train_reviewed/manifest.json": "9a19f9a8b1abf828e39b7ce5be34511a9df79c7c0e48ac93fb5bec663e2e7eb0",
+      "codealign/source_leakage.py": "fda870bb29220eb2e3da32bb9252c30d676a485414172a7f95f2d73b25db19af",
+      "scripts/scan_instruction_references.py": "880132045cff4d697616afcaafe70ad927a5a6deac6f379288357140177088c1",
+      "scripts/apply_coverage_v3_quality_review.py": "ca4abc2511128f177d7996250b6e13acdb80f230340f971dd6a3c57b7663280a",
+      "configs/coverage_v3/train_low_reviewed_42.json": "f8e15bae8646b4cb3e1d5f29325611aeec0f9554853f68aaef913433946350b4",
+      "configs/coverage_v3/train_standard_reviewed_42.json": "6ce019b7ef1ccfc2f165c35f193659d829cac812dba51a2cacddbfe1c6c400f5",
+      "configs/coverage_v3/experiment_plan_reviewed.json": "c42216809a94d66f1850c749ee9a951d12933cc2d181e4a82ffcebb52e561397"
+    },
+    "source_records_exact_filtered_subset_verified": true,
+    "original_anchor_rows_byte_content_preserved": true,
+    "semantic_exclusions": [
+      {
+        "group_id": "c8dda301e6222aef15298165622e90405abc64faf2625cef1cc2f8dd933fb97e",
+        "reason": "Standard poker includes Ace-low straights; source omits them without declaring a restricted domain.",
+        "source_record_hash": "d827795883387f86af92967b7dd82a7ce56f74603d280c04ba7922dfc0248928",
+        "task_id": "kodcode/light-rl-10k/Apps_16289_I"
+      },
+      {
+        "group_id": "b2b25c3dd8e7450f31799b4fff6025bf4522a93ea393889780ce31ccbcae4ec9",
+        "reason": "Question exposes target; quiet=2 contract conflicts with unconditional status printing.",
+        "source_record_hash": "1c80709762397ddebbd490c16eb9093ad64f5ac8c9343282bc3fec69f2657003",
+        "task_id": "kodcode/light-rl-10k/Docs: Python310_29778_I"
+      },
+      {
+        "group_id": "17066b41e155a919184eb686e15a6cab82528d320162f13267653fdd35c8aa33",
+        "reason": "Question exposes complete correct target implementation.",
+        "source_record_hash": "50dbd866fc533217bbdccb8bf11a5336a6da91b00c389168d7a97f7c79a4d1f4",
+        "task_id": "kodcode/light-rl-10k/Apps_2658_I"
+      }
+    ],
+    "expanded_task_count": 942,
+    "training_task_count": 1002,
+    "training_group_count": 1002,
+    "no_backfill": true,
+    "no_reference_patches": true,
+    "raw_evaluation_prompts_and_cohorts_unchanged": true,
+    "primary_development_rule": "96 predeclared source-quality-filtered KodCode tasks +119 legacy repairs; full100 is inclusive sensitivity only.",
+    "primary_final_rule": "All models execute the same frozen200 final prompts; only the fixed192 clean IDs define the primary score/bootstrap. Inclusive200 is sensitivity only.",
+    "timing_and_independence": "Source-only all-raw detector and25-task semantic audit define the mask before any expanded-data optimizer update. Old baseline outputs may be subset-analysed without editing or regenerating their raw provenance. No final model output informed this review."
+  },
+  "approval_conditions": [
+    "Train only the verified reviewed data SHAe4e9cb73956d43f974e0f5464584df6b3cb5049a9374d61cd54025b347ebcca3 and manifest SHA9a19f9a8b1abf828e39b7ce5be34511a9df79c7c0e48ac93fb5bec663e2e7eb0;942 expanded tasks plus107 unchanged anchors.",
+    "Freeze quality_filter SHA29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37 before optimizer updates. No backfill or source-reference repair.",
+    "Preserve the declared1000-update, learning-rate candidate budget and25% anchor replay recipe; low/standard reviewed configurations differ only in data path/purpose from their prior recipes.",
+    "Use identical source-only primary96/192 masks for retained baselines and every trained candidate. Keep full100/200 outputs intact and label their scores inclusive sensitivity. Do not change masks after training/model outcomes.",
+    "Describe reference qualification and this audit as finite-test/source consistency controls, not human expert review, semantic gold correctness or proof that all942 remaining targets are correct."
+  ],
+  "unresolved_training_blockers": []
 }

@@ -19,3 +19,9 @@ CodeAlign对原题做了静态审核、按源题划分、人工编写断言、AS
 ## 本地包
 
 本地DPO实验包包含保留SFT与全部预声明后训练适配器、实际匹配偏好对、冻结配置、结果和审计摘要。偏好对包含公开题目的派生提示与模型候选代码，并非原始数据全集。包不包含基座权重、完整原始候选日志、参考缓存、优化器检查点、个人简历或账号凭证。每个被包含文件都由包内清单记录SHA256；二进制适配器与ZIP不提交Git。
+
+## Coverage SFT: KodCode Light RL10K
+
+This round uses [KodCode Light RL10K](https://huggingface.co/datasets/KodCode/KodCode-Light-RL-10K), revision `dcf78a8bbba9a613b596ce993c4921a38687dfcc`, under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), attributed to the KodCode authors and dataset contributors. Dataset commit, byte size and SHA256 are pinned in `configs/coverage_v3/kodcode_source.json`. The project code license does not replace dataset terms. This educational, noncommercial model package preserves source notices and excludes original dataset files.
+
+Targets are synthetic source-reference modules, qualified by finite source pytest suites. Before optimization, complete raw-source lineage grouping, copied-reference exclusion and a 25-task agent static audit removed known quality defects. The final training population is 942 expanded source groups plus the retained107 anchor inputs; the old1000-qualified pool is not represented as fully correct gold. New primary development/final masks were frozen before optimization; inclusive cohorts are separately labelled sensitivity analyses. Three new training seeds share the same evaluation questions.

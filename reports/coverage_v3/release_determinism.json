@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "first_archive_sha256": "8eb7f7337a59089e922b6cc807479bc9a4ae892c44b2da0e65c0692fa0b91529",
+  "second_archive_sha256": "8eb7f7337a59089e922b6cc807479bc9a4ae892c44b2da0e65c0692fa0b91529",
+  "identical_bytes": true,
+  "bytes": 26702465,
+  "same_environment": true,
+  "frozen_analysis_unchanged": true
+}

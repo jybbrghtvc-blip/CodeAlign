@@ -1,0 +1,80 @@
+{
+  "sha256": "f87fe28a93f8f2fd96c654854ba586932ea9325167eecbf7e41681039ec76dc7",
+  "registry": {
+    "schema_version": 1,
+    "selected_recipe": "standard",
+    "selected_models": [
+      "standard_42",
+      "standard_7",
+      "standard_2026"
+    ],
+    "models": {
+      "low_42": {
+        "adapter_path": "adapters/coverage_v3_low_reviewed_42",
+        "adapter_sha256": "c9cd97896fe624842f1bdc401224d84c731b0f8ec57b108fe5965997d4a4702b",
+        "seed": 42,
+        "output_root": "outputs/coverage_v3_low_reviewed_42",
+        "evaluate_final": false,
+        "training_protocol_sha256": "4a8ee377608a5e3444e5dcc533579cc1ea42eec880c1ff02872a6b5bdc53c868"
+      },
+      "standard_42": {
+        "adapter_path": "adapters/coverage_v3_standard_reviewed_42",
+        "adapter_sha256": "08d83211057f02be7e7d6df07d3ec6bd8801f8772290c0e86f045a371ef2f239",
+        "seed": 42,
+        "output_root": "outputs/coverage_v3_standard_reviewed_42",
+        "evaluate_final": true,
+        "training_protocol_sha256": "34a6f8e6a8cd07659bb38391d2cbe42cfc0cbeb5f511afa1374c8f8aa1c72378"
+      },
+      "standard_7": {
+        "adapter_path": "adapters/coverage_v3_standard_reviewed_7",
+        "adapter_sha256": "00c5df8ffccc28406d42f5a07f7530ddf36a8cda4b57d40bcc8b33800812a8aa",
+        "seed": 7,
+        "output_root": "outputs/coverage_v3_standard_reviewed_7",
+        "evaluate_final": true,
+        "training_protocol_sha256": "b1a1d1c494c4bfcfbfcfd3381329364c3f58c8f2175920268f4b1c12b35994a6"
+      },
+      "standard_2026": {
+        "adapter_path": "adapters/coverage_v3_standard_reviewed_2026",
+        "adapter_sha256": "dbb2086a4979f344b4b7f1fe492134acc2facf6fdc6f499e665d8c457212bcf2",
+        "seed": 2026,
+        "output_root": "outputs/coverage_v3_standard_reviewed_2026",
+        "evaluate_final": true,
+        "training_protocol_sha256": "8bbe8c60ae757b0e7fa81651e620ac281e96f89724981e6edab9db463af0652f"
+      },
+      "base": {
+        "adapter_path": null,
+        "adapter_sha256": null,
+        "seed": null,
+        "output_root": "outputs/coverage_v3_final/base",
+        "evaluate_final": true
+      },
+      "retained": {
+        "adapter_path": "adapters/edit_sft_coverage_C_42",
+        "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+        "seed": 42,
+        "output_root": "outputs/coverage_v3_final/retained",
+        "evaluate_final": true
+      }
+    },
+    "quality_filter_sha256": "29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37",
+    "plan_sha256": "c42216809a94d66f1850c749ee9a951d12933cc2d181e4a82ffcebb52e561397",
+    "development_results_sha256": "7cd8d1f35e7bf19a0e524e2227737eccc5c951c06f3f7c80460a08893424fd84",
+    "training_audit_sha256": "2e0e17d18fbe1e4f93834d9fa0d4db1e2f996d882801998990cf1117abc3625a",
+    "final_dataset_sha256": {
+      "pytest200": "8e60a314282b8e0f84a8e3948f686a26c4f9960f616632aeee3515d011acbeef",
+      "mbpp92": "050bfe7c9439a53f105143c3fb829e66dba572d4fb97351d694108518dd0fe40"
+    },
+    "implementation_sha256": {
+      "scripts/run_coverage_v3_completion.py": "544a4bb34d924c4f4e9816e385820448cb787564169d166c438e6ed3c2069279",
+      "scripts/analyze_coverage_v3.py": "cf79033adbe04b8a01f280d04ff0a87c09a478e3ec130a2d4def5954439e3757",
+      "codealign/coverage_metrics.py": "4bd724d4f4c950a96e27cb8d545a1ab872f82575f18c538dc1c61bae660f2be5",
+      "scripts/evaluate_coverage_v3.py": "ad4243207cdb82ff08be50d387c52eaf846cd56c9312671e37408259e157b05e",
+      "scripts/evaluate_edit_repairs.py": "a25e3737d2d5106936523f1175e88ac672217a88bf7ff475bfa2570753742776",
+      "codealign/pytest_runner.py": "c468cbb7fc55e7f37005a9854eca154656e871d05d0d72ffead4227a05d9873d",
+      "codealign/runner.py": "b39194d3cfd58cf6840c29bf4d6a6964e8595db9c74d445f0a59a94e7e8e43b9",
+      "scripts/train_coverage_v3.py": "aa7a7adf440ebc329a259b48827240833308035996091c1ee005e737c86e4264"
+    },
+    "code_commit": "6906a98f5f9ccb00717562e66126e9143ec28a2d",
+    "policy": "Weights/recipe/primary IDs freeze before gate and any final outputs. All3seeds reported. Failed promotion criteria retainC42; never retune from final outputs."
+  }
+}

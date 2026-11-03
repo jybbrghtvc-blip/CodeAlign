@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "phase": "development",
+  "plan_sha256": "c42216809a94d66f1850c749ee9a951d12933cc2d181e4a82ffcebb52e561397",
+  "quality_filter_sha256": "29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37",
+  "models": {
+    "base": {
+      "primary_new": {
+        "passed": 26,
+        "count": 96,
+        "success_rate": 0.2708333333333333,
+        "status_counts": {
+          "test_failure": 68,
+          "pass": 26,
+          "runtime_error": 1,
+          "format_error": 1
+        }
+      },
+      "inclusive_new": {
+        "passed": 30,
+        "count": 100,
+        "success_rate": 0.3,
+        "status_counts": {
+          "test_failure": 68,
+          "pass": 30,
+          "runtime_error": 1,
+          "format_error": 1
+        }
+      },
+      "legacy": {
+        "passed": 67,
+        "count": 119,
+        "success_rate": 0.5630252100840336,
+        "status_counts": {
+          "pass": 67,
+          "test_failure": 46,
+          "interface_error": 4,
+          "runtime_error": 1,
+          "resource_limit": 1
+        }
+      },
+      "primary_total": {
+        "passed": 93,
+        "count": 215,
+        "success_rate": 0.4325581395348837
+      },
+      "legacy_guard_passed": false,
+      "quality_filter_sha256": "29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37",
+      "source_evaluations": [
+        {
+          "path": "outputs/coverage_v3_v2/base/pytest_dev/report.json",
+          "sha256": "f3726b3ff53ec00ce71e36670ba69e0cec1a2145a4b7e0c59b103d473db09f5b",
+          "results_sha256": "f19a2e94ee0f38d1c63ca112a8acae7350be441a7ce9df8a7f47abb864d308ac",
+          "protocol_sha256": "89732ae1eb4b5907c7a7844ff0e3c0f325db5efb9c5bfa63c4c05252261d51a5",
+          "dataset_sha256": "733d62f1a26d736d40c100866f3cfadb223b2e7a5ad6cae7c5aa847922f9866a",
+          "adapter_sha256": null
+        },
+        {
+          "path": "outputs/coverage_v3/base/legacy_dev/report.json",
+          "sha256": "08314d172626528332b51d16bf595b64e64b38462b5b1a619bb48528e322174f",
+          "results_sha256": "ef5feec633e755aa1768863f97fbd0be5c72ee9dfc5a62ead6b9022c01cb6dff",
+          "protocol_sha256": "8f6bbf5f52dd5f888b9e60be6528f1d356435237175da74f3b4325aa53af97c2",
+          "dataset_sha256": "4fb42f1fa913fa690446a1fdae0e57b03cade6fa2ac0e240053073b711e9d97e",
+          "adapter_sha256": null
+        }
+      ]
+    },
+    "retained": {
+      "primary_new": {
+        "passed": 47,
+        "count": 96,
+        "success_rate": 0.4895833333333333,
+        "status_counts": {
+          "pass": 47,
+          "test_failure": 48,
+          "runtime_error": 1
+        }
+      },
+      "inclusive_new": {
+        "passed": 51,
+        "count": 100,
+        "success_rate": 0.51,
+        "status_counts": {
+          "pass": 51,
+          "test_failure": 48,
+          "runtime_error": 1
+        }
+      },
+      "legacy": {
+        "passed": 73,
+        "count": 119,
+        "success_rate": 0.6134453781512605,
+        "status_counts": {
+          "pass": 73,
+          "test_failure": 42,
+          "runtime_error": 4
+        }
+      },
+      "primary_total": {
+        "passed": 120,
+        "count": 215,
+        "success_rate": 0.5581395348837209
+      },
+      "legacy_guard_passed": true,
+      "quality_filter_sha256": "29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37",
+      "source_evaluations": [
+        {
+          "path": "outputs/coverage_v3_v2/retained/pytest_dev/report.json",
+          "sha256": "de7bec67d6f17f8caea3860ec841819aa44bc77ad1c30c52626fba7553b72ed3",
+          "results_sha256": "ad8f6d521e50e8c51544e27fb996bb3ef706e0449866d42e49a5673851160e86",
+          "protocol_sha256": "17af730b44d2e8d38c91fa02eeabb9a9af75e258c9114a3696fcbc831372dcb9",
+          "dataset_sha256": "733d62f1a26d736d40c100866f3cfadb223b2e7a5ad6cae7c5aa847922f9866a",
+          "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474"
+        },
+        {
+          "path": "outputs/edit_coverage_C_pilot_42/report.json",
+          "sha256": "067dc15bb121064a54a57e08fd97ed49215a4791b224d7b919bd031ef411e63b",
+          "results_sha256": "bd333105cb968d659b37e13663d637934f2decf16b0caa29a68b81d6d5164fbc",
+          "protocol_sha256": "4ff619bff79ccdcf86fa9b5936b59b7ee4454fa820d2349d23737c846ed99412",
+          "dataset_sha256": "73b70a69888b37304b34761970d31bd716502586eaebe25e26cd8c5b4c0c17cd",
+          "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474"
+        },
+        {
+          "path": "outputs/edit_coverage_C_confirmation_42/report.json",
+          "sha256": "0d7fd13413b8735a9c2e6d07002ca727dd966a922525a81ddd5e71e3087eb29a",
+          "results_sha256": "c2ce2fb428bd2c6e672af024a797f87bb6c7bb6f126e40923ca429494cf9d2ea",
+          "protocol_sha256": "ef8f33a1f3f89cf3079fc29c901135fd1700bea2089261df30485a71169530dd",
+          "dataset_sha256": "76a127cff42add00e3c32061c4809da331c8a804e8986c8ad268d65b10b2cab3",
+          "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474"
+        },
+        {
+          "path": "outputs/dpo_v1/retained_C42/final/report.json",
+          "sha256": "e4ca0f6f0189c5a9015e461bdb2ebecce906c5218842c0ed3c1de2ec801f272b",
+          "results_sha256": "c1f3b395d97a9e4225393fac786df8bb71cdf4576f04fb09db896ff2a6d95e2d",
+          "protocol_sha256": "27e88a339d0681f11bc757b10c1976df22cc29fac1f190676969f71d9b95ba61",
+          "dataset_sha256": "b8ece3af452143ffcfc21b4fa1199a65fac1fd9f8f05d1f0b700a722ff80785d",
+          "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474"
+        }
+      ]
+    },
+    "low_42": {
+      "primary_new": {
+        "passed": 75,
+        "count": 96,
+        "success_rate": 0.78125,
+        "status_counts": {
+          "pass": 75,
+          "test_failure": 20,
+          "runtime_error": 1
+        }
+      },
+      "inclusive_new": {
+        "passed": 79,
+        "count": 100,
+        "success_rate": 0.79,
+        "status_counts": {
+          "pass": 79,
+          "test_failure": 20,
+          "runtime_error": 1
+        }
+      },
+      "legacy": {
+        "passed": 75,
+        "count": 119,
+        "success_rate": 0.6302521008403361,
+        "status_counts": {
+          "pass": 75,
+          "test_failure": 42,
+          "runtime_error": 2
+        }
+      },
+      "primary_total": {
+        "passed": 150,
+        "count": 215,
+        "success_rate": 0.6976744186046512
+      },
+      "legacy_guard_passed": true,
+      "quality_filter_sha256": "29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37",
+      "source_evaluations": [
+        {
+          "path": "outputs/coverage_v3_low_reviewed_42/pytest_dev/report.json",
+          "sha256": "f9d37d510f5890c58fa018b8ea31387f16a04cf24fb0548b04b643b31442ce28",
+          "results_sha256": "f370d33959c32e514bf80626fe5f9e78fdfc036c7922da8bdc83d00b785c1860",
+          "protocol_sha256": "517bf2ad640091442e6ffda157cfb5cad3dd350b39cb70df7b1686326e7a932f",
+          "dataset_sha256": "733d62f1a26d736d40c100866f3cfadb223b2e7a5ad6cae7c5aa847922f9866a",
+          "adapter_sha256": "c9cd97896fe624842f1bdc401224d84c731b0f8ec57b108fe5965997d4a4702b"
+        },
+        {
+          "path": "outputs/coverage_v3_low_reviewed_42/legacy_dev/report.json",
+          "sha256": "a628ce46ad4c9b8ab0d22855375757859da7b0b61c548cfc9cc700fc7c750ed9",
+          "results_sha256": "0e503d5e17079c09250fd9136f87d762fcbc02dd90bff1a458fb86cd7c8aaa01",
+          "protocol_sha256": "847d4b0f77b55db6b0adc8268b64f029fccfee37063d29523eba343ccf428296",
+          "dataset_sha256": "4fb42f1fa913fa690446a1fdae0e57b03cade6fa2ac0e240053073b711e9d97e",
+          "adapter_sha256": "c9cd97896fe624842f1bdc401224d84c731b0f8ec57b108fe5965997d4a4702b"
+        }
+      ]
+    },
+    "standard_42": {
+      "primary_new": {
+        "passed": 86,
+        "count": 96,
+        "success_rate": 0.8958333333333334,
+        "status_counts": {
+          "pass": 86,
+          "runtime_error": 1,
+          "test_failure": 9
+        }
+      },
+      "inclusive_new": {
+        "passed": 90,
+        "count": 100,
+        "success_rate": 0.9,
+        "status_counts": {
+          "pass": 90,
+          "runtime_error": 1,
+          "test_failure": 9
+        }
+      },
+      "legacy": {
+        "passed": 79,
+        "count": 119,
+        "success_rate": 0.6638655462184874,
+        "status_counts": {
+          "pass": 79,
+          "test_failure": 39,
+          "runtime_error": 1
+        }
+      },
+      "primary_total": {
+        "passed": 165,
+        "count": 215,
+        "success_rate": 0.7674418604651163
+      },
+      "legacy_guard_passed": true,
+      "quality_filter_sha256": "29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37",
+      "source_evaluations": [
+        {
+          "path": "outputs/coverage_v3_standard_reviewed_42/pytest_dev/report.json",
+          "sha256": "9840601346263939e87f682c1cb50ea7781ad57e837f642f063a8a126e876c82",
+          "results_sha256": "58758a4d20722bbeee78b7a791fe27bc4cf5cf5d0f78346c83f888eddcd71402",
+          "protocol_sha256": "10dcb00e6e3d72f1da0fd41ba23831c5ff4707205aaf90659b70a01a01b89150",
+          "dataset_sha256": "733d62f1a26d736d40c100866f3cfadb223b2e7a5ad6cae7c5aa847922f9866a",
+          "adapter_sha256": "08d83211057f02be7e7d6df07d3ec6bd8801f8772290c0e86f045a371ef2f239"
+        },
+        {
+          "path": "outputs/coverage_v3_standard_reviewed_42/legacy_dev/report.json",
+          "sha256": "75809def62130cd2c541b7a02608325929e6fb67754a8ef8abc8d307d877eba1",
+          "results_sha256": "dc8f8748da7b336dab325c3c0b5f708e434dcfc8991c5a33e1e0088746225f3b",
+          "protocol_sha256": "0c4ca2a540716a670c98c83fc1b3077b0af830ac44a8e3c329213e82c53321d7",
+          "dataset_sha256": "4fb42f1fa913fa690446a1fdae0e57b03cade6fa2ac0e240053073b711e9d97e",
+          "adapter_sha256": "08d83211057f02be7e7d6df07d3ec6bd8801f8772290c0e86f045a371ef2f239"
+        }
+      ]
+    }
+  },
+  "selected_pilot": "standard_42",
+  "selection_rule": "Maximize fixed primary215; legacy119>=71; strict improvement over retained; tie lowerLR. No checkpoint or seed search.",
+  "limitations": [
+    "Development-selected results are not a held-out claim.",
+    "Changing data breadth, total updates and learning strength together does not isolate a causal effect of dataset size."
+  ],
+  "implementation_sha256": {
+    "scripts/analyze_coverage_v3.py": "cf79033adbe04b8a01f280d04ff0a87c09a478e3ec130a2d4def5954439e3757",
+    "codealign/coverage_metrics.py": "4bd724d4f4c950a96e27cb8d545a1ab872f82575f18c538dc1c61bae660f2be5"
+  }
+}

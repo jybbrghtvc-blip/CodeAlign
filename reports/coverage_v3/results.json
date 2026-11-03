@@ -1,0 +1,538 @@
+{
+  "schema_version": 1,
+  "phase": "final",
+  "registry_sha256": "f87fe28a93f8f2fd96c654854ba586932ea9325167eecbf7e41681039ec76dc7",
+  "quality_filter_sha256": "29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37",
+  "models": {
+    "standard_42": {
+      "pytest_final": {
+        "primary": {
+          "passed": 170,
+          "count": 192,
+          "success_rate": 0.8854166666666666,
+          "status_counts": {
+            "pass": 170,
+            "test_failure": 21,
+            "interface_error": 1
+          }
+        },
+        "inclusive": {
+          "passed": 178,
+          "count": 200,
+          "success_rate": 0.89,
+          "status_counts": {
+            "pass": 178,
+            "test_failure": 21,
+            "interface_error": 1
+          }
+        }
+      },
+      "mbpp_final": {
+        "primary": {
+          "passed": 65,
+          "count": 92,
+          "success_rate": 0.7065217391304348,
+          "status_counts": {
+            "pass": 65,
+            "test_failure": 25,
+            "runtime_error": 1,
+            "interface_error": 1
+          }
+        },
+        "inclusive": {
+          "passed": 65,
+          "count": 92,
+          "success_rate": 0.7065217391304348,
+          "status_counts": {
+            "pass": 65,
+            "test_failure": 25,
+            "runtime_error": 1,
+            "interface_error": 1
+          }
+        }
+      }
+    },
+    "standard_7": {
+      "pytest_final": {
+        "primary": {
+          "passed": 170,
+          "count": 192,
+          "success_rate": 0.8854166666666666,
+          "status_counts": {
+            "pass": 170,
+            "test_failure": 21,
+            "runtime_error": 1
+          }
+        },
+        "inclusive": {
+          "passed": 178,
+          "count": 200,
+          "success_rate": 0.89,
+          "status_counts": {
+            "pass": 178,
+            "test_failure": 21,
+            "runtime_error": 1
+          }
+        }
+      },
+      "mbpp_final": {
+        "primary": {
+          "passed": 63,
+          "count": 92,
+          "success_rate": 0.6847826086956522,
+          "status_counts": {
+            "pass": 63,
+            "test_failure": 26,
+            "runtime_error": 2,
+            "interface_error": 1
+          }
+        },
+        "inclusive": {
+          "passed": 63,
+          "count": 92,
+          "success_rate": 0.6847826086956522,
+          "status_counts": {
+            "pass": 63,
+            "test_failure": 26,
+            "runtime_error": 2,
+            "interface_error": 1
+          }
+        }
+      }
+    },
+    "standard_2026": {
+      "pytest_final": {
+        "primary": {
+          "passed": 166,
+          "count": 192,
+          "success_rate": 0.8645833333333334,
+          "status_counts": {
+            "pass": 166,
+            "test_failure": 26
+          }
+        },
+        "inclusive": {
+          "passed": 174,
+          "count": 200,
+          "success_rate": 0.87,
+          "status_counts": {
+            "pass": 174,
+            "test_failure": 26
+          }
+        }
+      },
+      "mbpp_final": {
+        "primary": {
+          "passed": 60,
+          "count": 92,
+          "success_rate": 0.6521739130434783,
+          "status_counts": {
+            "test_failure": 29,
+            "pass": 60,
+            "runtime_error": 2,
+            "interface_error": 1
+          }
+        },
+        "inclusive": {
+          "passed": 60,
+          "count": 92,
+          "success_rate": 0.6521739130434783,
+          "status_counts": {
+            "test_failure": 29,
+            "pass": 60,
+            "runtime_error": 2,
+            "interface_error": 1
+          }
+        }
+      }
+    },
+    "base": {
+      "pytest_final": {
+        "primary": {
+          "passed": 63,
+          "count": 192,
+          "success_rate": 0.328125,
+          "status_counts": {
+            "pass": 63,
+            "test_failure": 125,
+            "interface_error": 2,
+            "runtime_error": 1,
+            "format_error": 1
+          }
+        },
+        "inclusive": {
+          "passed": 67,
+          "count": 200,
+          "success_rate": 0.335,
+          "status_counts": {
+            "pass": 67,
+            "test_failure": 128,
+            "interface_error": 3,
+            "runtime_error": 1,
+            "format_error": 1
+          }
+        }
+      },
+      "mbpp_final": {
+        "primary": {
+          "passed": 45,
+          "count": 92,
+          "success_rate": 0.4891304347826087,
+          "status_counts": {
+            "test_failure": 44,
+            "pass": 45,
+            "interface_error": 3
+          }
+        },
+        "inclusive": {
+          "passed": 45,
+          "count": 92,
+          "success_rate": 0.4891304347826087,
+          "status_counts": {
+            "test_failure": 44,
+            "pass": 45,
+            "interface_error": 3
+          }
+        }
+      }
+    },
+    "retained": {
+      "pytest_final": {
+        "primary": {
+          "passed": 97,
+          "count": 192,
+          "success_rate": 0.5052083333333334,
+          "status_counts": {
+            "pass": 97,
+            "test_failure": 94,
+            "interface_error": 1
+          }
+        },
+        "inclusive": {
+          "passed": 105,
+          "count": 200,
+          "success_rate": 0.525,
+          "status_counts": {
+            "pass": 105,
+            "test_failure": 94,
+            "interface_error": 1
+          }
+        }
+      },
+      "mbpp_final": {
+        "primary": {
+          "passed": 50,
+          "count": 92,
+          "success_rate": 0.5434782608695652,
+          "status_counts": {
+            "test_failure": 39,
+            "pass": 50,
+            "runtime_error": 2,
+            "interface_error": 1
+          }
+        },
+        "inclusive": {
+          "passed": 50,
+          "count": 92,
+          "success_rate": 0.5434782608695652,
+          "status_counts": {
+            "test_failure": 39,
+            "pass": 50,
+            "runtime_error": 2,
+            "interface_error": 1
+          }
+        }
+      }
+    }
+  },
+  "comparisons_to_retained": {
+    "standard_42": {
+      "pytest_final": {
+        "count": 192,
+        "reference_passed": 97,
+        "candidate_passed": 170,
+        "gain_percentage_points": 38.02083333333333,
+        "wins": 76,
+        "losses": 3,
+        "unchanged": 113,
+        "paired_bootstrap_95_percentile_pp": [
+          30.729166666666668,
+          45.3125
+        ],
+        "bootstrap_seed": 20261030,
+        "bootstrap_replicates": 10000,
+        "resampling_unit": "One task, not training seeds or individual pytest nodes",
+        "numpy_version": "2.5.4"
+      },
+      "mbpp_final": {
+        "count": 92,
+        "reference_passed": 50,
+        "candidate_passed": 65,
+        "gain_percentage_points": 16.304347826086957,
+        "wins": 19,
+        "losses": 4,
+        "unchanged": 69,
+        "paired_bootstrap_95_percentile_pp": [
+          6.521739130434782,
+          26.08695652173913
+        ],
+        "bootstrap_seed": 20261030,
+        "bootstrap_replicates": 10000,
+        "resampling_unit": "One task, not training seeds or individual pytest nodes",
+        "numpy_version": "2.5.4"
+      }
+    },
+    "standard_7": {
+      "pytest_final": {
+        "count": 192,
+        "reference_passed": 97,
+        "candidate_passed": 170,
+        "gain_percentage_points": 38.02083333333333,
+        "wins": 76,
+        "losses": 3,
+        "unchanged": 113,
+        "paired_bootstrap_95_percentile_pp": [
+          30.729166666666668,
+          45.3125
+        ],
+        "bootstrap_seed": 20261030,
+        "bootstrap_replicates": 10000,
+        "resampling_unit": "One task, not training seeds or individual pytest nodes",
+        "numpy_version": "2.5.4"
+      },
+      "mbpp_final": {
+        "count": 92,
+        "reference_passed": 50,
+        "candidate_passed": 63,
+        "gain_percentage_points": 14.130434782608695,
+        "wins": 20,
+        "losses": 7,
+        "unchanged": 65,
+        "paired_bootstrap_95_percentile_pp": [
+          3.260869565217391,
+          25.0
+        ],
+        "bootstrap_seed": 20261030,
+        "bootstrap_replicates": 10000,
+        "resampling_unit": "One task, not training seeds or individual pytest nodes",
+        "numpy_version": "2.5.4"
+      }
+    },
+    "standard_2026": {
+      "pytest_final": {
+        "count": 192,
+        "reference_passed": 97,
+        "candidate_passed": 166,
+        "gain_percentage_points": 35.9375,
+        "wins": 72,
+        "losses": 3,
+        "unchanged": 117,
+        "paired_bootstrap_95_percentile_pp": [
+          28.645833333333332,
+          43.22916666666667
+        ],
+        "bootstrap_seed": 20261030,
+        "bootstrap_replicates": 10000,
+        "resampling_unit": "One task, not training seeds or individual pytest nodes",
+        "numpy_version": "2.5.4"
+      },
+      "mbpp_final": {
+        "count": 92,
+        "reference_passed": 50,
+        "candidate_passed": 60,
+        "gain_percentage_points": 10.869565217391305,
+        "wins": 15,
+        "losses": 5,
+        "unchanged": 72,
+        "paired_bootstrap_95_percentile_pp": [
+          2.1739130434782608,
+          20.652173913043477
+        ],
+        "bootstrap_seed": 20261030,
+        "bootstrap_replicates": 10000,
+        "resampling_unit": "One task, not training seeds or individual pytest nodes",
+        "numpy_version": "2.5.4"
+      }
+    },
+    "base": {
+      "pytest_final": {
+        "count": 192,
+        "reference_passed": 97,
+        "candidate_passed": 63,
+        "gain_percentage_points": -17.708333333333336,
+        "wins": 4,
+        "losses": 38,
+        "unchanged": 150,
+        "paired_bootstrap_95_percentile_pp": [
+          -23.958333333333336,
+          -11.458333333333332
+        ],
+        "bootstrap_seed": 20261030,
+        "bootstrap_replicates": 10000,
+        "resampling_unit": "One task, not training seeds or individual pytest nodes",
+        "numpy_version": "2.5.4"
+      },
+      "mbpp_final": {
+        "count": 92,
+        "reference_passed": 50,
+        "candidate_passed": 45,
+        "gain_percentage_points": -5.434782608695652,
+        "wins": 5,
+        "losses": 10,
+        "unchanged": 77,
+        "paired_bootstrap_95_percentile_pp": [
+          -13.043478260869565,
+          2.1739130434782608
+        ],
+        "bootstrap_seed": 20261030,
+        "bootstrap_replicates": 10000,
+        "resampling_unit": "One task, not training seeds or individual pytest nodes",
+        "numpy_version": "2.5.4"
+      }
+    }
+  },
+  "selected_models": [
+    "standard_42",
+    "standard_7",
+    "standard_2026"
+  ],
+  "gate": {
+    "retained_passed": 22,
+    "count": 41,
+    "selected_passed": [
+      27,
+      28,
+      27
+    ],
+    "selected_development_primary_totals": [
+      165,
+      162,
+      159
+    ],
+    "passed": true
+  },
+  "promotion": {
+    "passed": true,
+    "per_model_conditions": {
+      "standard_42": {
+        "primary192_improves": true,
+        "primary192_ci_lower_positive": true,
+        "mbpp_final_guard": true
+      },
+      "standard_7": {
+        "primary192_improves": true,
+        "primary192_ci_lower_positive": true,
+        "mbpp_final_guard": true
+      },
+      "standard_2026": {
+        "primary192_improves": true,
+        "primary192_ci_lower_positive": true,
+        "mbpp_final_guard": true
+      }
+    },
+    "default_model": "standard_42",
+    "rule": "Frozen reviewed-plan criteria; all3seeds reported, no evaluation-seed selection."
+  },
+  "source_evaluations": {
+    "standard_42": {
+      "pytest_final": {
+        "path": "outputs/coverage_v3_standard_reviewed_42/pytest_final/report.json",
+        "sha256": "893ae6541f26a345fd7030b17662ad1000a408b74b0f1d33f387c33de397a382",
+        "results_sha256": "a9a06e112933a310993ed2d9de9a6f59cd3c854a9877b93fcda1d40cf71a3b16",
+        "protocol_sha256": "32637006428dd75d2ea74191e52e6905b34c0abf2a95c212808ffd5e93e1a2e5",
+        "dataset_sha256": "8e60a314282b8e0f84a8e3948f686a26c4f9960f616632aeee3515d011acbeef",
+        "adapter_sha256": "08d83211057f02be7e7d6df07d3ec6bd8801f8772290c0e86f045a371ef2f239"
+      },
+      "mbpp_final": {
+        "path": "outputs/coverage_v3_standard_reviewed_42/mbpp_final/report.json",
+        "sha256": "cd16b611161ebe38df248c3726577d9f161b6b8b2ace6b1d0ac9051e1b834589",
+        "results_sha256": "465f27b861348281d9a808ae8cffb1b88cba5760f378aabcbfd688d548d8a413",
+        "protocol_sha256": "2ffa1eb567ffcd3626f1a07f88f677d335547373ec789d1e3b5eca233cc84b06",
+        "dataset_sha256": "050bfe7c9439a53f105143c3fb829e66dba572d4fb97351d694108518dd0fe40",
+        "adapter_sha256": "08d83211057f02be7e7d6df07d3ec6bd8801f8772290c0e86f045a371ef2f239"
+      }
+    },
+    "standard_7": {
+      "pytest_final": {
+        "path": "outputs/coverage_v3_standard_reviewed_7/pytest_final/report.json",
+        "sha256": "f694bebafcf429867f33d3bb5a9e3601713628dc8c7a474fdcee1d23cff96384",
+        "results_sha256": "be6c04504fa28be52abea192fdb38ad03a768d955c5605459469af5a108cd28e",
+        "protocol_sha256": "f89d82444ae2797cba2007dcf7a9d317f504e750e3c43c0c2c7dab0d2f057fba",
+        "dataset_sha256": "8e60a314282b8e0f84a8e3948f686a26c4f9960f616632aeee3515d011acbeef",
+        "adapter_sha256": "00c5df8ffccc28406d42f5a07f7530ddf36a8cda4b57d40bcc8b33800812a8aa"
+      },
+      "mbpp_final": {
+        "path": "outputs/coverage_v3_standard_reviewed_7/mbpp_final/report.json",
+        "sha256": "76386997e4739651a93fb1feea1296a2537e575ff4781bb9358fba3b82f741c7",
+        "results_sha256": "a96f77b023a2a4191f6425dfcba789ba6c17b9f5da2337f0acc150cdc5d5df8c",
+        "protocol_sha256": "d5da55838d6cc76d4d6d103ba870a80fb6d09f282e325f231b1ca8b001d73c32",
+        "dataset_sha256": "050bfe7c9439a53f105143c3fb829e66dba572d4fb97351d694108518dd0fe40",
+        "adapter_sha256": "00c5df8ffccc28406d42f5a07f7530ddf36a8cda4b57d40bcc8b33800812a8aa"
+      }
+    },
+    "standard_2026": {
+      "pytest_final": {
+        "path": "outputs/coverage_v3_standard_reviewed_2026/pytest_final/report.json",
+        "sha256": "ffbf5ee3a4a47dde32640f42716657418e28fb1ce7b22e3116c88309a639c255",
+        "results_sha256": "f7d4571577ebf023e7d29404b15d9adc4d8827b662c79655d515f92f59e428df",
+        "protocol_sha256": "9e5c52c5dd6a87dd68718d9573c84984496be2d83175281fb0b74aa3cc45f987",
+        "dataset_sha256": "8e60a314282b8e0f84a8e3948f686a26c4f9960f616632aeee3515d011acbeef",
+        "adapter_sha256": "dbb2086a4979f344b4b7f1fe492134acc2facf6fdc6f499e665d8c457212bcf2"
+      },
+      "mbpp_final": {
+        "path": "outputs/coverage_v3_standard_reviewed_2026/mbpp_final/report.json",
+        "sha256": "e8ab381e541d89b04f81d1928558133a485de977069d84c1328bf7ad765c13c9",
+        "results_sha256": "3e0dedacf82546144b67a162d3be265548be89189b6cf197324fb4c4fd476516",
+        "protocol_sha256": "8d997eed95eb55aa6e347883b1f1516bad91bc424add957477d6e68e2fb43da0",
+        "dataset_sha256": "050bfe7c9439a53f105143c3fb829e66dba572d4fb97351d694108518dd0fe40",
+        "adapter_sha256": "dbb2086a4979f344b4b7f1fe492134acc2facf6fdc6f499e665d8c457212bcf2"
+      }
+    },
+    "base": {
+      "pytest_final": {
+        "path": "outputs/coverage_v3_final/base/pytest_final/report.json",
+        "sha256": "0d56322334a1b4d2382bb28b4104bb5f97ddcf8b59f2f447e8a418ccc4182329",
+        "results_sha256": "1af63f185df5dc71ca9cc791c92c38e4a4a21a8acaf4ba200e1c0e4f2df24a09",
+        "protocol_sha256": "9dd306f994cce570be1811b7d86e88fe016c3d7d4f36584f8f577523b626b4c3",
+        "dataset_sha256": "8e60a314282b8e0f84a8e3948f686a26c4f9960f616632aeee3515d011acbeef",
+        "adapter_sha256": null
+      },
+      "mbpp_final": {
+        "path": "outputs/coverage_v3_final/base/mbpp_final/report.json",
+        "sha256": "727cc51c9d5d37ccd280b42b437589d417c911777136fc5c39c272fbd906e50a",
+        "results_sha256": "bba280323d9e24a3a5e2aa0ad3552959dee58bec290c88acc0ca0363e057a242",
+        "protocol_sha256": "c1396d0cd66a7bfd339672bc0bd7bc52a1ec667154b7f7da794e829c6ff89ed9",
+        "dataset_sha256": "050bfe7c9439a53f105143c3fb829e66dba572d4fb97351d694108518dd0fe40",
+        "adapter_sha256": null
+      }
+    },
+    "retained": {
+      "pytest_final": {
+        "path": "outputs/coverage_v3_final/retained/pytest_final/report.json",
+        "sha256": "e5ab5ec279cab6c60d4561406b83e6eaabe6a726828eedef0694bf943eaaf1ac",
+        "results_sha256": "6020ff0f92cc619077a0517d38dff9bca3cfbf7f908aa6f64cd59bdcecd730c4",
+        "protocol_sha256": "0cde03bff743ccc00fe7dfafdf6288bdbf816fc1687508045478a413cdb6480c",
+        "dataset_sha256": "8e60a314282b8e0f84a8e3948f686a26c4f9960f616632aeee3515d011acbeef",
+        "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474"
+      },
+      "mbpp_final": {
+        "path": "outputs/coverage_v3_final/retained/mbpp_final/report.json",
+        "sha256": "1041e2eb866180a70d2e5868df350354afea7358f88000e1801f9e48bb440266",
+        "results_sha256": "68b4b9804abd6bd5fc6193b11f120aeb821b195d8b5e3c0e04a4d4bd376aba6c",
+        "protocol_sha256": "799b147474d53bb2d1146e1876b08a9acc16069a30ff7776b4562f5a3406a0ea",
+        "dataset_sha256": "050bfe7c9439a53f105143c3fb829e66dba572d4fb97351d694108518dd0fe40",
+        "adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474"
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic finite-test derived repairs, not official benchmark scores or general-purpose coding claims.",
+    "Primary192 excludes answer-exposed source groups by a rule frozen before training. Inclusive200 is sensitivity only.",
+    "Different training seeds do not multiply the independent192/MBPP task populations.",
+    "The pilot comparison isolates peakLR within one expanded dataset/budget; it does not isolate dataset breadth from all other training changes."
+  ],
+  "implementation_sha256": {
+    "scripts/analyze_coverage_v3.py": "cf79033adbe04b8a01f280d04ff0a87c09a478e3ec130a2d4def5954439e3757",
+    "codealign/coverage_metrics.py": "4bd724d4f4c950a96e27cb8d545a1ab872f82575f18c538dc1c61bae660f2be5"
+  }
+}

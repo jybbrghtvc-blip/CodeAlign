@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "frozen_registry_sha256": "f87fe28a93f8f2fd96c654854ba586932ea9325167eecbf7e41681039ec76dc7",
+  "status": "verified_for_release",
+  "frozen_scoring_files_unchanged": true,
+  "reason": "Independent review found shallow aggregate-loader completeness checks after final registry was frozen; never alter scoring criteria or task masks from final outputs.",
+  "mandatory_release_barriers": [
+    "Before writing any default-model pointer or ZIP, exporter calls independent audit(root,None), rebuilding all pytest phases, MBPP assertions, fixed gate/plan identities, per-seed legacy guards, paired192/92 bootstrap and exact promotion.",
+    "After deterministic ZIP export, independent reviewer validates all member bytes, model hashes, source evidence, primary scores and default pointer. Publish only when both audits pass."
+  ],
+  "new_training_or_hyperparameters": false,
+  "final_criteria_or_populations_changed": false,
+  "preexport_acceptance_sha256": "338744838ac49cd2ff5d8226016810d262078b73fe0be6a7d2710865e0211528",
+  "independent_delivery_acceptance_sha256": "a98284d8ad6335e901d760df1e4c2cf3129a264259f53d3756d3f3d7ea8a9ee8",
+  "zip_sha256": "8eb7f7337a59089e922b6cc807479bc9a4ae892c44b2da0e65c0692fa0b91529",
+  "all_required_acceptance_passed": true
+}

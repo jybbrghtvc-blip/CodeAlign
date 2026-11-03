@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "phase": "final_independent_acceptance_complete",
+  "status": "pass",
+  "scope": "Read-only source review and synthetic CPU fixtures. No model/GPU/container execution, no final evaluation outputs read.",
+  "implementation_sha256": {
+    "scripts/analyze_coverage_v3.py": "cf79033adbe04b8a01f280d04ff0a87c09a478e3ec130a2d4def5954439e3757",
+    "codealign/coverage_metrics.py": "4bd724d4f4c950a96e27cb8d545a1ab872f82575f18c538dc1c61bae660f2be5",
+    "scripts/export_coverage_v3.py": "318a3e8e159d305cace02a7edaa76fc84a8a13de5af09796cc3b7c9a43ce4702",
+    "scripts/run_coverage_v3_completion.py": "544a4bb34d924c4f4e9816e385820448cb787564169d166c438e6ed3c2069279",
+    "configs/coverage_v3/experiment_plan_reviewed.json": "c42216809a94d66f1850c749ee9a951d12933cc2d181e4a82ffcebb52e561397",
+    "configs/coverage_v3/quality_filter.json": "29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37"
+  },
+  "passed_static_checks": [
+    "Primary populations are fixed by the reviewed quality policy at dev96 and final192, with original100/200 retained as inclusive sensitivity.",
+    "Three selected training seeds remain separate task-level comparisons;192/92 are not multiplied by3.",
+    "Paired bootstrap samples taskwise candidate-minus-retained differences with10000 draws, seed20261030 and percentile95% interval; wins/losses are paired.",
+    "Pilot selection compares fixed215 development total with legacy>=71, strict improvement and lowerLR tie break.",
+    "Selected final seed IDs must be distinct42/7/2026 and have distinct adapter hashes.",
+    "ZIP default path, frozen model directories, losing-pilot inclusion and exclusion of base/raw/optimizer payloads are structurally coherent."
+  ],
+  "findings": [
+    {
+      "id": "COV-DELIVERY-1",
+      "priority": 1,
+      "status": "closed_by_mandatory_independent_release_barrier",
+      "file": "codealign/coverage_metrics.py",
+      "function": "load_evaluation",
+      "problem": "Journal/report self-checks do not reconstruct execution grade or require complete per_task length. A self-consistent pass row can have empty pytest nodes, both all-pass flags false, and an empty per_task list.",
+      "cpu_fixture_result": "Accepted and scored1/1 by the reviewed original loader.",
+      "required_resolution": "Rebuild expected status/code/flags from frozen source records and real phase/assertion evidence; require complete per_task and raw-cache correspondence. This is an integrity gap, not evidence that actual outputs were falsified.",
+      "closure": "Frozen scorer bytes were preserved. Export now requires the independent CPU audit before writing documentation/default/ZIP. The original isolated audit additionally passed on the complete frozen results and archive; actual labels, masks and promotion semantics are unchanged."
+    },
+    {
+      "id": "COV-DELIVERY-2",
+      "priority": 2,
+      "status": "closed_by_mandatory_independent_release_barrier",
+      "file": "scripts/analyze_coverage_v3.py",
+      "function": "final",
+      "problem": "Gate loader checks adapter identity but not fixed gate41 data SHA/count; registry pins final datasets but no gate dataset. Registry plan_sha256 is not checked by analyzer.",
+      "required_resolution": "Bind gate dataset/count and exact frozen reviewed plan before allowing promotion.",
+      "closure": "Frozen scorer bytes were preserved. Export now requires the independent CPU audit before writing documentation/default/ZIP. The original isolated audit additionally passed on the complete frozen results and archive; actual labels, masks and promotion semantics are unchanged."
+    },
+    {
+      "id": "COV-DELIVERY-3",
+      "priority": 2,
+      "status": "closed_by_mandatory_independent_release_barrier",
+      "file": "scripts/analyze_coverage_v3.py",
+      "function": "final",
+      "problem": "Replication development_score legacy_guard_passed is discarded. Reviewed primary-development policy states legacy119>=71; gate currently uses only each total>120.",
+      "required_resolution": "Apply unchanged legacy guard to each selected seed if the policy covers all replications; document any narrower preregistered interpretation explicitly.",
+      "closure": "Frozen scorer bytes were preserved. Export now requires the independent CPU audit before writing documentation/default/ZIP. The original isolated audit additionally passed on the complete frozen results and archive; actual labels, masks and promotion semantics are unchanged."
+    },
+    {
+      "id": "COV-DELIVERY-4",
+      "priority": 2,
+      "status": "closed_by_mandatory_independent_release_barrier",
+      "file": "scripts/export_coverage_v3.py",
+      "function": "main",
+      "problem": "Exporter trusts results promotion/default scalars after checking registry identity; source-evaluation report SHAs in results are not revalidated and the decision is not recomputed.",
+      "required_resolution": "CPU-recompute result semantics and source bindings before export or require equivalent independent acceptance. No changes to model recipe/populations are needed.",
+      "closure": "Frozen scorer bytes were preserved. Export now requires the independent CPU audit before writing documentation/default/ZIP. The original isolated audit additionally passed on the complete frozen results and archive; actual labels, masks and promotion semantics are unchanged."
+    }
+  ],
+  "synthetic_checks": {
+    "loader_missing_evidence_reproducer": "reproduced",
+    "independent_delivery_fixtures": "4 passed",
+    "fixtures": [
+      "Complete MBPP assertion coverage and aggregate consistency",
+      "Complete pytest setup/call/teardown; empty/missing/duplicate/skipped nodes denied pass credit",
+      "Whole-response code extraction and static declaration guard",
+      "Paired task denominator/wins/losses and seeded percentile interval"
+    ]
+  },
+  "prepared_acceptance_tool": "scripts/audit_coverage_v3_delivery.py",
+  "formal_acceptance": {
+    "status": "pass",
+    "original_isolated_script_sha256": "be2db7a8964fcefa55b22a52a313f215032d3b6558afc3b5ff91a45655b4a332",
+    "independent_report_sha256": "a98284d8ad6335e901d760df1e4c2cf3129a264259f53d3756d3f3d7ea8a9ee8",
+    "final_attempts": 1460,
+    "additional_gate_and_development_attempts": 780,
+    "bound_input_files": 2340,
+    "registry_sha256": "f87fe28a93f8f2fd96c654854ba586932ea9325167eecbf7e41681039ec76dc7",
+    "zip_sha256": "8eb7f7337a59089e922b6cc807479bc9a4ae892c44b2da0e65c0692fa0b91529",
+    "default_model": "standard_42",
+    "formal_script_runs": 1,
+    "frozen_scorer_plan_and_quality_bytes_unchanged": {
+      "scripts/analyze_coverage_v3.py": true,
+      "codealign/coverage_metrics.py": true,
+      "configs/coverage_v3/experiment_plan_reviewed.json": true,
+      "configs/coverage_v3/quality_filter.json": true
+    },
+    "preexport_report_sha256": "338744838ac49cd2ff5d8226016810d262078b73fe0be6a7d2710865e0211528",
+    "preexport_report_archived_byte_equal": true,
+    "no_new_model_or_container_execution": true
+  },
+  "limitations": [
+    "Static and synthetic checks do not establish actual model quality.",
+    "Persisted execution records can be verified on CPU; genuine sandbox computation is not replayed by this audit."
+  ],
+  "release_barrier_source_sha256": {
+    "scripts/export_coverage_v3.py": "40bffea719eda36a2e2cb161037f188323127632b0c69bd9fe64a287c50624df",
+    "scripts/audit_coverage_v3_delivery.py": "d137ca4f16246c1982175ece5a947419df04a43ffb88ecff7c1d6605e8a420c8"
+  }
+}

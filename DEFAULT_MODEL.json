@@ -1,0 +1,7 @@
+{
+  "model": "standard_42",
+  "adapter_path": "adapters/coverage_v3_standard_reviewed_42",
+  "adapter_sha256": "08d83211057f02be7e7d6df07d3ec6bd8801f8772290c0e86f045a371ef2f239",
+  "promotion_passed": true,
+  "source_registry_sha256": "f87fe28a93f8f2fd96c654854ba586932ea9325167eecbf7e41681039ec76dc7"
+}

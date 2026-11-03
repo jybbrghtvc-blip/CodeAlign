@@ -1,0 +1,15 @@
+{
+  "objective": "942 reviewed independent repair tasks plus quarter replay improve retained C42 primary development215 and transfer gate41",
+  "metric_direction": "max",
+  "dev_eval": "Fixed quality96 KodCode plus119 seen MBPP; maximize passed/215 with legacy>=71; quality_filter frozen02595ed",
+  "test_eval": "Independent41 MBPP gate baseline22/41; after all weights freeze finalprimary192KodCode+92MBPP",
+  "material": "aa310e1182a5db9aae673a2396a9745f5f3db24c",
+  "branching": 2,
+  "max_depth": 2,
+  "budget_cycles": 6,
+  "cycles_used": 2,
+  "best_node": "n3",
+  "best_test_score": 0.6585365853658537,
+  "best_branch_ref": "478f542",
+  "created_at": 1793592854
+}

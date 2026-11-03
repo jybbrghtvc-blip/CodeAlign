@@ -1,0 +1,19 @@
+{
+  "purpose": "Fixed reviewed coverage mbpp_gate single-greedy evaluation",
+  "model_source": "configs/model_smoke.json",
+  "dataset_dir": "data/coverage_v3_mbpp_gate",
+  "source_training_file": "data/mbpp_source/train.jsonl",
+  "adapter_path": "adapters/coverage_v3_standard_reviewed_2026",
+  "seed": 42,
+  "temperature": 0.0,
+  "extra_eos_tokens": [
+    "<|im_end|>"
+  ],
+  "max_tokens": 512,
+  "max_prompt_tokens": 2048,
+  "generation_timeout_seconds": 60,
+  "memory_limit_gib": 8,
+  "candidate_extraction": "raw Python or one whole-response Python/unlabelled fenced block; no repairs",
+  "attempts_per_task": 1,
+  "response_mode": "module"
+}

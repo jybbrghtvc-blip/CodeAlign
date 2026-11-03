@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "arbor_node": "n2",
+  "source_code_commit": "126deb6",
+  "adapter_path": "adapters/coverage_v3_low_reviewed_42",
+  "adapter_sha256": "c9cd97896fe624842f1bdc401224d84c731b0f8ec57b108fe5965997d4a4702b",
+  "training_protocol_sha256": "4a8ee377608a5e3444e5dcc533579cc1ea42eec880c1ff02872a6b5bdc53c868",
+  "source_sft_adapter_sha256": "1b6a48450ce6e49865d419180a65d474f0c11da392da4b6cd9959e5700a08474",
+  "source_initialization_max_abs_error": 0.0,
+  "final_reload_probe_loss_error": 0.0,
+  "dev_score": 0.6976744186046512,
+  "dev_passed": 150,
+  "dev_count": 215,
+  "primary_new_development": {
+    "passed": 75,
+    "count": 96,
+    "primary_task_ids_sha256": "4a5ec5e041500d82b97d5f8847da7774cbca01316ec1f2aa1bb3f18732c7260f",
+    "retained_passed": 47,
+    "paired_wins": 29,
+    "paired_losses": 1
+  },
+  "legacy_development": {
+    "passed": 75,
+    "count": 119,
+    "retained_passed": 73,
+    "status_counts": {
+      "pass": 75,
+      "test_failure": 42,
+      "runtime_error": 2
+    }
+  },
+  "inclusive_new_development": {
+    "passed": 79,
+    "count": 100,
+    "status_counts": {
+      "pass": 79,
+      "test_failure": 20,
+      "runtime_error": 1
+    }
+  },
+  "inclusive_total": {
+    "passed": 154,
+    "count": 219
+  },
+  "retained_primary_total": {
+    "passed": 120,
+    "count": 215
+  },
+  "primary_gain_passes": 30,
+  "legacy_guard_at_least71": true,
+  "quality_filter_sha256": "29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37",
+  "budgets": {
+    "completed_steps": 1000,
+    "planned_steps": 1000,
+    "training_policy_response_forwards": 2000,
+    "exposure_partition_counts": {
+      "anchor": 500,
+      "expanded": 1500
+    },
+    "total_actual_completion_tokens": 215490,
+    "training_forward_input_tokens": 895978,
+    "training_step_seconds": 497.568306,
+    "peak_mlx_memory_bytes": 5777423092,
+    "maximum_sequence_tokens": 1529,
+    "truncated_examples": 0
+  },
+  "source_integrity": {
+    "source_adapter_unchanged": true,
+    "base_and_tokenizer_files_unchanged": true,
+    "training_input_files_unchanged": true
+  },
+  "cpu_audit": {
+    "mlx_imports_blocked": true,
+    "native_completed_training_resume_noop_verified": true,
+    "pytest100_complete_resume_cached_prompt_generation_execution_verified": true,
+    "legacy119_independent_strict_cached_evaluation_verified": true,
+    "all_model_and_evaluation_artifact_files_byte_unchanged": true,
+    "checked_artifact_file_count": 277
+  },
+  "files_sha256": {
+    "adapters/coverage_v3_low_reviewed_42/protocol.json": "68c77195042af3a25fc8b29a0099256ace90fa3c8fb7a1742d3453e3c037cb5b",
+    "adapters/coverage_v3_low_reviewed_42/report.json": "5714aaaaffcf2682c78202153bb4cf3be61711893a2af3b49b6145de5ad4a27c",
+    "configs/coverage_v3/eval_legacy_low_reviewed_42.json": "ced93ad5433cdcf32bbc495ef1ceea503582c337ff02faced66d25ded4d058eb",
+    "configs/coverage_v3/eval_pytest_dev_low_reviewed_42.json": "b43478bcdc1a497bd118b0d080837377581ba820a84c00c4ec49e0255a03c79a",
+    "configs/coverage_v3/quality_filter.json": "29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37",
+    "configs/coverage_v3/train_low_reviewed_42.json": "f8e15bae8646b4cb3e1d5f29325611aeec0f9554853f68aaef913433946350b4",
+    "outputs/coverage_v3_low_reviewed_42/legacy_dev/protocol.json": "c361e5ef40d115b9f910163411449994ebd935f0aa0db6d75b9d075c730dab26",
+    "outputs/coverage_v3_low_reviewed_42/legacy_dev/report.json": "a628ce46ad4c9b8ab0d22855375757859da7b0b61c548cfc9cc700fc7c750ed9",
+    "outputs/coverage_v3_low_reviewed_42/legacy_dev/results.jsonl": "0e503d5e17079c09250fd9136f87d762fcbc02dd90bff1a458fb86cd7c8aaa01",
+    "outputs/coverage_v3_low_reviewed_42/pytest_dev/protocol.json": "4777800958e36f2268f1715ae9aa53de09019254db0d61ef36acb6ec185a11b6",
+    "outputs/coverage_v3_low_reviewed_42/pytest_dev/report.json": "f9d37d510f5890c58fa018b8ea31387f16a04cf24fb0548b04b643b31442ce28",
+    "outputs/coverage_v3_low_reviewed_42/pytest_dev/results.jsonl": "f370d33959c32e514bf80626fe5f9e78fdfc036c7922da8bdc83d00b785c1860",
+    "outputs/coverage_v3_v2/retained/pytest_dev/report.json": "de7bec67d6f17f8caea3860ec841819aa44bc77ad1c30c52626fba7553b72ed3",
+    "reports/coverage_v3/baseline_v2.json": "8f3f49c728fd2cb7bc166bb323dabdad96995d4f1ce34c7d0e49f5a433e530eb",
+    "reports/coverage_v3/low_reviewed_42_training.json": "5714aaaaffcf2682c78202153bb4cf3be61711893a2af3b49b6145de5ad4a27c",
+    "reports/coverage_v3/training_clearance.json": "0949095d2d604422ba4db2039ae2d6988c39983e5d0988c1b19ceb36bda9d5b8"
+  },
+  "limitations": [
+    "Development-only result; no new gate or final task content/model results read.",
+    "No other optimization seed evaluated; no seed/checkpoint selection performed here.",
+    "Finite tests and independent agent review do not establish full semantic correctness.",
+    "GPU training and both development jobs have exited; this closing audit used CPU only."
+  ]
+}

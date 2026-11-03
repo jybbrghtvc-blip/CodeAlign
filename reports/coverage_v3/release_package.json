@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "path": "outputs/coverage_v3_release.zip",
+  "bytes": 26702465,
+  "sha256": "8eb7f7337a59089e922b6cc807479bc9a4ae892c44b2da0e65c0692fa0b91529",
+  "members": 71,
+  "models": [
+    "low_42",
+    "standard_42",
+    "standard_7",
+    "standard_2026",
+    "retained"
+  ],
+  "default_model": "standard_42",
+  "registry_sha256": "f87fe28a93f8f2fd96c654854ba586932ea9325167eecbf7e41681039ec76dc7",
+  "complete": true
+}

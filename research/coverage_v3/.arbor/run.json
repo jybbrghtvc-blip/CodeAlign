@@ -1,0 +1,15 @@
+{
+  "objective": "Broader execution-verified SFT from retained C42 improves new development repair success and passes independent MBPP transfer gate",
+  "metric_direction": "max",
+  "dev_eval": "Fixed100 new KodCode plus119 seen MBPP repairs; maximize all-checks-passed/219, legacy119>=71",
+  "test_eval": "Frozen41 MBPP gate; baseline22/41; repeat selected recipe all3seeds then final untouched200KodCode+newMBPP",
+  "material": "aa310e1182a5db9aae673a2396a9745f5f3db24c",
+  "branching": 2,
+  "max_depth": 2,
+  "budget_cycles": 6,
+  "cycles_used": 1,
+  "best_node": "n0",
+  "best_test_score": 0.5365853658536586,
+  "best_branch_ref": "aa310e1182a5db9aae673a2396a9745f5f3db24c",
+  "created_at": 1793590136
+}

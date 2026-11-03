@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "purpose": "Fixed n3 development comparison; no gate/final evaluation or promotion claim",
+  "hypothesis": "Same C42 initialization,942 expanded source tasks,25% anchor replay,seed42 and1000 updates as n2; only peak learning rate changes1e-5 to5e-5.",
+  "source_commit": "126deb679110fefd8f6ca0af38b2119235290409",
+  "branch": "codex/coverage-v3-standard-reviewed",
+  "adapter_path": "adapters/coverage_v3_standard_reviewed_42",
+  "adapter_sha256": "08d83211057f02be7e7d6df07d3ec6bd8801f8772290c0e86f045a371ef2f239",
+  "training_config": "configs/coverage_v3/train_standard_reviewed_42.json",
+  "training_config_sha256": "6ce019b7ef1ccfc2f165c35f193659d829cac812dba51a2cacddbfe1c6c400f5",
+  "training_report": "reports/coverage_v3/standard_reviewed_42_training.json",
+  "training_report_sha256": "c4bf8135133032ff392db4189c6f4256db9792a2b5e674a17737506f5eeba33b",
+  "training_complete": true,
+  "completed_steps": 1000,
+  "replay_exposure_counts": {
+    "anchor": 500,
+    "expanded": 1500
+  },
+  "actual_replay_fraction": 0.25,
+  "final_reload_probe_loss_error": 0.0,
+  "checkpoint_selection": "Final fixed-budget1000 checkpoint; no dev-based checkpoint choice",
+  "quality_filter": "configs/coverage_v3/quality_filter.json",
+  "quality_filter_sha256": "29840bb56da793e893ad0a738b88c7ce2184824442f00078087fef05b1934e37",
+  "primary_cohorts": {
+    "pytest_dev": {
+      "complete": true,
+      "primary_passed": 86,
+      "primary_denominator": 96,
+      "inclusive_passed": 90,
+      "inclusive_denominator": 100,
+      "config": "configs/coverage_v3/eval_pytest_dev_standard_reviewed_42.json",
+      "config_sha256": "a0a778e39d904b64fd5cb62503c1798e8f8da4ab4e2a98a0ba97d3e8cfe14859",
+      "report": "outputs/coverage_v3_standard_reviewed_42/pytest_dev/report.json",
+      "report_sha256": "9840601346263939e87f682c1cb50ea7781ad57e837f642f063a8a126e876c82",
+      "results": "outputs/coverage_v3_standard_reviewed_42/pytest_dev/results.jsonl",
+      "results_sha256": "58758a4d20722bbeee78b7a791fe27bc4cf5cf5d0f78346c83f888eddcd71402",
+      "protocol_sha256": "10dcb00e6e3d72f1da0fd41ba23831c5ff4707205aaf90659b70a01a01b89150",
+      "status_counts": {
+        "pass": 90,
+        "runtime_error": 1,
+        "test_failure": 9
+      },
+      "primary_ordered_pass_vector_sha256": "3d8a30f455305d4bbd132a49870020878fc28e093f74424aac48e390fa5a7106"
+    },
+    "legacy_dev": {
+      "complete": true,
+      "primary_passed": 79,
+      "primary_denominator": 119,
+      "inclusive_passed": 79,
+      "inclusive_denominator": 119,
+      "config": "configs/coverage_v3/eval_legacy_standard_reviewed_42.json",
+      "config_sha256": "8dae3116af4cf50f5b75895754860b8c47cbc1d1524186c5c26c1193827de62e",
+      "report": "outputs/coverage_v3_standard_reviewed_42/legacy_dev/report.json",
+      "report_sha256": "75809def62130cd2c541b7a02608325929e6fb67754a8ef8abc8d307d877eba1",
+      "results": "outputs/coverage_v3_standard_reviewed_42/legacy_dev/results.jsonl",
+      "results_sha256": "dc8f8748da7b336dab325c3c0b5f708e434dcfc8991c5a33e1e0088746225f3b",
+      "protocol_sha256": "0c4ca2a540716a670c98c83fc1b3077b0af830ac44a8e3c329213e82c53321d7",
+      "status_counts": {
+        "pass": 79,
+        "test_failure": 39,
+        "runtime_error": 1
+      },
+      "primary_ordered_pass_vector_sha256": "0c07bded10f958245328b0f4221cab39b3e3b3efde4f8e2cde0a01b66be8e64f"
+    }
+  },
+  "primary_passed": 165,
+  "primary_denominator": 215,
+  "dev_score": 0.7674418604651163,
+  "legacy_floor": 71,
+  "legacy_constraint_met": true,
+  "n2_comparison": {
+    "evidence": "Coordinator-supplied completed n2 score; independent paired-vector analysis remains coordinator work",
+    "primary_passed": 150,
+    "primary_denominator": 215,
+    "new_dev_passed": 75,
+    "new_dev_denominator": 96,
+    "legacy_passed": 75,
+    "legacy_denominator": 119,
+    "n3_minus_n2_passed": 15,
+    "new_dev_delta": 11,
+    "legacy_delta": 4
+  },
+  "gpu_work_complete": true,
+  "gate_or_final_outputs_read": false,
+  "limitations": [
+    "These are development/regression results and recipe-selection evidence, not a fresh final generalization score.",
+    "One predeclared seed42 comparison; replication and final evaluation are separate coordinator decisions.",
+    "All failed outputs remain in full evaluation journals; no retries or score-based task replacement."
+  ]
+}

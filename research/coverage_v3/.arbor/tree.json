@@ -1,0 +1,71 @@
+{
+  "_counter": 3,
+  "root": "n0",
+  "nodes": {
+    "n0": {
+      "id": "n0",
+      "parent": null,
+      "depth": 0,
+      "status": "root",
+      "hypothesis": "Broader execution-verified SFT from retained C42 improves new development repair success and passes independent MBPP transfer gate",
+      "insight": "",
+      "metadata": {
+        "dev_score": null,
+        "test_score": 0.5365853658536586,
+        "result": "",
+        "branch_ref": "aa310e1182a5db9aae673a2396a9745f5f3db24c"
+      },
+      "created_at": 1793590136,
+      "updated_at": 1793590136
+    },
+    "n1": {
+      "id": "n1",
+      "parent": "n0",
+      "depth": 1,
+      "status": "pruned",
+      "hypothesis": "1000 independent source groups plus quarter replay improves transfer beyond 27-pair fitting",
+      "insight": "",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "",
+        "branch_ref": null,
+        "prune_reason": "Setup superseded before any optimizer update: full raw lineage and copied-answer/semantic quality exclusions changed the primary development population from219 to215. Continue in coverage_v3_reviewed."
+      },
+      "created_at": 1793590136,
+      "updated_at": 1793592854
+    },
+    "n2": {
+      "id": "n2",
+      "parent": "n1",
+      "depth": 2,
+      "status": "pruned",
+      "hypothesis": "PeakLR1e-5 absorbs expanded supervision while preserving old repairs under1000fixedupdates",
+      "insight": "",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "",
+        "branch_ref": null
+      },
+      "created_at": 1793590136,
+      "updated_at": 1793592854
+    },
+    "n3": {
+      "id": "n3",
+      "parent": "n1",
+      "depth": 2,
+      "status": "pruned",
+      "hypothesis": "PeakLR5e-5 improves coverage acquisition more than1e-5 under identical data/replay/updatebudget",
+      "insight": "",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "",
+        "branch_ref": null
+      },
+      "created_at": 1793590136,
+      "updated_at": 1793592854
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "purpose": "Fixed reviewed coverage pytest_final single-greedy evaluation",
+  "dataset_file": "data/coverage_v3_prepared_v2/final.jsonl",
+  "dataset_role": "final",
+  "adapter_path": "adapters/coverage_v3_standard_reviewed_7",
+  "adapter_sha256": "00c5df8ffccc28406d42f5a07f7530ddf36a8cda4b57d40bcc8b33800812a8aa",
+  "training_identity_file": "data/coverage_v3_source_v2/training_identity.jsonl",
+  "training_identity_sha256": "6be31884116f4e090a077bb8588e898bfee04f8a6cec96ef4a25aa50bc4a1124",
+  "temperature": 0,
+  "attempts_per_task": 1,
+  "max_tokens": 512,
+  "max_prompt_tokens": 2048
+}

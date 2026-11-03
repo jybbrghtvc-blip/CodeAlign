@@ -1,0 +1,70 @@
+{
+  "_counter": 3,
+  "root": "n0",
+  "nodes": {
+    "n0": {
+      "id": "n0",
+      "parent": null,
+      "depth": 0,
+      "status": "root",
+      "hypothesis": "942 reviewed independent repair tasks plus quarter replay improve retained C42 primary development215 and transfer gate41",
+      "insight": "[from n2] Execution-verified broader supervision can improve new repair development without losing legacy performance; compare fixed stronger LR and independently confirm transfer before promotion.\n[from n3] Use full-source lineage before filtering, remove copied answers, and assess separate sealed task cohorts; this reviewed SFT recipe transfers across the two derived repair sets.",
+      "metadata": {
+        "dev_score": null,
+        "test_score": 0.5365853658536586,
+        "result": "",
+        "branch_ref": "aa310e1182a5db9aae673a2396a9745f5f3db24c"
+      },
+      "created_at": 1793592854,
+      "updated_at": 1793688576
+    },
+    "n1": {
+      "id": "n1",
+      "parent": "n0",
+      "depth": 1,
+      "status": "pending",
+      "hypothesis": "942 reviewed independent new source groups plus quarter replay improve transfer beyond27-pair fitting",
+      "insight": "[from n2] Execution-verified broader supervision can improve new repair development without losing legacy performance; compare fixed stronger LR and independently confirm transfer before promotion.\n[from n3] Use full-source lineage before filtering, remove copied answers, and assess separate sealed task cohorts; this reviewed SFT recipe transfers across the two derived repair sets.",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "",
+        "branch_ref": null
+      },
+      "created_at": 1793592855,
+      "updated_at": 1793688576
+    },
+    "n2": {
+      "id": "n2",
+      "parent": "n1",
+      "depth": 2,
+      "status": "executed",
+      "hypothesis": "PeakLR1e-5 absorbs expanded reviewed supervision under1000fixedupdates while preserving legacy repair success",
+      "insight": "Broader reviewed supervision with quarter replay improved new development by28 tasks while legacy increased2; these development results do not establish independent final transfer or isolate dataset size causally.",
+      "metadata": {
+        "dev_score": 0.6976744186046512,
+        "test_score": null,
+        "result": "Fixed lowLR42 completed1000updates; primary150/215=75/96new+75/119legacy versus retained120/215; trained weights c9cd97896fe624842f1bdc401224d84c731b0f8ec57b108fe5965997d4a4702b",
+        "branch_ref": "codex/coverage-v3-low-reviewed"
+      },
+      "created_at": 1793592855,
+      "updated_at": 1793594094
+    },
+    "n3": {
+      "id": "n3",
+      "parent": "n1",
+      "depth": 2,
+      "status": "merged",
+      "hypothesis": "PeakLR5e-5 improves coverage acquisition more than1e-5 on identical reviewed data and budget",
+      "insight": "The stronger peakLR won the matched pilot and selected recipe improved both sealed repair cohorts across all3 seeds; broader data and added update budget are not isolated causal factors.",
+      "metadata": {
+        "dev_score": 0.7674418604651163,
+        "test_score": 0.6585365853658537,
+        "result": "StandardLR42 dev165/215; replicated seeds7/2026 dev162/159; gate27/28/27 vs retained22; final192 passes170/170/166 vs97 and external92 passes65/63/60 vs50; independent delivery audit passed",
+        "branch_ref": "478f542"
+      },
+      "created_at": 1793592855,
+      "updated_at": 1793688576
+    }
+  }
+}
